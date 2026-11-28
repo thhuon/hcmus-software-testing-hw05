@@ -1,6 +1,6 @@
 # Spike test – design and review
 
-<!-- Test plan: test-plans/23120046_Spike_<YYYYMMDD>.jmx. Workflow: workflow.md. -->
+<!-- Spike testing ([SLIDE] p. 22): reaction to sudden large spikes in the user load. Test plan: test-plans/23120046_Spike_<YYYYMMDD>.jmx. Workflow: workflow.md. -->
 
 ## 1. Parameters
 

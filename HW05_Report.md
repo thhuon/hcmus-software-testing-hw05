@@ -4,12 +4,14 @@
 | --- | --- | --- | --- |
 | HỒ THÙY HƯƠNG | 23120046 | CQ2023/3 | HW05-AI |
 
+**Method:** the 7-step performance-testing process of the lecture ([SLIDE] S11.2 p. 26–30): identify the test environment (§1) → determine the performance criteria (§2.2) → plan and design (§2–§3) → configure the test environment (§1, §4) → implement the test design (§3) → run the tests (§4–§6) → analyze and retest (§7–§8).
+
 **AI declaration:** I use AI tools for the following tasks, as recorded in the AI Audit Report (§12, [AI-02_AI_Audit_Report.md](AI-02_AI_Audit_Report.md)) and [prompt_log.md](prompt_log.md).
 
 ## Table of Contents
 
 1. [Environment and hardware](#1-environment-and-hardware)
-2. [Endpoint groups and workflow](#2-endpoint-groups-and-workflow)
+2. [Workflow and performance criteria](#2-workflow-and-performance-criteria)
 3. [Test plans and review of the AI-generated plans](#3-test-plans-and-review-of-the-ai-generated-plans)
 4. [Execution and evidence](#4-execution-and-evidence)
 5. [Results](#5-results)
@@ -37,9 +39,24 @@
 | SUT | EShop @ upstream commit `85af3ba`, backend `http://localhost:3000` (Node.js + SQLite) |
 | Resource monitor | `htop` |
 
-## 2. Endpoint groups and workflow
+## 2. Workflow and performance criteria
 
-<!-- From test-plans/design/workflow.md (PLAN.md T1–T2). -->
+<!-- From test-plans/design/workflow.md (PLAN.md T1–T3). -->
+
+Workflow W6 "Quên mật khẩu rồi mua" (group allocation sheet; check against the brief: `test-plans/design/workflow.md` §0).
+
+### 2.1 Endpoint groups and workflow
+
+### 2.2 Performance criteria
+
+<!-- Metrics ([SLIDE] p. 9–10) and pass criteria per scenario, set before the runs ([SLIDE] p. 27). -->
+
+| Metric | Load | Stress | Spike |
+| --- | --- | --- | --- |
+| p95 response time (ms) | | | |
+| Error rate (%) | | | |
+| Throughput (req/s) | | | |
+| CPU / memory of the backend `node` process | | | |
 
 ## 3. Test plans and review of the AI-generated plans
 
@@ -74,12 +91,12 @@
 
 <!-- Values computed from the raw .jtl logs, per endpoint (label) and in total. -->
 
-| Scenario | Label | Samples | Error % | Avg (ms) | p90 (ms) | p95 (ms) | p99 (ms) | Max (ms) | Throughput (req/s) |
-| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Scenario | Label | Samples | Error % | Avg (ms) | p90 (ms) | p95 (ms) | p99 (ms) | Max (ms) | Avg latency (ms) | Throughput (req/s) | Received (KB/s) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 
 ## 6. Endurance threshold
 
-<!-- Soak 10–15 min at sustained load (PLAN.md E1): max stable RPS, memory ceiling, CPU, when errors / latency start to rise. -->
+<!-- Endurance test ([SLIDE] p. 19: the expected load over a long period). Soak 10–15 min at sustained load (PLAN.md E1): max stable RPS, memory ceiling, CPU, when errors / latency start to rise. -->
 
 | Metric | Value | Source |
 | --- | --- | --- |

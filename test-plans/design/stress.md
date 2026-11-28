@@ -1,6 +1,6 @@
 # Stress test – design and review
 
-<!-- Test plan: test-plans/23120046_Stress_<YYYYMMDD>.jmx. Workflow: workflow.md. -->
+<!-- Stress testing ([SLIDE] p. 20): extreme workloads, to find the breaking point. Test plan: test-plans/23120046_Stress_<YYYYMMDD>.jmx. Workflow: workflow.md. -->
 
 ## 1. Parameters
 

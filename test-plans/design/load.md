@@ -1,6 +1,6 @@
 # Load test – design and review
 
-<!-- Test plan: test-plans/23120046_Load_<YYYYMMDD>.jmx. Workflow: workflow.md. -->
+<!-- Load testing ([SLIDE] p. 18): performance under the anticipated user load, to find bottlenecks before release. Test plan: test-plans/23120046_Load_<YYYYMMDD>.jmx. Workflow: workflow.md. -->
 
 ## 1. Parameters
 

@@ -1,7 +1,7 @@
 # HW05-AI – Kế hoạch làm bài & ghi chú
 
 > File nội bộ để theo dõi tiến độ — **không bắt buộc nộp** (có thể để trong zip như "supporting material").
-> Đề bài: `2026.HW05.Performance Testing_En.md` (xóa trước khi nộp, D5) · Quy định: `../___2026.Homework.Policies.md` · Hồ sơ dự án cho agent: `CLAUDE.md`
+> Đề bài: `2026.HW05.Performance Testing_En.md` (xóa trước khi nộp, D5) · Bài giảng: `S11.2_Performance Testing.pdf` ([SLIDE], không commit, không nộp) · Quy định: `../___2026.Homework.Policies.md` · Hồ sơ dự án cho agent: `CLAUDE.md`
 
 | Sinh viên | MSSV | Bài tập | Tên file nộp |
 | --- | --- | --- | --- |
@@ -12,11 +12,23 @@
 Thứ tự dưới đây là thứ tự **làm**, không theo thứ tự mục của đề:
 
 1. Thiết kế **một** workflow end-to-end – W6: quên mật khẩu → đặt lại mật khẩu → đăng nhập bằng mật khẩu mới → tìm sản phẩm → xem chi tiết → thêm giỏ → checkout – dùng chung cho cả 3 plan Load / Stress / Spike (đề §6 Task 1). Plan Load làm trước và kỹ nhất (30 điểm); Stress và Spike chỉ đổi thread group, ramp-up, think-time và listener.
-2. Mỗi bước một prompt, một commit, push ngay (đề §12 cần commit riêng cho từng plan, phần phân tích AI, đề xuất CI).
-3. Ghi bảng "AI sai gì / vì sao" **ngay lúc sửa plan** (`test-plans/design/<scenario>.md`), bảng "AI đọc sai số liệu" ngay lúc review phân tích (`analysis/ai_analysis_review.md`). Report và AI Critique ở cuối chỉ ghép lại.
-4. **Quay video lúc chạy chính thức** từng kịch bản: JMeter + `htop` cùng khung hình, giọng thật tiếng Việt (đề §6, §11). Chụp ảnh bằng chứng trong cùng lần chạy, không chạy lại chỉ để chụp.
-5. Dòng AI-02 ghi cùng lượt với mỗi artifact. Chạy `prompt_log` cuối mỗi buổi làm.
-6. Không sửa tay file `.jtl` hay báo cáo HTML; tên plan đúng `23120046_<Scenario>_<YYYYMMDD>` từ lúc tạo, không đổi tên sau khi chạy (đề §11).
+2. Đi theo **quy trình 7 bước của bài giảng** ([SLIDE] tr. 26–30) – mỗi bước ứng với các việc dưới đây:
+
+   | Bước ([SLIDE]) | Việc trong kế hoạch |
+   | --- | --- |
+   | 1. Identify test environment | S1–S4 (SUT, JMeter, `htop`, báo cáo phần cứng) |
+   | 2. Determine performance criteria | T3 (chỉ số và ngưỡng đạt, chốt trước khi chạy) |
+   | 3. Plan and design | T1–T2 (workflow, dữ liệu CSV), tham số từng kịch bản ở L1 / ST1 / SP1 |
+   | 4. Configure test environment | S2–S3, reset DB / khóa tài khoản trước mỗi lần chạy |
+   | 5. Implement test design | L1–L2, ST1–ST2, SP1–SP2 (sinh plan, review, sửa) |
+   | 6. Run tests | L3, ST3, SP3, E1 (chạy + theo dõi tài nguyên) |
+   | 7. Analyze and retest | A1–A3 (phân tích `.jtl`), chạy lại khi đổi tham số; C1 (tự động hóa việc chạy lại) |
+
+3. Mỗi bước một prompt, một commit, push ngay (đề §12 cần commit riêng cho từng plan, phần phân tích AI, đề xuất CI).
+4. Ghi bảng "AI sai gì / vì sao" **ngay lúc sửa plan** (`test-plans/design/<scenario>.md`), bảng "AI đọc sai số liệu" ngay lúc review phân tích (`analysis/ai_analysis_review.md`). Report và AI Critique ở cuối chỉ ghép lại.
+5. **Quay video lúc chạy chính thức** từng kịch bản: JMeter + `htop` cùng khung hình, giọng thật tiếng Việt (đề §6, §11). Chụp ảnh bằng chứng trong cùng lần chạy, không chạy lại chỉ để chụp.
+6. Dòng AI-02 ghi cùng lượt với mỗi artifact. Chạy `prompt_log` cuối mỗi buổi làm.
+7. Không sửa tay file `.jtl` hay báo cáo HTML; tên plan đúng `23120046_<Scenario>_<YYYYMMDD>` từ lúc tạo, không đổi tên sau khi chạy (đề §11).
 
 ## 1. Công việc
 
@@ -30,12 +42,13 @@ Thứ tự dưới đây là thứ tự **làm**, không theo thứ tự mục c
 - [x] **S6. `CLAUDE.md`** – hồ sơ dự án cho agent (29/11).
 - [x] **S7. Khung file nộp** – README, `HW05_Report.md`, `AI_Critique.md`, `bugs/BUG_REPORT.md`, AI-02 / AI-03 / AI-05, `prompt_log.md`, các thư mục `test-plans/`, `data/`, `results/`, `reports/`, `evidence/`, `analysis/` (29/11).
 - [ ] **S8. Phân công nhóm & nơi báo bug** – (a) ✓ SV đã chọn **W6 "Quên mật khẩu rồi mua"** trong file nhóm `HW05_Chon_workflow_Nhom.xlsx` (29/11); đã kiểm W6 đúng đề §5, §6 Task 1 và không trùng W3 (`test-plans/design/workflow.md` §0); còn chép sang README nhóm. (b) SV xác nhận: báo bug trên repo cá nhân hw05 (đề §6 "your GitHub Issues page") hay repo nhóm như HW02–HW04; README nhóm mục "Môi trường" (cách xử lý khóa tài khoản) ở repo nào.
-- [ ] **S9. Bài giảng** – `../materials/` chưa có slide Performance Testing; SV bổ sung nếu có để skill và report dẫn chiếu (`[SLIDE]`).
+- [x] **S9. Bài giảng** – SV thêm `S11.2_Performance Testing.pdf` (29/11): chỉ số tr. 9–10, các loại kiểm thử hiệu năng tr. 18–23, quy trình 7 bước tr. 26–30; dẫn chiếu `[SLIDE] tr. N` trong report, AI-02 và skill. File nằm trong `.gitignore`.
 
 ### Giai đoạn 1 – Thiết kế workflow chung (≈ 1 giờ)
 
 - [ ] **T1. Thiết kế workflow** – W6 (đã chọn, đã kiểm 29/11): auth-heavy `POST /api/forgot-password`, `/api/reset-password`, `/api/login`; read-heavy `GET /api/products?search=`, `/api/products/:id`; transactional `POST /api/cart`, `/api/checkout` (`CLAUDE.md` bảng Endpoint groups); giải thích workflow phủ từng nhóm, mỗi thread một tài khoản riêng (mật khẩu đổi mỗi vòng); think-time giữa các bước; assertion từng request (không chỉ mã trạng thái: chi tiết sản phẩm sai id vẫn trả `200 {}`); xử lý khóa tài khoản: code `+2` mỗi lần sai (khóa ở lần sai thứ 2), khóa 180 s, reset mật khẩu không mở khóa – so với SRS (3 lần, 30 s) và các issue HW02 → `test-plans/design/workflow.md` §2–§3.
 - [ ] **T2. Dữ liệu CSV** – seed chỉ có 2 tài khoản nên `data/users.csv` cần ≥ số thread lớn nhất (Stress / Spike): họ tên, email riêng, mật khẩu ban đầu, danh sách mật khẩu mới; tài khoản được đăng ký bằng setUp Thread Group (`POST /api/register`, không tính vào số liệu) sau mỗi lần khởi động lại backend (email không UNIQUE, đăng ký lại sẽ trùng). `data/products.csv`: id 1–5, từ khóa tìm kiếm lấy từ tên sản phẩm seed (từ khóa có `'` trả 500 – SV quyết định có đưa vào không). `data/orders.csv`: địa chỉ giao hàng, `total_amount`. Vài dòng sai mật khẩu có kiểm soát để kiểm khóa tài khoản: SV quyết định.
+- [ ] **T3. Tiêu chí hiệu năng** ([SLIDE] tr. 27) – chốt trước khi chạy: chỉ số thu thập ([SLIDE] tr. 9–10) và ngưỡng đạt cho từng kịch bản (ví dụ p95, error rate, throughput tối thiểu, CPU / RAM của `node`) → `test-plans/design/workflow.md` §5, report §3.
 
 ### Giai đoạn 2 – Load test (≈ 2 giờ, quay video)
 
@@ -71,7 +84,7 @@ Thứ tự dưới đây là thứ tự **làm**, không theo thứ tự mục c
 - [ ] **D2. `AI_Critique.md`** – 200–300 từ (đề §10).
 - [ ] **D3. Biểu mẫu AI** – `prompt_log.md` (skill logging-ai-prompts), tổng AI-02 §4–§6, AI-03, AI-05.
 - [ ] **D4. `README.md`** – bảng tự đánh giá + test summary: kịch bản đã chạy, nhóm endpoint, ngưỡng chịu tải (số), số bug / vấn đề hiệu năng, link video.
-- [ ] **D5. Dọn trước khi nộp** – xóa khỏi repo và bản nộp: đề bài `2026.HW05.Performance Testing_En.md` / `.pdf`, các bản tiếng Việt của skill (`*.vi.md`), file kế hoạch video; sửa các chỗ còn nhắc tới chúng (`README.md`, `CLAUDE.md`, `skills/README.md`).
+- [ ] **D5. Dọn trước khi nộp** – xóa khỏi repo và bản nộp: đề bài `2026.HW05.Performance Testing_En.md` / `.pdf`, slide `S11.2_Performance Testing.pdf`, các bản tiếng Việt của skill (`*.vi.md`), file kế hoạch video; sửa các chỗ còn nhắc tới chúng (`README.md`, `CLAUDE.md`, `skills/README.md`).
 - [ ] **D6. Nộp** – `git_log.txt`, PDF (report, AI Critique, AI-02, …) trong `pdf/`, zip `23120046_HW05_AI_Performance_<điểm>.zip` → Moodle.
 
 ## 2. Bố cục thư mục

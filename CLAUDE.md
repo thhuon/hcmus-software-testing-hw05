@@ -5,7 +5,8 @@ Skills are generic (one per testing topic). Every value that belongs to this hom
 ## Assignment and policies
 
 - Brief: `2026.HW05.Performance Testing_En.md` (+ `.pdf`; course material, deleted before submission, PLAN.md D5) · task list and execution order `PLAN.md`.
-- Policies: `../___2026.Homework.Policies.md`. Integrity: brief §11 (test-plan filenames, raw `.jtl` logs, demo video, hardware report are verified by the TAs; never edit a `.jtl` or an HTML report by hand, never fabricate a run).
+- Lecture: `S11.2_Performance Testing.pdf` (course slide, git-ignored, not submitted), cited as `[SLIDE] p. N`: metrics p. 9–10 (CPU, memory, response time, throughput, latency / wait time, bandwidth, requests per second, error rate, transactions passed / failed), types p. 18–23 (load, endurance, stress, volume, spike, scalability), the 7-step process p. 26–30 (identify test environment → determine performance criteria → plan and design → configure test environment → implement test design → run tests → analyze and retest).
+- Policies: `../___2026.Homework.Policies.md` (Task Complexity: a too-simple task caps the grade). Integrity: brief §11 (test-plan filenames, raw `.jtl` logs, demo video, hardware report are verified by the TAs; never edit a `.jtl` or an HTML report by hand, never fabricate a run).
 - Tester: **HỒ THÙY HƯƠNG – 23120046** (CQ2023/3). Machine: `hostname` = `hg` (same as the HW04 videos, brief §11).
 
 ## Language
@@ -46,6 +47,7 @@ Facts from the code that the test design must handle (`backend/server.js`, `data
 - Tool: Apache JMeter (default, brief §8); k6 optional (bonus). Java: OpenJDK 25 is installed; JMeter version is recorded once installed (PLAN.md S2).
 - Test plans: `test-plans/23120046_{Load|Stress|Spike}_{YYYYMMDD}.jmx` (brief §6, §11 — the date is the day the plan is finalised; never rename a plan after its run). Soak / endurance plan: `test-plans/23120046_Soak_{YYYYMMDD}.jmx`.
 - Data files (CSV, brief §6 Task 1): `data/` (e.g. `users.csv` credentials, `products.csv` ids / search keywords, `orders.csv` shipping payloads).
+- Metrics reported ([SLIDE] p. 9–10): per label from the `.jtl` — samples, error rate, avg / p90 / p95 / p99 / max response time, latency, throughput (req/s), bandwidth (KB/s), transactions passed / failed; from the monitor — CPU and memory of the backend `node` process. Success criteria are set before the runs (PLAN.md T3, [SLIDE] p. 27).
 - Report views: one distinct listener per plan, never repeated (brief §6 Task 1). Record which plan uses which view in `HW05_Report.md` §3.
 - Raw logs: `results/<scenario>/<plan name>.jtl` (CSV format, full file). HTML dashboards: `reports/<scenario>/` (`jmeter -g <jtl> -o reports/<scenario>`). Run in CLI mode (`jmeter -n -t … -l … -e -o …`); the GUI is only for designing and for the video frame.
 - Evidence: `evidence/hardware/` (screenfetch / `inxi` screenshot + spec table in the report), `evidence/<scenario>/` (screenshot of JMeter + `htop` on the backend `node` process in one frame, per run), `evidence/lockout/` (reset steps).
@@ -64,4 +66,4 @@ Facts from the code that the test design must handle (`backend/server.js`, `data
 - **Review notes at fix time**: every correction of an AI-generated test plan goes into the scenario's design file review table in the same step; every AI misinterpretation of the metrics goes into `analysis/ai_analysis_review.md` with the correct value from the `.jtl`.
 - **AI-02 row in the same turn as every artifact** (`AI-02_AI_Audit_Report.md` §3, Vietnamese as the course form), committed on its own (`docs (ai): add AI-02 row for <artifact>`). Columns and wording as in HW04. Skill changes are `Artifact #Sn`.
 - Prompt log: `prompt_log.md`, filled with the `logging-ai-prompts` skill at the end of each work session.
-- **Before submission**: delete the Vietnamese copies and the course materials (the brief `.md` / `.pdf`) from the repository and the zip, and remove the references to them (PLAN.md D5).
+- **Before submission**: delete the Vietnamese copies and the course materials (the brief `.md` / `.pdf`, the slide `S11.2_Performance Testing.pdf`) from the repository and the zip, and remove the references to them (PLAN.md D5).
