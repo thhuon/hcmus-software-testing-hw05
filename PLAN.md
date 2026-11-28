@@ -1,8 +1,5 @@
 # HW05-AI – Kế hoạch làm bài & ghi chú
 
-- [x] **S1. SUT** (29/11: đã chép, DB về bản gốc; chạy thử 7 request của W6 bằng `curl` đều OK, thấy đúng 2 điểm lạ: giá dạng chuỗi với id chẵn, id sai trả `200 {}`) – chép `eshop-sut` từ `../week04/eshop-sut` (đã có `node_modules`, commit upstream `85af3ba`), khôi phục `backend/database.sqlite` về bản gốc. Đã nằm trong `.gitignore`. Khởi động lại backend = DB mới, hết khóa tài khoản.
-- [x] **S2. JMeter** (29/11: JMeter 5.6.3 – bản mới nhất trên Apache, đã kiểm SHA-512, chạy được với Java 25; `~/opt/apache-jmeter-5.6.3`, lệnh `jmeter`; chưa cài plugin) – cài Apache JMeter (bản mới nhất, Java 25 đã có), ghi version vào `CLAUDE.md`; thêm plugin nếu cần (ví dụ Ultimate Thread Group cho Spike – SV quyết định). k6 (bonus): SV quyết định có làm không.
-- [x] **S3. Theo dõi tài nguyên** (29/11: `htop`, `pidstat` có sẵn; `scripts/monitor-backend.sh <file.csv>` ghi CPU % và RSS của backend mỗi giây, đã chạy thử) – `htop -p <pid backend>` cho khung hình video; file CSV làm số liệu cho ngưỡng chịu tải (E1).
 > File nội bộ để theo dõi tiến độ — **không bắt buộc nộp** (có thể để trong zip như "supporting material").
 > Đề bài: `2026.HW05.Performance Testing_En.md` (xóa trước khi nộp, D5) · Bài giảng: `S11.2_Performance Testing.pdf` ([SLIDE], không commit, không nộp) · Quy định: `../___2026.Homework.Policies.md` · Hồ sơ dự án cho agent: `CLAUDE.md`
 
@@ -37,10 +34,10 @@ Thứ tự dưới đây là thứ tự **làm**, không theo thứ tự mục c
 
 ### Giai đoạn 0 – Chuẩn bị môi trường (≈ 1 giờ)
 
-- [ ] **S1. SUT** – chép `eshop-sut` từ `../week04/eshop-sut` (đã có `node_modules`, commit upstream `85af3ba`), khôi phục `backend/database.sqlite` về bản gốc. Đã nằm trong `.gitignore`. Khởi động lại backend = DB mới, hết khóa tài khoản.
-- [ ] **S2. JMeter** – cài Apache JMeter (bản mới nhất, Java 25 đã có), ghi version vào `CLAUDE.md`; thêm plugin nếu cần (ví dụ Ultimate Thread Group cho Spike – SV quyết định). k6 (bonus): SV quyết định có làm không.
-- [ ] **S3. Theo dõi tài nguyên** – `htop` lọc tiến trình `node` của backend (F4 `server.js`); tùy chọn ghi số liệu CPU / RAM ra file (`pidstat`) để có số liệu cho ngưỡng chịu tải.
-- [ ] **S4. Báo cáo phần cứng** – ảnh `screenfetch` / `neofetch` / `inxi -F` (hostname `hg`, đề §11) + bảng thông số trong `HW05_Report.md` §1 → `evidence/hardware/`.
+- [x] **S1. SUT** (29/11: đã chép, DB về bản gốc; chạy thử 7 request của W6 bằng `curl` đều OK, thấy đúng 2 điểm lạ: giá dạng chuỗi với id chẵn, id sai trả `200 {}`) – chép `eshop-sut` từ `../week04/eshop-sut` (đã có `node_modules`, commit upstream `85af3ba`), khôi phục `backend/database.sqlite` về bản gốc. Đã nằm trong `.gitignore`. Khởi động lại backend = DB mới, hết khóa tài khoản.
+- [x] **S2. JMeter** (29/11: JMeter 5.6.3 – bản mới nhất trên Apache, đã kiểm SHA-512, chạy được với Java 25; `~/opt/apache-jmeter-5.6.3`, lệnh `jmeter`; chưa cài plugin) – cài Apache JMeter (bản mới nhất, Java 25 đã có), ghi version vào `CLAUDE.md`; thêm plugin nếu cần (ví dụ Ultimate Thread Group cho Spike – SV quyết định). k6 (bonus): SV quyết định có làm không.
+- [x] **S3. Theo dõi tài nguyên** (29/11: `htop`, `pidstat` có sẵn; `scripts/monitor-backend.sh <file.csv>` ghi CPU % và RSS của backend mỗi giây, đã chạy thử) – `htop -p <pid backend>` cho khung hình video; file CSV làm số liệu cho ngưỡng chịu tải (E1).
+- [ ] **S4. Báo cáo phần cứng** – ✓ bảng thông số `HW05_Report.md` §1 + output lệnh `evidence/hardware/hardware_spec.txt` (29/11). **SV làm:** `sudo apt install -y fastfetch`, chạy `fastfetch` (hiện hostname `hg`, đề §11), chụp màn hình terminal → `evidence/hardware/fastfetch.png`.
 - [ ] **S5. Repo** – `git@github-home:thhuon/hcmus-software-testing-hw05.git`, nhánh `master`; chuyển **PUBLIC** khi đã kiểm không có token / mật khẩu thật (đề §14).
 - [x] **S6. `CLAUDE.md`** – hồ sơ dự án cho agent (29/11).
 - [x] **S7. Khung file nộp** – README, `HW05_Report.md`, `AI_Critique.md`, `bugs/BUG_REPORT.md`, AI-02 / AI-03 / AI-05, `prompt_log.md`, các thư mục `test-plans/`, `data/`, `results/`, `reports/`, `evidence/`, `analysis/` (29/11).

@@ -27,17 +27,20 @@
 
 <!-- PLAN.md S1–S4. Hardware screenshot: evidence/hardware/. Hostname must match the earlier homeworks (brief §11). -->
 
+Raw command output: [evidence/hardware/hardware_spec.txt](evidence/hardware/hardware_spec.txt) (29/11/2026). Screenshot: `evidence/hardware/fastfetch.png` (taken by the student). The load generator (JMeter) and the SUT run on the same laptop, so they share CPU and memory.
+
 | Item | Value |
 | --- | --- |
-| Hostname | `hg` |
-| OS / kernel | |
-| CPU (model, cores / threads) | |
-| RAM | |
-| Disk | |
+| Hostname / user | `hg` / `hg` |
+| Machine | ASUSTeK Vivobook M6500QC (laptop) |
+| OS / kernel | Ubuntu 26.04.1 LTS, Linux 7.0.0-44-generic |
+| CPU (model, cores / threads) | AMD Ryzen 5 5600H with Radeon Graphics, 6 cores / 12 threads, max 3301 MHz (`lscpu`) |
+| RAM | 14.5 GiB usable (`MemTotal` 15 229 752 kB) |
+| Disk | NVMe SSD 476.9 GB (HFM512GD3JX013N), root partition 90 GB |
 | Java | OpenJDK 25.0.5.1 |
-| JMeter | |
-| SUT | EShop @ upstream commit `85af3ba`, backend `http://localhost:3000` (Node.js + SQLite) |
-| Resource monitor | `htop` |
+| JMeter | Apache JMeter 5.6.3 (`~/opt/apache-jmeter-5.6.3`, SHA-512 checked) |
+| SUT | EShop @ upstream commit `85af3ba`, backend `http://localhost:3000` (Node.js v22.22.1 + SQLite) |
+| Resource monitor | `htop -p <backend pid>` (live, in the video frame) + `scripts/monitor-backend.sh` (`pidstat` CPU / RSS of the backend every second → CSV) |
 
 ## 2. Workflow and performance criteria
 
