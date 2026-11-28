@@ -1,0 +1,25 @@
+HW05 Performance Testing: Chọn workflow cho từng thành viên
+
+"Đề §5: Mỗi người chọn 3 nhóm endpoint (auth-heavy, read-heavy, transactional). Không ai trong nhóm được test trùng workflow."
+"Đề Task 1: Cả 3 test plan (Load, Stress, Spike) của một người chạy cùng một workflow end-to-end, phủ đủ 3 nhóm endpoint."
+
+Cách chọn:
+"1. Đọc sheet ""Chọn workflow"". Mỗi dòng là một workflow đã phủ đủ 3 nhóm endpoint."
+"2. Ở cột ""Người chọn"", chọn tên mình trong danh sách. Mỗi người chọn đúng 1 dòng."
+"3. Mỗi dòng chỉ có 1 ô ""Người chọn"", nên một workflow không thể có hai người."
+"4. Sheet ""Kiểm tra"" báo ""Đã chọn 1 workflow"" khi đúng. Sai thì sửa lại trước khi chép sang README nhóm."
+
+Quy tắc không trùng:
+"- Mọi workflow đều có đăng nhập (giỏ hàng và thanh toán cần JWT). Vì vậy ""không trùng"" được hiểu là: Hai workflow bất kỳ khác nhau ở ít nhất 2 trong 3 nhóm endpoint. Các dòng W1 đến W6 đã được kiểm tra theo quy tắc này."
+"- Muốn tự đề xuất workflow khác: Điền vào dòng ""Tự đề xuất"", tự kiểm tra quy tắc trên với các workflow đã có người chọn, báo cả nhóm trước khi chốt."
+- Workflow mức Nhẹ (W1) trùng ví dụ của đề. Policy môn học ghi: Chọn việc quá đơn giản thì điểm tối đa bị giới hạn.
+
+"Mức độ: Nặng 3, Vừa 2, Nhẹ 1. Nên cân bằng giữa các thành viên (Policy: Task Complexity)."
+"Cột ""Hợp với"" chỉ là gợi ý theo FR mỗi người đã làm ở HW02, không bắt buộc."
+
+"Việc ai cũng phải làm, bất kể chọn workflow nào:"
+- Xử lý khóa tài khoản khi đăng nhập sai (xem README nhóm mục Môi trường).
+"- Dữ liệu từ CSV, 3 loại listener khác nhau cho 3 test plan, chạy soak 10 đến 15 phút."
+"- Không gửi test plan (.jmx), file CSV, prompt hay Agent Skill cho nhau. Đề: Chép bài, kể cả prompt, thì cả hai bị 0 điểm."
+
+Nguồn endpoint: Mã backend EShop commit 85af3ba (backend/server.js).

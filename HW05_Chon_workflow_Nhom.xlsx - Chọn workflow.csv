@@ -1,0 +1,32 @@
+Mã,Tên workflow,Các bước của 1 vòng lặp,Auth-heavy,Read-heavy,Transactional,FR liên quan,Dữ liệu CSV cần có,Chỗ khó khi chạy tải,Mức độ,Lý do mức độ,Hợp với (theo HW02),Người chọn
+W1,Xem hàng rồi mua ngay,Đăng nhập → Xem danh sách sản phẩm → Xem chi tiết 1 đến 2 sản phẩm → Thêm vào giỏ → Xem giỏ → Thanh toán,POST /api/login,"GET /api/products
+GET /api/products/:id","POST /api/cart
+GET /api/cart
+POST /api/checkout","FR-02, FR-05, FR-06, FR-07, FR-08","Tài khoản (email, mật khẩu, vài dòng sai mật khẩu); product id, số lượng","Trùng ví dụ của đề nên khó tạo điểm riêng. Giỏ trên server lưu trong RAM và không được xóa sau thanh toán, nên giỏ dài dần và RAM của backend tăng theo số vòng lặp.",Nhẹ,"Luồng thẳng, chỉ trích token từ response đăng nhập",,
+W2,Tìm kiếm và dùng mã giảm giá,Đăng nhập → Xem danh mục → Tìm sản phẩm theo từ khóa → Thêm vào giỏ → Áp mã giảm giá → Thanh toán → Ghi lượt dùng mã,POST /api/login,"GET /api/categories
+GET /api/products?search=","POST /api/cart
+POST /api/apply-coupon
+POST /api/checkout
+POST /api/coupon-usage","FR-02, FR-05, FR-07, FR-08, FR-09",Tài khoản; từ khóa tìm kiếm; mã giảm giá kèm tổng tiền,"Mỗi mã chỉ dùng được 1 đến 2 lần mỗi người, nên từ vòng lặp thứ hai cùng tài khoản sẽ bị từ chối: Cần nhiều tài khoản hoặc assertion phân biệt từ chối đúng lý do. Tìm kiếm ghép chuỗi SQL, từ khóa có dấu ' trả 500.",Nặng,"4 request giao dịch, phải trích coupon_id, dữ liệu CSV phải tính theo giới hạn lượt dùng","An (FR-02, FR-09)",
+W3,Khách mới đăng ký rồi mua,Đăng ký → Đăng nhập → Xem hồ sơ → Xem chi tiết sản phẩm → Thêm vào giỏ → Thanh toán → Xem lại đơn vừa đặt,"POST /api/register
+POST /api/login
+GET /api/users/me","GET /api/products/:id
+GET /api/orders/:id","POST /api/cart
+POST /api/checkout","FR-01, FR-02, FR-04, FR-06, FR-08, FR-11","Mẫu thông tin đăng ký (họ tên, mật khẩu); email ghép số ngẫu nhiên để mỗi vòng là một khách mới; product id",Mỗi vòng ghi thêm 1 user và 1 đơn vào SQLite. Cột email không có index nên đăng nhập có thể chậm dần khi số user tăng. Phải trích orderId từ response thanh toán.,Vừa,"Ghi DB ở nhiều bước, trích token và orderId","Ngọc (FR-01, FR-04, FR-07)",Nguyễn Thị Ánh Ngọc
+W4,Đặt đơn rồi hủy,Đăng nhập → Cập nhật địa chỉ giao hàng → Xem danh sách sản phẩm → Thêm vào giỏ → Thanh toán → Xem lịch sử đơn → Hủy đơn vừa đặt,"POST /api/login
+PUT /api/users/me","GET /api/products
+GET /api/orders/my-orders","POST /api/cart
+POST /api/checkout
+PUT /api/orders/:id/cancel","FR-02, FR-04, FR-05, FR-08, FR-10, FR-11","Tài khoản; địa chỉ, số điện thoại; product id","Hai lần ghi trên cùng một đơn trong một vòng. Lịch sử đơn của mỗi tài khoản dài dần, bảng orders không có index trên user_id. Phải trích orderId.",Vừa,"Trích orderId, có cập nhật trạng thái đơn","Hương (FR-08, FR-10)",
+W5,"Khách đặt hàng, admin xác nhận",Khách: Đăng nhập → Xem chi tiết sản phẩm → Thêm vào giỏ → Thanh toán. Admin: Đăng nhập → Xem danh sách đơn toàn hệ thống → Xác nhận đơn (pending sang confirmed),"POST /api/login (khách)
+POST /api/login (admin)","GET /api/products/:id
+GET /api/admin/orders","POST /api/cart
+POST /api/checkout
+PUT /api/admin/orders/:id/status","FR-02, FR-06, FR-08, FR-12, FR-18",Tài khoản khách; tài khoản admin; product id,"Chỉ có 1 tài khoản admin, mọi thread admin dùng chung: Một lần sai mật khẩu khóa admin 180 giây, chặn cả nhóm thread. Danh sách đơn admin trả toàn bộ đơn (JOIN, không phân trang) nên nặng dần. Cần 2 nhóm thread và chuyển orderId giữa hai vai trò.",Nặng,"2 vai trò, chuyển dữ liệu giữa các thread, rủi ro khóa tài khoản dùng chung",,
+W6,Quên mật khẩu rồi mua,Quên mật khẩu (lấy mã) → Đặt lại mật khẩu → Đăng nhập bằng mật khẩu mới → Tìm sản phẩm → Xem chi tiết → Thêm vào giỏ → Thanh toán,"POST /api/forgot-password
+POST /api/reset-password
+POST /api/login","GET /api/products?search=
+GET /api/products/:id","POST /api/cart
+POST /api/checkout","FR-02, FR-03, FR-05, FR-06, FR-07, FR-08",Tài khoản; danh sách mật khẩu mới; từ khóa tìm kiếm; product id,Mã đặt lại lấy từ response. Mật khẩu đổi sau mỗi vòng nên mỗi thread phải dùng tài khoản riêng và giữ mật khẩu mới trong biến; hai thread chung tài khoản sẽ ghi đè mã của nhau.,Nặng,"Chuỗi phụ thuộc dữ liệu giữa 3 request xác thực, trạng thái tài khoản đổi trong lúc chạy","Hương (FR-03, FR-08)",Hồ Thùy Hương
+T1,Tự đề xuất,,,,,,,,,,,
+T2,Tự đề xuất,,,,,,,,,,,
