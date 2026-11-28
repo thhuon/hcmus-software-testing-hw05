@@ -44,7 +44,7 @@ Facts from the code that the test design must handle (`backend/server.js`, `data
 
 ## Performance-testing setup
 
-- Tool: Apache JMeter (default, brief §8); k6 optional (bonus). Java: OpenJDK 25 is installed; JMeter version is recorded once installed (PLAN.md S2).
+- Tool: Apache JMeter 5.6.3 (default, brief §8), installed in `~/opt/apache-jmeter-5.6.3`, command `jmeter` (symlink in `~/.local/bin`); Java OpenJDK 25.0.5.1; no JMeter plugins installed. k6 optional (bonus).
 - Test plans: `test-plans/23120046_{Load|Stress|Spike}_{YYYYMMDD}.jmx` (brief §6, §11 — the date is the day the plan is finalised; never rename a plan after its run). Soak / endurance plan: `test-plans/23120046_Soak_{YYYYMMDD}.jmx`.
 - Data files (CSV, brief §6 Task 1): `data/` (e.g. `users.csv` credentials, `products.csv` ids / search keywords, `orders.csv` shipping payloads).
 - Metrics reported ([SLIDE] p. 9–10): per label from the `.jtl` — samples, error rate, avg / p90 / p95 / p99 / max response time, latency, throughput (req/s), bandwidth (KB/s), transactions passed / failed; from the monitor — CPU and memory of the backend `node` process. Success criteria are set before the runs (PLAN.md T3, [SLIDE] p. 27).

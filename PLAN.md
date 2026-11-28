@@ -1,5 +1,7 @@
 # HW05-AI – Kế hoạch làm bài & ghi chú
 
+- [x] **S1. SUT** (29/11: đã chép, DB về bản gốc; chạy thử 7 request của W6 bằng `curl` đều OK, thấy đúng 2 điểm lạ: giá dạng chuỗi với id chẵn, id sai trả `200 {}`) – chép `eshop-sut` từ `../week04/eshop-sut` (đã có `node_modules`, commit upstream `85af3ba`), khôi phục `backend/database.sqlite` về bản gốc. Đã nằm trong `.gitignore`. Khởi động lại backend = DB mới, hết khóa tài khoản.
+- [x] **S2. JMeter** (29/11: JMeter 5.6.3 – bản mới nhất trên Apache, đã kiểm SHA-512, chạy được với Java 25; `~/opt/apache-jmeter-5.6.3`, lệnh `jmeter`; chưa cài plugin) – cài Apache JMeter (bản mới nhất, Java 25 đã có), ghi version vào `CLAUDE.md`; thêm plugin nếu cần (ví dụ Ultimate Thread Group cho Spike – SV quyết định). k6 (bonus): SV quyết định có làm không.
 > File nội bộ để theo dõi tiến độ — **không bắt buộc nộp** (có thể để trong zip như "supporting material").
 > Đề bài: `2026.HW05.Performance Testing_En.md` (xóa trước khi nộp, D5) · Bài giảng: `S11.2_Performance Testing.pdf` ([SLIDE], không commit, không nộp) · Quy định: `../___2026.Homework.Policies.md` · Hồ sơ dự án cho agent: `CLAUDE.md`
 
