@@ -24,3 +24,6 @@ scratch/
 # Node / Python cache
 node_modules/
 __pycache__/
+
+# Course lecture slides (reading copy, not submitted)
+S[0-9]*_*.pdf
