@@ -11,7 +11,7 @@
 
 Thứ tự dưới đây là thứ tự **làm**, không theo thứ tự mục của đề:
 
-1. Thiết kế **một** workflow end-to-end (login → xem / tìm sản phẩm → thêm giỏ → checkout) dùng chung cho cả 3 plan Load / Stress / Spike (đề §6 Task 1). Plan Load làm trước và kỹ nhất (30 điểm); Stress và Spike chỉ đổi thread group, ramp-up, think-time và listener.
+1. Thiết kế **một** workflow end-to-end – W6: quên mật khẩu → đặt lại mật khẩu → đăng nhập bằng mật khẩu mới → tìm sản phẩm → xem chi tiết → thêm giỏ → checkout – dùng chung cho cả 3 plan Load / Stress / Spike (đề §6 Task 1). Plan Load làm trước và kỹ nhất (30 điểm); Stress và Spike chỉ đổi thread group, ramp-up, think-time và listener.
 2. Mỗi bước một prompt, một commit, push ngay (đề §12 cần commit riêng cho từng plan, phần phân tích AI, đề xuất CI).
 3. Ghi bảng "AI sai gì / vì sao" **ngay lúc sửa plan** (`test-plans/design/<scenario>.md`), bảng "AI đọc sai số liệu" ngay lúc review phân tích (`analysis/ai_analysis_review.md`). Report và AI Critique ở cuối chỉ ghép lại.
 4. **Quay video lúc chạy chính thức** từng kịch bản: JMeter + `htop` cùng khung hình, giọng thật tiếng Việt (đề §6, §11). Chụp ảnh bằng chứng trong cùng lần chạy, không chạy lại chỉ để chụp.
@@ -29,12 +29,12 @@ Thứ tự dưới đây là thứ tự **làm**, không theo thứ tự mục c
 - [ ] **S5. Repo** – `git@github-home:thhuon/hcmus-software-testing-hw05.git`, nhánh `master`; chuyển **PUBLIC** khi đã kiểm không có token / mật khẩu thật (đề §14).
 - [x] **S6. `CLAUDE.md`** – hồ sơ dự án cho agent (29/11).
 - [x] **S7. Khung file nộp** – README, `HW05_Report.md`, `AI_Critique.md`, `bugs/BUG_REPORT.md`, AI-02 / AI-03 / AI-05, `prompt_log.md`, các thư mục `test-plans/`, `data/`, `results/`, `reports/`, `evidence/`, `analysis/` (29/11).
-- [ ] **S8. Phân công nhóm & nơi báo bug** – SV xác nhận: (a) workflow không trùng thành viên khác trong nhóm (đề §5) – nhóm nào, ghi ở đâu; (b) báo bug trên repo cá nhân hw05 (đề §6 "your GitHub Issues page") hay repo nhóm như HW02–HW04.
+- [ ] **S8. Phân công nhóm & nơi báo bug** – (a) ✓ SV đã chọn **W6 "Quên mật khẩu rồi mua"** trong file nhóm `HW05_Chon_workflow_Nhom.xlsx` (29/11); còn chép sang README nhóm. (b) SV xác nhận: báo bug trên repo cá nhân hw05 (đề §6 "your GitHub Issues page") hay repo nhóm như HW02–HW04; README nhóm mục "Môi trường" (cách xử lý khóa tài khoản) ở repo nào.
 - [ ] **S9. Bài giảng** – `../materials/` chưa có slide Performance Testing; SV bổ sung nếu có để skill và report dẫn chiếu (`[SLIDE]`).
 
 ### Giai đoạn 1 – Thiết kế workflow chung (≈ 1 giờ)
 
-- [ ] **T1. Chọn endpoint & workflow** – map 3 nhóm endpoint (auth-heavy / read-heavy / transactional) vào API (`CLAUDE.md` bảng Endpoint groups), giải thích workflow phủ từng nhóm; kiểm hành vi khóa tài khoản thật trên code (`+2` mỗi lần sai, khóa 180 s) so với SRS (3 lần, 30 s) và các issue HW02 → `test-plans/design/workflow.md`.
+- [ ] **T1. Chọn endpoint & workflow** – W6 (đã chọn): auth-heavy `POST /api/forgot-password`, `/api/reset-password`, `/api/login`; read-heavy `GET /api/products?search=`, `/api/products/:id`; transactional `POST /api/cart`, `/api/checkout` (`CLAUDE.md` bảng Endpoint groups); giải thích workflow phủ từng nhóm, mỗi thread một tài khoản riêng (mật khẩu đổi mỗi vòng); kiểm hành vi khóa tài khoản thật trên code (`+2` mỗi lần sai, khóa 180 s) so với SRS (3 lần, 30 s) và các issue HW02 → `test-plans/design/workflow.md`.
 - [ ] **T2. Dữ liệu CSV** – `data/users.csv` (tài khoản: đủ cho số thread lớn nhất, đăng ký trước qua `POST /api/register` hoặc lấy từ seed), `data/products.csv` (id, từ khóa tìm kiếm), `data/orders.csv` (địa chỉ giao hàng) – có thể thêm vài dòng sai mật khẩu có kiểm soát để đo khóa tài khoản (SV quyết định).
 
 ### Giai đoạn 2 – Load test (≈ 2 giờ, quay video)

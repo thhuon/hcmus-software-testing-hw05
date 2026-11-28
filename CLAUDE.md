@@ -24,13 +24,15 @@ Skills are generic (one per testing topic). Every value that belongs to this hom
 
 ## Endpoint groups and workflow (brief §5)
 
-One end-to-end workflow shared by the three test plans. Final choice is the student's (PLAN.md T1); the group allocation must not duplicate another member's workflow.
+One end-to-end workflow shared by the three test plans (brief §6 Task 1). **Group allocation: W6 "Quên mật khẩu rồi mua", chosen by the student** in the group sheet `HW05_Chon_workflow_Nhom.xlsx` (no two members share a workflow: any two differ in at least 2 of the 3 endpoint groups). Do not send `.jmx`, CSV, prompts or skills to group members (brief §17).
 
-| Group | Candidate endpoints (API spec) | Notes |
+One iteration: forgot password (get the code) → reset password → log in with the new password → search products → product detail → add to cart → checkout.
+
+| Group | Endpoints (`backend/server.js`) | Notes |
 | --- | --- | --- |
-| Auth-heavy | `POST /api/login` | FR-02: lock after 3 wrong passwords in a row for 30 s. Code differs (`server.js`): `login_attempts + 2` per failure (locks at the 2nd wrong password) and `locked_until` = now + 180 000 ms (3 min) — check against the HW02 issues before designing Stress / Spike, and record the reset steps (restart = re-seed) |
-| Read-heavy | `GET /api/products`, `GET /api/products?search=…`, `GET /api/products/:id`, `GET /api/categories` | Public, no token |
-| Transactional | `POST /api/cart`, `GET /api/cart`, `POST /api/checkout`, `GET /api/orders/my-orders` | `Authorization: Bearer <token>` from the login step |
+| Auth-heavy | `POST /api/forgot-password`, `POST /api/reset-password`, `POST /api/login` | The reset code comes from the forgot-password response. The password changes every iteration, so each thread needs its own account and keeps the new password in a variable; two threads on one account overwrite each other's code. FR-02 lockout: SRS says 3 wrong passwords in a row → 30 s; the code adds `login_attempts + 2` per failure (locks at the 2nd wrong password) for 180 000 ms (3 min) — check against the HW02 issues, record the reset steps (restart = re-seed) |
+| Read-heavy | `GET /api/products?search=…`, `GET /api/products/:id` | Public, no token. Search builds the SQL by string concatenation (a keyword with `'` returns 500, group sheet) |
+| Transactional | `POST /api/cart`, `POST /api/checkout` | `Authorization: Bearer <token>` from the login step. The cart is kept in server memory and not cleared after checkout (HW04 BUG-13), so it grows with every iteration |
 
 ## Performance-testing setup
 
