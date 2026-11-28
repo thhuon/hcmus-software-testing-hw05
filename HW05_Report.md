@@ -1,0 +1,128 @@
+# HW05-AI – Performance Testing on EShop
+
+| Student name | Student ID | Class | Exercise |
+| --- | --- | --- | --- |
+| HỒ THÙY HƯƠNG | 23120046 | CQ2023/3 | HW05-AI |
+
+**AI declaration:** I use AI tools for the following tasks, as recorded in the AI Audit Report (§12, [AI-02_AI_Audit_Report.md](AI-02_AI_Audit_Report.md)) and [prompt_log.md](prompt_log.md).
+
+## Table of Contents
+
+1. [Environment and hardware](#1-environment-and-hardware)
+2. [Endpoint groups and workflow](#2-endpoint-groups-and-workflow)
+3. [Test plans and review of the AI-generated plans](#3-test-plans-and-review-of-the-ai-generated-plans)
+4. [Execution and evidence](#4-execution-and-evidence)
+5. [Results](#5-results)
+6. [Endurance threshold](#6-endurance-threshold)
+7. [AI analysis and misinterpretation hunt (Task 2)](#7-ai-analysis-and-misinterpretation-hunt-task-2)
+8. [Continuous performance-testing proposal (Task 3)](#8-continuous-performance-testing-proposal-task-3)
+9. [Bugs and performance issues](#9-bugs-and-performance-issues)
+10. [Demo videos and Agent Skills](#10-demo-videos-and-agent-skills)
+11. [AI Critique](#11-ai-critique)
+12. [Appendix – AI Audit Report](#12-appendix--ai-audit-report)
+
+## 1. Environment and hardware
+
+<!-- PLAN.md S1–S4. Hardware screenshot: evidence/hardware/. Hostname must match the earlier homeworks (brief §11). -->
+
+| Item | Value |
+| --- | --- |
+| Hostname | `hg` |
+| OS / kernel | |
+| CPU (model, cores / threads) | |
+| RAM | |
+| Disk | |
+| Java | OpenJDK 25.0.5.1 |
+| JMeter | |
+| SUT | EShop @ upstream commit `85af3ba`, backend `http://localhost:3000` (Node.js + SQLite) |
+| Resource monitor | `htop` |
+
+## 2. Endpoint groups and workflow
+
+<!-- From test-plans/design/workflow.md (PLAN.md T1–T2). -->
+
+## 3. Test plans and review of the AI-generated plans
+
+| Scenario | Test plan | Threads | Ramp-up | Duration / loops | Think-time | Report view |
+| --- | --- | ---: | ---: | --- | --- | --- |
+| Load | `23120046_Load_<YYYYMMDD>.jmx` | | | | | |
+| Stress | `23120046_Stress_<YYYYMMDD>.jmx` | | | | | |
+| Spike | `23120046_Spike_<YYYYMMDD>.jmx` | | | | | |
+
+### 3.1 Load
+
+<!-- From test-plans/design/load.md: parameters + justification, review table (what the AI got wrong / missed, why: prompt quality, model limitation, endpoint characteristic, fix). -->
+
+### 3.2 Stress
+
+### 3.3 Spike
+
+### 3.4 Account-lockout handling
+
+<!-- How Stress / Spike trigger the lockout, how it was reset between runs (steps + evidence/lockout/). -->
+
+## 4. Execution and evidence
+
+| Scenario | Run (start – end, ISO) | Command | `.jtl` | HTML report | Screenshot (JMeter + htop) |
+| --- | --- | --- | --- | --- | --- |
+| Load | | | `results/load/` | `reports/load/` | `evidence/load/` |
+| Stress | | | `results/stress/` | `reports/stress/` | `evidence/stress/` |
+| Spike | | | `results/spike/` | `reports/spike/` | `evidence/spike/` |
+| Soak | | | `results/soak/` | `reports/soak/` | `evidence/soak/` |
+
+## 5. Results
+
+<!-- Values computed from the raw .jtl logs, per endpoint (label) and in total. -->
+
+| Scenario | Label | Samples | Error % | Avg (ms) | p90 (ms) | p95 (ms) | p99 (ms) | Max (ms) | Throughput (req/s) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+
+## 6. Endurance threshold
+
+<!-- Soak 10–15 min at sustained load (PLAN.md E1): max stable RPS, memory ceiling, CPU, when errors / latency start to rise. -->
+
+| Metric | Value | Source |
+| --- | --- | --- |
+| Max stable throughput (req/s) | | |
+| p95 at that load (ms) | | |
+| Memory ceiling of the backend process (MB) | | |
+| CPU of the backend process (%) | | |
+
+## 7. AI analysis and misinterpretation hunt (Task 2)
+
+<!-- From analysis/ai_analysis.md and analysis/ai_analysis_review.md. -->
+
+### 7.1 Thresholds suggested by the AI
+
+### 7.2 Misinterpretations (correct value from the `.jtl`)
+
+| # | AI statement | Correct value (from `.jtl`) | Why the AI was wrong |
+| --- | --- | --- | --- |
+
+### 7.3 Proposed optimizations: feasible or hallucinated
+
+| # | Optimization proposed by the AI | Verdict | Reasoning (backend code / SQLite / Node.js) |
+| --- | --- | --- | --- |
+
+## 8. Continuous performance-testing proposal (Task 3)
+
+<!-- Watch the SUT's commits → decide whether to run → run → compare p95 with the baseline → flag regressions. Flow chart (Mermaid) + trade-offs (cost, false alarms). -->
+
+## 9. Bugs and performance issues
+
+<!-- Summary of bugs/BUG_REPORT.md. -->
+
+## 10. Demo videos and Agent Skills
+
+| Video | Link | Length | Content |
+| --- | --- | --- | --- |
+| Task 1 demo (JMeter + resource monitor, own Vietnamese narration) | | | |
+| Agent Skill demo | | | |
+
+## 11. AI Critique
+
+See [AI_Critique.md](AI_Critique.md).
+
+## 12. Appendix – AI Audit Report
+
+See [AI-02_AI_Audit_Report.md](AI-02_AI_Audit_Report.md), [AI-03_AI_Disclosure_Form.md](AI-03_AI_Disclosure_Form.md), [AI-05_AI_Privacy_Checklist.md](AI-05_AI_Privacy_Checklist.md) and [prompt_log.md](prompt_log.md).
