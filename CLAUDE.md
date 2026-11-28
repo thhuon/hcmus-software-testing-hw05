@@ -50,6 +50,7 @@ Facts from the code that the test design must handle (`backend/server.js`, `data
 - Metrics reported ([SLIDE] p. 9–10): per label from the `.jtl` — samples, error rate, avg / p90 / p95 / p99 / max response time, latency, throughput (req/s), bandwidth (KB/s), transactions passed / failed; from the monitor — CPU and memory of the backend `node` process. Success criteria are set before the runs (PLAN.md T3, [SLIDE] p. 27).
 - Report views: one distinct listener per plan, never repeated (brief §6 Task 1). Record which plan uses which view in `HW05_Report.md` §3.
 - Raw logs: `results/<scenario>/<plan name>.jtl` (CSV format, full file). HTML dashboards: `reports/<scenario>/` (`jmeter -g <jtl> -o reports/<scenario>`). Run in CLI mode (`jmeter -n -t … -l … -e -o …`); the GUI is only for designing and for the video frame.
+- Backend start / stop for a run: `cd eshop-sut/backend && node server.js` (fresh start = re-seeded DB, no locked accounts, empty carts); stop it by its PID, never with a `pkill` pattern (other node apps run on this machine). Resource log: `scripts/monitor-backend.sh evidence/<scenario>/resources.csv` (CPU %, RSS of the backend every second; Ctrl+C at the end of the run).
 - Evidence: `evidence/hardware/` (screenfetch / `inxi` screenshot + spec table in the report), `evidence/<scenario>/` (screenshot of JMeter + `htop` on the backend `node` process in one frame, per run), `evidence/lockout/` (reset steps).
 - Working file per scenario: `test-plans/design/<scenario>.md` (parameters chosen by the AI, review table "AI got wrong / why", fixes).
 
