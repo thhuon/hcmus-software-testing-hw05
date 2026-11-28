@@ -26,13 +26,20 @@ Skills are generic (one per testing topic). Every value that belongs to this hom
 
 One end-to-end workflow shared by the three test plans (brief §6 Task 1). **Group allocation: W6 "Quên mật khẩu rồi mua", chosen by the student** in the group sheet `HW05_Chon_workflow_Nhom.xlsx` (no two members share a workflow: any two differ in at least 2 of the 3 endpoint groups). Do not send `.jmx`, CSV, prompts or skills to group members (brief §17).
 
-One iteration: forgot password (get the code) → reset password → log in with the new password → search products → product detail → add to cart → checkout.
+One iteration: forgot password (get the code) → reset password → log in with the new password → search products → product detail → add to cart → checkout. Checked against the brief and the code on 29/11 (`test-plans/design/workflow.md` §0): covers the 3 endpoint groups, differs from the other chosen row (W3) in auth-heavy and read-heavy, rated "Nặng" in the sheet.
 
 | Group | Endpoints (`backend/server.js`) | Notes |
 | --- | --- | --- |
 | Auth-heavy | `POST /api/forgot-password`, `POST /api/reset-password`, `POST /api/login` | The reset code comes from the forgot-password response. The password changes every iteration, so each thread needs its own account and keeps the new password in a variable; two threads on one account overwrite each other's code. FR-02 lockout: SRS says 3 wrong passwords in a row → 30 s; the code adds `login_attempts + 2` per failure (locks at the 2nd wrong password) for 180 000 ms (3 min) — check against the HW02 issues, record the reset steps (restart = re-seed) |
 | Read-heavy | `GET /api/products?search=…`, `GET /api/products/:id` | Public, no token. Search builds the SQL by string concatenation (a keyword with `'` returns 500, group sheet) |
-| Transactional | `POST /api/cart`, `POST /api/checkout` | `Authorization: Bearer <token>` from the login step. The cart is kept in server memory and not cleared after checkout (HW04 BUG-13), so it grows with every iteration |
+| Transactional | `POST /api/cart`, `POST /api/checkout` | `Authorization: Bearer <token>` from the login step. The cart is kept in server memory (`userCarts`) and not cleared after checkout (HW04 BUG-13), so it grows with every iteration (watch the memory in the soak run). Checkout stores the `total_amount` the client sends (HW04 BUG-11) and returns `orderId` |
+
+Facts from the code that the test design must handle (`backend/server.js`, `database.js`):
+
+- **Accounts:** the seed has only 2 users (`admin@eshop.com`, `test@eshop.com`). One account per thread → register the accounts from a CSV in a setUp Thread Group (`POST /api/register`, not part of the measured workflow) after a fresh start. `email` is not UNIQUE: registering the same e-mail twice adds a second row, so restart the backend (re-seed) before every run.
+- **Reset code:** 4 digits, returned in the forgot-password response (`resetToken`); `reset-password` has no password rules (HW04 BUG-08), so any CSV password is accepted.
+- **Products:** 5 seeded products (ids 1–5). `GET /api/products/:id` returns `200 {}` for an unknown id and the price as a string for even ids, so the assertion must check the body (e.g. `id` present), not only the status code.
+- **Lockout:** a successful login resets the counter; a locked account answers `403` even with the right password, and a password reset does not unlock it.
 
 ## Performance-testing setup
 

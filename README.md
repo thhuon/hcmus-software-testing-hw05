@@ -10,13 +10,13 @@
 
 ## 1. Endpoint groups and workflow
 
-<!-- Filled at PLAN.md T1. One end-to-end workflow shared by the Load, Stress and Spike plans (brief §5, §6 Task 1). -->
+Workflow **W6 "Quên mật khẩu rồi mua"** (chosen in the group allocation sheet, not shared with another member; brief §5). The Load, Stress and Spike plans run the same iteration (brief §6 Task 1): forgot password → reset password → log in with the new password → search → product detail → add to cart → checkout.
 
 | Group | Endpoints | Step in the workflow | CSV data |
 | --- | --- | --- | --- |
-| Auth-heavy | | | |
-| Read-heavy | | | |
-| Transactional | | | |
+| Auth-heavy | `POST /api/forgot-password`, `POST /api/reset-password`, `POST /api/login` | 1–3 | e-mail, new password (one account per thread) |
+| Read-heavy | `GET /api/products?search=`, `GET /api/products/:id` | 4–5 | search keyword, product id |
+| Transactional | `POST /api/cart`, `POST /api/checkout` | 6–7 | product id / quantity, shipping address, total |
 
 Details: [test-plans/design/workflow.md](test-plans/design/workflow.md).
 
