@@ -47,6 +47,7 @@ Nguồn dẫn chiếu trong cột (4):
 - **[ĐỀ]**: `2026.HW05.Performance Testing_En.md`
 - **[POL]**: `___2026.Homework.Policies.md`
 - **[SRS]**: `eshop-sut/README.md`; **[API]**: `eshop-sut/api_specification.md`
+- **[SLIDE]**: `S11.2_Performance Testing.pdf` (bài giảng Performance Testing, CSC13003)
 - **[JM]**: Apache JMeter User's Manual – https://jmeter.apache.org/usermanual/ (Best Practices, Generating Dashboard Report, Component Reference)
 
 Cột (1): `Artifact #n` cho sản phẩm bài làm, `Artifact #Sn` cho mỗi prompt thay đổi Agent Skill.
@@ -54,6 +55,7 @@ Cột (1): `Artifact #n` cho sản phẩm bài làm, `Artifact #Sn` cho mỗi pr
 | (1) Prompt + Công cụ | (2) Output AI | (3) Verdict | (4) Lý do (ISTQB) | (5) Bản SV sửa |
 | --- | --- | --- | --- | --- |
 | **Artifact #1 – Đề bài HW05 dạng Markdown, repo git + remote, hồ sơ dự án, kế hoạch, khung file nộp**<br>Tool: Claude Code (claude-opus-5-5)<br>Thời gian: prompt 29/11 04:08 (logged later)<br>Prompt: "chuyển file yêu cầu trong folder hw05 thành file md và tạo hoặc copy các file docs, báo cáo cần thiết cho bài tập tuần theo quy định bài tập và các folder bài tập các tuần trước<br>add remote cho repo này git@github-home.com:thhuon/hcmus-software-testing-hw05.git" | File: `2026.HW05.Performance Testing_En.md` (commit 581d81d, chuyển từ PDF, giữ đủ 17 mục); repo git nhánh `master`, remote `git@github-home:thhuon/hcmus-software-testing-hw05.git` (alias SSH `github-home`, sửa từ `github-home.com` không phân giải được, như HW04), `.gitignore` (232c343); `CLAUDE.md` (44339e0): SUT, 3 nhóm endpoint, quy ước tên plan / thư mục `.jtl`, HTML, bằng chứng, ghi chú khóa tài khoản trong code khác SRS (`+2` mỗi lần sai, khóa 180 s so với 3 lần / 30 s); `PLAN.md` (24d3b06); khung README, `HW05_Report.md`, `AI_Critique.md`, `bugs/BUG_REPORT.md`, file design / analysis (16a78bf); AI-02, AI-03, AI-05, `prompt_log.md` (2a966a6, AI-05 chép câu trả lời từ HW04); skill `git-commit-conventions`, `recording-test-demo-videos` chép từ HW04 (1a6e009); ghi workflow W6 "Quên mật khẩu rồi mua" mà SV đã chọn trong file phân công nhóm vào `CLAUDE.md` (bảng endpoint, lưu ý mỗi thread một tài khoản vì mật khẩu đổi mỗi vòng) và `PLAN.md` S8, T1 (a1f0047) | Đề xuất: VALID – SV xác nhận | (đề xuất) Phủ đủ danh mục nộp [ĐỀ] §14 (report MD + PDF, 3 plan, 3 `.jtl` + 3 thư mục HTML, ảnh tài nguyên / phần cứng, AI Critique, AI-02, git log, bug report, README có bảng tự đánh giá §15); quy ước tên plan theo [ĐỀ] §6, §11; còn mở: nơi báo bug và phân công workflow trong nhóm (PLAN.md S8), chưa có slide Performance Testing trong `materials/` (S9) | [SV điền] – chưa review |
+| **Artifact #2 – Kiểm workflow W6 so với đề và code backend; cập nhật tài liệu theo W6 và bài giảng S11.2**<br>Tool: Claude Code (claude-opus-5-5)<br>Thời gian: prompt 29/11 (logged later)<br>Prompt: "hai file csv tôi vừa đưa vào là phần flow tôi đã chọn cho bài tập này, check lại tính xác thực của flow mà tôi chọn đã đúng với yêu cầu của bài tập này chưa<br>nếu đã đúng thì chỉnh sửa các tài liệu liên quan nếu có đề cập đến flow đã chọn<br>tôi đã thêm vào slide của chủ đề này -> chỉnh sửa/bổ sung các docs liên quan mà bạn đã tạo nếu cần thiết" | File: `test-plans/design/workflow.md` §0 (commit b416e15): bảng 8 yêu cầu (3 nhóm endpoint [ĐỀ] §5, cùng workflow cho 3 plan và CSV [ĐỀ] §6 Task 1, không trùng W3, độ phức tạp [POL], 7 route có trong `server.js`) – kết luận W6 hợp lệ; 6 điểm file nhóm chưa nêu (seed chỉ 2 tài khoản → đăng ký bằng setUp Thread Group, email không UNIQUE → khởi động lại backend trước mỗi lần chạy, tài khoản bị khóa trả 403 cả khi đúng mật khẩu và reset không mở khóa, chi tiết sản phẩm sai id trả `200 {}`, giỏ trong RAM tăng dần, phần đọc chỉ 2/7 request); bảng endpoint và các bước §1–§2; `CLAUDE.md`, `README.md` §1, `PLAN.md` S8, T1, T2 (b416e15); file nhóm (295c7db). Theo bài giảng (f3aec3a): quy trình 7 bước [SLIDE] tr. 26–30 ghép vào `PLAN.md` (nguyên tắc 2, bước mới T3 – tiêu chí hiệu năng) và `HW05_Report.md` (Method, §2.2), chỉ số [SLIDE] tr. 9–10 (thêm latency, KB/s vào bảng kết quả), định nghĩa Load / Stress / Spike / Endurance trong file design; slide nằm trong `.gitignore` (1b697ea) và trong D5 | Đề xuất: VALID – SV xác nhận | (đề xuất) W6 có đủ 3 nhóm endpoint theo [ĐỀ] §5, chạy chung cho cả 3 plan [ĐỀ] §6 Task 1, khác W3 ở 2/3 nhóm theo quy tắc của file nhóm; mọi nhận định về code có dẫn `server.js` / `database.js`; các bước làm bài khớp quy trình [SLIDE] tr. 26–30, tiêu chí đạt chốt trước khi chạy theo [SLIDE] tr. 27 | [SV điền] – chưa review |
 
 ## 4. Tổng kết Độ chính xác AI
 
@@ -61,8 +63,8 @@ Tổng hợp verdict từ Mục 3 và điền vào bảng dưới.
 
 | Chỉ số | Số lượng | Tỉ lệ |
 | --- | --- | --- |
-| Tổng artifact AI sinh đã audit | 1 | 100% |
-| VALID (đúng, dùng nguyên) | 1 | 100% |
+| Tổng artifact AI sinh đã audit | 2 | 100% |
+| VALID (đúng, dùng nguyên) | 2 | 100% |
 | INVALID (sai; loại bỏ) | 0 | 0% |
 | INCOMPLETE (chấp nhận sau khi sửa) | 0 | 0% |
 
