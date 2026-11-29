@@ -26,22 +26,20 @@ Thứ tự dưới đây là thứ tự **làm**, không theo thứ tự mục c
 
 3. Mỗi bước một prompt, một commit, push ngay (đề §12 cần commit riêng cho từng plan, phần phân tích AI, đề xuất CI). Message commit theo README nhóm §7.3 (`[Load][plan] …`, `[T2][analysis] …`); `T1`–`T3` ở đó là Task của đề, còn bước thiết kế trong kế hoạch này là P1–P3.
 4. Ghi bảng "AI sai gì / vì sao" **ngay lúc sửa plan** (`test-plans/design/<scenario>.md`), bảng "AI đọc sai số liệu" ngay lúc review phân tích (`analysis/ai_analysis_review.md`). Report và AI Critique ở cuối chỉ ghép lại.
-5. **Quay video lúc chạy chính thức** từng kịch bản (shot list: `demo/shot_list.md`, chỉ trên máy): mỗi kịch bản 1 clip, tổng ≥ 6 phút; bố cục trái = terminal JMeter CLI in tiến độ mỗi 5 giây, phải = `htop -p <PID backend>` (công cụ + resource monitor cùng khung, đề §6, §11); đầu mỗi clip `whoami && hostname && date`; giọng thật tiếng Việt, **thuyết minh trực tiếp lúc quay** (đề chỉ yêu cầu giọng của SV, không yêu cầu lồng tiếng sau – SV 29/11). Chụp ảnh bằng chứng (R7) và mở report view ngay trong lần chạy được quay, không chạy lại chỉ để quay hay chụp. Vì vậy thời lượng mỗi lần chạy chính thức phải **vừa để quay**: chốt ở L1 / ST1 / SP1 (đề xuất của agent: Load ≈ 5 phút, Stress ≈ 6 phút, Spike ≈ 4 phút, cắt bớt đoạn chờ khi dựng).
+5. **Quay video lúc chạy chính thức** – một buổi cho cả 3 kịch bản (xem "Lịch quay video") (shot list: `demo/shot_list.md`, chỉ trên máy): mỗi kịch bản 1 clip, tổng ≥ 6 phút; bố cục trái = terminal JMeter CLI in tiến độ mỗi 5 giây, phải = `htop -p <PID backend>` (công cụ + resource monitor cùng khung, đề §6, §11); đầu mỗi clip `whoami && hostname && date`; giọng thật tiếng Việt, **thuyết minh trực tiếp lúc quay** (đề chỉ yêu cầu giọng của SV, không yêu cầu lồng tiếng sau – SV 29/11). Chụp ảnh bằng chứng (R7) và mở report view ngay trong lần chạy được quay, không chạy lại chỉ để quay hay chụp. Vì vậy thời lượng mỗi lần chạy chính thức phải **vừa để quay**: chốt ở L1 / ST1 / SP1 (đề xuất của agent: Load ≈ 5 phút, Stress ≈ 6 phút, Spike ≈ 4 phút, cắt bớt đoạn chờ khi dựng).
 6. Dòng AI-02 ghi cùng lượt với mỗi artifact. Chạy `prompt_log` cuối mỗi buổi làm.
 7. Không sửa tay file `.jtl` hay báo cáo HTML; tên plan đúng `23120046_<Scenario>_<YYYYMMDD>` từ lúc tạo, không đổi tên sau khi chạy (đề §11).
 
 ### Lịch quay video
 
-Quay đúng 4 lần, mỗi lần gắn với một bước của kế hoạch (shot list chi tiết: `demo/shot_list.md`, chỉ trên máy). Không có buổi quay riêng ngoài các bước này.
+Chỉ có **2 buổi quay** (shot list chi tiết: `demo/shot_list.md`, chỉ trên máy). Video 1 quay trong **một buổi duy nhất**, chạy chính thức 3 kịch bản liền nhau: bật OBS và dựng bố cục màn hình một lần, cả 3 clip cùng cách trình bày, không phải xen việc thiết kế vào giữa các lần quay.
 
-| Lần quay | Quay ở bước | Phải xong trước khi quay | Nội dung (cảnh) | Thuộc video |
+| Buổi | Bắt đầu quay khi | Trình tự trong buổi | Thời gian | Video |
 | --- | --- | --- | --- | --- |
-| 1 | **L3** – chạy chính thức Load | S11 (chuẩn bị quay), L2 (plan Load đã review, commit) | `whoami && hostname && date` → giới thiệu plan → chạy CLI + `htop` → report view + HTML report (1.1–1.4) | Video 1 – demo Task 1 (đề §6) |
-| 2 | **ST3** – chạy chính thức Stress | ST2 | reset khóa tài khoản → giới thiệu plan → chạy + `htop` → report view (2.1–2.4) | Video 1 |
-| 3 | **SP3** – chạy chính thức Spike | SP2 | như lần 2 (3.1–3.4) | Video 1 |
-| 4 | **K2** – dùng skill trên một nhóm endpoint | K1 (skill đã viết, commit) | skill + `CLAUDE.md` → từng bước của skill → kết quả, commit (4.1–4.4) | Video 2 – Agent Skill (đề §7) |
+| **1** – Giai đoạn 3 (L3 → ST3 → SP3) | Đủ 4 điều kiện: (1) L2, ST2, SP2 đã commit – 3 plan đã review xong; (2) mỗi plan đã chạy thử một lần (không quay) và chạy được; (3) S11 xong – OBS, font, micro, máy đã giải phóng RAM; (4) còn ≈ 1 giờ liên tục | Bật OBS → cảnh 1.1–1.4 (Load) → cảnh 2.1–2.4 (reset khóa tài khoản rồi Stress) → cảnh 3.1–3.4 (reset rồi Spike) → tắt OBS. Đoạn chờ dài thì tạm dừng OBS (không cắt giữa lệnh chạy và kết quả của nó). Commit kết quả từng kịch bản ngay sau buổi quay | ≈ 45–60 phút quay thô → dựng ≈ 10 phút | Video 1 – demo Task 1 (đề §6) |
+| **2** – K2 | K1 xong (skill đã viết, commit); đã chọn nhóm endpoint | Cảnh 4.1–4.4: skill + `CLAUDE.md` → từng bước của skill trên nhóm endpoint → kết quả, commit | ≈ 20–30 phút quay thô | Video 2 – Agent Skill (đề §7) |
 
-Dựng và đăng: video 1 ngay sau SP3 (ghép 3 clip, ≥ 6 phút), video 2 ngay sau K2; YouTube Unlisted; link vào README ở D4. Soak (E1) không bắt buộc quay.
+Thuyết minh trực tiếp lúc quay, giọng của SV. Dựng và đăng YouTube Unlisted ngay sau mỗi buổi; link vào README ở D4. Soak (E1) chạy sau buổi 1, không bắt buộc quay.
 
 ## 1. Công việc
 
@@ -65,18 +63,24 @@ Dựng và đăng: video 1 ngay sau SP3 (ghép 3 clip, ≥ 6 phút), video 2 nga
 - [x] **P2. Dữ liệu CSV** (29/11: `data/users.csv` **100 tài khoản** = trần 100 thread mỗi plan (đề xuất của agent, SV duyệt), mỗi thread giữ 1 tài khoản suốt lượt chạy bằng `__CSVRead` nên không cần dư; `data/products.csv` 10 dòng, `data/orders.csv` 10 dòng; đã chạy thử trên backend và trên JMeter; nguồn từng con số ở `workflow.md` §4, SV duyệt 29/11) – tăng cường độ tải chủ yếu bằng `think_scale` (giảm think-time), không bằng tăng thread.
 - [ ] **P3. Tiêu chí hiệu năng** (29/11: bản đề xuất lần 2 – ngưỡng suy ra từ chính hệ thống: baseline đo ở L2, tải yêu cầu của plan, giới hạn của backend; lần 1 lấy ngưỡng cố định từ slide bị SV bác vì slide chỉ là tham khảo quy trình; chờ SV review) ([SLIDE] tr. 27 về quy trình) – C1–C8 ở `workflow.md` §5; cách xác định điểm bão hòa, điểm gãy của Stress và tải ổn định tối đa (điểm bắt đầu của soak) → report §2.2.
 
-### Giai đoạn 2 – Load test (≈ 2 giờ, quay video)
+### Giai đoạn 2 – Sinh và review 3 plan (≈ 3 giờ, chưa quay)
 
-- [ ] **L1. AI sinh plan** – `test-plans/23120046_Load_<YYYYMMDD>.jmx`: CSV Data Set Config, HTTP Header Manager, JSON Extractor (token), think-time, assertion (mã trạng thái + nội dung), listener #1 (ví dụ Summary Report); tham số (thread, ramp-up, duration, think-time) do AI đề xuất kèm lý do.
-- [ ] **L2. Review & sửa** – SV soát ramp-up / think-time / số thread / assertion yếu / thiếu xử lý khóa tài khoản; ghi bảng "AI sai gì / vì sao" (prompt, giới hạn model, đặc điểm endpoint) → `test-plans/design/load.md`.
-- [ ] **L3. Chạy chính thức + quay** (cảnh 1.1–1.4) – khởi động lại backend; `whoami && hostname && date`; giới thiệu plan trong JMeter GUI; chạy CLI `jmeter -n -t … -l results/load/….jtl -e -o reports/load -Jsummariser.interval=5` cạnh `htop -p <PID>` + `scripts/monitor-backend.sh evidence/load/resources.csv`; chụp ảnh JMeter + `htop` → `evidence/load/`; sau khi chạy nạp `.jtl` vào listener của Load trong GUI và mở HTML report; clip 1 của video 1.
+Làm xong cả 3 plan trước rồi mới quay; mỗi plan chạy thử ngắn để chắc chạy được (lần chạy thử không phải lần chạy chính thức, không nộp, không quay).
 
-### Giai đoạn 3 – Stress & Spike (≈ 2 giờ, quay video)
+- [ ] **L1. AI sinh plan Load** – `test-plans/23120046_Load_<YYYYMMDD>.jmx`: setUp đăng ký tài khoản, 7 sampler W6, `__CSVRead` + CSV Data Set, HTTP Header Manager, JSON Extractor, think-time, assertion theo `workflow.md` §1, listener #1 (ví dụ Summary Report); tham số (thread, ramp-up, thời lượng, think-time) do AI đề xuất kèm lý do. Lưu nguyên văn bản AI sinh (`[Load][plan]`).
+- [ ] **L2. Review & sửa Load** – SV soát ramp-up / think-time / số thread / assertion yếu / thiếu xử lý khóa tài khoản; ghi bảng "AI sai gì / vì sao" → `test-plans/design/load.md` (`[Load][review]`). Chạy thử **baseline** 1 thread, không think-time, 20 vòng trên backend mới → điền `p95_base` vào `workflow.md` §5 (P3).
+- [ ] **ST1–ST2. Stress** – như L1–L2: tăng tải từng bậc (giảm `think_scale`, tối đa 100 thread); listener #2 (khác Load, ví dụ Aggregate Report); chạy thử ngắn; `test-plans/design/stress.md`.
+- [ ] **SP1–SP2. Spike** – như L1–L2: tải nền thấp + đợt tăng vọt ngắn; listener #3 (ví dụ View Results Tree chỉ ghi lỗi, hoặc Response Time Graph); chạy thử ngắn; `test-plans/design/spike.md`.
 
-- [ ] **ST1–ST3. Stress** – như L1–L3, tăng tải từng bậc tới khi lỗi / thời gian phản hồi vượt ngưỡng; listener #2 (khác Load, ví dụ Aggregate Report); **reset khóa tài khoản giữa các lần chạy, quay luôn các bước reset (cảnh 2.1)** và ghi các bước → `evidence/lockout/`, `test-plans/design/stress.md`; clip video 2.
-- [ ] **SP1–SP3. Spike** – tải nền thấp + đột biến ngắn; listener #3 (ví dụ View Results Tree chỉ ghi lỗi, hoặc Response Time Graph); `test-plans/design/spike.md`; clip 3 của video 1 (cảnh 3.1–3.4, có reset khóa tài khoản).
-- [ ] **E1. Soak / endurance** – 10–15 phút tải ổn định ở mức tìm được từ Stress; ghi RPS ổn định tối đa, trần bộ nhớ, CPU của `node` (số cụ thể) → `results/soak/`, `reports/soak/`, report §6.
-- [ ] **B1. Bug / vấn đề hiệu năng** – lỗi 5xx, crash, hồi quy chức năng → `bugs/BUG_REPORT.md` + issue có ảnh (nơi báo theo S8).
+### Giai đoạn 3 – Buổi quay 1: chạy chính thức (≈ 1 giờ, quay video 1)
+
+Bắt đầu khi đủ 4 điều kiện ở "Lịch quay video". Mỗi kịch bản: khởi động lại backend (= reset khóa tài khoản), `whoami && hostname && date`, giới thiệu plan trong JMeter GUI, chạy CLI `jmeter -n -t <plan> -l results/<scenario>/<plan>.jtl -e -o reports/<scenario> -Jsummariser.interval=5` cạnh `htop -p <PID>` + `scripts/monitor-backend.sh evidence/<scenario>/resources.csv`, chụp ảnh JMeter + `htop` → `evidence/<scenario>/`, sau khi chạy nạp `.jtl` vào listener của plan trong GUI và mở HTML report.
+
+- [ ] **L3. Load** (cảnh 1.1–1.4) → commit `[Load][run]`.
+- [ ] **ST3. Stress** (cảnh 2.1–2.4: quay luôn các bước reset khóa tài khoản `GET /api/admin/users` trước / sau → `evidence/lockout/`) → commit `[Stress][run]`.
+- [ ] **SP3. Spike** (cảnh 3.1–3.4, có reset) → commit `[Spike][run]`.
+- [ ] **E1. Soak / endurance** (sau buổi quay, không quay) – 10–15 phút ở tải ổn định tối đa tìm được từ Stress (`workflow.md` §5); ghi RPS ổn định tối đa, trần bộ nhớ, CPU của `node` (số cụ thể) → `results/soak/`, `reports/soak/`, report §6.
+- [ ] **B1. Bug / vấn đề hiệu năng** – lỗi 5xx, crash, hồi quy chức năng → `bugs/BUG_REPORT.md` + issue có ảnh (repo nhóm HW02, README nhóm §7.4).
 
 ### Giai đoạn 4 – Phân tích bằng AI (Task 2, ≈ 1 giờ)
 
