@@ -93,8 +93,11 @@ Lần chạy thử (baseline, chạy thử plan) không phải lần chạy chí
 
 ### Giai đoạn 6 – Agent Skill (≈ 1 giờ; quay video skill sau cùng)
 
-- [ ] **Viết skill performance testing** – skill chung theo chủ đề (không nhắc HW05 / EShop): thiết kế workflow → CSV → sinh plan theo kịch bản → review → chạy CLI + bằng chứng → phân tích `.jtl` + săn chỗ AI sai → đề xuất CI; script tính số liệu từ `.jtl`. Rút ra trong lúc làm Load, dùng cho Stress / Spike.
-- [ ] **[QUAY] Video skill** (video 2) – làm **sau cùng, khi đã viết xong các skill**: dùng skill từ đầu đến cuối trên trọn **một nhóm endpoint** (đề §7; SV chọn nhóm, đề xuất read-heavy vì ngắn và không đụng khóa tài khoản); lần chạy trong video này là chạy riêng cho nhóm endpoint đó, không thay 3 lần chạy chính thức; YouTube Unlisted.
+- [ ] **Viết 2 skill** (SV 30/11: viết **sau khi** đã làm xong Task 1 bằng prompt, Soak, Task 2, Task 3) – chung theo chủ đề, không nhắc HW05 / EShop, giá trị của bài nằm trong `CLAUDE.md`:
+  - **`performance-testing`** – dùng được cho mọi kịch bản (Load, Stress, Spike, Soak): chọn endpoint và workflow → dữ liệu CSV → thông số từng kịch bản kèm nguồn (`sources.md`) → sinh plan JMeter → review plan theo các lỗi AI đã gặp ở Load / Stress / Spike (phạm vi assertion, assertion chỉ kiểm mã 200, khóa tài khoản, quên khởi động lại backend, think-time / ramp-up không nguồn, lệnh chạy, độ chia report) + bảng "AI sai gì / vì sao" → baseline → chạy CLI cạnh `htop`, ảnh, đếm 403, reset khi cần.
+  - **`analyzing-performance-results`** – script tính số liệu từ `.jtl` (p95 theo label, lỗi theo mã, throughput theo cửa sổ thời gian) → AI phân tích và đề xuất ngưỡng → săn chỗ AI đọc sai, dẫn giá trị đúng từ `.jtl` → phân loại đề xuất tối ưu khả thi / ảo giác bằng code.
+  - Dùng lại skill đã có: `recording-test-demo-videos`, `logging-ai-prompts`, `writing-test-reports`, `writing-bug-reports`, `git-commit-conventions`. Task 3 không cần skill riêng.
+- [ ] **[QUAY] Video skill** (video 2) – làm **sau cùng, khi đã viết xong 2 skill**: dùng skill từ đầu đến cuối trên **nhóm read-heavy của W6** (tìm kiếm + chi tiết sản phẩm; SV 30/11 – không lấy endpoint ngoài W6, nhóm này dùng riêng được, không cần đăng nhập, không đụng khóa tài khoản); một kịch bản là đủ (đề §7: "end to end on a complete endpoint group"); kết quả để riêng ở `results/skill-demo/`, `reports/skill-demo/`, không thay 3 lần chạy chính thức; YouTube Unlisted.
 
 ### Giai đoạn 7 – Tài liệu & nộp (≈ 1,5 giờ)
 
@@ -139,25 +142,29 @@ Backend mới như 1.1, rồi ở thư mục `week05`:
 ```bash
 cd ~/source/software-testing/week05
 mkdir -p scratch
-jmeter -n -f -t test-plans/23120046_Load_20261129.jmx -l scratch/baseline_load.jtl \
-  -Jthreads=1 -Jrampup=0 -Jthink_scale=0 -Jloops=100
+rm -rf scratch/baseline_load.jtl scratch/baseline_load_report
+jmeter -n -t test-plans/23120046_Load_20261129.jmx -l scratch/baseline_load.jtl \
+  -e -o scratch/baseline_load_report \
+  -Jthreads=1 -Jrampup=0 -Jthink_scale=0 -Jloops=100 \
+  -Jjmeter.reportgenerator.sample_filter="^0[1-7] .*"
 ```
 
-`scratch/` không commit. Số vòng theo quyết định trong `load.md` §3; `p95_base` từng bước ghi vào `load.md` §3. Sau baseline **khởi động lại backend** (1.1) trước lần chạy chính thức, vì baseline đã đổi mật khẩu các tài khoản.
+`scratch/` không commit. Số vòng theo `load.md` §3; `p95_base` từng bước = cột 95th pct của bảng Statistics trong `scratch/baseline_load_report/index.html`, ghi vào `load.md` §3. Sau baseline **khởi động lại backend** (1.1) trước lần chạy chính thức, vì baseline đã đổi mật khẩu các tài khoản.
 
 ### 1.3 Lần chạy chính thức (ví dụ Load)
 
 ```bash
 cd ~/source/software-testing/week05
 mkdir -p results/load evidence/load
-jmeter -n -f -t test-plans/23120046_Load_20261129.jmx \
+ls results/load/23120046_Load_20261129.jtl reports/load 2>/dev/null   # phải không in gì (lần chạy đầu)
+jmeter -n -t test-plans/23120046_Load_20261129.jmx \
   -l results/load/23120046_Load_20261129.jtl -e -o reports/load \
   -Jsummariser.interval=5 \
   -Jjmeter.reportgenerator.overall_granularity=5000 \
   -Jjmeter.reportgenerator.sample_filter="^0[1-7] .*"
 ```
 
-- `-f`: ghi đè `.jtl` và thư mục report cũ nếu chạy lại. `-Jsummariser.interval=5`: in tiến độ mỗi 5 giây ra terminal. `overall_granularity=5000`: biểu đồ của HTML report chia 5 giây. `sample_filter`: bỏ bước setUp khỏi report.
+- **Không dùng `-f`**: với plan này `-f` làm JMeter dừng trước khi chạy (`Could not delete results file …`), vì listener Summary Report trong plan để trống tên file (`load.md` §4.1, phát hiện khi chạy baseline 30/11). Lần chạy đầu thì `.jtl` và `reports/load` chưa có, không cần `-f`. **Nếu phải chạy lại:** chuyển kết quả cũ sang `scratch/` trước (`mv results/load/23120046_Load_20261129.jtl scratch/ && mv reports/load scratch/reports_load_old`), không xóa, và ghi lý do chạy lại vào `load.md` §5 (đề xuất của agent, chờ SV chốt – `load.md` §4.2 dòng 7). `-Jsummariser.interval=5`: in tiến độ mỗi 5 giây ra terminal. `overall_granularity=5000`: biểu đồ của HTML report chia 5 giây. `sample_filter`: bỏ bước setUp khỏi report.
 - Nếu test dừng ngay với `DATABASE NOT FRESH … restart the backend` → làm lại 1.1.
 - **Trong lúc chạy:** chụp ít nhất một ảnh có cả terminal JMeter và `htop` (phím PrtSc), lưu `evidence/load/run_<giờ phút>.png`.
 
@@ -170,13 +177,30 @@ jmeter -n -f -t test-plans/23120046_Load_20261129.jmx \
    awk -F, '$3=="03 Login" && $4=="403"' results/load/23120046_Load_20261129.jtl | wc -l
    ```
 
-   Khác 0 → làm 1.5 trước lần chạy sau, và tìm nguyên nhân (workflow không có login sai).
+   Khác 0 → làm 1.6 trước lần chạy sau, và tìm nguyên nhân (workflow không có login sai).
 3. Mở HTML report: `xdg-open reports/load/index.html`.
 4. Mở `.jtl` bằng listener của kịch bản: `jmeter -t test-plans/23120046_Load_20261129.jmx` → chọn listener (Summary Report) → ô **Filename** bấm **Browse…** → chọn file `.jtl`. **Đóng GUI không lưu plan.**
 5. Dừng backend: `kill <PID backend>`, rồi `ps -p <PID backend>` không còn dòng nào.
-6. Điền `load.md` §5 (giờ bắt đầu – kết thúc, lệnh, số 403), commit `[Load][run]` gồm `.jtl`, `reports/load/`, ảnh trong `evidence/load/`; push.
+6. Điền `load.md` §5 (giờ bắt đầu – kết thúc, lệnh, số 403), commit `[Load][run]` gồm `.jtl`, `reports/load/`, ảnh trong `evidence/load/` (danh sách ảnh ở 1.5); push.
 
-### 1.5 Reset khóa tài khoản (chỉ khi lần chạy có login 403)
+### 1.5 Ảnh cần chụp (ngoài video)
+
+| Ảnh | Khi nào | Lưu ở | Bắt buộc? |
+| --- | --- | --- | --- |
+| Terminal JMeter + `htop` của backend **trong cùng một ảnh** | Giữa **mỗi** lần chạy chính thức (Load, Stress, Spike; nên có cả Soak) | `evidence/<kịch bản>/run_<giờ phút>.png` | **Có** – đề §6 "for each run, a screenshot of the tool together with the backend process's resource usage" |
+| Báo cáo phần cứng | đã có | `evidence/hardware/fastfetch.png` | **Có** (§6, §11) |
+| Bằng chứng reset khóa tài khoản | chỉ khi lần chạy có 403 | `evidence/lockout/` (JSON trước / sau, thêm ảnh nếu muốn) | **Có** khi xảy ra (§6) |
+| Ảnh bug | khi có bug thật (5xx, crash) | `bugs/screenshots/` + đính kèm GitHub issue | **Có** khi xảy ra (§6) |
+| Listener của plan sau khi nạp `.jtl` (Summary Report / Aggregate Report / loại thứ ba) | sau mỗi lần chạy chính thức | `evidence/<kịch bản>/listener.png` | Nên – chứng minh 3 report view khác nhau |
+| HTML report: bảng Statistics (p95), Response Times Over Time, Active Threads Over Time, Errors | sau mỗi lần chạy chính thức | `evidence/<kịch bản>/report_<trang>.png` | Nên – hình cho report và Task 2 |
+| Stress: `htop` khi CPU backend gần 100 % | lúc tải bão hòa | `evidence/stress/` | Nên |
+| Spike: JMeter + `htop` ngay trong đợt tăng vọt | lúc tăng vọt | `evidence/spike/` | Nên |
+| Soak: `htop` lúc đầu và lúc cuối | đầu / cuối | `evidence/soak/` (+ `resources.csv`) | Nên |
+| Dòng `summary =` cuối cùng trong terminal | khi chạy xong | `evidence/<kịch bản>/summary.png` | Nên |
+
+Baseline và các lần chạy thử không cần chụp. Không để lộ email, token, tab cá nhân; tên file có giờ chụp.
+
+### 1.6 Reset khóa tài khoản (chỉ khi lần chạy có login 403)
 
 Làm **trước khi** dừng backend của lần chạy đó, lưu bằng chứng vào `evidence/lockout/`:
 
