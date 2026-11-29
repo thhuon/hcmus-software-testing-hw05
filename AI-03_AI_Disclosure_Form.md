@@ -37,13 +37,13 @@ Biểu mẫu Khai báo Sử dụng AI
 
 *Tick:* [ ] brainstorm  [ ] outline  [ ] viết nháp  [ ] phản hồi  [ ] sửa chữa  [ ] code  [ ] phân tích dữ liệu  [ ] thiết kế đồ hoạ  [ ] khác
 
-[Điền ở PLAN.md D3]
+[Điền ở bước "Biểu mẫu AI" của PLAN.md]
 
 ## 3. Prompt / nhiệm vụ chính cho AI:
 
 *Dán nguyên văn 2–3 prompt quan trọng nhất. Để xem đầy đủ, đính kèm Phụ lục A (prompt_log.md).*
 
-[Điền ở PLAN.md D3]
+[Điền ở bước "Biểu mẫu AI" của PLAN.md]
 
 Toàn bộ: Phụ lục A `prompt_log.md` và `AI-02_AI_Audit_Report.md`.
 
@@ -54,13 +54,13 @@ Toàn bộ: Phụ lục A `prompt_log.md` và `AI-02_AI_Audit_Report.md`.
 | Phần bài | AI đóng góp | Tôi tự làm |
 | --- | --- | --- |
 
-**AI KHÔNG đóng góp vào:** [Điền ở PLAN.md D3]
+**AI KHÔNG đóng góp vào:** [Điền ở bước "Biểu mẫu AI" của PLAN.md]
 
 ## 5. Cách tôi rà soát / chỉnh sửa / xác minh đầu ra AI:
 
 *Mô tả phương pháp xác minh (chạy test, kiểm tra spec, hỏi TA, tra RFC, đối chiếu ISTQB syllabus, v.v.).*
 
-[Điền ở PLAN.md D3]
+[Điền ở bước "Biểu mẫu AI" của PLAN.md]
 
 ## 6. Trích dẫn (nếu môn yêu cầu):
 

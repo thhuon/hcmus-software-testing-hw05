@@ -18,7 +18,7 @@
 
 - **Prompt sent:** HH:MM dd/mm/yyyy
 - **Output received:** HH:MM dd/mm/yyyy
-- **Task / step:** Task 1 – L1 (AI generates the Load test plan)
+- **Task / step:** Task 1 – AI generates the Load test plan
 - **Purpose:** …
 - **Prompt (verbatim):**
 
