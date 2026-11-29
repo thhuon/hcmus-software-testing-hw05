@@ -120,26 +120,26 @@ If a plan finally needs more than 100 threads (L1 / ST1 / SP1), regenerate once:
 
 ## 5. Performance criteria
 
-P3 by the agent (29/11/2026), **(proposed)** until the student confirms; set before any run ([SLIDE] p. 27 "Identify the performance success criteria"). Metrics from [SLIDE] p. 9–10. Response times are per request (per sampler label) from the `.jtl`; CPU / memory of the backend `node` process from `scripts/monitor-backend.sh`.
+P3 by the agent, second proposal (29/11/2026), **(proposed)** until the student confirms. The first proposal took fixed limits from the lecture (3.9 s, 8 s); the student rejected it: the lecture is a reference for the **process** (define criteria before the runs, [SLIDE] p. 27), not a source of limits for this system.
 
-**Why criteria are set here:** the lecture's process puts "determine performance criteria" before the runs ([SLIDE] p. 27); the group README §7.3 lists the pass thresholds ("ngưỡng đạt") as part of the `[T1][design]` step, and §7.4 rates latency "over the threshold you set" as a severity level. The brief does not ask for pre-set criteria: it asks for the **endurance threshold** found empirically (§6 Task 1) and for **thresholds suggested by the AI** from the `.jtl` logs (§6 Task 2); the criteria below are the yardstick for both (the AI's thresholds are compared with them in `analysis/ai_analysis_review.md`).
+**Principle:** no document gives a numeric target for EShop (brief, SRS, group README), so the criteria are **derived from this system**: a baseline measured on this machine, the offered load of the plan itself, and the backend's own limits (errors, timeouts, CPU of one core). The few fixed numbers that remain are tolerance margins chosen by the agent and listed as such; the student may change them.
 
-**What the sources give:** the brief, the SRS and the group README set **no** numeric target (the group README §7.4 only says that latency over "the threshold you set" is a medium-severity issue). The lecture gives user-tolerance figures: business performance suffers at **5.1 s** of delay for web applications and **3.9 s** for critical applications, most users leave after **8 s** ([SLIDE] p. 12); example test case "response time not more than **4 s**" ([SLIDE] p. 7). These figures describe the delay a **user** sees in a web application; using 3.9 s as the limit of **one API request** is the agent's mapping (each W6 step is one user action backed by one request), not a statement of the slide. Every other number below is agent judgement.
+**Baseline (measured, not chosen):** right after the Load plan is reviewed (L2), a short dry run with **1 thread, no think-time, 20 iterations** of the W6 workflow on a freshly started backend. It gives, per sampler label, `p95_base` and the iteration time. These numbers go into the table below before any official run (the dry run is not an official run and is not recorded).
 
-| # | Criterion | Load | Stress | Spike | Soak (endurance) | Source |
+| # | Criterion | Load | Stress | Spike | Soak (endurance) | Where it comes from |
 | ---: | --- | --- | --- | --- | --- | --- |
-| C1 | p95 response time per request | ≤ 1 000 ms | marks the breaking step when > 3 900 ms | ≤ 3 900 ms during the burst | ≤ 1 000 ms | 3 900 ms: [SLIDE] p. 12 (critical applications), the hard limit. 1 000 ms: agent judgement — each W6 step is one user action backed by one request; a single-request API answering in 1–2 ms idle (4-thread probe, §4) should stay far below the 3.9 s limit at the expected load |
-| C2 | Max response time | ≤ 3 900 ms | – (reported) | ≤ 8 000 ms | ≤ 3 900 ms | 3 900 ms and 8 s: [SLIDE] p. 12 |
-| C3 | Error rate (failed assertions, all samplers) | **0 %** | marks the breaking step when > 1 % | ≤ 1 % during the burst, 0 % after it | **0 %** | 0 %: group README §7.4 rates any error at the expected load as `severity: high`, so the expected load must have none. 1 %: agent judgement |
-| C4 | Throughput reached vs. throughput offered | ≥ 95 % | the step where it stops growing with the load = capacity | – | ≥ 95 % all along | Agent judgement. Offered = threads × 7 requests / (think-time + response time) per iteration; if the system keeps up, measured ≈ offered |
-| C5 | Recovery after the burst | – | – | p95 back within 20 % of the pre-burst value ≤ 60 s after the burst ends | – | Agent judgement ([SLIDE] p. 22 "reaction to sudden large spikes") |
-| C6 | Backend CPU (`node`, `pidstat`) | average ≤ 80 % of one core | 100 % of one core = saturated (Node.js runs the requests on one main thread) | reported | average ≤ 80 % | Agent judgement; [SLIDE] p. 7 "check CPU and memory usage … under peak load" |
-| C7 | Backend memory (RSS) | reported | reported | reported | no steady growth: RSS at the end ≤ 1.2 × RSS after warm-up, else a leak candidate (the in-memory carts grow every iteration, HW04 BUG-13 / group #14) | Agent judgement; [SLIDE] p. 19 (endurance = expected load over a long period) |
-| C8 | Lockout responses (`03 Login` with 403) | 0 | counted and reported | counted and reported | 0 | §3 point 2 |
+| C1 | Errors (failed assertions, all samplers) | **0** | the first step with errors = **breaking point** | reported during the burst; **0 after it** | **0** | Group README §7.4: any error at the expected load is `severity: high`, so the expected load must have none |
+| C2 | Throughput reached vs. throughput offered | ≥ 95 % | the step where it stops following the offered load = **saturation point** | – | ≥ 95 % | Offered = threads × 7 / iteration time (think-time + response times), computed from the plan; 95 % = tolerance chosen by the agent |
+| C3 | p95 per sampler | ≤ 2 × `p95_base` | reported per step; the step where it exceeds 2 × `p95_base` marks where users start to feel the load | reported during the burst | ≤ 2 × `p95_base`, and the last 5 min ≤ 1.2 × the first 5 min (no degradation over time) | `p95_base` measured; factors 2 and 1.2 = tolerance chosen by the agent |
+| C4 | Timeouts (30 s response timeout, §2) | 0 | counted (part of C1) | counted | 0 | P1 design (§2) |
+| C5 | Recovery after the burst | – | – | after the burst, p95 back to ≤ 1.2 × the pre-burst p95 before the run ends | – | Pre-burst p95 measured in the same run; 1.2 = tolerance chosen by the agent |
+| C6 | Backend CPU (`pidstat`) | below saturation (< 100 % of one core on average) | 100 % of one core = saturated | reported | below saturation | Node.js serves the requests on one main thread, so one core is the hard limit of this backend |
+| C7 | Backend memory (RSS) | reported | reported | reported | **memory ceiling** = max RSS; trend in MB / min reported; steady growth = leak candidate (in-memory carts, HW04 BUG-13 / group #14) | Brief §6 Task 1 asks for the memory ceiling |
+| C8 | Logins answered 403 (lockout) | 0 | counted | counted | 0 | §3 point 2 |
 
-**How the criteria are used:**
+**What the criteria decide:**
 
-- **Load / Soak:** pass when every criterion of the column holds.
-- **Stress:** the load rises in steps; the **breaking step** is the first step where C1 > 3 900 ms or C3 > 1 %. The **maximum stable load** is the last step before it that still meets the Load column; it is the starting point of the soak and of the endurance threshold (brief §6 Task 1: "maximum stable RPS, memory ceiling").
-- **Spike:** pass when C1–C3 hold during the burst and C5 holds after it.
-- A missed criterion is a finding, not a test error: it goes to the report §5–§6 and, if it is a real defect or a performance issue, to `bugs/BUG_REPORT.md` (group README §7.4 severity questions).
+- **Load / Soak** pass when every criterion of the column holds.
+- **Stress:** the **saturation point** (C2) and the **breaking point** (C1 / C4) are found, not assumed. The **maximum stable load** = the last step that still meets the Load column; the soak runs at that load and reports the **endurance threshold** (max stable req/s, memory ceiling, CPU) that the brief asks for (§6 Task 1).
+- **Spike:** pass when there are no errors after the burst (C1) and the system recovers (C5).
+- Fixed margins in the table (95 %, × 2, × 1.2) are tolerances, not facts: the review of the AI's thresholds in Task 2 (`analysis/ai_analysis_review.md`) compares them with what the AI proposes from the `.jtl`.
