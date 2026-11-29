@@ -105,6 +105,89 @@ Lần chạy thử (baseline, chạy thử plan) không phải lần chạy chí
 - [ ] **Dọn trước khi nộp** – xóa khỏi repo và bản nộp: đề bài `2026.HW05.Performance Testing_En.md` / `_Vi.md` / `.pdf`, các bản đọc tạm `*.vi.md` còn lại (chỉ có trên máy), slide `S11.2_Performance Testing.pdf`, các bản tiếng Việt của skill (`*.vi.md`), file kế hoạch video (`demo/`, chỉ trên máy); sửa các chỗ còn nhắc tới chúng (`README.md`, `CLAUDE.md`, `skills/README.md`).
 - [ ] **Nộp** – chuyển repo sang PUBLIC (xem mục Repo ở Giai đoạn 0); `git_log.txt`, PDF (report, AI Critique, AI-02, …) trong `pdf/`, zip `23120046_HW05_AI_Performance_<điểm>.zip` → Moodle.
 
+## 1. Hướng dẫn chạy (baseline và lần chạy chính thức)
+
+Lệnh chạy chính thức của Load lấy từ `test-plans/design/load.md` §5; Stress, Spike, Soak dùng cùng các bước, thay tên plan và thư mục theo bảng dưới (tên plan có ngày tạo, chốt khi sinh plan).
+
+| Kịch bản | Plan | `.jtl` | HTML report | Ảnh | Listener để mở `.jtl` | Quay |
+| --- | --- | --- | --- | --- | --- | --- |
+| Load | `test-plans/23120046_Load_20261129.jmx` | `results/load/23120046_Load_20261129.jtl` | `reports/load/` | `evidence/load/` | Summary Report | [QUAY] |
+| Stress | `test-plans/23120046_Stress_<YYYYMMDD>.jmx` | `results/stress/…` | `reports/stress/` | `evidence/stress/` | Aggregate Report | [QUAY] |
+| Spike | `test-plans/23120046_Spike_<YYYYMMDD>.jmx` | `results/spike/…` | `reports/spike/` | `evidence/spike/` | listener thứ ba | [QUAY] |
+| Soak | plan soak | `results/soak/…` | `reports/soak/` | `evidence/soak/` + `resources.csv` | – | không |
+
+### 1.1 Trước khi chạy
+
+1. Tắt ứng dụng nặng, kiểm RAM / swap còn trống: `free -h`.
+2. **Terminal 1 – khởi động backend mới** (DB tạo lại, hết khóa tài khoản, giỏ hàng trống). Nếu backend cũ còn chạy, dừng nó trước bằng đúng PID cũ: `kill <PID cũ>`, rồi `ps -p <PID cũ>` không còn dòng nào. **Không dùng `pkill` hay `killall node`** – máy còn ứng dụng Node khác.
+
+   ```bash
+   cd ~/source/software-testing/week05/eshop-sut/backend
+   node server.js > /dev/null 2>&1 &
+   BPID=$!
+   echo "backend PID = $BPID"
+   ```
+
+   Lệnh `cd` để riêng một dòng, `node server.js … &` là lệnh đơn, để `$!` đúng là PID của `node`.
+3. **Terminal 2 – theo dõi tài nguyên:** `htop -p <PID backend>`. Đặt terminal JMeter bên trái, `htop` bên phải, cùng một khung hình (đề §6, §11).
+4. (Chỉ Soak) **Terminal 3:** `scripts/monitor-backend.sh evidence/soak/resources.csv` – ghi CPU % và RSS của backend mỗi giây; dừng bằng Ctrl+C sau khi JMeter chạy xong.
+
+### 1.2 Baseline Load (chạy một lần, trước lần chạy chính thức Load)
+
+Backend mới như 1.1, rồi ở thư mục `week05`:
+
+```bash
+cd ~/source/software-testing/week05
+mkdir -p scratch
+jmeter -n -f -t test-plans/23120046_Load_20261129.jmx -l scratch/baseline_load.jtl \
+  -Jthreads=1 -Jrampup=0 -Jthink_scale=0 -Jloops=100
+```
+
+`scratch/` không commit. Số vòng theo quyết định trong `load.md` §3; `p95_base` từng bước ghi vào `load.md` §3. Sau baseline **khởi động lại backend** (1.1) trước lần chạy chính thức, vì baseline đã đổi mật khẩu các tài khoản.
+
+### 1.3 Lần chạy chính thức (ví dụ Load)
+
+```bash
+cd ~/source/software-testing/week05
+mkdir -p results/load evidence/load
+jmeter -n -f -t test-plans/23120046_Load_20261129.jmx \
+  -l results/load/23120046_Load_20261129.jtl -e -o reports/load \
+  -Jsummariser.interval=5 \
+  -Jjmeter.reportgenerator.overall_granularity=5000 \
+  -Jjmeter.reportgenerator.sample_filter="^0[1-7] .*"
+```
+
+- `-f`: ghi đè `.jtl` và thư mục report cũ nếu chạy lại. `-Jsummariser.interval=5`: in tiến độ mỗi 5 giây ra terminal. `overall_granularity=5000`: biểu đồ của HTML report chia 5 giây. `sample_filter`: bỏ bước setUp khỏi report.
+- Nếu test dừng ngay với `DATABASE NOT FRESH … restart the backend` → làm lại 1.1.
+- **Trong lúc chạy:** chụp ít nhất một ảnh có cả terminal JMeter và `htop` (phím PrtSc), lưu `evidence/load/run_<giờ phút>.png`.
+
+### 1.4 Sau khi chạy
+
+1. Dòng `summary =` cuối cùng trong terminal: xem cột `Err:` (Load cần 0).
+2. Đếm login bị khóa (403):
+
+   ```bash
+   awk -F, '$3=="03 Login" && $4=="403"' results/load/23120046_Load_20261129.jtl | wc -l
+   ```
+
+   Khác 0 → làm 1.5 trước lần chạy sau, và tìm nguyên nhân (workflow không có login sai).
+3. Mở HTML report: `xdg-open reports/load/index.html`.
+4. Mở `.jtl` bằng listener của kịch bản: `jmeter -t test-plans/23120046_Load_20261129.jmx` → chọn listener (Summary Report) → ô **Filename** bấm **Browse…** → chọn file `.jtl`. **Đóng GUI không lưu plan.**
+5. Dừng backend: `kill <PID backend>`, rồi `ps -p <PID backend>` không còn dòng nào.
+6. Điền `load.md` §5 (giờ bắt đầu – kết thúc, lệnh, số 403), commit `[Load][run]` gồm `.jtl`, `reports/load/`, ảnh trong `evidence/load/`; push.
+
+### 1.5 Reset khóa tài khoản (chỉ khi lần chạy có login 403)
+
+Làm **trước khi** dừng backend của lần chạy đó, lưu bằng chứng vào `evidence/lockout/`:
+
+```bash
+TOKEN=$(curl -s -X POST localhost:3000/api/login -H 'Content-Type: application/json' \
+  -d '{"email":"admin@eshop.com","password":"Admin123!"}' | python3 -c 'import sys,json; print(json.load(sys.stdin)["token"])')
+curl -s localhost:3000/api/admin/users -H "Authorization: Bearer $TOKEN" > evidence/lockout/<kịch bản>_before.json
+```
+
+Sau đó dừng và khởi động lại backend (1.1), lấy token admin lại bằng lệnh trên và lưu `…_after.json`: mọi `locked_until` phải là `null`. Ghi các bước và số tài khoản bị khóa vào file design của kịch bản (đề §6: "reset it between runs and document the steps").
+
 ## 2. Bố cục thư mục
 
 | Thư mục / file | Nội dung |
