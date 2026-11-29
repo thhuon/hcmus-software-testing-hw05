@@ -26,9 +26,22 @@ Thứ tự dưới đây là thứ tự **làm**, không theo thứ tự mục c
 
 3. Mỗi bước một prompt, một commit, push ngay (đề §12 cần commit riêng cho từng plan, phần phân tích AI, đề xuất CI). Message commit theo README nhóm §7.3 (`[Load][plan] …`, `[T2][analysis] …`); `T1`–`T3` ở đó là Task của đề, còn bước thiết kế trong kế hoạch này là P1–P3.
 4. Ghi bảng "AI sai gì / vì sao" **ngay lúc sửa plan** (`test-plans/design/<scenario>.md`), bảng "AI đọc sai số liệu" ngay lúc review phân tích (`analysis/ai_analysis_review.md`). Report và AI Critique ở cuối chỉ ghép lại.
-5. **Quay video lúc chạy chính thức** từng kịch bản (shot list: `demo/shot_list.md`, chỉ trên máy): mỗi kịch bản 1 clip, tổng ≥ 6 phút; bố cục trái = terminal JMeter CLI in tiến độ mỗi 5 giây, phải = `htop -p <PID backend>` (công cụ + resource monitor cùng khung, đề §6, §11); đầu mỗi clip `whoami && hostname && date`; giọng thật tiếng Việt. Chụp ảnh bằng chứng (R7) và mở report view ngay trong lần chạy được quay, không chạy lại chỉ để quay hay chụp. Vì vậy thời lượng mỗi lần chạy chính thức phải **vừa để quay**: chốt ở L1 / ST1 / SP1 (đề xuất của agent: Load ≈ 5 phút, Stress ≈ 6 phút, Spike ≈ 4 phút, cắt bớt đoạn chờ khi dựng).
+5. **Quay video lúc chạy chính thức** từng kịch bản (shot list: `demo/shot_list.md`, chỉ trên máy): mỗi kịch bản 1 clip, tổng ≥ 6 phút; bố cục trái = terminal JMeter CLI in tiến độ mỗi 5 giây, phải = `htop -p <PID backend>` (công cụ + resource monitor cùng khung, đề §6, §11); đầu mỗi clip `whoami && hostname && date`; giọng thật tiếng Việt, **thuyết minh trực tiếp lúc quay** (đề chỉ yêu cầu giọng của SV, không yêu cầu lồng tiếng sau – SV 29/11). Chụp ảnh bằng chứng (R7) và mở report view ngay trong lần chạy được quay, không chạy lại chỉ để quay hay chụp. Vì vậy thời lượng mỗi lần chạy chính thức phải **vừa để quay**: chốt ở L1 / ST1 / SP1 (đề xuất của agent: Load ≈ 5 phút, Stress ≈ 6 phút, Spike ≈ 4 phút, cắt bớt đoạn chờ khi dựng).
 6. Dòng AI-02 ghi cùng lượt với mỗi artifact. Chạy `prompt_log` cuối mỗi buổi làm.
 7. Không sửa tay file `.jtl` hay báo cáo HTML; tên plan đúng `23120046_<Scenario>_<YYYYMMDD>` từ lúc tạo, không đổi tên sau khi chạy (đề §11).
+
+### Lịch quay video
+
+Quay đúng 4 lần, mỗi lần gắn với một bước của kế hoạch (shot list chi tiết: `demo/shot_list.md`, chỉ trên máy). Không có buổi quay riêng ngoài các bước này.
+
+| Lần quay | Quay ở bước | Phải xong trước khi quay | Nội dung (cảnh) | Thuộc video |
+| --- | --- | --- | --- | --- |
+| 1 | **L3** – chạy chính thức Load | S11 (chuẩn bị quay), L2 (plan Load đã review, commit) | `whoami && hostname && date` → giới thiệu plan → chạy CLI + `htop` → report view + HTML report (1.1–1.4) | Video 1 – demo Task 1 (đề §6) |
+| 2 | **ST3** – chạy chính thức Stress | ST2 | reset khóa tài khoản → giới thiệu plan → chạy + `htop` → report view (2.1–2.4) | Video 1 |
+| 3 | **SP3** – chạy chính thức Spike | SP2 | như lần 2 (3.1–3.4) | Video 1 |
+| 4 | **K2** – dùng skill trên một nhóm endpoint | K1 (skill đã viết, commit) | skill + `CLAUDE.md` → từng bước của skill → kết quả, commit (4.1–4.4) | Video 2 – Agent Skill (đề §7) |
+
+Dựng và đăng: video 1 ngay sau SP3 (ghép 3 clip, ≥ 6 phút), video 2 ngay sau K2; YouTube Unlisted; link vào README ở D4. Soak (E1) không bắt buộc quay.
 
 ## 1. Công việc
 
