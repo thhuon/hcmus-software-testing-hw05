@@ -74,7 +74,6 @@
 | `think_scale` (Load) | 1 (full think-time) | ISTQB CT-PT §4.2.2 (think time reflects a real user); k6 load (average load) | **Supported** |
 | Pause between iterations (Load) | none | none | **Assumption** |
 | Baseline iterations | 20 | none; with 20 samples per label p95 rests on 1–2 values | **Assumption** – 100 iterations would give a steadier p95 |
-| Throughput reached / offered (Load) | ≥ 95 % | ISTQB CT-PT §4.2.5 gives the offered load; no source gives the tolerance | **Assumption** |
 | Soak 10–15 min | – | k6 soak: typical soaks last hours; the brief §6 Task 1 asks for "around 10–15 minutes" | **Set by the brief**; report the short duration as a limitation |
 | 0 errors at the expected load | – | group README §7.4 (any error at the expected load is `severity: high`) | **Course rule**, not an external source |
 
