@@ -1,0 +1,75 @@
+# Review rubric – Performance testing
+
+Scoring, gate and output as in [../review-rubric-shared.md](../review-rubric-shared.md); the process criteria there apply to every step.
+
+## Workflow
+
+| # | M/S | Criterion | How to check |
+| ---: | --- | --- | --- |
+| 1 | M | Every required endpoint group is covered | Coverage table: each group → its steps → why it belongs |
+| 2 | M | Each step's input comes from the previous step | The flow names what is carried (code, token, id) |
+| 3 | M | The lockout rule is taken from the code and the requirements | Both rules quoted with `file:line`; the differences named |
+| 4 | M | No numbers in the workflow file | No user counts, durations, think-times, tolerances or row counts |
+| 5 | S | How each scenario is judged is stated | One line per scenario; percentiles, not the mean |
+
+## Test data
+
+| # | M/S | Criterion | How to check |
+| ---: | --- | --- | --- |
+| 1 | M | One fixed account per thread | `__CSVRead` per thread (or an equivalent), checked with an N-thread run |
+| 2 | M | Accounts ≥ the highest thread count of all plans | Row count vs the planned threads |
+| 3 | M | The data lets every assertion check the content | Each keyword / id / payload has a known expected answer |
+| 4 | S | No real person's data | Reserved domains, invented names and addresses |
+
+## Parameters
+
+| # | M/S | Criterion | How to check |
+| ---: | --- | --- | --- |
+| 1 | M | Every number has a source or is marked assumption | Each Justification cell: a short name of the sources file, `file:line` or a measurement; otherwise **(assumption)** in the Final value |
+| 2 | M | No design file is cited as a source | No "workflow.md §… (approved)" or similar as the reason for a number |
+| 3 | M | The reasons do not contradict the design | E.g. the reason for the user count matches how the load is raised |
+| 4 | M | Duration includes the ramp-up | duration = ramp-up + steady state |
+| 5 | M | Pass criteria are set before the official run | Each criterion has a value or is recorded-only, as the tester decided |
+| 6 | S | The offered load is computed | Users × requests / (processing + think time), in req/s |
+
+## Generate the plan
+
+| # | M/S | Criterion | How to check |
+| ---: | --- | --- | --- |
+| 1 | M | Parameters are properties with the final values as defaults | `${__P(name,default)}` for threads, ramp-up, duration, loops, think multiplier |
+| 2 | M | The plan follows the workflow exactly | Sampler labels and order = the workflow steps; for a new scenario, `diff` of test names against the reviewed plan is empty except the thread group and listener |
+| 3 | M | Content assertions on every measured sampler | No sampler checked only by its status |
+| 4 | M | Named status failures survive in the CSV `.jtl` | The plan-wide status check skips samplers that check their own status |
+| 5 | M | Fresh-state check in setUp | A request that fails on a used backend → Stop Test with a "restart" message |
+| 6 | M | A failed step ends the iteration | *Start Next Thread Loop* on the main thread group |
+| 7 | M | One listener of the scenario's report view | Type not used by another scenario of the project |
+| 8 | M | The commands in the plan comment equal those in the design file | Same text; no `-f` with an empty-file-name listener |
+| 9 | M | The generated plan is committed before the review | Its own commit |
+
+## Review the plan
+
+| # | M/S | Criterion | How to check |
+| ---: | --- | --- | --- |
+| 1 | M | Every check of the skill's table was run or marked N/A with a reason | Check results in the design file with the commands used |
+| 2 | M | Assertions were shown to fail on wrong answers | At least: unknown id, wrong result for a keyword, a query-breaking character |
+| 3 | M | Lockout and stale state were tested | A locked account → named failure kept in the `.jtl`; a rerun without restart → the test stops |
+| 4 | M | Every finding is in the review table | `What the AI got wrong or missed | Why | Fix | Decided by`; "Why" `(proposed)` until the tester decides |
+| 5 | M | Only agreed fixes were applied, then re-checked | Each fix has its decision and its check run |
+
+## Baseline
+
+| # | M/S | Criterion | How to check |
+| ---: | --- | --- | --- |
+| 1 | M | Fresh backend, 1 thread, no think-time, the decided iterations | Command in the design file; samples per label = iterations |
+| 2 | M | p95 from the report's Statistics table (or the analysis script) | Values per label with the run's first / last sample time |
+| 3 | M | Result in the scenario design file | Not in the workflow file |
+
+## Official run
+
+| # | M/S | Criterion | How to check |
+| ---: | --- | --- | --- |
+| 1 | M | Fresh backend, empty result folders | Start time, PID found and checked; folders empty before the run |
+| 2 | M | CLI run with the commands of the design file | Command in the design file; summary interval and dashboard granularity set |
+| 3 | M | Tool and resource monitor in one screenshot | File in the evidence folder |
+| 4 | M | Refused logins counted | Count in the design file; reset documented if > 0 |
+| 5 | M | Results are untouched | `.jtl` and report as JMeter wrote them; an aborted run deleted and run again |

@@ -4,7 +4,7 @@ Claude Code skills (Agent Skills format: one folder per skill, `SKILL.md` with `
 
 | Topic | Skill | Steps | Supporting files |
 | --- | --- | --- | --- |
-| Performance testing | performance-testing (to be written right after the official Load run, then used for Stress, Spike and the soak: workflow and endpoints → CSV data → sourced parameters per scenario → JMeter plan → plan review → baseline and CLI run with evidence) | – | – |
+| Performance testing | [performance-testing](performance-testing/SKILL.md) | Workflow → Test data → Parameters → Generate the plan → Review the plan → Baseline → Official run (also: a new scenario of an existing workflow, from the reviewed plan) | `templates/scenario-design.md` |
 | Performance log analysis | analyzing-performance-results (to be written before Task 2 and used for it: `.jtl` statistics script → AI analysis → misreading hunt → optimisation check) | – | – |
 | Demo video | [recording-test-demo-videos](recording-test-demo-videos/SKILL.md) | Requirements → Shot list → Prepare → Record (tester) → Cut and check | `templates/shot-list.md` |
 | Version control | [git-commit-conventions](git-commit-conventions/SKILL.md) | Which repository → split work into commits → message format → commit and push (own repositories only; a shared repository keeps its own convention) | – |
@@ -14,6 +14,8 @@ Reused from earlier work: recording-test-demo-videos and git-commit-conventions 
 ## Using the skills in a project
 
 Install by symlink, either per project in `<project>/.claude/skills/<name>` or for every project in `~/.claude/skills/<name>`, pointing to the skill folder. Each skill reads its "Project context" from the project's `CLAUDE.md`; a value that is missing is asked once, and the agent proposes adding it to `CLAUDE.md`.
+
+Knowledge sources and their codes: [SOURCES.md](SOURCES.md).
 
 Every skill has a `review-rubric.md`: one table per step, criteria numbered 1, 2, 3 …, each M (must) or S (should) with how to check it. Scoring, the gate and the process criteria shared by all skills are in [review-rubric-shared.md](review-rubric-shared.md).
 
