@@ -3,7 +3,7 @@
 | Field | Value |
 | --- | --- |
 | SUT | EShop @ commit 85af3ba (`eshop-sut`), backend `http://localhost:3000` |
-| Issue tracker | (PLAN.md S8 – to be confirmed) |
+| Issue tracker | [angquoc/software-testing-2026-HW02-group](https://github.com/angquoc/software-testing-2026-HW02-group/issues) – rules: group README §7.4 (HW05: template Bug report, platform API, title `[23120046][FR-xx][API][<scenario>] …`, labels incl. `hw: HW05`; defects already filed get a "HW05" comment) |
 | Earlier bug reports matched | HW02 `../week02/bugs/BUG_REPORT.md` (group issues #1 … #41), HW04 `../week04/bugs/BUG_REPORT.md` |
 | Reporter | HỒ THÙY HƯƠNG – 23120046 |
 | Proof (Issues page) | (screenshot in `screenshots/`) |
@@ -11,12 +11,14 @@
 
 ## 1. Severity / priority scale
 
-| Severity | Definition |
+Severity from the group README §7.4: go through the questions in order, the first "yes" wins.
+
+| Severity | Question |
 | --- | --- |
-| Critical | Crash or the backend stops answering, data lost or corrupted under load, a main flow blocked |
-| High | Error responses (5xx, wrong 4xx) or wrong data under load that the user cannot avoid |
-| Medium | A performance target is missed (p95, error rate) or a rule is broken, with a workaround |
-| Low | Minor latency or messages; no data impact |
+| Critical | Does the backend stop, lose or corrupt data, or write wrong data when many users work at the same time? |
+| High | Does an error response or a wrong function occur already at the expected load (Load scenario)? |
+| Medium | Does the error appear only above the expected load (Stress, Spike), or is the latency over the agreed threshold at the expected load? |
+| Low | Is it only slower than the threshold far above the expected load, with no error response? |
 
 | Priority | Definition |
 | --- | --- |

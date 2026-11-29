@@ -45,7 +45,7 @@ Raw command output: [evidence/hardware/hardware_spec.txt](evidence/hardware/hard
 
 ## 2. Workflow and performance criteria
 
-<!-- From test-plans/design/workflow.md (PLAN.md T1–T3). -->
+<!-- From test-plans/design/workflow.md (PLAN.md P1–P3). -->
 
 Workflow W6 "Quên mật khẩu rồi mua" (group allocation sheet; check against the brief: `test-plans/design/workflow.md` §0).
 

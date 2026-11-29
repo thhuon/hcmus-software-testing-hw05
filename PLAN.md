@@ -17,14 +17,14 @@ Thứ tự dưới đây là thứ tự **làm**, không theo thứ tự mục c
    | Bước ([SLIDE]) | Việc trong kế hoạch |
    | --- | --- |
    | 1. Identify test environment | S1–S4 (SUT, JMeter, `htop`, báo cáo phần cứng) |
-   | 2. Determine performance criteria | T3 (chỉ số và ngưỡng đạt, chốt trước khi chạy) |
-   | 3. Plan and design | T1–T2 (workflow, dữ liệu CSV), tham số từng kịch bản ở L1 / ST1 / SP1 |
+   | 2. Determine performance criteria | P3 (chỉ số và ngưỡng đạt, chốt trước khi chạy) |
+   | 3. Plan and design | P1–P2 (workflow, dữ liệu CSV), tham số từng kịch bản ở L1 / ST1 / SP1 |
    | 4. Configure test environment | S2–S3, reset DB / khóa tài khoản trước mỗi lần chạy |
    | 5. Implement test design | L1–L2, ST1–ST2, SP1–SP2 (sinh plan, review, sửa) |
    | 6. Run tests | L3, ST3, SP3, E1 (chạy + theo dõi tài nguyên) |
    | 7. Analyze and retest | A1–A3 (phân tích `.jtl`), chạy lại khi đổi tham số; C1 (tự động hóa việc chạy lại) |
 
-3. Mỗi bước một prompt, một commit, push ngay (đề §12 cần commit riêng cho từng plan, phần phân tích AI, đề xuất CI).
+3. Mỗi bước một prompt, một commit, push ngay (đề §12 cần commit riêng cho từng plan, phần phân tích AI, đề xuất CI). Message commit theo README nhóm §7.3 (`[Load][plan] …`, `[T2][analysis] …`); `T1`–`T3` ở đó là Task của đề, còn bước thiết kế trong kế hoạch này là P1–P3.
 4. Ghi bảng "AI sai gì / vì sao" **ngay lúc sửa plan** (`test-plans/design/<scenario>.md`), bảng "AI đọc sai số liệu" ngay lúc review phân tích (`analysis/ai_analysis_review.md`). Report và AI Critique ở cuối chỉ ghép lại.
 5. **Quay video lúc chạy chính thức** từng kịch bản: JMeter + `htop` cùng khung hình, giọng thật tiếng Việt (đề §6, §11). Chụp ảnh bằng chứng trong cùng lần chạy, không chạy lại chỉ để chụp.
 6. Dòng AI-02 ghi cùng lượt với mỗi artifact. Chạy `prompt_log` cuối mỗi buổi làm.
@@ -38,18 +38,18 @@ Thứ tự dưới đây là thứ tự **làm**, không theo thứ tự mục c
 - [x] **S2. JMeter** (29/11: JMeter 5.6.3 – bản mới nhất trên Apache, đã kiểm SHA-512, chạy được với Java 25; `~/opt/apache-jmeter-5.6.3`, lệnh `jmeter`; chưa cài plugin) – cài Apache JMeter (bản mới nhất, Java 25 đã có), ghi version vào `CLAUDE.md`; thêm plugin nếu cần (ví dụ Ultimate Thread Group cho Spike – SV quyết định). k6 (bonus): SV quyết định có làm không.
 - [x] **S3. Theo dõi tài nguyên** (29/11: `htop`, `pidstat` có sẵn; `scripts/monitor-backend.sh <file.csv>` ghi CPU % và RSS của backend mỗi giây, đã chạy thử) – `htop -p <pid backend>` cho khung hình video; file CSV làm số liệu cho ngưỡng chịu tải (E1).
 - [x] **S4. Báo cáo phần cứng** (29/11) – bảng thông số `HW05_Report.md` §1, output lệnh `evidence/hardware/hardware_spec.txt`, ảnh `fastfetch` SV tự chụp `evidence/hardware/fastfetch.png` (hostname `hg`, đề §11). Lưu ý: lúc chụp RAM đã dùng 52 %, swap 74 % → tắt bớt ứng dụng trước mỗi lần chạy chính thức.
-- [ ] **S5. Repo** – `git@github-home:thhuon/hcmus-software-testing-hw05.git`, nhánh `master`; chuyển **PUBLIC** khi đã kiểm không có token / mật khẩu thật (đề §14).
+- [ ] **S5. Repo** – `git@github-home:thhuon/hcmus-software-testing-hw05.git`, nhánh `master`; để **PRIVATE** khi làm, chuyển **PUBLIC sau khi hoàn thành bài**, lúc nộp (SV 29/11, README nhóm §7.2; đề §14), sau khi kiểm không có token / mật khẩu thật – làm ở D6.
 - [x] **S6. `CLAUDE.md`** – hồ sơ dự án cho agent (29/11).
 - [x] **S7. Khung file nộp** – README, `HW05_Report.md`, `AI_Critique.md`, `bugs/BUG_REPORT.md`, AI-02 / AI-03 / AI-05, `prompt_log.md`, các thư mục `test-plans/`, `data/`, `results/`, `reports/`, `evidence/`, `analysis/` (29/11).
-- [ ] **S8. Phân công nhóm & nơi báo bug** – (a) ✓ SV đã chọn **W6 "Quên mật khẩu rồi mua"** trong file nhóm `HW05_Chon_workflow_Nhom.xlsx` (29/11); đã kiểm W6 đúng đề §5, §6 Task 1 và không trùng W3 (`test-plans/design/workflow.md` §0); còn chép sang README nhóm. (b) SV xác nhận: báo bug trên repo cá nhân hw05 (đề §6 "your GitHub Issues page") hay repo nhóm như HW02–HW04; README nhóm mục "Môi trường" (cách xử lý khóa tài khoản) ở repo nào.
+- [x] **S8. Phân công nhóm & nơi báo bug** – (a) ✓ SV đã chọn **W6 "Quên mật khẩu rồi mua"** trong file nhóm `HW05_Chon_workflow_Nhom.xlsx` (29/11); đã kiểm W6 đúng đề §5, §6 Task 1 và không trùng W3 (`test-plans/design/workflow.md` §0); đã chép vào bảng README nhóm §7.1. (b) ✓ Báo bug ở **repo nhóm HW02** theo README nhóm §7.4 (SV 29/11): bug đã có issue thì bình luận "HW05" như HW04, bug mới thì issue mới có label `hw: HW05`; môi trường HW05 ở README nhóm §7.5.
 - [x] **S9. Bài giảng** – SV thêm `S11.2_Performance Testing.pdf` (29/11): chỉ số tr. 9–10, các loại kiểm thử hiệu năng tr. 18–23, quy trình 7 bước tr. 26–30; dẫn chiếu `[SLIDE] tr. N` trong report, AI-02 và skill. File nằm trong `.gitignore`.
 - [ ] **S10. Bản đọc tiếng Việt** (29/11) – đề bài `2026.HW05.Performance Testing_Vi.md` + bản đọc tạm `*.vi.md` của các tài liệu tiếng Anh do agent viết (danh sách trong `CLAUDE.md` mục Language); chỉ để trên máy, không commit (`.gitignore`). SV đọc và duyệt từng tài liệu → agent xóa `.vi.md` tương ứng; còn lại đến D5 thì xóa hết.
 
 ### Giai đoạn 1 – Thiết kế workflow chung (≈ 1 giờ)
 
-- [ ] **T1. Thiết kế workflow** (29/11: bản đề xuất ở `workflow.md` §1–§3, chờ SV review) – W6 (đã chọn, đã kiểm 29/11): auth-heavy `POST /api/forgot-password`, `/api/reset-password`, `/api/login`; read-heavy `GET /api/products?search=`, `/api/products/:id`; transactional `POST /api/cart`, `/api/checkout` (`CLAUDE.md` bảng Endpoint groups); giải thích workflow phủ từng nhóm, không cho 2 thread dùng cùng một tài khoản cùng lúc (mật khẩu cũ không cần nhớ, xem `workflow.md` §2); think-time giữa các bước; assertion từng request (không chỉ mã trạng thái: chi tiết sản phẩm sai id vẫn trả `200 {}`); xử lý khóa tài khoản: code `+2` mỗi lần sai (khóa ở lần sai thứ 2), khóa 180 s, reset mật khẩu không mở khóa – so với SRS (3 lần, 30 s) và các issue HW02 → `test-plans/design/workflow.md` §2–§3.
-- [ ] **T2. Dữ liệu CSV** – seed chỉ có 2 tài khoản nên `data/users.csv` cần ≥ số thread lớn nhất (Stress / Spike): họ tên, email riêng, mật khẩu ban đầu, danh sách mật khẩu mới; tài khoản được đăng ký bằng setUp Thread Group (`POST /api/register`, không tính vào số liệu) sau mỗi lần khởi động lại backend (email không UNIQUE, đăng ký lại sẽ trùng). `data/products.csv`: id 1–5, từ khóa tìm kiếm lấy từ tên sản phẩm seed (từ khóa có `'` trả 500 – SV quyết định có đưa vào không). `data/orders.csv`: địa chỉ giao hàng, `total_amount`. Vài dòng sai mật khẩu có kiểm soát để kiểm khóa tài khoản: SV quyết định.
-- [ ] **T3. Tiêu chí hiệu năng** ([SLIDE] tr. 27) – chốt trước khi chạy: chỉ số thu thập ([SLIDE] tr. 9–10) và ngưỡng đạt cho từng kịch bản (ví dụ p95, error rate, throughput tối thiểu, CPU / RAM của `node`) → `test-plans/design/workflow.md` §5, report §3.
+- [ ] **P1. Thiết kế workflow** (29/11: bản đề xuất ở `workflow.md` §1–§3, chờ SV review) – W6 (đã chọn, đã kiểm 29/11): auth-heavy `POST /api/forgot-password`, `/api/reset-password`, `/api/login`; read-heavy `GET /api/products?search=`, `/api/products/:id`; transactional `POST /api/cart`, `/api/checkout` (`CLAUDE.md` bảng Endpoint groups); giải thích workflow phủ từng nhóm, không cho 2 thread dùng cùng một tài khoản cùng lúc (mật khẩu cũ không cần nhớ, xem `workflow.md` §2); think-time giữa các bước; assertion từng request (không chỉ mã trạng thái: chi tiết sản phẩm sai id vẫn trả `200 {}`); xử lý khóa tài khoản: code `+2` mỗi lần sai (khóa ở lần sai thứ 2), khóa 180 s, reset mật khẩu không mở khóa – so với SRS (3 lần, 30 s) và các issue HW02 → `test-plans/design/workflow.md` §2–§3.
+- [ ] **P2. Dữ liệu CSV** – seed chỉ có 2 tài khoản nên `data/users.csv` cần ≥ số thread lớn nhất (Stress / Spike): họ tên, email riêng, mật khẩu ban đầu, danh sách mật khẩu mới; tài khoản được đăng ký bằng setUp Thread Group (`POST /api/register`, không tính vào số liệu) sau mỗi lần khởi động lại backend (email không UNIQUE, đăng ký lại sẽ trùng). `data/products.csv`: id 1–5, từ khóa tìm kiếm lấy từ tên sản phẩm seed (từ khóa có `'` trả 500 – SV quyết định có đưa vào không). `data/orders.csv`: địa chỉ giao hàng, `total_amount`. Vài dòng sai mật khẩu có kiểm soát để kiểm khóa tài khoản: SV quyết định.
+- [ ] **P3. Tiêu chí hiệu năng** ([SLIDE] tr. 27) – chốt trước khi chạy: chỉ số thu thập ([SLIDE] tr. 9–10) và ngưỡng đạt cho từng kịch bản (ví dụ p95, error rate, throughput tối thiểu, CPU / RAM của `node`) → `test-plans/design/workflow.md` §5, report §3.
 
 ### Giai đoạn 2 – Load test (≈ 2 giờ, quay video)
 
@@ -86,7 +86,7 @@ Thứ tự dưới đây là thứ tự **làm**, không theo thứ tự mục c
 - [ ] **D3. Biểu mẫu AI** – `prompt_log.md` (skill logging-ai-prompts), tổng AI-02 §4–§6, AI-03, AI-05.
 - [ ] **D4. `README.md`** – bảng tự đánh giá + test summary: kịch bản đã chạy, nhóm endpoint, ngưỡng chịu tải (số), số bug / vấn đề hiệu năng, link video.
 - [ ] **D5. Dọn trước khi nộp** – xóa khỏi repo và bản nộp: đề bài `2026.HW05.Performance Testing_En.md` / `_Vi.md` / `.pdf`, các bản đọc tạm `*.vi.md` còn lại (chỉ có trên máy), slide `S11.2_Performance Testing.pdf`, các bản tiếng Việt của skill (`*.vi.md`), file kế hoạch video; sửa các chỗ còn nhắc tới chúng (`README.md`, `CLAUDE.md`, `skills/README.md`).
-- [ ] **D6. Nộp** – `git_log.txt`, PDF (report, AI Critique, AI-02, …) trong `pdf/`, zip `23120046_HW05_AI_Performance_<điểm>.zip` → Moodle.
+- [ ] **D6. Nộp** – chuyển repo sang PUBLIC (S5); `git_log.txt`, PDF (report, AI Critique, AI-02, …) trong `pdf/`, zip `23120046_HW05_AI_Performance_<điểm>.zip` → Moodle.
 
 ## 2. Bố cục thư mục
 
