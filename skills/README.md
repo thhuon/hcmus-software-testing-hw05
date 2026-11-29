@@ -5,7 +5,7 @@ Claude Code skills (Agent Skills format: one folder per skill, `SKILL.md` with `
 | Topic | Skill | Steps | Supporting files |
 | --- | --- | --- | --- |
 | Performance testing | [performance-testing](performance-testing/SKILL.md) | Workflow → Test data → Parameters → Generate the plan → Review the plan → Baseline → Official run (also: a new scenario of an existing workflow, from the reviewed plan) | `templates/scenario-design.md` |
-| Performance log analysis | analyzing-performance-results (to be written before Task 2 and used for it: `.jtl` statistics script → AI analysis → misreading hunt → optimisation check) | – | – |
+| Performance log analysis | [analyzing-performance-results](analyzing-performance-results/SKILL.md) | Statistics → AI analysis → Misreading hunt → Optimisation check | `scripts/jtl_stats.py` (per-label statistics, errors, windows, resources; same method as the JMeter dashboard) |
 | Demo video | [recording-test-demo-videos](recording-test-demo-videos/SKILL.md) | Requirements → Shot list → Prepare → Record (tester) → Cut and check | `templates/shot-list.md` |
 | Version control | [git-commit-conventions](git-commit-conventions/SKILL.md) | Which repository → split work into commits → message format → commit and push (own repositories only; a shared repository keeps its own convention) | – |
 
