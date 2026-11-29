@@ -145,8 +145,17 @@ Mỗi lần chạy, dù baseline hay chính thức, đều dùng **backend vừa
    echo "backend PID = $BPID"
    ```
 
-   Lệnh `cd` để riêng một dòng, `node server.js … &` là lệnh đơn, để `$!` đúng là PID của `node`.
-4. **Dừng backend** khi chạy xong: `kill $BPID`, rồi `ps -p $BPID` không còn dòng nào.
+   Lệnh `cd` để riêng một dòng, `node server.js … &` là lệnh đơn, để `$!` đúng là PID của `node`. `$!` chỉ có giá trị **trong cùng cửa sổ terminal** vừa chạy lệnh `&`.
+4. **Nếu `$BPID` rỗng** (gõ ở terminal khác, mở tab mới…), lấy PID theo cổng 3000 – cách chắc chắn nhất, vì chỉ backend này nghe cổng 3000:
+
+   ```bash
+   BPID=$(ss -ltnp | grep ':3000 ' | grep -o 'pid=[0-9]*' | cut -d= -f2)
+   echo "backend PID = $BPID"
+   readlink /proc/$BPID/cwd    # phải in ra …/week05/eshop-sut/backend
+   ```
+
+   `ps` không kèm tham số chỉ liệt kê tiến trình của terminal hiện tại (thường là `bash` và chính `ps`), không dùng để tìm backend.
+5. **Dừng backend** khi chạy xong: `kill $BPID`, rồi `ps -p $BPID` không còn dòng nào.
 
 ### 1.2 Chạy baseline Load – không dùng trong video
 
@@ -166,7 +175,7 @@ Một lần, trước lần chạy chính thức Load. OBS ghi trong lúc chạy
    ```
 
 3. Mở `scratch/baseline_load_report/index.html`, bảng **Statistics**, cột **95th pct**: ghi `p95_base` của từng bước vào `load.md` §3 (kèm giờ chạy). Số vòng theo `load.md` §3.
-4. **Dừng backend** (mục 1.1 bước 4). Baseline đã đổi mật khẩu các tài khoản, nên lần chạy chính thức phải dùng backend mới.
+4. **Dừng backend** (mục 1.1 bước 5). Baseline đã đổi mật khẩu các tài khoản, nên lần chạy chính thức phải dùng backend mới.
 
 ### 1.3 Lần chạy chính thức – [QUAY] (ví dụ Load)
 
@@ -205,7 +214,7 @@ Một lần, trước lần chạy chính thức Load. OBS ghi trong lúc chạy
 **Sau khi dừng quay** (không cần quay):
 
 6. Chụp các ảnh nên có ở mục 1.4 (listener, các trang HTML report) nếu chưa chụp.
-7. **Dừng backend** (mục 1.1 bước 4).
+7. **Dừng backend** (mục 1.1 bước 5).
 8. Điền `load.md` §5 (giờ bắt đầu – kết thúc, lệnh, số 403), commit `[Load][run]` gồm `.jtl`, `reports/load/`, ảnh trong `evidence/load/`; push.
 
 ### 1.4 Ảnh cần chụp (ngoài video)
