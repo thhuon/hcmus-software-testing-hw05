@@ -107,9 +107,21 @@ Lần chạy thử (baseline, chạy thử plan) không phải lần chạy chí
 - [ ] **Dọn trước khi nộp** – xóa khỏi repo và bản nộp: đề bài `2026.HW05.Performance Testing_En.md` / `_Vi.md` / `.pdf`, các bản đọc tạm `*.vi.md` còn lại (chỉ có trên máy), slide `S11.2_Performance Testing.pdf`, các bản tiếng Việt của skill (`*.vi.md`), file kế hoạch video (`demo/`, chỉ trên máy); sửa các chỗ còn nhắc tới chúng (`README.md`, `CLAUDE.md`, `skills/README.md`).
 - [ ] **Nộp** – chuyển repo sang PUBLIC (xem mục Repo ở Giai đoạn 0); `git_log.txt`, PDF (report, AI Critique, AI-02, …) trong `pdf/`, zip `23120046_HW05_AI_Performance_<điểm>.zip` → Moodle.
 
-## 1. Hướng dẫn chạy (baseline và lần chạy chính thức)
+## 1. Hướng dẫn chạy
 
-Lệnh chạy chính thức của Load lấy từ `test-plans/design/load.md` §5; Stress, Spike, Soak dùng cùng các bước, thay tên plan và thư mục theo bảng dưới (tên plan có ngày tạo, chốt khi sinh plan).
+Có **hai loại chạy khác nhau**, lệnh khác nhau, đừng lẫn:
+
+| | **Baseline** (mục 1.2) | **Lần chạy chính thức** (mục 1.3) |
+| --- | --- | --- |
+| Mục đích | Đo `p95_base` lúc chỉ có 1 người dùng, làm mốc cho ngưỡng p95 | Kết quả nộp bài: `.jtl`, HTML report, ảnh |
+| Kịch bản | Chỉ Load, **một lần**, trước lần chạy chính thức Load | Load, Stress, Spike (Soak cùng cách, không quay) |
+| Lệnh khác ở chỗ | `-Jthreads=1 -Jrampup=0 -Jthink_scale=0 -Jloops=100`, ghi vào `scratch/` | Không có `-J` thông số (dùng giá trị mặc định đã chốt trong plan), ghi vào `results/` và `reports/` |
+| Lưu ở | `scratch/` – **không commit** | `results/<kịch bản>/`, `reports/<kịch bản>/`, `evidence/<kịch bản>/` – commit |
+| Thời gian | Khoảng 5 giây | Load khoảng 6 phút |
+| Quay video | **Không dùng trong video.** OBS vẫn ghi trong lúc chạy rồi **xóa đoạn đó** – chỉ để baseline cùng điều kiện tài nguyên với lần chạy chính thức (SV 30/11) | **[QUAY]** – từ lúc khởi động lại backend đến khi mở xong report |
+| Chụp ảnh | Không | Có (mục 1.4) |
+
+File theo từng kịch bản (tên plan có ngày tạo, chốt khi sinh plan; lệnh chạy chính thức của mỗi kịch bản cũng ghi ở mục "Official run" của file design `test-plans/design/<kịch bản>.md`):
 
 | Kịch bản | Plan | `.jtl` | HTML report | Ảnh | Listener để mở `.jtl` | Quay |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -118,10 +130,13 @@ Lệnh chạy chính thức của Load lấy từ `test-plans/design/load.md` §
 | Spike | `test-plans/23120046_Spike_<YYYYMMDD>.jmx` | `results/spike/…` | `reports/spike/` | `evidence/spike/` | listener thứ ba | [QUAY] |
 | Soak | plan soak | `results/soak/…` | `reports/soak/` | `evidence/soak/` + `resources.csv` | – | không |
 
-### 1.1 Trước khi chạy
+### 1.1 Khởi động và dừng backend (dùng cho cả hai loại chạy)
+
+Mỗi lần chạy, dù baseline hay chính thức, đều dùng **backend vừa khởi động**: DB tạo lại, hết khóa tài khoản, giỏ hàng trống.
 
 1. Tắt ứng dụng nặng, kiểm RAM / swap còn trống: `free -h`.
-2. **Terminal 1 – khởi động backend mới** (DB tạo lại, hết khóa tài khoản, giỏ hàng trống). Nếu backend cũ còn chạy, dừng nó trước bằng đúng PID cũ: `kill <PID cũ>`, rồi `ps -p <PID cũ>` không còn dòng nào. **Không dùng `pkill` hay `killall node`** – máy còn ứng dụng Node khác.
+2. Nếu backend cũ còn chạy, dừng nó bằng đúng PID cũ: `kill <PID cũ>`, rồi `ps -p <PID cũ>` không còn dòng nào. **Không dùng `pkill` hay `killall node`** – máy còn ứng dụng Node khác.
+3. **Terminal 1 – khởi động backend:**
 
    ```bash
    cd ~/source/software-testing/week05/eshop-sut/backend
@@ -131,58 +146,69 @@ Lệnh chạy chính thức của Load lấy từ `test-plans/design/load.md` §
    ```
 
    Lệnh `cd` để riêng một dòng, `node server.js … &` là lệnh đơn, để `$!` đúng là PID của `node`.
-3. **Terminal 2 – theo dõi tài nguyên:** `htop -p <PID backend>`. Đặt terminal JMeter bên trái, `htop` bên phải, cùng một khung hình (đề §6, §11).
-4. (Chỉ Soak) **Terminal 3:** `scripts/monitor-backend.sh evidence/soak/resources.csv` – ghi CPU % và RSS của backend mỗi giây; dừng bằng Ctrl+C sau khi JMeter chạy xong.
+4. **Dừng backend** khi chạy xong: `kill $BPID`, rồi `ps -p $BPID` không còn dòng nào.
 
-### 1.2 Baseline Load (chạy một lần, trước lần chạy chính thức Load)
+### 1.2 Chạy baseline Load – không dùng trong video
 
-Backend mới như 1.1, rồi ở thư mục `week05`:
+Một lần, trước lần chạy chính thức Load. OBS ghi trong lúc chạy rồi xóa đoạn quay (chỉ để cùng điều kiện tài nguyên); không chụp ảnh.
 
-```bash
-cd ~/source/software-testing/week05
-mkdir -p scratch
-rm -rf scratch/baseline_load.jtl scratch/baseline_load_report
-jmeter -n -t test-plans/23120046_Load_20261129.jmx -l scratch/baseline_load.jtl \
-  -e -o scratch/baseline_load_report \
-  -Jthreads=1 -Jrampup=0 -Jthink_scale=0 -Jloops=100 \
-  -Jjmeter.reportgenerator.sample_filter="^0[1-7] .*"
-```
-
-`scratch/` không commit. Số vòng theo `load.md` §3; `p95_base` từng bước = cột 95th pct của bảng Statistics trong `scratch/baseline_load_report/index.html`, ghi vào `load.md` §3. Sau baseline **khởi động lại backend** (1.1) trước lần chạy chính thức, vì baseline đã đổi mật khẩu các tài khoản.
-
-### 1.3 Lần chạy chính thức (ví dụ Load)
-
-```bash
-cd ~/source/software-testing/week05
-mkdir -p results/load evidence/load
-ls results/load/23120046_Load_20261129.jtl reports/load 2>/dev/null   # phải không in gì (lần chạy đầu)
-jmeter -n -t test-plans/23120046_Load_20261129.jmx \
-  -l results/load/23120046_Load_20261129.jtl -e -o reports/load \
-  -Jsummariser.interval=5 \
-  -Jjmeter.reportgenerator.overall_granularity=5000 \
-  -Jjmeter.reportgenerator.sample_filter="^0[1-7] .*"
-```
-
-- **Không dùng `-f`**: với plan này `-f` làm JMeter dừng trước khi chạy (`Could not delete results file …`), vì listener Summary Report trong plan để trống tên file (`load.md` §4.1, phát hiện khi chạy baseline 30/11). Lần chạy đầu thì `.jtl` và `reports/load` chưa có, không cần `-f`. **Nếu phải chạy lại:** chuyển kết quả cũ sang `scratch/` trước (`mv results/load/23120046_Load_20261129.jtl scratch/ && mv reports/load scratch/reports_load_old`), không xóa, và ghi lý do chạy lại vào `load.md` §5 (đề xuất của agent, chờ SV chốt – `load.md` §4.2 dòng 7). `-Jsummariser.interval=5`: in tiến độ mỗi 5 giây ra terminal. `overall_granularity=5000`: biểu đồ của HTML report chia 5 giây. `sample_filter`: bỏ bước setUp khỏi report.
-- Nếu test dừng ngay với `DATABASE NOT FRESH … restart the backend` → làm lại 1.1.
-- **Trong lúc chạy:** chụp ít nhất một ảnh có cả terminal JMeter và `htop` (phím PrtSc), lưu `evidence/load/run_<giờ phút>.png`.
-
-### 1.4 Sau khi chạy
-
-1. Dòng `summary =` cuối cùng trong terminal: xem cột `Err:` (Load cần 0).
-2. Đếm login bị khóa (403):
+1. Khởi động backend mới (mục 1.1).
+2. **Terminal 2 – chạy baseline:**
 
    ```bash
-   awk -F, '$3=="03 Login" && $4=="403"' results/load/23120046_Load_20261129.jtl | wc -l
+   cd ~/source/software-testing/week05
+   mkdir -p scratch
+   rm -rf scratch/baseline_load.jtl scratch/baseline_load_report
+   jmeter -n -t test-plans/23120046_Load_20261129.jmx -l scratch/baseline_load.jtl \
+     -e -o scratch/baseline_load_report \
+     -Jthreads=1 -Jrampup=0 -Jthink_scale=0 -Jloops=100 \
+     -Jjmeter.reportgenerator.sample_filter="^0[1-7] .*"
    ```
 
-   Khác 0 → làm 1.6 trước lần chạy sau, và tìm nguyên nhân (workflow không có login sai).
-3. Mở HTML report: `xdg-open reports/load/index.html`.
-4. Mở `.jtl` bằng listener của kịch bản: `jmeter -t test-plans/23120046_Load_20261129.jmx` → chọn listener (Summary Report) → ô **Filename** bấm **Browse…** → chọn file `.jtl`. **Đóng GUI không lưu plan.**
-5. Dừng backend: `kill <PID backend>`, rồi `ps -p <PID backend>` không còn dòng nào.
-6. Điền `load.md` §5 (giờ bắt đầu – kết thúc, lệnh, số 403), commit `[Load][run]` gồm `.jtl`, `reports/load/`, ảnh trong `evidence/load/` (danh sách ảnh ở 1.5); push.
+3. Mở `scratch/baseline_load_report/index.html`, bảng **Statistics**, cột **95th pct**: ghi `p95_base` của từng bước vào `load.md` §3 (kèm giờ chạy). Số vòng theo `load.md` §3.
+4. **Dừng backend** (mục 1.1 bước 4). Baseline đã đổi mật khẩu các tài khoản, nên lần chạy chính thức phải dùng backend mới.
 
-### 1.5 Ảnh cần chụp (ngoài video)
+### 1.3 Lần chạy chính thức – [QUAY] (ví dụ Load)
+
+**Phần quay** (bước 1–5): bắt đầu quay ở bước 1, dừng quay sau bước 5.
+
+1. **Khởi động backend mới** (mục 1.1).
+2. **Terminal 2 – theo dõi tài nguyên:** `htop -p <PID backend>`. Đặt terminal JMeter bên trái, `htop` bên phải, cùng một khung hình (đề §6, §11). Chỉ Soak: thêm **Terminal 4** `scripts/monitor-backend.sh evidence/soak/resources.csv` (dừng bằng Ctrl+C sau khi JMeter chạy xong).
+3. **Terminal 3 – chạy chính thức** (lệnh giống `load.md` §5):
+
+   ```bash
+   cd ~/source/software-testing/week05
+   mkdir -p results/load evidence/load
+   ls results/load/23120046_Load_20261129.jtl reports/load 2>/dev/null   # phải không in gì (lần chạy đầu)
+   jmeter -n -t test-plans/23120046_Load_20261129.jmx \
+     -l results/load/23120046_Load_20261129.jtl -e -o reports/load \
+     -Jsummariser.interval=5 \
+     -Jjmeter.reportgenerator.overall_granularity=5000 \
+     -Jjmeter.reportgenerator.sample_filter="^0[1-7] .*"
+   ```
+
+   - `-Jsummariser.interval=5`: in tiến độ mỗi 5 giây ra terminal. `overall_granularity=5000`: biểu đồ của HTML report chia 5 giây. `sample_filter`: bỏ bước setUp khỏi report.
+   - Test dừng ngay với `DATABASE NOT FRESH … restart the backend` → quay lại bước 1.
+   - **Không dùng `-f`**: với plan này `-f` làm JMeter dừng trước khi chạy (`Could not delete results file …`), vì listener Summary Report trong plan để trống tên file (`load.md` §4.1). Lần chạy đầu chưa có kết quả cũ nên không cần. **Nếu phải chạy lại:** chuyển kết quả cũ sang `scratch/` trước (`mv results/load/23120046_Load_20261129.jtl scratch/ && mv reports/load scratch/reports_load_old`), không xóa, và ghi lý do chạy lại vào `load.md` §5 (đề xuất của agent, chờ SV chốt – `load.md` §4.2 dòng 7).
+4. **Trong lúc chạy:** chụp ít nhất một ảnh có cả terminal JMeter và `htop` (phím PrtSc), lưu `evidence/load/run_<giờ phút>.png`.
+5. **Ngay sau khi chạy xong:**
+   - Dòng `summary =` cuối cùng: cột `Err:` (Load cần 0).
+   - Đếm login bị khóa (403) – khác 0 thì làm mục 1.5 trước khi dừng backend, và tìm nguyên nhân (workflow không có login sai):
+
+     ```bash
+     awk -F, '$3=="03 Login" && $4=="403"' results/load/23120046_Load_20261129.jtl | wc -l
+     ```
+
+   - Mở HTML report: `xdg-open reports/load/index.html`.
+   - Mở `.jtl` bằng listener của kịch bản: `jmeter -t test-plans/23120046_Load_20261129.jmx` → chọn listener (Summary Report) → ô **Filename** bấm **Browse…** → chọn file `.jtl`. **Đóng GUI không lưu plan.**
+
+**Sau khi dừng quay** (không cần quay):
+
+6. Chụp các ảnh nên có ở mục 1.4 (listener, các trang HTML report) nếu chưa chụp.
+7. **Dừng backend** (mục 1.1 bước 4).
+8. Điền `load.md` §5 (giờ bắt đầu – kết thúc, lệnh, số 403), commit `[Load][run]` gồm `.jtl`, `reports/load/`, ảnh trong `evidence/load/`; push.
+
+### 1.4 Ảnh cần chụp (ngoài video)
 
 | Ảnh | Khi nào | Lưu ở | Bắt buộc? |
 | --- | --- | --- | --- |
@@ -199,7 +225,7 @@ jmeter -n -t test-plans/23120046_Load_20261129.jmx \
 
 Baseline và các lần chạy thử không cần chụp. Không để lộ email, token, tab cá nhân; tên file có giờ chụp.
 
-### 1.6 Reset khóa tài khoản (chỉ khi lần chạy có login 403)
+### 1.5 Reset khóa tài khoản (chỉ khi lần chạy có login 403)
 
 Làm **trước khi** dừng backend của lần chạy đó, lưu bằng chứng vào `evidence/lockout/`:
 
@@ -209,7 +235,7 @@ TOKEN=$(curl -s -X POST localhost:3000/api/login -H 'Content-Type: application/j
 curl -s localhost:3000/api/admin/users -H "Authorization: Bearer $TOKEN" > evidence/lockout/<kịch bản>_before.json
 ```
 
-Sau đó dừng và khởi động lại backend (1.1), lấy token admin lại bằng lệnh trên và lưu `…_after.json`: mọi `locked_until` phải là `null`. Ghi các bước và số tài khoản bị khóa vào file design của kịch bản (đề §6: "reset it between runs and document the steps").
+Sau đó dừng và khởi động lại backend (mục 1.1), lấy token admin lại bằng lệnh trên và lưu `…_after.json`: mọi `locked_until` phải là `null`. Ghi các bước và số tài khoản bị khóa vào file design của kịch bản (đề §6: "reset it between runs and document the steps").
 
 ## 2. Bố cục thư mục
 
