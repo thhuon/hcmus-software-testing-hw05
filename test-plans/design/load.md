@@ -70,15 +70,15 @@ Method: workflow.md §6 (Load row: "a single-user baseline measured on this mach
 
 | Label | Samples | p95_base (ms) | Max (ms) |
 | --- | ---: | ---: | ---: |
-| 01 Forgot password | | | |
-| 02 Reset password | | | |
-| 03 Login | | | |
-| 04 Search products | | | |
-| 05 Product detail | | | |
-| 06 Add to cart | | | |
-| 07 Checkout | | | |
+| 01 Forgot password | 100 | 6 | 12 |
+| 02 Reset password | 100 | 6 | 11 |
+| 03 Login | 100 | 4 | 9 |
+| 04 Search products | 100 | 3 | 6 |
+| 05 Product detail | 100 | 3 | 5 |
+| 06 Add to cart | 100 | 3 | 8 |
+| 07 Checkout | 100 | 7 | 63 |
 
-Run on: · backend started at: · command:
+Total: 700 samples, 0 errors, p95 6 ms (the setUp check and the 100 registrations are filtered out). Run on 30/11/2026, backend started at 00:32:32 +07, test started 00:32:34 +07, 5 s. Command: the §3 command **without `-f`**, into new empty scratch folders, because `-f` fails with this plan (§4.1, §4.2 row 7). p95 = `pct2ResTime` of the HTML report (`statistics.json`), the same method as the official run. The baseline `.jtl` and report stay in the agent's scratch folder (dry run, not committed).
 
 ## 4. Review of the AI-generated plan
 
@@ -97,6 +97,7 @@ Run on: · backend started at: · command:
 | Re-run without restarting the backend | setUp registered 100 duplicate accounts without any error; the old lock was still active (see row 3 of §4.2) |
 | **After the fixes (30/11/2026):** fresh backend, 3 threads × 2 iterations | 143 samples, 0 errors; `00 setUp check fresh database` answered 404 and passed |
 | After the fixes: same backend again (not restarted) | the test stopped after 1 sample: `DATABASE NOT FRESH: the first test account already exists – restart the backend before the run`; the measured group did not start |
+| `-f` with this plan (30/11/2026) | fails before the test starts: `Could not delete results file /…/week05`. `-f` deletes the file of **every** listener in the plan, and the Summary Report listener has an empty file name, which JMeter resolves to the working folder. With the listener disabled (scratch copy), `-f` works: the old `.jtl` and report folder were replaced |
 | After the fixes: locked account (fresh-database check disabled in a scratch copy) | the `.jtl` row of `03 Login` keeps `LOCKED (403): account locked by the FR-02 lockout` as its failure message |
 
 ### 4.2 What the AI got wrong or missed
@@ -109,7 +110,7 @@ Run on: · backend started at: · command:
 | 4 | Ramp-up 60 s is 16.7 % of the run, above the 5–15 % of k6 load; the JMeter manual's starting value is 50 s | Prompt quality: the prompt asked for reasons, not for external sources | Ramp-up 50 s, duration 350 s (plan defaults changed) | Student, 30/11/2026 |
 | 5 | The think-time ranges have no source, and they are narrower than the MS p&p method: each range is min – 2 × min, while MS p&p takes t / 2 – 2 t around a typical value t measured on the site | (proposed) Prompt quality: the prompt asked for reasons, not for sources. Model limitation: the AI wrote plausible ranges without measuring the steps | Ranges kept as proposed and marked **(assumption)** in §1.2, with the MS p&p method to source them | Student, 30/11/2026 |
 | 6 | The reason for 50 users contradicts the design: the AI chose half of the thread cap so that Stress and Spike could "go above it in threads", but the load is raised mainly with `think_scale`, not with more threads | (proposed) Model limitation: the AI justified the number after choosing it and did not check the reason against the rest of the design | The headroom reason is dropped; 50 users is stated as an **assumption** (ISTQB CT-PT §4.2.3, k6 load: the number comes from usage data, which EShop has not) in §1.1 | Student, 30/11/2026 |
-| 7 | The run command misses `-f` (a second run fails because the `.jtl` and `reports/load/` already exist) and the dashboard granularity (default 60 s → ≈ 6 points per graph); the AI took `-Jsummariser.interval=5` for the report granularity, but it only sets the console summary | (proposed) Model limitation: two similar JMeter settings confused; the AI did not run the command twice | `-f` and `-Jjmeter.reportgenerator.overall_granularity=5000` added to the official and baseline commands (§1.3, §3, §5, plan comment) | Student, 30/11/2026 |
+| 7 | The run command misses `-f` (a second run fails because the `.jtl` and `reports/load/` already exist) and the dashboard granularity (default 60 s → ≈ 6 points per graph); the AI took `-Jsummariser.interval=5` for the report granularity, but it only sets the console summary | (proposed) Model limitation: two similar JMeter settings confused; the AI did not run the command twice | `-Jjmeter.reportgenerator.overall_granularity=5000` added to the official command (§1.3, §5, plan comment). `-f` added too, but it fails with the plan's Summary Report listener (§4.1): **pending, student decides** how to handle it | Student, 30/11/2026 (`-f`: pending) |
 | 8 | The baseline command in the plan comment (`-Jthreads=1 -Jthink_scale=0 -Jloops=20 -Jduration=3600`) differs from the one in `load.md` (`-Jrampup=0`, no `-Jduration`) | (proposed) Model limitation: the AI wrote the same command twice in two files without checking them against each other | One command, the same text in the plan comment and in §3 (100 iterations, `-f`, HTML report for p95) | Student, 30/11/2026 |
 
 ## 5. Official run
