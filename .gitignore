@@ -27,3 +27,7 @@ __pycache__/
 
 # Course lecture slides (reading copy, not submitted)
 S[0-9]*_*.pdf
+
+# Vietnamese reading copies (local only, for the student's review; not committed)
+*.vi.md
+*_Vi.md

@@ -4,7 +4,7 @@ Skills are generic (one per testing topic). Every value that belongs to this hom
 
 ## Assignment and policies
 
-- Brief: `2026.HW05.Performance Testing_En.md` (+ `.pdf`, Vietnamese translation `2026.HW05.Performance Testing_Vi.md`; course material, deleted before submission, PLAN.md D5) · task list and execution order `PLAN.md`.
+- Brief: `2026.HW05.Performance Testing_En.md` (+ `.pdf`; local Vietnamese translation `2026.HW05.Performance Testing_Vi.md`, not committed; course material, deleted before submission, PLAN.md D5) · task list and execution order `PLAN.md`.
 - Lecture: `S11.2_Performance Testing.pdf` (course slide, git-ignored, not submitted), cited as `[SLIDE] p. N`: metrics p. 9–10 (CPU, memory, response time, throughput, latency / wait time, bandwidth, requests per second, error rate, transactions passed / failed), types p. 18–23 (load, endurance, stress, volume, spike, scalability), the 7-step process p. 26–30 (identify test environment → determine performance criteria → plan and design → configure test environment → implement test design → run tests → analyze and retest).
 - Policies: `../___2026.Homework.Policies.md` (Task Complexity: a too-simple task caps the grade). Integrity: brief §11 (test-plan filenames, raw `.jtl` logs, demo video, hardware report are verified by the TAs; never edit a `.jtl` or an HTML report by hand, never fabricate a run).
 - Tester: **HỒ THÙY HƯƠNG – 23120046** (CQ2023/3). Machine: `hostname` = `hg` (same as the HW04 videos, brief §11).
@@ -13,7 +13,7 @@ Skills are generic (one per testing topic). Every value that belongs to this hom
 
 - Skills, `CLAUDE.md`, scripts, test plans, report and commit messages: English.
 - `PLAN.md`: Vietnamese (as HW02–HW04). The course AI forms (AI-02, AI-03, AI-05) stay in Vietnamese.
-- **Temporary Vietnamese reading copies** `<name>.vi.md` beside the English docs the agent wrote (`README.vi.md`, `HW05_Report.vi.md`, `CLAUDE.vi.md`, `AI_Critique.vi.md`, `bugs/BUG_REPORT.vi.md`, `skills/README.vi.md`, `test-plans/design/{workflow,load,stress,spike}.vi.md`, `analysis/{ai_analysis,ai_analysis_review}.vi.md`): only for the student's review. The English file is the official one; when it changes, update its `.vi.md` in the same commit. Delete a copy (and drop it from this list) once the student says they have read and approved that document.
+- **Temporary Vietnamese reading copies** `<name>.vi.md` beside the English docs the agent wrote (`README.vi.md`, `HW05_Report.vi.md`, `CLAUDE.vi.md`, `AI_Critique.vi.md`, `bugs/BUG_REPORT.vi.md`, `skills/README.vi.md`, `test-plans/design/{workflow,load,stress,spike}.vi.md`, `analysis/{ai_analysis,ai_analysis_review}.vi.md`): only for the student's review, **local only: git-ignored, never committed** (student, 29/11). The English file is the official one; when it changes, update its `.vi.md` at the same time. Delete a copy (and drop it from this list) once the student says they have read and approved that document.
 - Demo video narration: the student's own voice, Vietnamese (brief §6 Task 1, §11). Planning files for the video are working files, deleted before submission.
 - Verbatim records stay as they are: prompts, requirement quotes, API messages.
 
