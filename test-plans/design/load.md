@@ -66,19 +66,20 @@ Method: workflow.md §6 (Load row: "a single-user baseline measured on this mach
 | Iterations | 20 | **100 (assumption)** | **Assumption** (student, 30/11/2026): with 20 iterations p95 rests on only 1–2 samples per label; 100 iterations are steadier and take only a few seconds |
 | Command | `-Jthreads=1 -Jrampup=0 -Jthink_scale=0 -Jloops=20` (in the plan comment); `… -Jloops=<iterations>` here (§4.2 row 8) | `jmeter -n -t test-plans/23120046_Load_20261129.jmx -l <scratch>/load-baseline.jtl -e -o <scratch>/load-baseline-report -Jthreads=1 -Jrampup=0 -Jthink_scale=0 -Jloops=100 -Jjmeter.reportgenerator.sample_filter="^0[1-7] .*"` | Same text in the plan comment (§4.2 row 8). On a freshly started backend (workflow.md §4). The HTML report gives p95 with the same method as the official run |
 
-**Result** (filled in after the baseline; values from the `.jtl`, labels `01`–`07`):
+**Result** – baseline run by the student on **30/11/2026, 01:35:30 – 01:35:33 (+07)** (first and last sample in the `.jtl`), 1 thread, 100 iterations (§3), 0 errors. Values copied from the HTML report `scratch/baseline_load_report/index.html`, table *Statistics*, column *95th pct* (dry run, local only: `scratch/` is git-ignored):
 
 | Label | Samples | p95_base (ms) | Max (ms) |
 | --- | ---: | ---: | ---: |
-| 01 Forgot password | 100 | 6 | 12 |
-| 02 Reset password | 100 | 6 | 11 |
-| 03 Login | 100 | 4 | 9 |
-| 04 Search products | 100 | 3 | 6 |
-| 05 Product detail | 100 | 3 | 5 |
-| 06 Add to cart | 100 | 3 | 8 |
-| 07 Checkout | 100 | 7 | 63 |
+| 01 Forgot password | 100 | 5.00 | 7 |
+| 02 Reset password | 100 | 4.95 | 6 |
+| 03 Login | 100 | 2.00 | 4 |
+| 04 Search products | 100 | 2.00 | 3 |
+| 05 Product detail | 100 | 2.00 | 2 |
+| 06 Add to cart | 100 | 2.00 | 4 |
+| 07 Checkout | 100 | 5.95 | 39 |
+| Total | 700 | 4.00 | 39 |
 
-Total: 700 samples, 0 errors, p95 6 ms (the setUp check and the 100 registrations are filtered out). Run on 30/11/2026, backend started at 00:32:32 +07, test started 00:32:34 +07, 5 s. Command: the §3 command, into new empty scratch folders. p95 = `pct2ResTime` of the HTML report (`statistics.json`), the same method as the official run. The baseline `.jtl` and report stay in the agent's scratch folder (dry run, not committed).
+The setUp check and the 100 registrations (labels `00 …`) are not in the table. This run replaces the agent's earlier dry run (30/11/2026 00:32, p95 3–7 ms per label).
 
 ## 4. Review of the AI-generated plan
 
