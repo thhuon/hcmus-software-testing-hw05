@@ -88,7 +88,7 @@ Thread-group setting: *Action after a sampler error* = **Start Next Thread Loop*
 
 ## 4. CSV data files
 
-P2 by the agent (29/11/2026), **(proposed)** until the student confirms. All files UTF-8, comma-separated. Paths in the plans: `../data/<file>` (relative to the `.jmx`; checked with JMeter 5.6.3, see below).
+P2 by the agent (29/11/2026), **confirmed by the student on 29/11/2026** (100 accounts, cap of 100 threads per plan, load raised mainly with `think_scale`). All files UTF-8, comma-separated. Paths in the plans: `../data/<file>` (relative to the `.jmx`; checked with JMeter 5.6.3, see below).
 
 | File | Columns | Rows | Source | How the plans read it |
 | --- | --- | ---: | --- | --- |
