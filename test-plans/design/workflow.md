@@ -21,7 +21,7 @@ Checked by the agent on 29/11/2026 against the brief, the group sheet and the ba
 
 **Points the sheet does not mention** (from the code, to handle in T1–T2):
 
-- The seed has only **2 users** (`admin@eshop.com`, `test@eshop.com`), but W6 needs one account per thread (the password changes every iteration; two threads on one account overwrite each other's reset code). → register the accounts from `data/users.csv` in a setUp Thread Group after every backend start.
+- The seed has only **2 users** (`admin@eshop.com`, `test@eshop.com`), but two threads must never use one account at the same time (the second forgot-password overwrites the first thread's code). → register the accounts from `data/users.csv` in a setUp Thread Group after every backend start. (The changing password itself is no problem: see §2 "Account per iteration".)
 - `users.email` is **not UNIQUE**: registering the same e-mail twice adds a second row with its own password (login and forgot-password read only the first row with that e-mail), so a re-run without a restart mixes old and new accounts. → restart the backend (re-seed) before every run; this also clears the lockouts and the in-memory carts.
 - A **locked account answers 403 even with the right password**, and a password reset does not unlock it (lock 180 s in the code, 30 s in the SRS; `+2` per failure, so the 2nd wrong password locks).
 - `GET /api/products/:id` returns `200 {}` for an unknown id and the price as a string for even ids → the assertion must check the body, not only the status.
@@ -30,32 +30,61 @@ Checked by the agent on 29/11/2026 against the brief, the group sheet and the ba
 
 ## 1. Endpoint groups
 
-| Group | Endpoint (method, path) | Auth | Request data (CSV column) | Assertion | Why this group |
+T1 design by the agent (29/11/2026), every value **(proposed)** until the student confirms. Expected responses are taken from `backend/server.js` (lines in brackets), not from the API spec, because the load test must tell a correct answer from a wrong one.
+
+| Group | Endpoint (method, path) | Auth | Request data (CSV column) | Assertion (proposed) | Why this group |
 | --- | --- | --- | --- | --- | --- |
-| Auth-heavy | `POST /api/forgot-password` | – | `email` | | |
-| Auth-heavy | `POST /api/reset-password` | – | `email`, `resetToken` (extracted), `newPassword` | | |
-| Auth-heavy | `POST /api/login` | – | `email`, `newPassword` | | |
-| Read-heavy | `GET /api/products?search=` | – | `keyword` | | |
-| Read-heavy | `GET /api/products/:id` | – | `productId` | | |
-| Transactional | `POST /api/cart` | Bearer token | `productId`, `name`, `price`, `quantity` | | |
-| Transactional | `POST /api/checkout` | Bearer token | `total_amount`, `shipping_address` | | |
+| Auth-heavy | `POST /api/forgot-password` | – | `email` | Status 200 **and** `$.resetToken` matches `^[0-9]{4}$` (l. 77–80) | Credential recovery: one SELECT + one UPDATE on `users` per call |
+| Auth-heavy | `POST /api/reset-password` | – | `email`, `resetToken` (extracted), `newPassword` | Status 200 **and** `$.message` = `Password reset successfully` (l. 94–96; a wrong code gives 400 `Invalid token or email`) | Credential change: UPDATE `users` by e-mail + code |
+| Auth-heavy | `POST /api/login` | – | `email`, `newPassword` | Status 200 **and** `$.token` exists; a 403 is reported as `LOCKED`, a 401 as `WRONG PASSWORD` (l. 40–64) | Authentication with the lockout counter (FR-02); issues a JWT |
+| Read-heavy | `GET /api/products?search=` | – | `keyword` | Status 200, `Content-Type` JSON **and** `$[0].id` exists (the keywords in the CSV always match a product; a SQL error returns 500 HTML, l. 145–151) | Product search: `LIKE '%…%'` full scan of `products` |
+| Read-heavy | `GET /api/products/:id` | – | `productId` | Status 200 **and** `$.id` = `${productId}` (an unknown id returns `200 {}`, l. 159–164) | Product detail by primary key |
+| Transactional | `POST /api/cart` | Bearer token | `productId`, `name`, `price`, `quantity` | Status 200 **and** `$.message` = `Added to cart` (l. 290–295) | Writes the user's cart (kept in server memory) |
+| Transactional | `POST /api/checkout` | Bearer token | `total_amount`, `shipping_address` | Status 200 **and** `$.orderId` > 0 (l. 297–309) | Creates an order: INSERT into `orders` |
+
+Not asserted on purpose (proposed): the response time (judged with the p95 criteria of §5, so that the error rate counts only wrong answers) and the price type of even ids (a known functional defect; asserting it would turn 2 of 5 products into "errors" that say nothing about performance).
 
 ## 2. Workflow of one virtual user
 
-| # | Sampler | Endpoint | Extracts / uses | Think-time |
+Thread-group setting (proposed): *Action after a sampler error* = **Start Next Thread Loop**, so a failed step does not run the next steps with a missing code or token (otherwise one error becomes a chain of 401 / 403 errors and the error rate is inflated).
+
+| # | Sampler (label in the `.jtl`) | Endpoint | Extracts / uses | Think-time before the next step (proposed) |
 | ---: | --- | --- | --- | --- |
-| 0 | setUp: register account (not measured) | `POST /api/register` | row of `users.csv` | – |
-| 1 | Forgot password | `POST /api/forgot-password` | extracts `resetToken` | |
-| 2 | Reset password | `POST /api/reset-password` | uses `resetToken`, `newPassword` | |
-| 3 | Login | `POST /api/login` | extracts `token` | |
-| 4 | Search products | `GET /api/products?search=` | – | |
-| 5 | Product detail | `GET /api/products/:id` | – | |
-| 6 | Add to cart | `POST /api/cart` | uses `token` | |
-| 7 | Checkout | `POST /api/checkout` | uses `token`, extracts `orderId` | |
+| 0 | `00 setUp register` (setUp Thread Group, not in the measured results) | `POST /api/register` | every row of `users.csv` | – |
+| 1 | `01 Forgot password` | `POST /api/forgot-password` | extracts `resetToken` (JSON Extractor `$.resetToken`, default `NOT_FOUND`) | 3–6 s (user opens the code) |
+| 2 | `02 Reset password` | `POST /api/reset-password` | uses `resetToken`, `newPassword` | 1–3 s |
+| 3 | `03 Login` | `POST /api/login` | extracts `token` (`$.token`, default `NOT_FOUND`) | 2–4 s |
+| 4 | `04 Search products` | `GET /api/products?search=${keyword}` | – | 3–6 s (reads the result list) |
+| 5 | `05 Product detail` | `GET /api/products/${productId}` | – | 3–6 s (reads the detail) |
+| 6 | `06 Add to cart` | `POST /api/cart` | `Authorization: Bearer ${token}` | 4–8 s (opens the cart, types the address) |
+| 7 | `07 Checkout` | `POST /api/checkout` | `Authorization: Bearer ${token}`, extracts `orderId` | – (pacing of the next iteration is set per scenario) |
+
+- Think-time = Uniform Random Timer, one per step, with the delay read from properties (`${__P(think_scale,1)}` × base) so that Load, Stress and Spike keep the **same workflow** and change only the load profile (brief §6 Task 1). Base values above ≈ 20–40 s per iteration for one user. Final values per scenario: L1 / ST1 / SP1.
+- `HTTP Header Manager`: `Content-Type: application/json` for the whole plan; `Authorization` only under samplers 6–7.
+- Every request has a 5 s connect / 30 s response timeout (proposed), so a hung backend gives an error, not a stuck thread.
+
+**Account per iteration** (correction of §0, from the code): forgot-password and reset-password do not need the old password, and the login uses the `newPassword` that step 2 has just set. So the password a thread set in an earlier iteration never matters, and no variable has to carry it. The only rule is that **two threads must not use the same account at the same time** (the second forgot-password would overwrite the first thread's code). CSV sharing mode and number of rows: T2.
 
 ## 3. Account-lockout behaviour
 
-<!-- SRS FR-02 vs backend/server.js; how the plans avoid or trigger it; reset steps between runs. -->
+| Source | Rule |
+| --- | --- |
+| SRS FR-02 (`eshop-sut/README.md` l. 42) | 3 or more wrong passwords in a row → account locked for **30 s** |
+| Code (`server.js` l. 40–62) | each wrong password adds **2** to `login_attempts` → locked at the **2nd** wrong password, for **180 000 ms (3 min)**; a locked account answers **403** even with the right password; a successful login resets the counter; a password reset does **not** unlock |
+| Known defects (HW02 group repo) | [#90](https://github.com/angquoc/software-testing-2026-HW02-group/issues/90) threshold off by one · [#91](https://github.com/angquoc/software-testing-2026-HW02-group/issues/91) locked about 180 s instead of 30 s |
+
+**When W6 can trigger it:** never with correct data, because step 3 always uses the password step 2 has just set. Under stress it happens when step 2 fails without stopping the loop (backend error, or two threads on one account): step 3 then sends a password the account does not have → 401, `+2`; a second time → locked for 3 min → every later login of that account gets 403 until the lock expires.
+
+**Handling (proposed):**
+
+1. **Prevent the chain:** *Start Next Thread Loop* on error (§2), so a failed reset never reaches the login.
+2. **Make it visible:** the login assertion names the failure (`LOCKED` for 403, `WRONG PASSWORD` for 401). After each run, count the `03 Login` rows with code 403 in the `.jtl`; report the count per scenario (expected 0 under Load).
+3. **Reset between runs** (brief §6 Task 1), documented in `evidence/lockout/`:
+   1. before the reset, as admin, `GET /api/admin/users` → save the response (accounts with `login_attempts` > 0 or `locked_until` set);
+   2. stop the backend by its PID, start `node server.js` again (the database is dropped and re-seeded: no account locked, carts empty);
+   3. `GET /api/admin/users` again → every `locked_until` is `null`;
+   4. the setUp Thread Group registers the test accounts again at the start of the next run.
+4. **No deliberate wrong passwords in the measured workflow** (proposed): they would mix functional lockout checks into the performance numbers. If the student wants the lockout shown under load, add a separate 1-thread group with 2 wrong passwords per account from a separate CSV and report it apart (student decides).
 
 ## 4. CSV data files
 

@@ -14,7 +14,7 @@ Workflow **W6 "Quên mật khẩu rồi mua"** (chosen in the group allocation s
 
 | Group | Endpoints | Step in the workflow | CSV data |
 | --- | --- | --- | --- |
-| Auth-heavy | `POST /api/forgot-password`, `POST /api/reset-password`, `POST /api/login` | 1–3 | e-mail, new password (one account per thread) |
+| Auth-heavy | `POST /api/forgot-password`, `POST /api/reset-password`, `POST /api/login` | 1–3 | e-mail, new password (an account is used by one thread at a time) |
 | Read-heavy | `GET /api/products?search=`, `GET /api/products/:id` | 4–5 | search keyword, product id |
 | Transactional | `POST /api/cart`, `POST /api/checkout` | 6–7 | product id / quantity, shipping address, total |
 
