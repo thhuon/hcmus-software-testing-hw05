@@ -28,7 +28,7 @@ Thứ tự dưới đây là thứ tự **làm**, không theo thứ tự mục c
 
 3. Mỗi bước một prompt, một commit, push ngay (đề §12 cần commit riêng cho từng plan, phần phân tích AI, đề xuất CI). Message commit theo README nhóm §7.3 (`[Load][plan] …`, `[T2][analysis] …`); `T1`–`T3` trong message là Task 1–3 của đề (quy ước bắt buộc của nhóm), không phải tên bước trong kế hoạch này.
 4. Ghi bảng "AI sai gì / vì sao" **ngay lúc sửa plan** (`test-plans/design/<scenario>.md`), bảng "AI đọc sai số liệu" ngay lúc review phân tích (`analysis/ai_analysis_review.md`). Report và AI Critique ở cuối chỉ ghép lại.
-5. **Quay video ngay từ lúc bắt đầu làm mỗi kịch bản** (SV 29/11): bật OBS khi bắt đầu bước đầu tiên của kịch bản (bước AI sinh plan) và quay liên tục qua sinh plan, review, chạy thử, chạy chính thức; dựng lại sau bằng cách cắt bớt, không quay lại. Lúc chạy: trái = terminal JMeter CLI in tiến độ mỗi 5 giây, phải = `htop -p <PID backend>` (công cụ + resource monitor cùng khung, đề §6, §11); đầu mỗi buổi `whoami && hostname && date`; giọng thật tiếng Việt, thuyết minh trực tiếp. Bước nào cần quay được đánh dấu **[QUAY]** để SV tự kiểm tra; agent **không hỏi, không nhắc** về việc quay trong lúc làm, vì câu hỏi đó nằm giữa video sẽ làm hỏng bản quay (SV 29/11). Shot list: `demo/shot_list.md` (chỉ trên máy).
+5. **Quay video ngay từ lúc bắt đầu làm mỗi kịch bản** (SV 29/11): bật OBS khi bắt đầu bước đầu tiên của kịch bản (bước AI sinh plan) và quay liên tục qua sinh plan, review, chạy thử, chạy chính thức; dựng lại sau bằng cách cắt bớt, không quay lại. Lúc chạy: trái = terminal JMeter CLI in tiến độ mỗi 5 giây, phải = `htop -p <PID backend>` (công cụ + resource monitor cùng khung, đề §6, §11); đầu mỗi buổi `whoami && hostname && date`; giọng thật tiếng Việt, **lồng tiếng sau khi quay** để làm nhanh nhất (lúc quay không cần nói); file lời thuyết minh chỉ tạo khi SV yêu cầu, sau khi quay xong hết. Bước nào cần quay được đánh dấu **[QUAY]** để SV tự kiểm tra; agent **không hỏi, không nhắc** về việc quay trong lúc làm, vì câu hỏi đó nằm giữa video sẽ làm hỏng bản quay (SV 29/11). Shot list: `demo/shot_list.md` (chỉ trên máy).
 6. Dòng AI-02 ghi cùng lượt với mỗi artifact. Chạy `prompt_log` cuối mỗi buổi làm.
 7. Không sửa tay file `.jtl` hay báo cáo HTML; tên plan đúng `23120046_<Scenario>_<YYYYMMDD>` từ lúc tạo, không đổi tên sau khi chạy (đề §11).
 
@@ -122,6 +122,6 @@ Lần chạy thử (baseline, chạy thử plan) không phải lần chạy chí
 ## 3. Lưu ý chống gian lận (đề §11)
 
 - Tên plan đúng `{StudentID}_{ScenarioType}_{YYYYMMDD}`; file `.jtl` nộp nguyên vẹn, không chỉ bản tóm tắt.
-- Video: JMeter và trình theo dõi tài nguyên cùng khung hình, giọng thật của SV.
+- Video: JMeter và trình theo dõi tài nguyên cùng khung hình, giọng thật của SV (lồng tiếng sau khi quay).
 - Báo cáo phần cứng có hostname trùng các bài trước (`hg`).
 - Thiếu tài liệu bắt buộc → 0 điểm; nộp trễ không được chấp nhận; chép bài (kể cả prompt) → 0 điểm cả hai.
