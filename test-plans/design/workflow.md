@@ -79,11 +79,12 @@ Thread-group setting: *Action after a sampler error* = **Start Next Thread Loop*
 
 1. **Prevent the chain:** *Start Next Thread Loop* on error (§2), so a failed reset never reaches the login.
 2. **Make it visible:** the login assertion names the failure (`LOCKED` for 403, `WRONG PASSWORD` for 401). After each run, count the `03 Login` rows with code 403 in the `.jtl`; report the count per scenario (expected 0 under Load).
-3. **Reset between runs** (brief §6 Task 1), documented in `evidence/lockout/`:
+3. **Before every run:** restart the backend (stop it by its PID, start `node server.js` again): the database is dropped and re-seeded, so no account is locked and the carts are empty; the setUp Thread Group registers the test accounts again.
+   **Full reset, documented in `evidence/lockout/`, only when a run had 403 logins** (student, 29/11/2026; the brief §6 Task 1 asks for it "when Stress/Spike runs trigger the lockout"):
    1. before the reset, as admin, `GET /api/admin/users` → save the response (accounts with `login_attempts` > 0 or `locked_until` set);
-   2. stop the backend by its PID, start `node server.js` again (the database is dropped and re-seeded: no account locked, carts empty);
-   3. `GET /api/admin/users` again → every `locked_until` is `null`;
-   4. the setUp Thread Group registers the test accounts again at the start of the next run.
+   2. restart the backend as above;
+   3. `GET /api/admin/users` again → every `locked_until` is `null`.
+   When a run has no 403, the report gives the 403 count from the `.jtl` (0) as the evidence that no reset was needed.
 4. **No deliberate wrong passwords** (student, 29/11/2026): they would mix functional lockout checks into the performance numbers. The lockout is handled by points 1–3 only.
 
 ## 4. CSV data files
@@ -120,26 +121,17 @@ If a plan finally needs more than 100 threads (decided when each scenario's plan
 
 ## 5. Performance criteria
 
-Criteria by the agent, second proposal (29/11/2026), **confirmed by the student on 29/11/2026**. The first proposal took fixed limits from the lecture (3.9 s, 8 s); the student rejected it: the lecture is a reference for the **process** (define criteria before the runs, [SLIDE] p. 27), not a source of limits for this system.
+Criteria by the agent, third version (29/11/2026), **confirmed by the student on 29/11/2026**: the second version (8 criteria × 4 scenarios) was cut to one row per scenario; the throughput ≥ 95 % check was removed from Load, where the load is about 1 % of the measured capacity and the check adds nothing. The first version took fixed limits from the lecture (3.9 s, 8 s) and was rejected: the lecture is a reference for the **process** (define criteria before the runs, [SLIDE] p. 27), not a source of limits for this system.
 
-**Principle:** no document gives a numeric target for EShop (brief, SRS, group README), so the criteria are **derived from this system**: a baseline measured on this machine, the offered load of the plan itself, and the backend's own limits (errors, timeouts, CPU of one core). The few fixed numbers that remain are tolerance margins chosen by the agent and listed as such; the student may change them.
+**Principle:** no document gives a numeric target for EShop (brief, SRS, group README), so the criteria are **derived from this system**: a baseline measured on this machine, the offered load of the plan itself, and the backend's own limits (errors, CPU of one core). The fixed numbers that remain (× 2, × 1.2) are tolerance margins chosen by the agent; the student may change them. These pass / fail criteria are set before the runs; the thresholds the AI proposes from the `.jtl` in Task 2 are a separate step and are reviewed against these.
 
 **Baseline (measured, not chosen):** right after the Load plan is reviewed, a short dry run with **1 thread, no think-time, 20 iterations** of the W6 workflow on a freshly started backend. It gives, per sampler label, `p95_base` and the iteration time. These numbers go into the table below before any official run (the dry run is not an official run and is not recorded).
 
-| Criterion | Load | Stress | Spike | Soak (endurance) | Where it comes from |
-| --- | --- | --- | --- | --- | --- |
-| Errors (failed assertions, all samplers) | **0** | the first step with errors = **breaking point** | reported during the burst; **0 after it** | **0** | Group README §7.4: any error at the expected load is `severity: high`, so the expected load must have none |
-| Throughput reached vs. throughput offered | ≥ 95 % | the step where it stops following the offered load = **saturation point** | – | ≥ 95 % | Offered = threads × 7 / iteration time (think-time + response times), computed from the plan; 95 % = tolerance chosen by the agent |
-| p95 per sampler | ≤ 2 × `p95_base` | reported per step; the step where it exceeds 2 × `p95_base` marks where users start to feel the load | reported during the burst | ≤ 2 × `p95_base`, and the last 5 min ≤ 1.2 × the first 5 min (no degradation over time) | `p95_base` measured; factors 2 and 1.2 = tolerance chosen by the agent |
-| Timeouts (30 s response timeout, §2) | 0 | counted (part of Errors) | counted | 0 | Workflow design (§2) |
-| Recovery after the burst | – | – | after the burst, p95 back to ≤ 1.2 × the pre-burst p95 before the run ends | – | Pre-burst p95 measured in the same run; 1.2 = tolerance chosen by the agent |
-| Backend CPU (`pidstat`) | below saturation (< 100 % of one core on average) | 100 % of one core = saturated | reported | below saturation | Node.js serves the requests on one main thread, so one core is the hard limit of this backend |
-| Backend memory (RSS) | reported | reported | reported | **memory ceiling** = max RSS; trend in MB / min reported; steady growth = leak candidate (in-memory carts, HW04 BUG-13 / group #14) | Brief §6 Task 1 asks for the memory ceiling |
-| Logins answered 403 (lockout) | 0 | counted | counted | 0 | §3 point 2 |
+**Errors** = failed assertions on any of the 7 samplers; timeouts and logins answered 403 count as errors too. They are counted from the `.jtl` by `responseCode` and `success`, so a 403 is visible whatever the failure message says.
 
-**What the criteria decide:**
-
-- **Load / Soak** pass when every criterion of the column holds.
-- **Stress:** the **saturation point** (Throughput) and the **breaking point** (Errors / Timeouts) are found, not assumed. The **maximum stable load** = the last step that still meets the Load column; the soak runs at that load and reports the **endurance threshold** (max stable req/s, memory ceiling, CPU) that the brief asks for (§6 Task 1).
-- **Spike:** pass when there are no errors after the burst (Errors) and the system recovers (Recovery after the burst).
-- Fixed margins in the table (95 %, × 2, × 1.2) are tolerances, not facts: the review of the AI's thresholds in Task 2 (`analysis/ai_analysis_review.md`) compares them with what the AI proposes from the `.jtl`.
+| Scenario | Criterion | Where it comes from |
+| --- | --- | --- |
+| Load | **Pass** when there are **0 errors** and the **p95 of every sampler ≤ 2 × `p95_base`**. Reported, not judged: throughput (req/s), backend CPU and RSS (`htop` screenshot). | 0 errors: group README §7.4 (any error at the expected load is `severity: high`); `p95_base` measured; × 2 = tolerance chosen by the agent |
+| Stress | **Found, not judged:** the **saturation point** = the first step where the measured throughput stops following the offered load (offered = threads × 7 / iteration time) or the backend CPU reaches 100 % of one core; the **breaking point** = the first step with errors. The **maximum stable load** = the last step that still meets the Load criteria. | Offered load computed from the plan; Node.js serves the requests on one main thread, so one core is the hard limit of this backend |
+| Spike | **Pass** when there are **no errors after the burst** and the p95 is back to **≤ 1.2 × the pre-burst p95** before the run ends; errors during the burst are reported. | Pre-burst p95 measured in the same run; 1.2 = tolerance chosen by the agent |
+| Soak (endurance) | At the maximum stable load found by Stress: **0 errors**. Reported as the **endurance threshold**: max stable req/s, **memory ceiling** (max RSS), RSS trend in MB / min (steady growth = leak candidate: in-memory carts, group #14) and average CPU, from `scripts/monitor-backend.sh`. | Brief §6 Task 1 (soak 10–15 min, concrete numbers such as max stable RPS and memory ceiling) |
