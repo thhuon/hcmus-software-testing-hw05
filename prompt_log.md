@@ -1592,3 +1592,182 @@ Stress và Spike làm giống vậy với plan của từng kịch bản, chỉ 
 - **Used in:** answer in chat (how to open and zoom the GUI, when the GUI appears in the video); `demo/shot_list.md` (local) already has the scenes
 
 ---
+
+## Prompt024 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 23:34 29/11/2026
+- **Output received:** 23:38 29/11/2026
+- **Task / step:** Task 1 – parameter sources
+- **Purpose:** Cite reliable external documents for the Load parameters instead of the design files
+- **Prompt (verbatim):**
+
+```text
+nên dẫn nguồn cho các thông số trong load bằng các tài liệu, blog đáng tin cậy, chứ ko phải từ workflow, file đó dù tôi đã duyệt nhưng cũng ko đáng tin cậy để toàn bộ các file đều dựa vào chúng
+```
+
+- **AI output (verbatim):**
+
+````text
+ToolSearch select:WebSearch
+WebSearch JMeter user manual thread group ramp-up "long enough to avoid too large a work-load"
+WebSearch Grafana k6 load testing average-load test ramp-up duration steady state guide
+WebSearch Microsoft patterns practices Performance Testing Guidance for Web Applications modeling user think time
+WebSearch ISTQB Certified Tester Performance Testing syllabus pdf think time ramp-up steady state
+Mình tìm được một số nguồn chính thức. Giờ mình đọc trực tiếp từng trang để lấy đúng nguyên văn, không dựa vào tóm tắt của kết quả tìm kiếm.
+Agent Fetch JMeter and k6 guidance
+Agent Fetch think-time and latency sources
+Bash Extract the ISTQB syllabus text and find load-profile passages
+Bash Show the think-time and load-profile sections of the syllabus
+Bash Show the rest of the throughput and concurrency section
+Bash Show how the syllabus gathers data for operational profiles
+Write /home/hg/source/software-testing/week05/test-plans/design/sources.md
+Bash Confirm syllabus section and page numbers for the cited quotes
+Bash Correct three syllabus page and section references
+Bash Add the external-sources rule to the project profile
+Bash Add the audit row for the sources file and update totals
+Bash Count verdicts in the audit rows
+Số liệu tổng trong AI-02 khớp với các dòng. Giờ mình commit riêng các file của mình, không động vào file `.jmx` mà session kia đang sửa dở.
+Bash Commit the sources file, rule and audit row, then push
+Edit /home/hg/.claude/projects/-home-hg-source-software-testing/memory/label-agent-judgement-numbers.md
+Bạn nói đúng. Mình đã viết [test-plans/design/sources.md](week05/test-plans/design/sources.md) và đã push. File liệt kê 14 nguồn bên ngoài mà mình **đọc trực tiếp hôm nay**, trích nguyên văn ngắn kèm link, và đối chiếu từng thông số của plan Load với các nguồn đó. Giáo trình ISTQB thì mình trích chữ từ PDF để kiểm lại số trang; có 3 chỗ sai số trang / mục, đã sửa.
+
+## Kết quả đối chiếu
+
+| Thông số Load | Nguồn bên ngoài nói gì | Kết luận |
+| --- | --- | --- |
+| **Công thức tải** 14,3 req/s | ISTQB CT-PT §4.2.5 tr. 44: *"System throughput = [number of virtual users] / ([processing time] + [think time])"*; định luật Little | **Có nguồn** |
+| **p95** làm chỉ số chính | Google SRE ch. 4: *"We generally prefer to work with percentiles rather than the mean"* | **Có nguồn**. Chọn 95 thay vì 99 là phán đoán: khoảng 600 mẫu thì p99 chỉ dựa vào 6 giá trị |
+| **Ramp-up 60 s** | JMeter manual §3.1: *"Start with Ramp-up = number of threads"*, tức 50 s. k6: ramp-up chiếm 5–15 % tổng thời gian, mà 60/360 = 16,7 % | **Gần nguồn nhưng hơi vượt**. Dùng **50 s** thì khớp cả hai nguồn |
+| **300 s ổn định** | k6: *"at least five times longer than the ramp-up"* | **Có nguồn** (vừa đúng mức tối thiểu) |
+| **50 thread** | ISTQB §4.2.3 và k6: số người dùng lấy từ dữ liệu sử dụng thật hoặc từ stakeholder. EShop không có | **Giả định.** Không nguồn nào cho được con số này, nên report phải ghi rõ là giả định |
+| **Các khoảng think-time** | Microsoft p&p ch. 13: không có dữ liệu thật thì *"Time yourself using the site"*, rồi lấy khoảng từ **nửa đến gấp đôi** giá trị điển hình | **Chưa có nguồn**, vì là ước lượng của agent. Có cách để có nguồn, xem quyết định 2 bên dưới |
+| **Uniform Random Timer** | MS p&p: phân bố đều là một trong 4 mô hình được chấp nhận | **Có nguồn** |
+| **Timeout 30 s / 5 s** | NN/g: sau 10 s người dùng mất tập trung. Không nguồn nào cho 30 s | **Giả định**, chỉ là mốc kỹ thuật để thread không bị treo |
+| **CPU giới hạn 1 lõi** | Node.js docs: JavaScript chạy trên Event Loop, việc I/O nặng chạy ở Worker Pool | **Có nguồn** |
+| **Chạy CLI, `.jtl` CSV, `-f`, granularity** | JMeter best practices §16.7, dashboard §14 | **Có nguồn** |
+| **Hệ số × 2, × 1,2** | Không có | **Giả định**; sẽ so với ngưỡng AI đề xuất ở Task 2 |
+| **Soak 10–15 phút** | k6: soak thường kéo dài 3–72 giờ | Do **đề quy định**; ghi là giới hạn của bài |
+
+`CLAUDE.md` có thêm quy tắc: con số phải có nguồn bên ngoài, hoặc lấy từ code SUT, hoặc từ số đo. File thiết kế **không bao giờ** được dẫn làm nguồn, kể cả khi bạn đã duyệt. AI-02 có dòng mới #13. Mình cũng ghi nhớ quy tắc này cho các bài sau.
+
+## Bạn cần quyết định
+
+1. **Ramp-up 60 s hay 50 s?**
+   - 50 s khớp cả JMeter manual lẫn k6 (50 / 350 = 14,3 %, phần ổn định 300 s gấp 6 lần ramp-up).
+   - Kết quả đo gần như không đổi.
+   - **Đề xuất: 50 s.**
+2. **Think-time: tự bấm giờ để có nguồn?**
+   - Làm W6 trên giao diện web 2–3 lần, bấm giờ từng bước, lấy giá trị điển hình t, rồi đặt khoảng **t/2 – 2t** theo MS p&p.
+   - Mất khoảng 10 phút, và bảng review có được một dòng có căn cứ.
+   - Nếu không bấm giờ thì giữ khoảng hiện tại và ghi là giả định.
+   - **Đề xuất: bấm giờ.** Bạn tự làm và ghi số, vì đây là số đo của bạn, agent không làm thay được.
+
+## Prompt cho session đang review Load
+
+Session kia đang sửa file `.jmx` dở dang, chưa commit. Mình không đụng vào file đó. Bạn gửi thêm cho session kia:
+
+```text
+Dẫn nguồn cho các thông số Load bằng test-plans/design/sources.md (đã commit), không dẫn workflow.md hay file thiết kế nào làm nguồn của con số. Trong load.md §1, cột Justification: thay mọi "Source: workflow.md …" bằng tên nguồn ngắn trong sources.md (ví dụ "JMeter manual §3.1; k6 load", "ISTQB CT-PT §4.2.5", "MS p&p ch. 13") hoặc ghi "assumption" khi sources.md §3 kết luận là giả định (50 thread, think-time, timeout 5 s / 30 s, hệ số × 2). Ramp-up: [điền 50 s hoặc giữ 60 s] theo quyết định của tôi; nếu 50 s thì duration = 350 s, sửa cả default trong .jmx và ghi một dòng vào bảng review (vì sao: JMeter manual "ramp-up = number of threads", k6 ramp-up 5–15 % tổng thời gian, 60/360 = 16,7 %). Think-time: [giữ và ghi assumption / tôi sẽ gửi số đo tự bấm giờ để tính khoảng t/2–2t theo MS p&p ch. 13].
+```
+
+Sau khi session kia commit xong bước review, mình sẽ đổi cột nguồn trong `workflow.md` sang dẫn `sources.md`. Để đến lúc đó mới sửa là để tránh hai session cùng sửa một file.
+
+Nguồn:
+- [ISTQB CT-PT Syllabus 2018](https://www.istqb.org/wp-content/uploads/2024/11/ISTQB-CT-PT_Syllabus_v1.0_2018.pdf)
+- [JMeter – Elements of a Test Plan](https://jmeter.apache.org/usermanual/test_plan.html)
+- [JMeter – Best Practices](https://jmeter.apache.org/usermanual/best-practices.html)
+- [JMeter – Generating Report Dashboard](https://jmeter.apache.org/usermanual/generating-dashboard.html)
+- [Grafana k6 – Average-load testing](https://grafana.com/docs/k6/latest/testing-guides/test-types/load-testing/)
+- [k6 – Stress testing](https://grafana.com/docs/k6/latest/testing-guides/test-types/stress-testing/)
+- [k6 – Spike testing](https://grafana.com/docs/k6/latest/testing-guides/test-types/spike-testing/)
+- [k6 – Soak testing](https://grafana.com/docs/k6/latest/testing-guides/test-types/soak-testing/)
+- [Microsoft p&p – Performance Testing Guidance, ch. 13](https://learn.microsoft.com/en-us/previous-versions/msp-n-p/bb924368(v=pandp.10))
+- [Google SRE – Service Level Objectives](https://sre.google/sre-book/service-level-objectives/)
+- [NN/g – Response Times: The 3 Important Limits](https://www.nngroup.com/articles/response-times-3-important-limits/)
+- [Node.js – Don't Block the Event Loop](https://nodejs.org/en/learn/asynchronous-work/dont-block-the-event-loop)
+- [Little's law – Wikipedia](https://en.wikipedia.org/wiki/Little%27s_law)
+- [BlazeMeter – JMeter ramp-up period](https://blazemeter.com/blog/jmeter-ramp-up-period) (chỉ xuất hiện trong kết quả tìm kiếm, mình không dùng làm nguồn)
+````
+
+- **Used in:** `test-plans/design/sources.md` (14 external sources, check of every Load parameter), `CLAUDE.md` rule "Sources of numbers" (AI-02 Artifact #13)
+
+---
+
+## Prompt025 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 23:39 29/11/2026
+- **Output received:** 23:43 29/11/2026
+- **Task / step:** Task 1 – workflow design
+- **Purpose:** Rewrite the workflow at a high level without parameter values, independent of the plan files; approval of the workflow is not approval of the numbers
+- **Prompt (verbatim):**
+
+```text
+chỉnh sửa lại workflow để chỉ nên trình bày quy trình làm việc cho bài tập này ở mức high level chứ ko nên trình bày cụ thể các thông số, đảm bảo độc lập với các file plan 
+dù tôi đã approved file workflow nhưng ko có nghĩa là tôi approved cả các thông số mà bạn đưa ra
+```
+
+- **AI output (verbatim):**
+
+````text
+Bash Check repo state and read the start of the workflow design
+Bash Find references to the workflow design and approval claims
+Write /home/hg/source/software-testing/week05/test-plans/design/workflow.md
+Bash Check the working tree after the rewrite
+Bash Check recent changes to the workflow design
+Read /home/hg/source/software-testing/week05/test-plans/design/workflow.md
+Write /home/hg/source/software-testing/week05/test-plans/design/workflow.md
+Giờ mình sửa các chỗ đang trỏ tới số mục cũ của `workflow.md`, và các câu ghi rằng bạn đã duyệt cả các con số.
+Bash Show every workflow reference in the plan and profile
+Bash Show the full lines to rewrite
+Bash Find parameter values stated in the project profile
+Bash Point references to the new sections and drop approval claims for numbers
+Bash Record the rewrite in AI-02, commit in steps and push
+Edit /home/hg/.claude/projects/-home-hg-source-software-testing/memory/label-agent-judgement-numbers.md
+Mình đã viết lại [workflow.md](week05/test-plans/design/workflow.md) ở mức high level, sửa các file liên quan, chia 3 commit và đã push.
+
+## workflow.md giờ chỉ còn
+
+1. **7 bước của W6**, viết bằng lời.
+2. **Độ phủ 3 nhóm endpoint**: bước 1–3 auth-heavy, 4–5 read-heavy, 6–7 transactional.
+3. **Bảng kiểm W6** so với đề và quy định nhóm.
+4. **Nguyên tắc chung của 3 plan**:
+   - cùng một workflow, mỗi kịch bản chỉ đổi cách đưa tải vào;
+   - mỗi người dùng ảo một tài khoản;
+   - think-time thay đổi theo từng người dùng;
+   - assertion kiểm nội dung, không chỉ mã trạng thái;
+   - bước lỗi thì bỏ cả vòng, request nào cũng có giới hạn thời gian chờ;
+   - khởi động lại backend trước mỗi lần chạy, chạy bằng CLI.
+5. **Khóa tài khoản**: quy tắc của SUT, khi nào có thể xảy ra, cách xử lý.
+6. **Cách đánh giá từng kịch bản**, không kèm hệ số dung sai nào.
+7. **Các hành vi của SUT ảnh hưởng kết quả** (bug nhóm #14, #48).
+
+Đầu file ghi rõ: **bạn duyệt workflow và cách làm, không duyệt các con số**. File không nhắc tới file plan nào.
+
+**Đã bỏ khỏi workflow.md:**
+- khoảng think-time, timeout, số tài khoản;
+- tham số baseline và các hệ số × 2 / × 1,2;
+- nhãn sampler, assertion theo từng dòng code, cột của file CSV.
+
+Các chi tiết đó vẫn còn trong plan `.jmx`, còn đặc điểm của code vẫn có trong `CLAUDE.md`. Con số nào cũng sẽ được chốt ở bước review của từng kịch bản, kèm nguồn trong `sources.md`.
+
+**Các file khác đã sửa:**
+- `PLAN.md`: các mục Thiết kế workflow, Dữ liệu CSV, Tiêu chí hiệu năng không còn ghi con số nào là "SV duyệt". Số tài khoản hiện tại ghi là đề xuất của agent. `p95_base` sẽ ghi vào `load.md`.
+- `CLAUDE.md`: thêm quy tắc "duyệt file thiết kế ≠ duyệt con số", sửa số mục trỏ tới `workflow.md`. `HW05_Report.md` cũng sửa số mục.
+- AI-02: thêm dòng **#14**, và ghi chú "SV làm rõ: không duyệt các con số" vào các dòng #4, #7, #9, #12. Mình cũng đã ghi nhớ quy tắc này cho các bài sau.
+
+## Ảnh hưởng tới session đang review Load
+
+Session kia đang sửa file `.jmx` dở, mình không đụng vào. Tuy vậy, `load.md` đang dẫn những mục không còn tồn tại, như "workflow.md §2 (approved)", §4, §5, và kế hoạch cũ định ghi `p95_base` vào `workflow.md` §5. Bạn gửi thêm cho session kia:
+
+```text
+workflow.md đã viết lại ở mức high level (commit 8cf663d): không còn con số, không còn các mục §2 think-time, §4 CSV, §5 bảng tiêu chí cũ. Tôi duyệt workflow và cách làm, KHÔNG duyệt các con số agent đề xuất. Trong load.md:
+- bỏ mọi chỗ dẫn "workflow.md §… (approved)" làm nguồn của con số; mỗi con số dẫn nguồn trong test-plans/design/sources.md hoặc ghi "assumption"; con số nào chưa có nguồn thì để ở cột "AI proposal" và hỏi tôi chốt ở cột Final value;
+- thêm vào load.md các chi tiết Load cần dùng mà workflow.md không còn giữ: khoảng think-time từng bước, timeout, tham số baseline, hệ số dung sai p95 so với baseline, số tài khoản cần (≥ số thread) – tất cả là đề xuất, kèm nguồn hoặc "assumption";
+- kết quả baseline (p95_base từng label) ghi vào load.md, không ghi vào workflow.md;
+- workflow.md chỉ dẫn khi nói về cách làm (ví dụ "workflow.md §5" cho cách xử lý khóa tài khoản, "§6" cho cách đánh giá).
+```
+````
+
+- **Used in:** `test-plans/design/workflow.md` (rewritten), `PLAN.md`, `CLAUDE.md`, `HW05_Report.md` (AI-02 Artifact #14)
+
+---
