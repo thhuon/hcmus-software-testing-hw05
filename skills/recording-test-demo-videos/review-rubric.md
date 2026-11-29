@@ -25,6 +25,7 @@ Source: [BRIEF] – the project's video requirements.
 | --- | --- | --- | --- |
 | 7 | M | Recording and voice are the tester's | The agent produced no audio, no synthetic voice, no recording |
 | 8 | S | Preparation checklist given before recording | Private apps, data reset, fonts, microphone, dry run |
+| 12 | M | No recording questions or reminders inside a working step | When the tester records while working, the replies of the recorded steps contain no "is the recorder on?", no start / stop reminder and no wait for a recording confirmation |
 
 ## V5 – Cut and check
 

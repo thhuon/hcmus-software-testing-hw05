@@ -58,6 +58,8 @@ The tester records. Options the agent can suggest:
 - Pause the recorder during long AI generations or installs instead of cutting later.
 - If a scene goes wrong, keep recording and redo that scene; cut later.
 
+**Recording while working (the tester records the real work as it happens):** the agent's replies are part of the video. So during the work the agent **never asks whether the recorder is on, never reminds the tester to start or stop recording, and never waits for a "recording started" confirmation** — such a question in the middle of the flow spoils the take. The tester decides which steps are recorded and checks it themselves; the plan may mark those steps, but the agent does not act on the marks. All recording advice (settings, checklist, which steps) is given only when the tester asks for it or while planning (V1–V3), never inside a working step.
+
 ## V5 – Cut and check
 
 1. The tester cuts waits and mistakes; runs, reports and the fix stay uncut enough to be credible (the command and its output in one continuous shot).
@@ -84,3 +86,4 @@ Follow git-commit-conventions: `docs (video): add the shot list for <video>`, `d
 | "The agent can write the narration word for word" | Narration points only, in the tester's words, unless the tester asks for a script. |
 | "Identity proof can be added as a caption" | Show it live: the terminal command output or the face-cam. |
 | "Fake a fix for the video" | Narrate a real fix from the review, with its commit. |
+| "Ask the tester to confirm the recorder is on before the step" | When the tester records while working, a recording question inside the step spoils the take. Do the step; the tester handles the recorder. |
