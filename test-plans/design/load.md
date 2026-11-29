@@ -43,7 +43,7 @@ Think-time is applied before the request it belongs to (JMeter manual §3.9: Tim
 | Response timeout | 30 s | **30 s (assumption)** | **Assumption:** a technical cut-off, so a hung request does not block a thread. Special response times are counted separately in the analysis when needed (student, 30/11/2026), e.g. responses > 10 s, the limit of the user's attention (NN/g response times) |
 | Action after a sampler error | Start Next Thread Loop | as is | Method: workflow.md §4 ("A failed step ends the iteration"), §5 |
 | Report view (listener) | Summary Report | as is | Brief §6 Task 1 (three distinct report views, Aggregate Report kept for Stress, a time-based view for Spike). JMeter best practices §16.7 (CLI run, CSV `.jtl`, listener loaded afterwards) |
-| Report granularity, report folder | `-Jsummariser.interval=5`; empty `reports/load/` | as is | JMeter dashboard §14.2.2 (granularity > 1 s), §14.3 (the folder "must be empty", or `-f`, JMeter CLI help) |
+| Console summary, report granularity, report folder | `-Jsummariser.interval=5`; dashboard granularity and `-f` missing (§4.2 row 7) | `-Jsummariser.interval=5`, `-Jjmeter.reportgenerator.overall_granularity=5000`, `-f` | JMeter dashboard §14.2.2: the default granularity is 60 000 ms, which gives only ≈ 6 points over a 350 s run, and it "must be higher than 1 second". 5 s gives ≈ 70 points and matches the console summary (the value 5 s is an **assumption**). JMeter dashboard §14.3: the report folder "must be empty"; `-f` deletes the old `.jtl` and report first (JMeter CLI help) |
 
 ## 2. Pass criteria of the Load run
 
@@ -61,10 +61,10 @@ Method: workflow.md §6 (Load row: "a single-user baseline measured on this mach
 
 | Parameter | AI proposal | Final value | Justification |
 | --- | --- | --- | --- |
-| Threads | 1 | (proposed) 1 | Definition of a single-user baseline (workflow.md §6) |
-| Think-time | none (`-Jthink_scale=0`) | (proposed) none | Measures only the server time. Check run: 450 samples in 1 s with `think_scale=0` (§4.1) |
-| Iterations | 20 | **student decides** | **Assumption.** With 20 samples per label, p95 is the 19th value, so it rests on 1–2 values. 100 iterations (≈ 700 requests, a few seconds) would give a steadier p95 |
-| Command | `jmeter -n -t test-plans/23120046_Load_20261129.jmx -l <scratch>.jtl -Jthreads=1 -Jrampup=0 -Jthink_scale=0 -Jloops=<iterations>` | | On a freshly started backend (workflow.md §4) |
+| Threads | 1 | 1 | Definition of a single-user baseline (workflow.md §6) |
+| Think-time | none (`-Jthink_scale=0`) | none | Measures only the server time. Check run: 450 samples in 1 s with `think_scale=0` (§4.1) |
+| Iterations | 20 | **100 (assumption)** | **Assumption** (student, 30/11/2026): with 20 iterations p95 rests on only 1–2 samples per label; 100 iterations are steadier and take only a few seconds |
+| Command | `-Jthreads=1 -Jrampup=0 -Jthink_scale=0 -Jloops=20` (in the plan comment); `… -Jloops=<iterations>` here (§4.2 row 8) | `jmeter -n -f -t test-plans/23120046_Load_20261129.jmx -l <scratch>/load-baseline.jtl -e -o <scratch>/load-baseline-report -Jthreads=1 -Jrampup=0 -Jthink_scale=0 -Jloops=100 -Jjmeter.reportgenerator.sample_filter="^0[1-7] .*"` | Same text in the plan comment (§4.2 row 8). On a freshly started backend (workflow.md §4). The HTML report gives p95 with the same method as the official run |
 
 **Result** (filled in after the baseline; values from the `.jtl`, labels `01`–`07`):
 
@@ -107,13 +107,17 @@ Run on: · backend started at: · command:
 | 2 | The `LOCKED` / `WRONG PASSWORD` names are hidden in the `.jtl`: the plan-wide "status 200" assertion runs first, and the CSV `.jtl` keeps only the first failure message | Model limitation: the AI did not account for how JMeter stores assertion messages in CSV output | The plan-wide Response Assertion is replaced by a JSR223 assertion that checks status 200 on every step except `03 Login`, whose own assertion checks 200 / 401 / 403. Verified in §4.1 | Student, 30/11/2026 |
 | 3 | Nothing detects a forgotten backend restart: duplicate registrations succeed (group issue #48) and old locks stay, so functional leftovers would look like performance errors | Prompt quality: the restart was given as a manual step, not as something the plan must check | setUp check before the registrations (Once Only Controller, label `00 setUp check fresh database`): forgot-password for the first test account must answer 404 (account not there yet). Any other answer stops the test with "DATABASE NOT FRESH … restart the backend". This replaces the proposed login check: it runs before the accounts exist and adds no wrong-password attempt. Verified in §4.1 | Student, 30/11/2026 (check agreed; mechanism by the agent) |
 | 4 | Ramp-up 60 s is 16.7 % of the run, above the 5–15 % of k6 load; the JMeter manual's starting value is 50 s | Prompt quality: the prompt asked for reasons, not for external sources | Ramp-up 50 s, duration 350 s (plan defaults changed) | Student, 30/11/2026 |
+| 5 | The think-time ranges have no source, and they are narrower than the MS p&p method: each range is min – 2 × min, while MS p&p takes t / 2 – 2 t around a typical value t measured on the site | (proposed) Prompt quality: the prompt asked for reasons, not for sources. Model limitation: the AI wrote plausible ranges without measuring the steps | Ranges kept as proposed and marked **(assumption)** in §1.2, with the MS p&p method to source them | Student, 30/11/2026 |
+| 6 | The reason for 50 users contradicts the design: the AI chose half of the thread cap so that Stress and Spike could "go above it in threads", but the load is raised mainly with `think_scale`, not with more threads | (proposed) Model limitation: the AI justified the number after choosing it and did not check the reason against the rest of the design | The headroom reason is dropped; 50 users is stated as an **assumption** (ISTQB CT-PT §4.2.3, k6 load: the number comes from usage data, which EShop has not) in §1.1 | Student, 30/11/2026 |
+| 7 | The run command misses `-f` (a second run fails because the `.jtl` and `reports/load/` already exist) and the dashboard granularity (default 60 s → ≈ 6 points per graph); the AI took `-Jsummariser.interval=5` for the report granularity, but it only sets the console summary | (proposed) Model limitation: two similar JMeter settings confused; the AI did not run the command twice | `-f` and `-Jjmeter.reportgenerator.overall_granularity=5000` added to the official and baseline commands (§1.3, §3, §5, plan comment) | Student, 30/11/2026 |
+| 8 | The baseline command in the plan comment (`-Jthreads=1 -Jthink_scale=0 -Jloops=20 -Jduration=3600`) differs from the one in `load.md` (`-Jrampup=0`, no `-Jduration`) | (proposed) Model limitation: the AI wrote the same command twice in two files without checking them against each other | One command, the same text in the plan comment and in §3 (100 iterations, `-f`, HTML report for p95) | Student, 30/11/2026 |
 
 ## 5. Official run
 
 | Item | Value |
 | --- | --- |
 | Start – end (ISO) | |
-| Command | `jmeter -n -t test-plans/23120046_Load_20261129.jmx -l results/load/23120046_Load_20261129.jtl -e -o reports/load -Jsummariser.interval=5 -Jjmeter.reportgenerator.sample_filter="^0[1-7] .*"` (+ the final `-J` values of §1) |
+| Command | `jmeter -n -f -t test-plans/23120046_Load_20261129.jmx -l results/load/23120046_Load_20261129.jtl -e -o reports/load -Jsummariser.interval=5 -Jjmeter.reportgenerator.overall_granularity=5000 -Jjmeter.reportgenerator.sample_filter="^0[1-7] .*"` (the final values of §1 are the plan defaults; same text in the plan comment) |
 | `.jtl` | `results/load/` |
 | HTML report | `reports/load/` |
 | Screenshots | `evidence/load/` |
