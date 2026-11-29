@@ -120,11 +120,24 @@ If a plan finally needs more than 100 threads (L1 / ST1 / SP1), regenerate once:
 
 ## 5. Performance criteria
 
-<!-- PLAN.md P3, [SLIDE] p. 27: metrics ([SLIDE] p. 9–10) and pass criteria per scenario, set before the runs. -->
+P3 by the agent (29/11/2026), **(proposed)** until the student confirms; set before any run ([SLIDE] p. 27 "Identify the performance success criteria"). Metrics from [SLIDE] p. 9–10. Response times are per request (per sampler label) from the `.jtl`; CPU / memory of the backend `node` process from `scripts/monitor-backend.sh`.
 
-| Metric | Load | Stress | Spike | Source of the value |
-| --- | --- | --- | --- | --- |
-| p95 response time (ms) | | | | |
-| Error rate (%) | | | | |
-| Throughput (req/s) | | | | |
-| CPU / memory of the backend `node` process | | | | |
+**What the sources give:** the brief, the SRS and the group README set **no** numeric target (the group README §7.4 only says that latency over "the threshold you set" is a medium-severity issue). The lecture gives user-tolerance figures: business performance suffers at **5.1 s** of delay for web applications and **3.9 s** for critical applications, most users leave after **8 s** ([SLIDE] p. 12); example test case "response time not more than **4 s**" ([SLIDE] p. 7). Every other number below is agent judgement.
+
+| # | Criterion | Load | Stress | Spike | Soak (endurance) | Source |
+| ---: | --- | --- | --- | --- | --- | --- |
+| C1 | p95 response time per request | ≤ 1 000 ms | marks the breaking step when > 3 900 ms | ≤ 3 900 ms during the burst | ≤ 1 000 ms | 3 900 ms: [SLIDE] p. 12 (critical applications), the hard limit. 1 000 ms: agent judgement — each W6 step is one user action backed by one request; a single-request API answering in 1–2 ms idle (4-thread probe, §4) should stay far below the 3.9 s limit at the expected load |
+| C2 | Max response time | ≤ 3 900 ms | – (reported) | ≤ 8 000 ms | ≤ 3 900 ms | 3 900 ms and 8 s: [SLIDE] p. 12 |
+| C3 | Error rate (failed assertions, all samplers) | **0 %** | marks the breaking step when > 1 % | ≤ 1 % during the burst, 0 % after it | **0 %** | 0 %: group README §7.4 rates any error at the expected load as `severity: high`, so the expected load must have none. 1 %: agent judgement |
+| C4 | Throughput reached vs. throughput offered | ≥ 95 % | the step where it stops growing with the load = capacity | – | ≥ 95 % all along | Agent judgement. Offered = threads × 7 requests / (think-time + response time) per iteration; if the system keeps up, measured ≈ offered |
+| C5 | Recovery after the burst | – | – | p95 back within 20 % of the pre-burst value ≤ 60 s after the burst ends | – | Agent judgement ([SLIDE] p. 22 "reaction to sudden large spikes") |
+| C6 | Backend CPU (`node`, `pidstat`) | average ≤ 80 % of one core | 100 % of one core = saturated (Node.js runs the requests on one main thread) | reported | average ≤ 80 % | Agent judgement; [SLIDE] p. 7 "check CPU and memory usage … under peak load" |
+| C7 | Backend memory (RSS) | reported | reported | reported | no steady growth: RSS at the end ≤ 1.2 × RSS after warm-up, else a leak candidate (the in-memory carts grow every iteration, HW04 BUG-13 / group #14) | Agent judgement; [SLIDE] p. 19 (endurance = expected load over a long period) |
+| C8 | Lockout responses (`03 Login` with 403) | 0 | counted and reported | counted and reported | 0 | §3 point 2 |
+
+**How the criteria are used:**
+
+- **Load / Soak:** pass when every criterion of the column holds.
+- **Stress:** the load rises in steps; the **breaking step** is the first step where C1 > 3 900 ms or C3 > 1 %. The **maximum stable load** is the last step before it that still meets the Load column; it is the starting point of the soak and of the endurance threshold (brief §6 Task 1: "maximum stable RPS, memory ceiling").
+- **Spike:** pass when C1–C3 hold during the burst and C5 holds after it.
+- A missed criterion is a finding, not a test error: it goes to the report §5–§6 and, if it is a real defect or a performance issue, to `bugs/BUG_REPORT.md` (group README §7.4 severity questions).
