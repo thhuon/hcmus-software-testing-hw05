@@ -1771,3 +1771,186 @@ workflow.md đã viết lại ở mức high level (commit 8cf663d): không còn
 - **Used in:** `test-plans/design/workflow.md` (rewritten), `PLAN.md`, `CLAUDE.md`, `HW05_Report.md` (AI-02 Artifact #14)
 
 ---
+
+## Prompt026 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 00:34 30/11/2026
+- **Output received:** 00:36 30/11/2026
+- **Task / step:** Task 1 – run guide, skill plan
+- **Purpose:** Add step-by-step run instructions to the plan; keep one W6 endpoint group for the skill; which skills to write
+- **Prompt (verbatim):**
+
+```text
+có hướng dẫn chạy cụ thể trong plan chưa? nếu chưa có thì bổ sung
+tôi nghĩ nên chừa 1 nhóm endpoint lại từ W6 chứ ko nên lấy thêm từ bên ngoài, tôi sẽ chỉ viết plan cho nhóm đầu bằng cách prompt sau đó sẽ yêu cầu nó viết skill cho các lần sau
+và các skill đề xuất cần được viết cho bài tập này là gì
+```
+
+- **AI output (verbatim):**
+
+```text
+Bash Check the admin users endpoint, seed admin and current run command
+Bash Show the section headings of the plan
+Bash Add a step-by-step run guide section to the plan
+Bash Commit and push the run guide
+Bash Note the run guide in the plan's audit row, commit and push
+Mình đã thêm **§1 "Hướng dẫn chạy"** vào [PLAN.md](week05/PLAN.md), commit và push (8a29991). Mục này gồm:
+- bảng tên file theo từng kịch bản: plan, `.jtl`, report, ảnh, listener, có quay hay không;
+- **1.1 Trước khi chạy:** khởi động backend mới theo PID (không dùng `pkill`), `htop -p`, script ghi CSV tài nguyên (chỉ cho Soak);
+- **1.2 Baseline Load:** lệnh chạy 100 vòng, sau đó khởi động lại backend;
+- **1.3 Lần chạy chính thức:** lệnh đầy đủ lấy từ `load.md` §5 (`-f`, độ chia 5 s, `sample_filter`), giải thích từng tham số, cách chụp ảnh;
+- **1.4 Sau khi chạy:** xem số lỗi, đếm login bị 403 bằng `awk`, mở HTML report, nạp `.jtl` vào listener (đóng GUI không lưu plan), dừng backend, commit `[Load][run]`;
+- **1.5 Reset khóa tài khoản** (chỉ khi có 403): lấy token admin, lưu `GET /api/admin/users` trước và sau khi khởi động lại.
+
+Dòng AI-02 #1 đã ghi thêm phần này.
+
+## Để dành một nhóm endpoint của W6 cho skill
+
+Ý của bạn làm được, với **một giới hạn**: 3 plan của Task 1 vẫn phải chạy **trọn W6 qua cả 3 nhóm**. Đề §6 yêu cầu *"All three test plans must exercise the same end-to-end workflow, covering all three endpoint groups"*. Vì vậy không thể bỏ một nhóm ra khỏi plan Load / Stress / Spike. Cái "để dành" ở đây là **nhóm dùng trong video skill**, không phải nhóm bị bỏ khỏi Task 1.
+
+Mình hiểu cách bạn muốn làm như sau:
+1. **Plan Load:** viết bằng prompt từng bước (đã xong).
+2. **Viết skill** từ những gì rút ra được khi làm Load, đặc biệt là các lỗi AI đã mắc trong bảng review.
+3. **Stress và Spike:** sinh plan **bằng skill**. Vẫn review từng plan và ghi bảng "AI sai gì", vì đề §6 yêu cầu bạn review và chịu trách nhiệm cả 3 plan. Lỗi mới tìm thấy thì bổ sung vào skill.
+4. **Video skill** (cuối cùng): dùng skill trên **một nhóm của W6**, chạy riêng.
+
+Nhóm nên để dành:
+
+| Nhóm của W6 | Dùng riêng được không | Nhận xét |
+| --- | --- | --- |
+| **Read-heavy** (tìm kiếm + xem chi tiết) | Được, không cần đăng nhập | **Đề xuất:** ngắn, nhẹ máy, không đụng khóa tài khoản |
+| Auth-heavy (quên → đặt lại → đăng nhập) | Được | Có nhiều điểm hay để review (khóa tài khoản) nhưng phức tạp nhất |
+| Transactional (giỏ hàng + checkout) | **Không hẳn**: cần token, nên vẫn phải chạy các bước đăng nhập trước | Không tách riêng được |
+
+## Các skill nên viết cho bài này
+
+Đề §7 yêu cầu skill *"applies this performance-testing **and log-analysis** workflow"*. Mình đề xuất **2 skill mới**, viết chung theo chủ đề (không nhắc EShop / HW05; giá trị riêng của bài để trong `CLAUDE.md`), giống cách làm các tuần trước:
+
+| Skill | Các bước | Viết khi nào | Dùng cho |
+| --- | --- | --- | --- |
+| **performance-testing** | Chọn endpoint và workflow → dữ liệu CSV → chọn thông số từng kịch bản **kèm nguồn** → sinh plan JMeter → review plan (kiểm theo các lỗi đã gặp: phạm vi assertion, assertion kiểm nội dung, khóa tài khoản, kiểm DB mới, nguồn của ramp-up / think-time, `-f`, độ chia report) → chạy thử, baseline → chạy chính thức bằng CLI và thu bằng chứng (`htop`, ảnh, đếm 403, reset) | **Ngay sau khi xong Load**, trước Stress | Stress, Spike, video skill |
+| **analyzing-performance-results** | Script tính số liệu từ `.jtl` (p95, lỗi theo mã, throughput theo cửa sổ thời gian) → cho AI phân tích và đề xuất ngưỡng → săn chỗ AI đọc sai, dẫn giá trị đúng từ `.jtl` → phân loại đề xuất tối ưu khả thi / ảo giác dựa trên code | Lúc làm Task 2 | Task 2, phần cuối video skill |
+
+**Các skill đã có thì dùng lại, không viết mới:**
+- `recording-test-demo-videos` (video);
+- `logging-ai-prompts` (log prompt);
+- `writing-test-reports` (AI-02, report);
+- `writing-bug-reports` (bug hiệu năng; có thể chỉ cần thêm phần label `kind: performance`);
+- `git-commit-conventions`.
+
+**Không cần skill riêng cho Task 3** (đề xuất CI). Đó là một bài viết làm một lần, ghi thẳng vào report.
+
+Nếu muốn chia nhỏ như các tuần trước, có thể tách `performance-testing` thành 2 skill: thiết kế + sinh plan, và chạy + thu bằng chứng. Mình nghĩ 2 skill là đủ và đỡ việc.
+
+## Cần bạn chốt (rồi mình sửa PLAN.md Giai đoạn 6)
+
+1. **Viết skill performance-testing ngay sau Load và dùng nó cho Stress / Spike:** đồng ý?
+2. **Video skill dùng nhóm read-heavy của W6** (một lần chạy ngắn, kết quả để riêng ở `results/skill-demo/`): đồng ý, hay chọn nhóm auth-heavy?
+3. **2 skill** (performance-testing + analyzing-performance-results), hay tách thành 3?
+```
+
+- **Used in:** `PLAN.md` §1 "Hướng dẫn chạy" (commit 8a29991); proposal for the skills and the skill-video group (answer in chat) (AI-02 Artifact #1 note)
+
+---
+
+## Prompt027 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 00:41 30/11/2026
+- **Output received:** 00:42 30/11/2026
+- **Task / step:** Task 1 – order of work, skills, screenshots
+- **Purpose:** Run the first group by hand and record it, write the skills later; skills for all scenarios incl. Load; which screenshots to take
+- **Prompt (verbatim):**
+
+```text
+- chưa chạy load thực sự nên tôi sẽ tự chạy demo cho nhóm endpoint đầu tiên (cả load, stess và spike luôn) và cùng là để quay video demo theo yêu cầu của giáo viên, hai nhóm sau tôi sẽ viết skill và tạo lại plan sau đó
+- đề xuất lại skill cần viết cho cả load luôn
+tức là hiện tại tôi sẽ chỉ làm 1 nhóm endpoint đầu tiên bằng prompt cho agent sinh ra và sẵn quay demo luôn, sau khi xong thì tôi sẽ viết skill và bắt đầu quay quá trình dùng skill sau khi viết xong skill tránh mất quá nhiều thời gian
+- trong quá trình demo bằng tay, ngoài quay video demo tôi cần phải lưu ý chụp lại các ảnh màn hình nào
+```
+
+- **AI output (verbatim):**
+
+```text
+Trước khi trả lời từng ý, có **một chỗ vướng với đề** cần nói rõ, vì nó ảnh hưởng tới cả kế hoạch bạn vừa nêu.
+
+## Chỗ vướng: plan của Task 1 phải chạy trọn W6
+
+Đề §6 Task 1: *"All three test plans must exercise the **same end-to-end workflow**, covering **all three endpoint groups**."*
+
+Nếu bây giờ bạn chỉ làm Load / Stress / Spike cho **nhóm đầu tiên** (auth-heavy) thì 3 plan đó **không đạt yêu cầu này**, vì thiếu read-heavy và transactional. Nếu sau đó dùng skill "tạo lại plan" cho đủ 3 nhóm thì:
+- Plan nộp cho Task 1 là bản tạo lại, nên **video demo quay bây giờ không khớp với plan và `.jtl` được nộp**. Đề §11 kiểm "real, attributable execution evidence", nên phải quay lại.
+- Hai nhóm × 3 kịch bản là **thêm 6 plan nữa**, trong khi đề chỉ cần 3 plan cộng skill dùng trên **một** nhóm. Như vậy tốn thời gian hơn chứ không tiết kiệm.
+
+**Tin tốt:** plan Load hiện tại **đã chạy trọn W6 qua cả 3 nhóm** và đã review xong, nên làm đúng đề không tốn thêm gì. Mình đề xuất cách sau, vẫn giữ đúng ý bạn là "làm bằng prompt và quay trước, viết skill sau, rồi quay lúc dùng skill":
+
+| Giai đoạn | Làm gì | Quay |
+| --- | --- | --- |
+| **Bây giờ (bằng prompt)** | Load (plan đã xong) → baseline → chạy chính thức. Stress, Spike: sinh plan bằng prompt, review, chạy chính thức. **Cả 3 đều trọn W6** | 3 lần chạy chính thức = **video demo Task 1** |
+| Sau đó | Soak, Task 2 (phân tích `.jtl`), Task 3 | Không quay |
+| **Viết skill** | Từ những gì đã làm và các lỗi AI trong bảng review | Không quay |
+| **Dùng skill** | Áp skill từ đầu đến cuối trên **một nhóm của W6**, ví dụ read-heavy (tìm kiếm + chi tiết), chạy riêng | **Video skill** |
+
+Như vậy bạn chỉ làm 3 plan bằng prompt cộng 1 lần dùng skill, ít việc nhất mà vẫn đủ cả §6 lẫn §7. Nếu bạn vẫn muốn dùng skill cho **cả hai nhóm còn lại** thì được, nhưng đó là việc thêm mà đề không yêu cầu.
+
+## Đề xuất lại skill, dùng được cho cả Load
+
+Skill phải tự sinh được **mọi loại kịch bản**: Load, Stress, Spike, Soak. Như vậy nếu sau này dùng skill trên một nhóm endpoint, nó đi được trọn từ Load. Đề xuất **2 skill**:
+
+**1. `performance-testing`: thiết kế, sinh plan, review và chạy**
+
+| Bước | Nội dung | Rút ra từ |
+| --- | --- | --- |
+| Workflow và endpoint | Chọn endpoint, xếp thành workflow, nêu vì sao phủ nhóm; quy tắc mỗi người dùng ảo một tài khoản | `workflow.md` |
+| Dữ liệu | File CSV, số dòng ≥ số thread | `data/` |
+| Thông số theo kịch bản | **Load:** tải bình thường, ramp-up / thời gian ổn định theo JMeter manual và k6. **Stress:** tăng từng bậc vượt Load. **Spike:** tải nền rồi tăng vọt, không có giai đoạn giữ tải. **Soak:** chạy lâu ở tải ổn định tối đa. Mỗi con số có nguồn hoặc ghi là giả định | `sources.md`, `load.md` |
+| Sinh plan JMeter | setUp, kiểm DB mới, CSV, extractor, assertion kiểm nội dung, timer có `think_scale`, mọi thông số là property, mỗi kịch bản một listener khác nhau | plan Load đã review |
+| Review plan | Danh sách kiểm theo các lỗi AI đã mắc: phạm vi của assertion, assertion chỉ kiểm mã 200, khóa tài khoản, quên khởi động lại backend, think-time / ramp-up không nguồn, thiếu `-f` và độ chia report; bảng "AI sai gì / vì sao" | `load.md` §4 |
+| Baseline và chạy | Baseline một người dùng; chạy CLI cạnh `htop`; chụp ảnh; đếm 403; reset khi cần | `PLAN.md` §1 |
+
+**2. `analyzing-performance-results`: phân tích log (Task 2)**
+- Script tính số liệu từ `.jtl`: p95 theo label, lỗi theo mã, throughput theo cửa sổ thời gian.
+- Prompt cho AI phân tích và đề xuất ngưỡng.
+- Săn chỗ AI đọc sai, dẫn giá trị đúng từ `.jtl`.
+- Phân loại đề xuất tối ưu: khả thi hay ảo giác, kiểm bằng code.
+
+Cả hai viết chung theo chủ đề; giá trị riêng của bài để trong `CLAUDE.md`. Các skill đã có (quay video, log prompt, AI-02, bug report, commit) thì dùng lại.
+
+## Ảnh cần chụp trong lúc chạy bằng tay (ngoài video)
+
+**Bắt buộc theo đề:**
+
+| Ảnh | Khi nào | Lưu ở | Đề |
+| --- | --- | --- | --- |
+| JMeter + `htop` của backend **cùng một ảnh** | Giữa **mỗi** lần chạy chính thức (Load, Stress, Spike, và nên có cả Soak) | `evidence/<kịch bản>/run_<giờ phút>.png` | §6: *"for each run, a screenshot of the tool together with the backend process's resource usage"* |
+| Báo cáo phần cứng | Đã có (`evidence/hardware/fastfetch.png`) | – | §6, §11 |
+| Bằng chứng reset khóa tài khoản | **Chỉ khi** lần chạy có 403 | `evidence/lockout/` (file JSON trước / sau; chụp màn hình thêm nếu muốn) | §6 |
+| Ảnh bug | Khi có bug thật (lỗi 5xx, crash) | `bugs/screenshots/` + đính kèm vào GitHub issue | §6 |
+
+**Nên chụp** (để làm bằng chứng và hình trong report):
+
+| Ảnh | Vì sao |
+| --- | --- |
+| Listener của mỗi plan sau khi nạp `.jtl` (Summary Report / Aggregate Report / loại thứ ba) | Chứng minh 3 kiểu report view khác nhau (§6) |
+| HTML report: bảng **Statistics** (có p95), biểu đồ **Response Times Over Time**, **Active Threads Over Time**, bảng **Errors** | Dùng cho report và Task 2 |
+| Stress: `htop` lúc CPU backend lên gần 100 % | Bằng chứng điểm bão hòa |
+| Spike: JMeter + `htop` **ngay trong đợt tăng vọt** | Thấy rõ phản ứng của hệ thống |
+| Soak: `htop` lúc đầu và lúc cuối | So RAM, kèm `resources.csv` |
+| Dòng `summary =` cuối cùng trong terminal | Tổng số request, lỗi, throughput |
+
+Lưu ý khi chụp:
+- Không để lộ thông tin riêng tư: email, token, các tab khác.
+- Đặt tên file có giờ chụp.
+- Baseline và các lần chạy thử không cần chụp.
+
+## Bạn cần chốt
+
+1. **Cách làm cho Task 1:** cả 3 plan chạy trọn W6 (đề xuất của mình, đúng đề, không phải làm lại), hay vẫn làm theo nhóm (phải quay lại video sau khi tạo lại plan, và tốn thêm 6 plan)?
+2. **Video skill:** dùng skill trên **một nhóm của W6** (đề xuất read-heavy), hay cả hai nhóm còn lại?
+3. **Skill:** 2 skill như trên?
+
+Bạn chốt xong thì mình cập nhật PLAN.md, phần skill và ảnh cần chụp.
+```
+
+- **Used in:** answer in chat (Task 1 plans must cover the whole W6; proposal adopted in the next prompt: `PLAN.md` Giai đoạn 6, §1.5 screenshot list) (AI-02 Artifact #1 note)
+
+---
