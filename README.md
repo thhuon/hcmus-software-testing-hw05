@@ -73,7 +73,7 @@ The skills are generic (one per testing topic): the HW05 values they use are in 
 | `data/` | CSV input data |
 | `results/<scenario>/` | Raw `.jtl` logs (full) |
 | `reports/<scenario>/` | JMeter HTML report folders |
-| `evidence/` | Hardware report, JMeter + resource-monitor screenshots per run, lockout reset steps |
+| `evidence/` | Hardware report, JMeter + resource-monitor screenshots per run, lockout reset steps (if a run had 403 logins), soak resource CSV |
 | `analysis/` | AI analysis of the `.jtl` logs and its review (correct values, feasible / hallucinated optimizations) |
 | `bugs/BUG_REPORT.md` + `bugs/screenshots/` | Bug / performance issue report + screenshots of the GitHub Issues page |
 | `AI-02_AI_Audit_Report.md` (+ PDF), `AI_Critique.md` (+ PDF) | AI Audit Report, AI Critique (200–300 words) |

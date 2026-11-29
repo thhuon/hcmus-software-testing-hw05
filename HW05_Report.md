@@ -41,7 +41,7 @@ Raw command output: [evidence/hardware/hardware_spec.txt](evidence/hardware/hard
 | Java | OpenJDK 25.0.5.1 |
 | JMeter | Apache JMeter 5.6.3 (`~/opt/apache-jmeter-5.6.3`, SHA-512 checked) |
 | SUT | EShop @ upstream commit `85af3ba`, backend `http://localhost:3000` (Node.js v22.22.1 + SQLite) |
-| Resource monitor | `htop -p <backend pid>` (live, in the video frame) + `scripts/monitor-backend.sh` (`pidstat` CPU / RSS of the backend every second → CSV) |
+| Resource monitor | `htop -p <backend pid>` (live, in the video frame, every run) + `scripts/monitor-backend.sh` (`pidstat` CPU / RSS of the backend every second → CSV, soak run) |
 
 ## 2. Workflow and performance criteria
 
@@ -80,7 +80,7 @@ Workflow W6 "Quên mật khẩu rồi mua" (group allocation sheet; check agains
 
 ### 3.4 Account-lockout handling
 
-<!-- How Stress / Spike trigger the lockout, how it was reset between runs (steps + evidence/lockout/). -->
+<!-- Backend restarted before every run; 403 count per run from the .jtl. Full reset steps + evidence/lockout/ only for a run that had 403 logins (workflow.md §3). -->
 
 ## 4. Execution and evidence
 
