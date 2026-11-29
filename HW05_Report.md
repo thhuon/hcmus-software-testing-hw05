@@ -45,9 +45,9 @@ Raw command output: [evidence/hardware/hardware_spec.txt](evidence/hardware/hard
 
 ## 2. Workflow and performance criteria
 
-<!-- From test-plans/design/workflow.md (workflow design, CSV data, performance criteria). -->
+<!-- Workflow and judging approach from test-plans/design/workflow.md (high level); parameter values per scenario from load.md / stress.md / spike.md with sources from sources.md. -->
 
-Workflow W6 "Quên mật khẩu rồi mua" (group allocation sheet; check against the brief: `test-plans/design/workflow.md` §0).
+Workflow W6 "Quên mật khẩu rồi mua" (group allocation sheet; check against the brief: `test-plans/design/workflow.md` §3).
 
 ### 2.1 Endpoint groups and workflow
 
@@ -80,7 +80,7 @@ Workflow W6 "Quên mật khẩu rồi mua" (group allocation sheet; check agains
 
 ### 3.4 Account-lockout handling
 
-<!-- Backend restarted before every run; 403 count per run from the .jtl. Full reset steps + evidence/lockout/ only for a run that had 403 logins (workflow.md §3). -->
+<!-- Backend restarted before every run; 403 count per run from the .jtl. Full reset steps + evidence/lockout/ only for a run that had 403 logins (workflow.md §5). -->
 
 ## 4. Execution and evidence
 
