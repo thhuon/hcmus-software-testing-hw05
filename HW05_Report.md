@@ -25,7 +25,7 @@
 
 ## 1. Environment and hardware
 
-<!-- PLAN.md S1–S4. Hardware screenshot: evidence/hardware/. Hostname must match the earlier homeworks (brief §11). -->
+<!-- PLAN.md Giai đoạn 0 (environment). Hardware screenshot: evidence/hardware/. Hostname must match the earlier homeworks (brief §11). -->
 
 Raw command output: [evidence/hardware/hardware_spec.txt](evidence/hardware/hardware_spec.txt) (29/11/2026). Screenshot: [evidence/hardware/fastfetch.png](evidence/hardware/fastfetch.png) (`fastfetch`, taken by the student on 29/11/2026, prompt `hg@hg`). The load generator (JMeter) and the SUT run on the same laptop, so they share CPU and memory.
 
@@ -45,7 +45,7 @@ Raw command output: [evidence/hardware/hardware_spec.txt](evidence/hardware/hard
 
 ## 2. Workflow and performance criteria
 
-<!-- From test-plans/design/workflow.md (PLAN.md P1–P3). -->
+<!-- From test-plans/design/workflow.md (workflow design, CSV data, performance criteria). -->
 
 Workflow W6 "Quên mật khẩu rồi mua" (group allocation sheet; check against the brief: `test-plans/design/workflow.md` §0).
 
@@ -100,7 +100,7 @@ Workflow W6 "Quên mật khẩu rồi mua" (group allocation sheet; check agains
 
 ## 6. Endurance threshold
 
-<!-- Endurance test ([SLIDE] p. 19: the expected load over a long period). Soak 10–15 min at sustained load (PLAN.md E1): max stable RPS, memory ceiling, CPU, when errors / latency start to rise. -->
+<!-- Endurance test ([SLIDE] p. 19: the expected load over a long period). Soak 10–15 min at sustained load (PLAN.md "Soak / endurance"): max stable RPS, memory ceiling, CPU, when errors / latency start to rise. -->
 
 | Metric | Value | Source |
 | --- | --- | --- |

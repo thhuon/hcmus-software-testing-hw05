@@ -47,7 +47,7 @@ The skills are generic (one per testing topic): the HW05 values they use are in 
 
 | Skill | Topic | Used for in HW05 |
 | --- | --- | --- |
-| performance-testing (to be written, PLAN.md K1) | Performance testing | Task 1–3 |
+| performance-testing (to be written, PLAN.md "Viết skill performance testing") | Performance testing | Task 1–3 |
 | [recording-test-demo-videos](skills/recording-test-demo-videos/SKILL.md) | Demo video | Task 1 demo video and the skill video |
 | [git-commit-conventions](skills/git-commit-conventions/SKILL.md) | Version control | One commit per step (brief §12) |
 

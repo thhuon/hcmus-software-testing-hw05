@@ -1,6 +1,6 @@
 # Review of the AI analysis (Task 2)
 
-<!-- PLAN.md A2–A3. The review is the student's; agent proposals are marked (proposed). Correct values are computed from the raw .jtl logs, never from the AI's summary. -->
+<!-- PLAN.md "Săn chỗ AI đọc sai" and "Đề xuất tối ưu". The review is the student's; agent proposals are marked (proposed). Correct values are computed from the raw .jtl logs, never from the AI's summary. -->
 
 ## 1. Thresholds suggested by the AI – verdict
 
