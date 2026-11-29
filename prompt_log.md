@@ -1458,3 +1458,76 @@ Bước tiếp theo là **AI sinh plan Load**.
 - **Used in:** `PLAN.md`, `demo/shot_list.md`, `test-plans/design/workflow.md`, `CLAUDE.md`, skills, forms (AI-02 Artifact #10, #S2)
 
 ---
+
+## Prompt022 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 23:16 29/11/2026
+- **Output received:** 23:18 29/11/2026
+- **Task / step:** Task 1 – performance criteria, process simplification
+- **Purpose:** Accept the proposals to simplify the process (criteria one row per scenario, lockout reset only after 403, resource CSV only for the soak, video 6–8 min); ask whether thresholds may be proposed by the agent and reviewed by the student
+- **Prompt (verbatim):**
+
+```text
+đồng ý với các đề xuất của bạn
+câu hỏi: các ngưỡng đưa ra theo đề bài tôi có thể dùng agent gợi ý sau đó tự mình review và chỉnh sửa nếu có chỗ nào cần được chỉnh sửa đúng ko
+```
+
+- **AI output (verbatim):**
+
+````text
+Bash Show lockout and criteria sections and related CLAUDE.md lines
+Bash Find criteria, lockout and AI-02 references in report and profile
+Giờ mình áp các đề xuất bạn đã đồng ý vào workflow.md, PLAN.md, CLAUDE.md, report và shot list.
+Bash Apply the simplified criteria, lockout reset and monitoring decisions
+Bash Trim the video timing and conditional reset scenes in the shot list
+Bash Show the scene durations after the edit
+Bash List audit rows and totals
+Bash Add the audit row, commit the simplification in steps and push
+Bash Read the AI-02 memory before updating it
+Edit /home/hg/.claude/projects/-home-hg-source-software-testing/memory/ai-02-after-every-artifact.md
+Mình đã áp cả 4 đề xuất, chia 3 commit và đã push.
+
+- **Tiêu chí** ([workflow.md §5](week05/test-plans/design/workflow.md)) giờ mỗi kịch bản một dòng:
+  - **Load:** 0 lỗi và p95 từng request ≤ 2 × `p95_base`. Throughput, CPU, RAM chỉ ghi lại, không chấm.
+  - **Stress:** tìm điểm bão hòa, điểm gãy và tải ổn định tối đa.
+  - **Spike:** không có lỗi sau đợt tăng vọt, và p95 về lại ≤ 1,2 × p95 trước đợt.
+  - **Soak:** 0 lỗi; ghi RPS ổn định tối đa, RAM tối đa, xu hướng RAM.
+  - Timeout và login bị 403 tính chung vào "lỗi", đếm theo `responseCode`.
+- **Khóa tài khoản** (§3): lần chạy nào cũng khởi động lại backend trước. Chỉ khi có login 403 mới làm đủ các bước reset kèm ảnh. Không có 403 thì report ghi "số 403 = 0" làm bằng chứng.
+- **CSV tài nguyên** chỉ dùng cho Soak. **Video 1** nhắm 6–8 phút; shot list đã chỉnh tổng còn khoảng 7:00 (file chỉ trên máy).
+- **AI-02:** sửa nhỏ trong cùng một bước thì gộp vào dòng của bước đó. Lần thay đổi này có một dòng mới là #12. Mình cũng đã ghi nhớ quy tắc gộp này.
+
+Vì đã bỏ tiêu chí throughput ở Load, nếu bạn chưa gửi prompt review thì **thay mục 2** trong prompt mình gợi ý lúc trước bằng:
+
+```text
+2. Tiêu chí throughput ≥ 95 % đã bỏ khỏi Load (workflow.md §5 bản lần 3, tôi duyệt 29/11): sửa dòng "Offered load" ở load.md §1 – mức tải 14,3 req/s chỉ để báo cáo và kiểm chéo (định luật Little), không còn là tiêu chí đạt / không đạt của Load; ghi vào bảng review là lý do cũ dựa trên tiêu chí đã bỏ.
+```
+
+Nếu session kia đã chạy prompt cũ thì gửi thêm đúng đoạn này là đủ.
+
+## Câu hỏi của bạn: ngưỡng do agent gợi ý rồi bạn review và sửa, có đúng không?
+
+**Đúng.** Đề cho phép làm như vậy và còn yêu cầu đúng cách đó:
+- Nguyên tắc chung của đề (§2): AI làm từng bước, **bạn review, sửa và chịu trách nhiệm** về kết quả.
+- Task 2 nói thẳng: *"prompt an AI tool to analyse the `.jtl` logs and **suggest performance thresholds**"*, sau đó bạn tìm chỗ AI đọc sai và dẫn giá trị đúng từ `.jtl`.
+
+Bài này có ba loại "ngưỡng". Bạn nên phân biệt để review cho đúng:
+
+| Loại | Lúc nào | Ai đưa ra | Bạn review thế nào |
+| --- | --- | --- | --- |
+| **Tiêu chí đạt / không đạt** (workflow.md §5) | **Trước** khi chạy, theo bước 2 của slide | Agent đề xuất, bạn duyệt (đã làm, bản lần 3) | Mỗi con số phải có nguồn hoặc ghi rõ là phán đoán. Hệ số × 2, × 1,2 là phán đoán của agent; bạn giữ hoặc đổi, kèm lý do. |
+| **Ngưỡng AI đề xuất từ kết quả** (Task 2) | **Sau** khi có `.jtl` | AI phân tích | Đối chiếu với số tính lại từ `.jtl` thô và với tiêu chí đã đặt trước. Mỗi chỗ AI sai ghi một dòng: giá trị AI đưa ra, giá trị đúng, vì sao sai. |
+| **Ngưỡng chịu tải** (endurance threshold) | Sau Stress và Soak | **Đo được**, không ai "chọn" | Chỉ kiểm cách đo: đúng cửa sổ thời gian, đúng label, đúng file `.jtl`. |
+
+Khi review một ngưỡng, có thể dùng các câu hỏi ở mục 8 của [file thuật ngữ](week05/notes/thuat-ngu-hieu-nang.vi.md):
+- Ngưỡng đó dựa vào đâu?
+- Có mâu thuẫn với quyết định nào không?
+- Đổi nó đi thì kết luận có đổi không?
+- Có kiểm được bằng số liệu thật không?
+
+Điều đề **không** cho phép là AI tự đặt ngưỡng rồi bạn dùng nguyên mà không kiểm. Bảng review và AI-02 chính là bằng chứng bạn đã kiểm.
+````
+
+- **Used in:** `test-plans/design/workflow.md` §3, §5 (third version of the criteria), `PLAN.md`, `CLAUDE.md`, `HW05_Report.md`, `README.md` (AI-02 Artifact #12)
+
+---
