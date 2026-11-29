@@ -1,6 +1,6 @@
 # Review rubric – Git commit conventions
 
-Scoring, gate and output as in [../review-rubric-shared.md](../review-rubric-shared.md); the process criteria P1–P6 do not apply here. A commit that fails an M criterion and is not pushed yet is fixed (amend or split) before reporting; a pushed one is reported, never force-pushed without the human's instruction.
+Scoring, gate and output as in [../review-rubric-shared.md](../review-rubric-shared.md); the process criteria do not apply here. A commit that fails an M criterion and is not pushed yet is fixed (amend or split) before reporting; a pushed one is reported, never force-pushed without the human's instruction.
 
 | # | M/S | Criterion | How to check |
 | --- | --- | --- | --- |

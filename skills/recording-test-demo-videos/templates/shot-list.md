@@ -8,12 +8,12 @@
 | Identity proof | <face-cam / `whoami` + `hostname`> |
 | Hosting | <YouTube Unlisted> → links in <README / report> |
 
-## 1. Requirements (V1)
+## 1. Requirements
 
-| # | Requirement | Source | Video | Scenes |
+| # | Requirement | Source | Video | Where it appears (scene, described) |
 | --- | --- | --- | --- | --- |
 
-## 2. Scenes (V2)
+## 2. Scenes
 
 Write this file in the narration language. One table per video, scenes numbered per video (1.1, 1.2 … / 2.1 …).
 
@@ -27,7 +27,7 @@ Write this file in the narration language. One table per video, scenes numbered 
 | Scene | What you do (command / prompt / click) | What must be on screen | Narration points | Duration |
 | --- | --- | --- | --- | --- |
 
-## 3. Preparation (V3)
+## 3. Preparation
 
 - [ ] Private apps and notifications closed; clean browser profile
 - [ ] Test data reset
@@ -35,7 +35,7 @@ Write this file in the narration language. One table per video, scenes numbered 
 - [ ] Microphone tested (10 s); face-cam layer (if used)
 - [ ] Dry run done; run durations noted
 
-## 4. Check of the final cut (V5)
+## 4. Check of the final cut
 
 | Requirement | Video | Timestamp | OK? |
 | --- | --- | --- | --- |

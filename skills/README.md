@@ -5,7 +5,7 @@ Claude Code skills (Agent Skills format: one folder per skill, `SKILL.md` with `
 | Topic | Skill | Steps | Supporting files |
 | --- | --- | --- | --- |
 | Performance testing | performance-testing (to be written while doing the Load scenario) | – | – |
-| Demo video | [recording-test-demo-videos](recording-test-demo-videos/SKILL.md) | V1 requirements → V2 shot list → V3 prepare → V4 record (tester) → V5 cut and check | `templates/shot-list.md` |
+| Demo video | [recording-test-demo-videos](recording-test-demo-videos/SKILL.md) | Requirements → Shot list → Prepare → Record (tester) → Cut and check | `templates/shot-list.md` |
 | Version control | [git-commit-conventions](git-commit-conventions/SKILL.md) | Which repository → split work into commits → message format → commit and push (own repositories only; a shared repository keeps its own convention) | – |
 
 Reused from earlier work: recording-test-demo-videos and git-commit-conventions (copied unchanged from the automation-testing homework), logging-ai-prompts (prompt log from the session transcript).

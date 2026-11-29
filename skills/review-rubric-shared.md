@@ -18,18 +18,20 @@ A step is reported as done only when every **M** (must) criterion of the step sc
 ## Output at the end of every reply
 
 1. Fix what can be fixed from the files, then score.
-2. Table `| # | Score | Evidence | Action |` with P1–P6 and the criteria of the step's table in the skill rubric.
-3. `Gate: passed` or `Gate: blocked by <#>`.
+2. Table `| Criterion | Score | Evidence | Action |` with the process criteria below and the criteria of the step's table in the skill rubric. Name each criterion by its short text (e.g. "Only the current step was done"), not by a bare number or code.
+3. `Gate: passed` or `Gate: blocked by <criterion name>`.
+
+**Names, not codes:** in replies, files and logs, refer to steps, criteria and requirements by their name ("Shot list", "the official Load run"), never by short codes such as V2, P3 or L1 — the human reading the reply or the file must understand it without a legend.
 
 Reviewing a finished file (the human asks for a review instead of a step): score every criterion of the steps already done and report; do not edit unless asked.
 
 ## Process criteria (every step of every testing skill)
 
-| # | M/S | Criterion | How to check |
-| --- | --- | --- | --- |
-| P1 | M | Only the current step was done | Only that step's file section changed (plus count lines and the AI-use log entry) |
-| P2 | M | The previous step is committed before this one starts | `git status --short` of the working folder was clean, or the reply stopped with the commit commands |
-| P3 | M | The human's corrections from the last reply are applied | Every requested change is in the file, as its own commit; nothing rejected is still there |
-| P4 | M | Human-only content is left to the human | Verdicts and severities only as `(proposed)`; no result, observation, quote, score, screenshot or "why the AI missed it" the human did not give |
-| P5 | S | Open points are questions | Each "Decisions needed" item: the issue, why the human decides, the options, a recommendation |
-| P6 | M | Commit and log follow the project rules | One commit per step (git-commit-conventions); AI-use log entry in the same turn if the project keeps one |
+| M/S | Criterion | How to check |
+| --- | --- | --- |
+| M | Only the current step was done | Only that step's file section changed (plus count lines and the AI-use log entry) |
+| M | The previous step is committed before this one starts | `git status --short` of the working folder was clean, or the reply stopped with the commit commands |
+| M | The human's corrections from the last reply are applied | Every requested change is in the file, as its own commit; nothing rejected is still there |
+| M | Human-only content is left to the human | Verdicts and severities only as `(proposed)`; no result, observation, quote, score, screenshot or "why the AI missed it" the human did not give |
+| S | Open points are questions | Each "Decisions needed" item: the issue, why the human decides, the options, a recommendation |
+| M | Commit and log follow the project rules | One commit per step (git-commit-conventions); AI-use log entry in the same turn if the project keeps one |
