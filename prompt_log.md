@@ -1954,3 +1954,53 @@ Bạn chốt xong thì mình cập nhật PLAN.md, phần skill và ảnh cần 
 - **Used in:** answer in chat (Task 1 plans must cover the whole W6; proposal adopted in the next prompt: `PLAN.md` Giai đoạn 6, §1.5 screenshot list) (AI-02 Artifact #1 note)
 
 ---
+
+## Prompt028 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 01:16 30/11/2026
+- **Output received:** 01:17 30/11/2026
+- **Task / step:** Task 1 – run guide
+- **Purpose:** Split the run guide into the baseline commands and the official-run commands, and state which one is recorded
+- **Prompt (verbatim):**
+
+```text
+chỉnh sửa lại plan phân chia ra các lệnh chạy baseline (có cần quay hay ko) và lệnh chạy chính thức để ko bị hiểu nhầm
+```
+
+- **AI output (verbatim):**
+
+```text
+Bash Read the screenshot and lockout parts of the run guide
+Bash Rewrite the run guide as separate baseline and official-run sections
+Bash Commit the split run guide and its audit note, then push
+Mình đã chia lại [PLAN.md §1](week05/PLAN.md) để baseline và lần chạy chính thức tách hẳn nhau, và đã push.
+
+**Đầu mục 1 có bảng so sánh hai loại chạy:**
+
+| | Baseline (§1.2) | Lần chạy chính thức (§1.3) |
+| --- | --- | --- |
+| Mục đích | Đo `p95_base` làm mốc | Kết quả nộp bài |
+| Chạy | Chỉ Load, một lần, trước lần chạy chính thức | Load, Stress, Spike |
+| Lệnh khác ở | `-Jthreads=1 -Jrampup=0 -Jthink_scale=0 -Jloops=100`, ghi vào `scratch/` | Không có `-J` thông số, ghi vào `results/` và `reports/` |
+| Commit | Không | Có |
+| Quay | **Không dùng trong video**: OBS ghi rồi xóa, chỉ để cùng điều kiện tài nguyên | **[QUAY]** |
+
+**Các mục con:**
+- **§1.1 Khởi động và dừng backend:** dùng chung cho cả hai loại chạy, dừng theo PID.
+- **§1.2 Baseline:** 4 bước. Khởi động backend → chạy lệnh baseline → đọc cột 95th pct, ghi vào `load.md` §3 → dừng backend.
+- **§1.3 Lần chạy chính thức:** ghi rõ **bắt đầu quay ở bước 1, dừng quay sau bước 5**:
+  1. khởi động backend mới;
+  2. mở `htop -p`;
+  3. chạy lệnh chính thức (giống `load.md` §5);
+  4. chụp ảnh trong lúc chạy;
+  5. xem dòng `summary =`, đếm 403, mở HTML report, nạp `.jtl` vào Summary Report.
+
+  Sau khi dừng quay: chụp nốt các ảnh nên có, dừng backend, điền `load.md` §5 và commit.
+- **§1.4 Ảnh cần chụp** và **§1.5 Reset khóa tài khoản:** giữ nguyên nội dung, chỉ đổi số mục.
+
+Dòng AI-02 #1 đã ghi thêm thay đổi này.
+```
+
+- **Used in:** `PLAN.md` §1 (commit 8b0a1e9) (AI-02 Artifact #1 note)
+
+---
