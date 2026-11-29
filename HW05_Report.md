@@ -27,16 +27,17 @@
 
 <!-- PLAN.md S1–S4. Hardware screenshot: evidence/hardware/. Hostname must match the earlier homeworks (brief §11). -->
 
-Raw command output: [evidence/hardware/hardware_spec.txt](evidence/hardware/hardware_spec.txt) (29/11/2026). Screenshot: `evidence/hardware/fastfetch.png` (taken by the student). The load generator (JMeter) and the SUT run on the same laptop, so they share CPU and memory.
+Raw command output: [evidence/hardware/hardware_spec.txt](evidence/hardware/hardware_spec.txt) (29/11/2026). Screenshot: [evidence/hardware/fastfetch.png](evidence/hardware/fastfetch.png) (`fastfetch`, taken by the student on 29/11/2026, prompt `hg@hg`). The load generator (JMeter) and the SUT run on the same laptop, so they share CPU and memory.
 
 | Item | Value |
 | --- | --- |
 | Hostname / user | `hg` / `hg` |
 | Machine | ASUSTeK Vivobook M6500QC (laptop) |
 | OS / kernel | Ubuntu 26.04.1 LTS, Linux 7.0.0-44-generic |
-| CPU (model, cores / threads) | AMD Ryzen 5 5600H with Radeon Graphics, 6 cores / 12 threads, max 3301 MHz (`lscpu`) |
-| RAM | 14.5 GiB usable (`MemTotal` 15 229 752 kB) |
-| Disk | NVMe SSD 476.9 GB (HFM512GD3JX013N), root partition 90 GB |
+| CPU (model, cores / threads) | AMD Ryzen 5 5600H with Radeon Graphics, 6 cores / 12 threads, 4.28 GHz boost (`fastfetch`; `lscpu` max 3301 MHz) |
+| GPU | NVIDIA GeForce RTX 3050 Mobile + AMD Radeon Vega (integrated) – not used by the tests |
+| RAM | 14.5 GiB usable (`MemTotal` 15 229 752 kB); swap 4 GiB. At the time of the screenshot other apps already used 7.57 GiB RAM (52 %) and 2.96 GiB swap (74 %): close them before the runs, since this background load lowers the threshold found in §6 |
+| Disk | NVMe SSD 476.9 GB (HFM512GD3JX013N), `/` 89 GiB ext4, `/home` 251 GiB ext4 |
 | Java | OpenJDK 25.0.5.1 |
 | JMeter | Apache JMeter 5.6.3 (`~/opt/apache-jmeter-5.6.3`, SHA-512 checked) |
 | SUT | EShop @ upstream commit `85af3ba`, backend `http://localhost:3000` (Node.js v22.22.1 + SQLite) |
