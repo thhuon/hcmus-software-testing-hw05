@@ -26,22 +26,22 @@ Thứ tự dưới đây là thứ tự **làm**, không theo thứ tự mục c
 
 3. Mỗi bước một prompt, một commit, push ngay (đề §12 cần commit riêng cho từng plan, phần phân tích AI, đề xuất CI). Message commit theo README nhóm §7.3 (`[Load][plan] …`, `[T2][analysis] …`); `T1`–`T3` ở đó là Task của đề, còn bước thiết kế trong kế hoạch này là P1–P3.
 4. Ghi bảng "AI sai gì / vì sao" **ngay lúc sửa plan** (`test-plans/design/<scenario>.md`), bảng "AI đọc sai số liệu" ngay lúc review phân tích (`analysis/ai_analysis_review.md`). Report và AI Critique ở cuối chỉ ghép lại.
-5. **Quay video lúc chạy chính thức** – một buổi cho cả 3 kịch bản (xem "Lịch quay video") (shot list: `demo/shot_list.md`, chỉ trên máy): mỗi kịch bản 1 clip, tổng ≥ 6 phút; bố cục trái = terminal JMeter CLI in tiến độ mỗi 5 giây, phải = `htop -p <PID backend>` (công cụ + resource monitor cùng khung, đề §6, §11); đầu mỗi clip `whoami && hostname && date`; giọng thật tiếng Việt, **thuyết minh trực tiếp lúc quay** (đề chỉ yêu cầu giọng của SV, không yêu cầu lồng tiếng sau – SV 29/11). Chụp ảnh bằng chứng (R7) và mở report view ngay trong lần chạy được quay, không chạy lại chỉ để quay hay chụp. Vì vậy thời lượng mỗi lần chạy chính thức phải **vừa để quay**: chốt ở L1 / ST1 / SP1 (đề xuất của agent: Load ≈ 5 phút, Stress ≈ 6 phút, Spike ≈ 4 phút, cắt bớt đoạn chờ khi dựng).
+5. **Quay video ngay từ lúc bắt đầu làm mỗi kịch bản** (SV 29/11): bật OBS khi bắt đầu bước đầu tiên của kịch bản (L1 / ST1 / SP1) và quay liên tục qua sinh plan, review, chạy thử, chạy chính thức; dựng lại sau bằng cách cắt bớt, không quay lại. Lúc chạy: trái = terminal JMeter CLI in tiến độ mỗi 5 giây, phải = `htop -p <PID backend>` (công cụ + resource monitor cùng khung, đề §6, §11); đầu mỗi buổi `whoami && hostname && date`; giọng thật tiếng Việt, thuyết minh trực tiếp. Bước nào cần quay được đánh dấu **[QUAY]**; agent nhắc SV bật OBS trước khi bắt đầu bước đó và chờ SV báo đã bật. Shot list: `demo/shot_list.md` (chỉ trên máy).
 6. Dòng AI-02 ghi cùng lượt với mỗi artifact. Chạy `prompt_log` cuối mỗi buổi làm.
 7. Không sửa tay file `.jtl` hay báo cáo HTML; tên plan đúng `23120046_<Scenario>_<YYYYMMDD>` từ lúc tạo, không đổi tên sau khi chạy (đề §11).
 
 ### Lịch quay video
 
-Chỉ có **2 buổi quay** (shot list chi tiết: `demo/shot_list.md`, chỉ trên máy). Video 1 quay trong **một buổi duy nhất**, chạy chính thức 3 kịch bản liền nhau: bật OBS và dựng bố cục màn hình một lần, cả 3 clip cùng cách trình bày, không phải xen việc thiết kế vào giữa các lần quay.
+Quay **trong lúc làm**, không để dồn đến cuối: mỗi kịch bản là một buổi quay, bắt đầu từ bước đầu tiên của kịch bản. Các bước có **[QUAY]** cần đang quay; agent nhắc trước mỗi bước đó.
 
-| Buổi | Bắt đầu quay khi | Trình tự trong buổi | Thời gian | Video |
+| Buổi | Bật OBS khi bắt đầu | Quay liên tục qua | Tắt khi xong | Video |
 | --- | --- | --- | --- | --- |
-| **1** – Giai đoạn 3 (L3 → ST3 → SP3) | Đủ 4 điều kiện: (1) L2, ST2, SP2 đã commit – 3 plan đã review xong; (2) mỗi plan đã chạy thử một lần (không quay) và chạy được; (3) S11 xong – OBS, font, micro, máy đã giải phóng RAM; (4) còn ≈ 1 giờ liên tục | Bật OBS → cảnh 1.1–1.4 (Load) → cảnh 2.1–2.4 (reset khóa tài khoản rồi Stress) → cảnh 3.1–3.4 (reset rồi Spike) → tắt OBS. Đoạn chờ dài thì tạm dừng OBS (không cắt giữa lệnh chạy và kết quả của nó). Commit kết quả từng kịch bản ngay sau buổi quay | ≈ 45–60 phút quay thô → dựng ≈ 10 phút | Video 1 – demo Task 1 (đề §6) |
-| **2** – K2 | K1 xong (skill đã viết, commit); đã chọn nhóm endpoint | Cảnh 4.1–4.4: skill + `CLAUDE.md` → từng bước của skill trên nhóm endpoint → kết quả, commit | ≈ 20–30 phút quay thô | Video 2 – Agent Skill (đề §7) |
+| 1 – Load | **L1** (agent nhắc) | L1 sinh plan → L2 review, sửa, chạy baseline → L3 chạy chính thức + report view | L3 commit xong | Video 1 – demo Task 1 (đề §6), clip Load |
+| 2 – Stress | **ST1** | ST1 → ST2 → ST3 (có reset khóa tài khoản) | ST3 commit xong | Video 1, clip Stress |
+| 3 – Spike | **SP1** | SP1 → SP2 → SP3 (có reset) | SP3 commit xong | Video 1, clip Spike |
+| 4 – Skill | **K2**, sau khi **đã viết xong các skill** (K1) | dùng skill trên **một nhóm endpoint**, làm cuối cùng | K2 commit xong | Video 2 – Agent Skill (đề §7) |
 
-Thuyết minh trực tiếp lúc quay, giọng của SV. Dựng và đăng YouTube Unlisted ngay sau mỗi buổi; link vào README ở D4. Soak (E1) chạy sau buổi 1, không bắt buộc quay.
-
-## 1. Công việc
+Có thể tạm dừng OBS khi chờ lâu hoặc khi nghỉ giữa chừng, nhưng không cắt giữa lệnh chạy và kết quả của nó. Dựng video 1 sau buổi 3 (ghép 3 clip đã cắt bớt, ≥ 6 phút), video 2 sau buổi 4; YouTube Unlisted; link vào README ở D4. Soak (E1) không bắt buộc quay.
 
 ### Giai đoạn 0 – Chuẩn bị môi trường (≈ 1 giờ)
 
@@ -55,31 +55,27 @@ Thuyết minh trực tiếp lúc quay, giọng của SV. Dựng và đăng YouTu
 - [x] **S8. Phân công nhóm & nơi báo bug** – (a) ✓ SV đã chọn **W6 "Quên mật khẩu rồi mua"** trong file nhóm `HW05_Chon_workflow_Nhom.xlsx` (29/11); đã kiểm W6 đúng đề §5, §6 Task 1 và không trùng W3 (`test-plans/design/workflow.md` §0); đã chép vào bảng README nhóm §7.1. (b) ✓ Báo bug ở **repo nhóm HW02** theo README nhóm §7.4 (SV 29/11): bug đã có issue thì bình luận "HW05" như HW04, bug mới thì issue mới có label `hw: HW05`; môi trường HW05 ở README nhóm §7.5.
 - [x] **S9. Bài giảng** – SV thêm `S11.2_Performance Testing.pdf` (29/11): chỉ số tr. 9–10, các loại kiểm thử hiệu năng tr. 18–23, quy trình 7 bước tr. 26–30; dẫn chiếu `[SLIDE] tr. N` trong report, AI-02 và skill. File nằm trong `.gitignore`.
 - [ ] **S10. Bản đọc tiếng Việt** (29/11) – đề bài `2026.HW05.Performance Testing_Vi.md` + bản đọc tạm `*.vi.md` của các tài liệu tiếng Anh do agent viết (danh sách trong `CLAUDE.md` mục Language); chỉ để trên máy, không commit (`.gitignore`). SV đọc và duyệt từng tài liệu → agent xóa `.vi.md` tương ứng; còn lại đến D5 thì xóa hết.
-- [ ] **S11. Chuẩn bị quay** (SV làm trước L3, theo `demo/shot_list.md` §3) – OBS quay 1920×1080 (màn hình 2880×1620), font terminal ≥ 18 px; micro thử 10 giây; tắt app riêng tư, giải phóng RAM / swap; chạy thử một lượt không quay để đo thời gian.
+- [ ] **S11. Chuẩn bị quay** (SV làm **trước L1**, theo `demo/shot_list.md` §3) – OBS quay 1920×1080 (màn hình 2880×1620), font terminal ≥ 18 px; micro thử 10 giây; tắt app riêng tư, giải phóng RAM / swap.
 
 ### Giai đoạn 1 – Thiết kế workflow chung (≈ 1 giờ)
 
 - [x] **P1. Thiết kế workflow** (29/11: `workflow.md` §1–§3, SV duyệt 29/11 – không cố ý login sai, giữ think-time và timeout, mỗi vòng xem 1 chi tiết sản phẩm) – W6 (đã chọn, đã kiểm 29/11): auth-heavy `POST /api/forgot-password`, `/api/reset-password`, `/api/login`; read-heavy `GET /api/products?search=`, `/api/products/:id`; transactional `POST /api/cart`, `/api/checkout` (`CLAUDE.md` bảng Endpoint groups); giải thích workflow phủ từng nhóm, không cho 2 thread dùng cùng một tài khoản cùng lúc (mật khẩu cũ không cần nhớ, xem `workflow.md` §2); think-time giữa các bước; assertion từng request (không chỉ mã trạng thái: chi tiết sản phẩm sai id vẫn trả `200 {}`); xử lý khóa tài khoản: code `+2` mỗi lần sai (khóa ở lần sai thứ 2), khóa 180 s, reset mật khẩu không mở khóa – so với SRS (3 lần, 30 s) và các issue HW02 → `test-plans/design/workflow.md` §2–§3.
 - [x] **P2. Dữ liệu CSV** (29/11: `data/users.csv` **100 tài khoản** = trần 100 thread mỗi plan (đề xuất của agent, SV duyệt), mỗi thread giữ 1 tài khoản suốt lượt chạy bằng `__CSVRead` nên không cần dư; `data/products.csv` 10 dòng, `data/orders.csv` 10 dòng; đã chạy thử trên backend và trên JMeter; nguồn từng con số ở `workflow.md` §4, SV duyệt 29/11) – tăng cường độ tải chủ yếu bằng `think_scale` (giảm think-time), không bằng tăng thread.
-- [ ] **P3. Tiêu chí hiệu năng** (29/11: bản đề xuất lần 2 – ngưỡng suy ra từ chính hệ thống: baseline đo ở L2, tải yêu cầu của plan, giới hạn của backend; lần 1 lấy ngưỡng cố định từ slide bị SV bác vì slide chỉ là tham khảo quy trình; chờ SV review) ([SLIDE] tr. 27 về quy trình) – C1–C8 ở `workflow.md` §5; cách xác định điểm bão hòa, điểm gãy của Stress và tải ổn định tối đa (điểm bắt đầu của soak) → report §2.2.
+- [x] **P3. Tiêu chí hiệu năng** (29/11: C1–C8 ở `workflow.md` §5, ngưỡng suy ra từ chính hệ thống – baseline đo ở L2, tải yêu cầu của plan, giới hạn của backend; SV duyệt bản lần 2 ngày 29/11, bản lần 1 lấy ngưỡng cố định từ slide đã bỏ) ([SLIDE] tr. 27 về quy trình) – cách xác định điểm bão hòa, điểm gãy của Stress và tải ổn định tối đa (điểm bắt đầu của soak) → report §2.2.
 
-### Giai đoạn 2 – Sinh và review 3 plan (≈ 3 giờ, chưa quay)
+### Giai đoạn 2 – Load (≈ 2 giờ, buổi quay 1)
 
-Làm xong cả 3 plan trước rồi mới quay; mỗi plan chạy thử ngắn để chắc chạy được (lần chạy thử không phải lần chạy chính thức, không nộp, không quay).
+Lần chạy thử (baseline, chạy thử plan) không phải lần chạy chính thức, không nộp; vẫn nằm trong bản quay, khi dựng có thể cắt.
 
-- [ ] **L1. AI sinh plan Load** – `test-plans/23120046_Load_<YYYYMMDD>.jmx`: setUp đăng ký tài khoản, 7 sampler W6, `__CSVRead` + CSV Data Set, HTTP Header Manager, JSON Extractor, think-time, assertion theo `workflow.md` §1, listener #1 (ví dụ Summary Report); tham số (thread, ramp-up, thời lượng, think-time) do AI đề xuất kèm lý do. Lưu nguyên văn bản AI sinh (`[Load][plan]`).
-- [ ] **L2. Review & sửa Load** – SV soát ramp-up / think-time / số thread / assertion yếu / thiếu xử lý khóa tài khoản; ghi bảng "AI sai gì / vì sao" → `test-plans/design/load.md` (`[Load][review]`). Chạy thử **baseline** 1 thread, không think-time, 20 vòng trên backend mới → điền `p95_base` vào `workflow.md` §5 (P3).
-- [ ] **ST1–ST2. Stress** – như L1–L2: tăng tải từng bậc (giảm `think_scale`, tối đa 100 thread); listener #2 (khác Load, ví dụ Aggregate Report); chạy thử ngắn; `test-plans/design/stress.md`.
-- [ ] **SP1–SP2. Spike** – như L1–L2: tải nền thấp + đợt tăng vọt ngắn; listener #3 (ví dụ View Results Tree chỉ ghi lỗi, hoặc Response Time Graph); chạy thử ngắn; `test-plans/design/spike.md`.
+- [ ] **L1. [QUAY] AI sinh plan Load** – bật OBS trước (agent nhắc); `whoami && hostname && date`; `test-plans/23120046_Load_<YYYYMMDD>.jmx`: setUp đăng ký tài khoản, 7 sampler W6, `__CSVRead` + CSV Data Set, HTTP Header Manager, JSON Extractor, think-time, assertion theo `workflow.md` §1, listener #1 (ví dụ Summary Report); tham số (thread, ramp-up, thời lượng, think-time) do AI đề xuất kèm lý do. Lưu nguyên văn bản AI sinh (`[Load][plan]`).
+- [ ] **L2. [QUAY] Review & sửa Load** – SV soát ramp-up / think-time / số thread / assertion yếu / thiếu xử lý khóa tài khoản; ghi bảng "AI sai gì / vì sao" → `test-plans/design/load.md` (`[Load][review]`). Chạy thử **baseline** 1 thread, không think-time, 20 vòng trên backend mới → điền `p95_base` vào `workflow.md` §5.
+- [ ] **L3. [QUAY] Chạy chính thức Load** – khởi động lại backend; giới thiệu plan trong JMeter GUI; chạy CLI `jmeter -n -t <plan> -l results/load/<plan>.jtl -e -o reports/load -Jsummariser.interval=5` cạnh `htop -p <PID>` + `scripts/monitor-backend.sh evidence/load/resources.csv`; chụp ảnh JMeter + `htop` → `evidence/load/`; nạp `.jtl` vào listener của plan trong GUI và mở HTML report → commit `[Load][run]`; tắt OBS.
 
-### Giai đoạn 3 – Buổi quay 1: chạy chính thức (≈ 1 giờ, quay video 1)
+### Giai đoạn 3 – Stress & Spike (≈ 2 giờ, buổi quay 2 và 3)
 
-Bắt đầu khi đủ 4 điều kiện ở "Lịch quay video". Mỗi kịch bản: khởi động lại backend (= reset khóa tài khoản), `whoami && hostname && date`, giới thiệu plan trong JMeter GUI, chạy CLI `jmeter -n -t <plan> -l results/<scenario>/<plan>.jtl -e -o reports/<scenario> -Jsummariser.interval=5` cạnh `htop -p <PID>` + `scripts/monitor-backend.sh evidence/<scenario>/resources.csv`, chụp ảnh JMeter + `htop` → `evidence/<scenario>/`, sau khi chạy nạp `.jtl` vào listener của plan trong GUI và mở HTML report.
-
-- [ ] **L3. Load** (cảnh 1.1–1.4) → commit `[Load][run]`.
-- [ ] **ST3. Stress** (cảnh 2.1–2.4: quay luôn các bước reset khóa tài khoản `GET /api/admin/users` trước / sau → `evidence/lockout/`) → commit `[Stress][run]`.
-- [ ] **SP3. Spike** (cảnh 3.1–3.4, có reset) → commit `[Spike][run]`.
-- [ ] **E1. Soak / endurance** (sau buổi quay, không quay) – 10–15 phút ở tải ổn định tối đa tìm được từ Stress (`workflow.md` §5); ghi RPS ổn định tối đa, trần bộ nhớ, CPU của `node` (số cụ thể) → `results/soak/`, `reports/soak/`, report §6.
+- [ ] **ST1–ST3. [QUAY] Stress** – bật OBS ở ST1 (agent nhắc); như L1–L3: tăng tải từng bậc (giảm `think_scale`, tối đa 100 thread); listener #2 (khác Load, ví dụ Aggregate Report); ở ST3 quay luôn các bước reset khóa tài khoản (`GET /api/admin/users` trước / sau khởi động lại backend → `evidence/lockout/`); `test-plans/design/stress.md`.
+- [ ] **SP1–SP3. [QUAY] Spike** – bật OBS ở SP1 (agent nhắc); tải nền thấp + đợt tăng vọt ngắn; listener #3 (ví dụ View Results Tree chỉ ghi lỗi, hoặc Response Time Graph); có reset trước SP3; `test-plans/design/spike.md`.
+- [ ] **E1. Soak / endurance** (không bắt buộc quay) – 10–15 phút ở tải ổn định tối đa tìm được từ Stress (`workflow.md` §5); ghi RPS ổn định tối đa, trần bộ nhớ, CPU của `node` (số cụ thể) → `results/soak/`, `reports/soak/`, report §6.
 - [ ] **B1. Bug / vấn đề hiệu năng** – lỗi 5xx, crash, hồi quy chức năng → `bugs/BUG_REPORT.md` + issue có ảnh (repo nhóm HW02, README nhóm §7.4).
 
 ### Giai đoạn 4 – Phân tích bằng AI (Task 2, ≈ 1 giờ)
@@ -92,10 +88,10 @@ Bắt đầu khi đủ 4 điều kiện ở "Lịch quay video". Mỗi kịch b�
 
 - [ ] **C1. Mô hình continuous performance testing** – theo dõi commit của SUT, quyết định có chạy test không (đường dẫn file thay đổi, nhãn), so p95 với baseline, cảnh báo hồi quy; sơ đồ (Mermaid) + đánh đổi chi phí / báo động giả → `HW05_Report.md` §8.
 
-### Giai đoạn 6 – Agent Skill (≈ 1 giờ, quay video)
+### Giai đoạn 6 – Agent Skill (≈ 1 giờ, buổi quay 4 ở K2)
 
 - [ ] **K1. Skill performance testing** – skill chung theo chủ đề (không nhắc HW05 / EShop): thiết kế workflow → CSV → sinh plan theo kịch bản → review → chạy CLI + bằng chứng → phân tích `.jtl` + săn chỗ AI sai → đề xuất CI; script tính số liệu từ `.jtl`. Rút ra trong lúc làm Load, dùng cho Stress / Spike.
-- [ ] **K2. Video skill** (video 2, cảnh 4.1–4.4) – quay khi dùng skill từ đầu đến cuối trên trọn **một nhóm endpoint** (đề §7; SV chọn nhóm, đề xuất read-heavy vì ngắn và không đụng khóa tài khoản); lần chạy trong video này là chạy riêng cho nhóm endpoint đó, không thay 3 lần chạy chính thức; YouTube Unlisted.
+- [ ] **K2. [QUAY] Video skill** (video 2, cảnh 4.1–4.4) – làm **sau cùng, khi đã viết xong các skill** (K1): bật OBS (agent nhắc), dùng skill từ đầu đến cuối trên trọn **một nhóm endpoint** (đề §7; SV chọn nhóm, đề xuất read-heavy vì ngắn và không đụng khóa tài khoản); lần chạy trong video này là chạy riêng cho nhóm endpoint đó, không thay 3 lần chạy chính thức; YouTube Unlisted.
 
 ### Giai đoạn 7 – Tài liệu & nộp (≈ 1,5 giờ)
 
