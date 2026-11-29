@@ -120,7 +120,7 @@ If a plan finally needs more than 100 threads (L1 / ST1 / SP1), regenerate once:
 
 ## 5. Performance criteria
 
-P3 by the agent, second proposal (29/11/2026), **(proposed)** until the student confirms. The first proposal took fixed limits from the lecture (3.9 s, 8 s); the student rejected it: the lecture is a reference for the **process** (define criteria before the runs, [SLIDE] p. 27), not a source of limits for this system.
+P3 by the agent, second proposal (29/11/2026), **confirmed by the student on 29/11/2026**. The first proposal took fixed limits from the lecture (3.9 s, 8 s); the student rejected it: the lecture is a reference for the **process** (define criteria before the runs, [SLIDE] p. 27), not a source of limits for this system.
 
 **Principle:** no document gives a numeric target for EShop (brief, SRS, group README), so the criteria are **derived from this system**: a baseline measured on this machine, the offered load of the plan itself, and the backend's own limits (errors, timeouts, CPU of one core). The few fixed numbers that remain are tolerance margins chosen by the agent and listed as such; the student may change them.
 
