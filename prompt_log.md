@@ -1531,3 +1531,64 @@ Khi review một ngưỡng, có thể dùng các câu hỏi ở mục 8 của [f
 - **Used in:** `test-plans/design/workflow.md` §3, §5 (third version of the criteria), `PLAN.md`, `CLAUDE.md`, `HW05_Report.md`, `README.md` (AI-02 Artifact #12)
 
 ---
+
+## Prompt023 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 23:20 29/11/2026
+- **Output received:** 23:21 29/11/2026
+- **Task / step:** Task 1 – Load review, demo video
+- **Purpose:** How to open the plan tree in the JMeter GUI and when to record it
+- **Prompt (verbatim):**
+
+```text
+làm sao để mở cây plan trong JMeter GUI và ghi nào cần quay nó
+```
+
+- **AI output (verbatim):**
+
+````text
+Bash Check JMeter GUI zoom and expand options
+Bash Show the HiDPI settings in jmeter.properties
+## Mở cây plan trong JMeter GUI
+
+Chạy từ thư mục `week05` (đường dẫn CSV trong plan tính theo vị trí file `.jmx`, nên mở từ đâu cũng được):
+
+```bash
+cd ~/source/software-testing/week05
+jmeter -t test-plans/23120046_Load_20261129.jmx
+```
+
+Nếu màn hình độ phân giải cao làm chữ nhỏ, thêm chế độ HiDPI:
+
+```bash
+jmeter -Jjmeter.hidpi.mode=true -Jjmeter.hidpi.scale.factor=1.5 -t test-plans/23120046_Load_20261129.jmx
+```
+
+Khi cửa sổ đã mở:
+- **Mở hết cây:** menu **Options → Expand All**. Thu lại thì dùng Options → Collapse All.
+- **Phóng to chữ cho video:** **Options → Zoom In**, bấm vài lần đến khi đọc rõ.
+- **Bấm vào từng phần tử** để xem cấu hình bên phải, ví dụ:
+  - Thread Group: số thread, ramp-up, thời lượng;
+  - sampler: đường dẫn API, body;
+  - assertion: giá trị được kiểm;
+  - timer: khoảng think-time.
+
+**Lưu ý:**
+- **Không bấm nút Start (▶) màu xanh** để chạy chính thức. Chạy trong GUI tốn CPU và làm sai số liệu; lần chạy chính thức luôn dùng CLI (`jmeter -n …`). GUI chỉ dùng để giới thiệu, review và xem kết quả.
+- **Đừng lưu (Ctrl+S) khi chỉ mở để giới thiệu.** JMeter ghi lại toàn bộ XML nên file đổi dù bạn không sửa gì, làm lẫn với bản AI sinh đã commit. Chỉ lưu khi đang sửa ở bước review.
+- Không cần bật backend chỉ để mở GUI.
+
+## Khi nào cần quay GUI (theo shot list)
+
+| Lúc | Quay gì trong GUI | Khoảng |
+| --- | --- | --- |
+| **Đầu bước Review & sửa Load** (cảnh 1.3) | Expand All rồi giới thiệu W6: 7 sampler, trong đó 01–03 auth-heavy, 04–05 read-heavy, 06–07 transactional; chỉ 2 CSV Data Set và setUp đăng ký tài khoản. Sau đó mở từng chỗ cần sửa: Thread Group, assertion status 200, lệnh chạy… | 20–30 s giới thiệu, phần còn lại là sửa |
+| **Trước lần chạy chính thức Load** (cảnh 1.4) | Không bắt buộc: lướt cây plan vài giây để thấy đúng plan đang chạy. Sau đó đóng GUI và chạy bằng CLI cạnh `htop`. | Vài giây |
+| **Sau lần chạy chính thức** (cảnh 1.5) | Nạp kết quả vào listener: chọn **Summary Report (Load report view)** trong cây, ở ô **Filename** bấm **Browse…** và chọn `results/load/23120046_Load_20261129.jtl`; bảng kết quả hiện ra. Sau đó mở `reports/load/index.html` trên trình duyệt. | Khoảng 30 s |
+
+Stress và Spike làm giống vậy với plan của từng kịch bản, chỉ khác listener: Aggregate Report cho Stress, loại thứ ba cho Spike.
+````
+
+- **Used in:** answer in chat (how to open and zoom the GUI, when the GUI appears in the video); `demo/shot_list.md` (local) already has the scenes
+
+---
