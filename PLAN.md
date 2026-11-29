@@ -26,7 +26,7 @@ Thứ tự dưới đây là thứ tự **làm**, không theo thứ tự mục c
 
 3. Mỗi bước một prompt, một commit, push ngay (đề §12 cần commit riêng cho từng plan, phần phân tích AI, đề xuất CI). Message commit theo README nhóm §7.3 (`[Load][plan] …`, `[T2][analysis] …`); `T1`–`T3` ở đó là Task của đề, còn bước thiết kế trong kế hoạch này là P1–P3.
 4. Ghi bảng "AI sai gì / vì sao" **ngay lúc sửa plan** (`test-plans/design/<scenario>.md`), bảng "AI đọc sai số liệu" ngay lúc review phân tích (`analysis/ai_analysis_review.md`). Report và AI Critique ở cuối chỉ ghép lại.
-5. **Quay video lúc chạy chính thức** từng kịch bản: JMeter + `htop` cùng khung hình, giọng thật tiếng Việt (đề §6, §11). Chụp ảnh bằng chứng trong cùng lần chạy, không chạy lại chỉ để chụp.
+5. **Quay video lúc chạy chính thức** từng kịch bản (shot list: `demo/shot_list.md`, chỉ trên máy): mỗi kịch bản 1 clip, tổng ≥ 6 phút; bố cục trái = terminal JMeter CLI in tiến độ mỗi 5 giây, phải = `htop -p <PID backend>` (công cụ + resource monitor cùng khung, đề §6, §11); đầu mỗi clip `whoami && hostname && date`; giọng thật tiếng Việt. Chụp ảnh bằng chứng (R7) và mở report view ngay trong lần chạy được quay, không chạy lại chỉ để quay hay chụp. Vì vậy thời lượng mỗi lần chạy chính thức phải **vừa để quay**: chốt ở L1 / ST1 / SP1 (đề xuất của agent: Load ≈ 5 phút, Stress ≈ 6 phút, Spike ≈ 4 phút, cắt bớt đoạn chờ khi dựng).
 6. Dòng AI-02 ghi cùng lượt với mỗi artifact. Chạy `prompt_log` cuối mỗi buổi làm.
 7. Không sửa tay file `.jtl` hay báo cáo HTML; tên plan đúng `23120046_<Scenario>_<YYYYMMDD>` từ lúc tạo, không đổi tên sau khi chạy (đề §11).
 
@@ -44,6 +44,7 @@ Thứ tự dưới đây là thứ tự **làm**, không theo thứ tự mục c
 - [x] **S8. Phân công nhóm & nơi báo bug** – (a) ✓ SV đã chọn **W6 "Quên mật khẩu rồi mua"** trong file nhóm `HW05_Chon_workflow_Nhom.xlsx` (29/11); đã kiểm W6 đúng đề §5, §6 Task 1 và không trùng W3 (`test-plans/design/workflow.md` §0); đã chép vào bảng README nhóm §7.1. (b) ✓ Báo bug ở **repo nhóm HW02** theo README nhóm §7.4 (SV 29/11): bug đã có issue thì bình luận "HW05" như HW04, bug mới thì issue mới có label `hw: HW05`; môi trường HW05 ở README nhóm §7.5.
 - [x] **S9. Bài giảng** – SV thêm `S11.2_Performance Testing.pdf` (29/11): chỉ số tr. 9–10, các loại kiểm thử hiệu năng tr. 18–23, quy trình 7 bước tr. 26–30; dẫn chiếu `[SLIDE] tr. N` trong report, AI-02 và skill. File nằm trong `.gitignore`.
 - [ ] **S10. Bản đọc tiếng Việt** (29/11) – đề bài `2026.HW05.Performance Testing_Vi.md` + bản đọc tạm `*.vi.md` của các tài liệu tiếng Anh do agent viết (danh sách trong `CLAUDE.md` mục Language); chỉ để trên máy, không commit (`.gitignore`). SV đọc và duyệt từng tài liệu → agent xóa `.vi.md` tương ứng; còn lại đến D5 thì xóa hết.
+- [ ] **S11. Chuẩn bị quay** (SV làm trước L3, theo `demo/shot_list.md` §3) – OBS quay 1920×1080 (màn hình 2880×1620), font terminal ≥ 18 px; micro thử 10 giây; tắt app riêng tư, giải phóng RAM / swap; chạy thử một lượt không quay để đo thời gian.
 
 ### Giai đoạn 1 – Thiết kế workflow chung (≈ 1 giờ)
 
@@ -55,12 +56,12 @@ Thứ tự dưới đây là thứ tự **làm**, không theo thứ tự mục c
 
 - [ ] **L1. AI sinh plan** – `test-plans/23120046_Load_<YYYYMMDD>.jmx`: CSV Data Set Config, HTTP Header Manager, JSON Extractor (token), think-time, assertion (mã trạng thái + nội dung), listener #1 (ví dụ Summary Report); tham số (thread, ramp-up, duration, think-time) do AI đề xuất kèm lý do.
 - [ ] **L2. Review & sửa** – SV soát ramp-up / think-time / số thread / assertion yếu / thiếu xử lý khóa tài khoản; ghi bảng "AI sai gì / vì sao" (prompt, giới hạn model, đặc điểm endpoint) → `test-plans/design/load.md`.
-- [ ] **L3. Chạy chính thức + quay** – CLI mode, `.jtl` → `results/load/`, HTML → `reports/load/`, ảnh JMeter + `htop` → `evidence/load/`; clip video 1.
+- [ ] **L3. Chạy chính thức + quay** (cảnh 1.1–1.4) – khởi động lại backend; `whoami && hostname && date`; giới thiệu plan trong JMeter GUI; chạy CLI `jmeter -n -t … -l results/load/….jtl -e -o reports/load -Jsummariser.interval=5` cạnh `htop -p <PID>` + `scripts/monitor-backend.sh evidence/load/resources.csv`; chụp ảnh JMeter + `htop` → `evidence/load/`; sau khi chạy nạp `.jtl` vào listener của Load trong GUI và mở HTML report; clip 1 của video 1.
 
 ### Giai đoạn 3 – Stress & Spike (≈ 2 giờ, quay video)
 
-- [ ] **ST1–ST3. Stress** – như L1–L3, tăng tải từng bậc tới khi lỗi / thời gian phản hồi vượt ngưỡng; listener #2 (khác Load, ví dụ Aggregate Report); **reset khóa tài khoản giữa các lần chạy** và ghi các bước → `evidence/lockout/`, `test-plans/design/stress.md`; clip video 2.
-- [ ] **SP1–SP3. Spike** – tải nền thấp + đột biến ngắn; listener #3 (ví dụ View Results Tree chỉ ghi lỗi, hoặc Response Time Graph); `test-plans/design/spike.md`; clip video 3.
+- [ ] **ST1–ST3. Stress** – như L1–L3, tăng tải từng bậc tới khi lỗi / thời gian phản hồi vượt ngưỡng; listener #2 (khác Load, ví dụ Aggregate Report); **reset khóa tài khoản giữa các lần chạy, quay luôn các bước reset (cảnh 2.1)** và ghi các bước → `evidence/lockout/`, `test-plans/design/stress.md`; clip video 2.
+- [ ] **SP1–SP3. Spike** – tải nền thấp + đột biến ngắn; listener #3 (ví dụ View Results Tree chỉ ghi lỗi, hoặc Response Time Graph); `test-plans/design/spike.md`; clip 3 của video 1 (cảnh 3.1–3.4, có reset khóa tài khoản).
 - [ ] **E1. Soak / endurance** – 10–15 phút tải ổn định ở mức tìm được từ Stress; ghi RPS ổn định tối đa, trần bộ nhớ, CPU của `node` (số cụ thể) → `results/soak/`, `reports/soak/`, report §6.
 - [ ] **B1. Bug / vấn đề hiệu năng** – lỗi 5xx, crash, hồi quy chức năng → `bugs/BUG_REPORT.md` + issue có ảnh (nơi báo theo S8).
 
@@ -77,15 +78,15 @@ Thứ tự dưới đây là thứ tự **làm**, không theo thứ tự mục c
 ### Giai đoạn 6 – Agent Skill (≈ 1 giờ, quay video)
 
 - [ ] **K1. Skill performance testing** – skill chung theo chủ đề (không nhắc HW05 / EShop): thiết kế workflow → CSV → sinh plan theo kịch bản → review → chạy CLI + bằng chứng → phân tích `.jtl` + săn chỗ AI sai → đề xuất CI; script tính số liệu từ `.jtl`. Rút ra trong lúc làm Load, dùng cho Stress / Spike.
-- [ ] **K2. Video skill** – quay khi dùng skill trên trọn một nhóm endpoint (đề §7), YouTube Unlisted.
+- [ ] **K2. Video skill** (video 2, cảnh 4.1–4.4) – quay khi dùng skill từ đầu đến cuối trên trọn **một nhóm endpoint** (đề §7; SV chọn nhóm, đề xuất read-heavy vì ngắn và không đụng khóa tài khoản); lần chạy trong video này là chạy riêng cho nhóm endpoint đó, không thay 3 lần chạy chính thức; YouTube Unlisted.
 
 ### Giai đoạn 7 – Tài liệu & nộp (≈ 1,5 giờ)
 
 - [ ] **D1. `HW05_Report.md`** – ghép từ các file design / analysis; bảng phần cứng, kết quả 3 kịch bản + soak, ngưỡng chịu tải, bug, đề xuất CI.
 - [ ] **D2. `AI_Critique.md`** – 200–300 từ (đề §10).
 - [ ] **D3. Biểu mẫu AI** – `prompt_log.md` (skill logging-ai-prompts), tổng AI-02 §4–§6, AI-03, AI-05.
-- [ ] **D4. `README.md`** – bảng tự đánh giá + test summary: kịch bản đã chạy, nhóm endpoint, ngưỡng chịu tải (số), số bug / vấn đề hiệu năng, link video.
-- [ ] **D5. Dọn trước khi nộp** – xóa khỏi repo và bản nộp: đề bài `2026.HW05.Performance Testing_En.md` / `_Vi.md` / `.pdf`, các bản đọc tạm `*.vi.md` còn lại (chỉ có trên máy), slide `S11.2_Performance Testing.pdf`, các bản tiếng Việt của skill (`*.vi.md`), file kế hoạch video; sửa các chỗ còn nhắc tới chúng (`README.md`, `CLAUDE.md`, `skills/README.md`).
+- [ ] **D4. `README.md`** – bảng tự đánh giá + test summary: kịch bản đã chạy, nhóm endpoint, ngưỡng chịu tải (số), số bug / vấn đề hiệu năng, link 2 video; điền bảng kiểm thời điểm của R1–R12 (`demo/shot_list.md` §4) trước khi dán link.
+- [ ] **D5. Dọn trước khi nộp** – xóa khỏi repo và bản nộp: đề bài `2026.HW05.Performance Testing_En.md` / `_Vi.md` / `.pdf`, các bản đọc tạm `*.vi.md` còn lại (chỉ có trên máy), slide `S11.2_Performance Testing.pdf`, các bản tiếng Việt của skill (`*.vi.md`), file kế hoạch video (`demo/`, chỉ trên máy); sửa các chỗ còn nhắc tới chúng (`README.md`, `CLAUDE.md`, `skills/README.md`).
 - [ ] **D6. Nộp** – chuyển repo sang PUBLIC (S5); `git_log.txt`, PDF (report, AI Critique, AI-02, …) trong `pdf/`, zip `23120046_HW05_AI_Performance_<điểm>.zip` → Moodle.
 
 ## 2. Bố cục thư mục
