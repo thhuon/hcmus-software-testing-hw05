@@ -72,6 +72,8 @@ Give the AI **the raw results files themselves**, not the script output: the poi
 3. thresholds it would set (p95, error rate, throughput) and why;
 4. optimisations for the backend.
 
+Who sends it: the agent writes the prompt (the four points and the file paths) and the tester sends it in the AI tool the project names, with the files attached; or, if the project allows, the agent starts a subagent whose prompt is only that text and the file paths. If a file is larger than the tool accepts, write down the limit and exactly what was given (e.g. which rows) next to the saved output; never give a summary instead.
+
 Save the output verbatim, together with the tool, the model, the time sent / received and the prompt.
 
 ## Misreading hunt
