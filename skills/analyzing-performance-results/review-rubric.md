@@ -26,7 +26,7 @@ Scoring, gate and output as in [../review-rubric-shared.md](../review-rubric-sha
 
 | # | M/S | Criterion | How to check |
 | ---: | --- | --- | --- |
-| 1 | M | Every number in the AI output was checked | Each number either matches the statistics or has a row in the table |
+| 1 | M | Every number and every claim in the AI output was checked | Each number either matches the statistics or has a row in the table; each claim (a trend, a bottleneck, a cause) is shown by the statistics, the per-window table, the resource log or the code, or has a row in the table |
 | 2 | M | Each correct value cites the raw file | Value, unit and the command that gives it |
 | 3 | M | The AI's thresholds have a verdict | `(proposed)` verdicts compared with the measured values and the project's criteria |
 | 4 | M | "Why the AI was wrong" is left to the tester | `(proposed)` until the tester decides |
