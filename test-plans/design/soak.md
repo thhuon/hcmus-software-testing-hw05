@@ -93,16 +93,45 @@ The `.jmx` itself has no defect: every plan check gave the expected result. The 
 
 ## 5. Official run
 
+Run by the student (not recorded, PLAN.md). The backend and `scripts/monitor-backend.sh` were still running after the run; the agent stopped both by PID at 20:33 (the backend's working folder checked first), so `resources.csv` also holds ≈ 21 min after the run.
+
 | Item | Value |
 | --- | --- |
-| Start – end (ISO) | |
-| Before the run | backend restarted at …; `results/soak/` and `reports/soak/` empty; `scripts/monitor-backend.sh` started |
-| Command | |
-| `.jtl` | `results/soak/` |
-| HTML report | `reports/soak/` |
-| Resource log | `evidence/soak/resources.csv` |
-| Screenshots | `evidence/soak/` |
-| Refused logins (403) | count; reset documented only if > 0 |
+| Start – end (ISO) | 2026-11-30T19:57:14+07:00 – 2026-11-30T20:12:14+07:00 (first and last sample in the `.jtl`; console "Starting standalone test @ 2026 Nov 30 19:57:12") |
+| Before the run | Backend freshly started 19:54:59 (`node server.js`, PID 2508778 in `htop`); `ls -A results/soak reports/soak` → "No such file or directory" for both (screenshot 19:59:04); `00 setUp check fresh database` answered 404 and passed; `monitor-backend.sh` started 19:56:28 |
+| Command | `jmeter -n -t test-plans/23120046_Soak_20261130.jmx -l results/soak/23120046_Soak_20261130.jtl -e -o reports/soak -Jsummariser.interval=5 -Jjmeter.reportgenerator.overall_granularity=5000 -Jjmeter.reportgenerator.statistic_window=-1 -Jjmeter.reportgenerator.sample_filter="^0[1-7] .*"` (§1.3; the screenshot shows the same text) |
+| `.jtl` | `results/soak/23120046_Soak_20261130.jtl`: 128 655 rows (1 setUp check + 100 registrations, all passed, + 128 554 measured), 20 active threads; no response above 10 s (max 415 ms) |
+| HTML report | `reports/soak/` (measured labels `01`–`07`). Its p90 / p95 / p99, max, samples and errors equal `jtl_stats.py --exclude '^00 '` (8 rows incl. Total, 0 differences) |
+| Resource log | `evidence/soak/resources.csv`: 2 220 rows, 19:56:30–20:33:30 (1 s; 899 rows inside the run) |
+| Screenshots | `evidence/soak/official_run_drop_jmeter_htop.png` (student, 19:59:04: the console from the start to 1:47, ≈ 276 req/s per 6 s until 1:11, then 142 → 132 req/s from 1:17; `node` 6.9 % CPU, RES 103 MB; swap 3.94 / 4.00 GiB) · `evidence/soak/official_run_after_drop_jmeter_htop.png` (student, 20:00:30: minute 3, 126–145 req/s, 0 errors) · Aggregate Graph and HTML report screenshots: **to do by the student** |
+| Refused logins (403) | **0** (`grep -c ',03 Login,403,'` on the `.jtl`); no reset steps needed (workflow.md §5) |
+
+**Stable windows** (§2; `python3 skills/analyzing-performance-results/scripts/jtl_stats.py results/soak/23120046_Soak_20261130.jtl --exclude '^00 ' --window 60`): req/s · p95 Total per 60 s window = 231.1 · 7 ms (window 1, ramp-up, not judged), 172.1 · 216, 132.7 · 253, 134.2 · 244, 135.1 · 243, 133.3 · 247, 133.4 · 248, 135.2 · 245, 133.5 · 255, 134.3 · 245, 131.2 · 260, 137.6 · 234, 133.1 · 255, 132.6 · 252, 133.2 · 253 ms; 0 errors in every window. **No window 2–15 is stable** (p95 216–260 ms > 100 ms).
+
+**Maximum stable request rate** (§2, three results, Review 2):
+
+| Result | Value | Command (`jtl_stats.py … --exclude '^00 '` plus) |
+| --- | --- | --- |
+| (1) Time to the drop | **75 s** after the first measured sample (19:58:29): from the 5 s window 75–80 s on, all 165 full windows have p95 Total > 100 ms (182–294 ms); before it, 20–75 s: 272–278 req/s, p95 7–8 ms per window | `--window 5` |
+| (2) Level before the drop (20–75 s) | **275.2 req/s**, p95 Total **7 ms** (per label 2–11 ms), 0 errors | `--from 20 --to 75` |
+| (3) Sustained level (75–900 s) | **134.0 req/s**, p95 Total **249 ms**, max 415 ms, **0 errors** / 110 549 samples; flat to the end (60 s windows 131–138 req/s, p95 234–260 ms). Per label p95: `01` 306 · `02` 201 · `03` 191 · `04` 161 · `05` 134 · `06` 48 · `07` 227 ms | `--from 75 --to 900` |
+
+**Memory and CPU** (§2, recorded, not judged). The script's `--resources` summarises every row of the CSV, here 37 min including ≈ 21 min after the run, so its output (CPU average 5.61 %, RSS trend −1.254 MB/min over 2 220 rows) is **not** the run's. The values below use the script's method (mean, maximum, least-squares slope × 60) on the CSV rows inside the run only (19:57:14–20:12:14; one-off Python on `evidence/soak/resources.csv`, not committed):
+
+| Period | CPU average / max (% of one core) | RSS first → last, max (MB) | RSS trend (MB / min) |
+| --- | --- | --- | --- |
+| Whole run (899 rows) | 13.8 / 38.0 | 63.8 → 108.0, **max 108.6** | +0.69 |
+| Windows 2–15 (60–900 s, 839 rows) | 12.9 / 30.0 | 101.4 → 108.0, max 108.6 | **+0.55** |
+| Before the drop (20–75 s) | 28.4 / 37.0 | 98.1 → 100.9 | – |
+| After the drop (120–900 s) | 12.6 / 20.0 | 103.0 → 108.0 | +0.63 |
+
+Per 60 s window the RSS stays at 101–103 MB until ≈ 9 min, then rises to 108 MB (+5 MB in 6 min), the order of the cart kept in memory (`server.js:292–293`, ≈ 18 400 cart entries over the run, one per `06 Add to cart`); at 20:00:37 it fell to 64.6 MB and came back within seconds while the swap was nearly full (3.94 / 4.00 GiB in the screenshots), so the kernel may have paged part of the process out (**hypothesis**: RSS counts resident pages only, so it is a lower bound of the memory used). The CPU halves at the drop (28 → 13 %): the backend waits instead of computing, as in Stress and Spike.
+
+Reading (proposed; the verdicts are the student's):
+
+- **Soak fails** (§2): 0 errors and 0 refused logins over 15 min, but no 60 s window after the ramp-up is stable (p95 ≤ 100 ms).
+- **Endurance threshold on this hardware:** the maximum stable load of Stress (20 threads, 275 req/s, p95 7 ms) lasts **75 s**; after that the backend **sustains 134 req/s with 0 errors for the remaining 13.75 min**, at p95 249 ms. Memory ceiling **108.6 MB** RSS, growing **+0.55 MB/min**; CPU **13 % of one core** after the drop (max 38 %). The drop comes at the same 75 s as in Stress step 1 (stress.md §5) and the sustained level is close to the ≈ 146 req/s that Stress kept from 40 threads on.
+- A stable level below 20 threads is not measured (limitation, §2).
 
 ## 6. Decisions
 
@@ -120,3 +149,11 @@ Plan review (student 30/11/2026: "tôi đồng ý với các đề xuất của 
 | Review 2 | Reading of the maximum stable request rate when the run leaves the stable range | (a) time to the drop, level before it, sustained level after it; (b) as written (the rate before the first unstable window) | (a) (§2) |
 | Review 3 | Assertion failure check | (a) covered by the Load check runs (the subtree is byte-identical); (b) re-run the wrong-data cases | (a) |
 | Review 4 | Report view (Aggregate Graph) | checked by the student in the GUI on `scratch/soak-review/probe.jtl` before the official run | done 19:52 (§4.1) |
+
+Official run (student 30/11/2026, after the run):
+
+| # | Decision | Options | Chosen |
+| --- | --- | --- | --- |
+| Run 1 | Verdict and endurance threshold | Soak fails (no stable window); threshold = 275 req/s for 75 s, then 134 req/s sustained with 0 errors (p95 249 ms), RSS max 108.6 MB, +0.55 MB/min, CPU 13 % | |
+| Run 2 | Resource figures of the script | (a) add `--from` / `--to` clipping of the resource CSV to `jtl_stats.py` (skill change, then recompute with the script); (b) keep the run-only figures above, computed with the script's method outside the script | |
+| Run 3 | Report-view screenshots | the student loads the official `.jtl` into Aggregate Graph (scratch copy, filter `^0[1-7] .*`) and takes the HTML report screenshot | |
