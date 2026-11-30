@@ -203,7 +203,7 @@ Whole run per label, setUp rows excluded, from `python3 skills/analyzing-perform
 
 **No failed sample and no refused login in any run** (233 495 measured samples).
 
-**Load** ([load.md](test-plans/design/load.md) §5): every p95 is within 2 × `p95_base` (`01` 5 ≤ 10.0, `07` 6 ≤ 11.9, `03`–`06` 2 ≤ 4.0 ms); 14.27 req/s in the steady state (50–350 s) for an offered 14.28 req/s. **Load passes** (proposed in load.md §5; the verdict is the student's).
+**Load** ([load.md](test-plans/design/load.md) §5): every p95 is within 2 × `p95_base` (`01` 5 ≤ 10.0, `07` 6 ≤ 11.9, `03`–`06` 2 ≤ 4.0 ms); 14.27 req/s in the steady state (50–350 s) for an offered 14.28 req/s. **Load passes** (student, 30/11/2026).
 
 **Stress** ([stress.md](test-plans/design/stress.md) §5), per step (errors over the whole step, throughput and p95 on its 60 s hold window; `--from (i − 1) × 80 + 20 --to i × 80`):
 
@@ -394,13 +394,13 @@ Other limitations: the model is a proposal, not an implemented pipeline (no CI w
 
 <!-- Summary of bugs/BUG_REPORT.md. -->
 
-No issue has been filed for HW05 yet ([bugs/BUG_REPORT.md](bugs/BUG_REPORT.md) is empty; step "Bug" of PLAN.md, rules in CLAUDE.md "Bug reports": the HW02 group repository, labels `hw: HW05`, `kind: performance`). Candidates found by the runs, for the student to decide:
+No issue has been filed for HW05 yet ([bugs/BUG_REPORT.md](bugs/BUG_REPORT.md) is empty; step "Bug" of PLAN.md, rules in CLAUDE.md "Bug reports": the HW02 group repository, labels `hw: HW05`, `kind: performance`). Candidates found by the runs; the student decided on 30/11/2026 to report the first two (a new performance issue, and a comment with the HW05 evidence on the existing cart issue) in the step "Bug":
 
 | Candidate | Evidence | Note |
 | --- | --- | --- |
 | The write path of SQLite slows the whole API after ≈ 75–121 s of sustained writes (throughput ≈ 275 → 134–146 req/s, p95 ≈ 7 ms → 0.25–1.5 s) | Stress, Spike and Soak runs (§5–§6); WAL check (§7.3 O1) | Performance issue (`kind: performance`); one connection, rollback journal, `synchronous` FULL |
 | The cart kept in server memory is never cleared after checkout (RSS +0.55 MB/min in the Soak) | Soak resources (§6), `server.js:292–293` | Already reported in HW04 (BUG-13) / group issue #14: comment on the existing issue with the HW05 evidence (CLAUDE.md) |
-| The search builds SQL by concatenation (a `'` returns 500) | `server.js:144`; Load plan review (load.md §4.1) | Functional / security, not performance; check whether a group issue exists first |
+| The search builds SQL by concatenation (a `'` returns 500) | `server.js:144`; Load plan review (load.md §4.1) | Functional / security, not performance: not reported in HW05 unless no group issue exists yet |
 
 ## 10. Demo videos and Agent Skills
 
