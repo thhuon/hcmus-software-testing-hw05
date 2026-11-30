@@ -69,7 +69,7 @@ Scoring, gate and output as in [../review-rubric-shared.md](../review-rubric-sha
 | # | M/S | Criterion | How to check |
 | ---: | --- | --- | --- |
 | 1 | M | Fresh backend, empty result folders | Start time, PID found and checked; folders empty before the run |
-| 2 | M | CLI run with the commands of the design file | Command in the design file; summary interval and dashboard granularity set |
+| 2 | M | CLI run with the commands of the design file | Command in the design file; summary interval, dashboard granularity and `statistic_window=-1` set |
 | 3 | M | Tool and resource monitor in one screenshot | File in the evidence folder |
 | 4 | M | Refused logins counted | Count in the design file; reset documented if > 0 |
 | 5 | M | Results are untouched | `.jtl` and report as JMeter wrote them; an aborted run deleted and run again |

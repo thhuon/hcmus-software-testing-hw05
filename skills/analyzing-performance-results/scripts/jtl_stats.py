@@ -16,6 +16,11 @@ Usage:
 
 Percentiles: the dashboard uses Apache Commons Math `Percentile` (default estimation): position
 p * (n + 1) / 100 in the sorted list, linear interpolation between neighbours, clamped to min / max.
+This script uses every sample of a label. The dashboard keeps only the last
+`jmeter.reportgenerator.statistic_window` values per label (default 20000; -1 = all, Commons Math
+DescriptiveStatistics.INFINITE_WINDOW). A label (or the Total row) with more samples has the same
+percentiles in both only when the report was generated with -Jjmeter.reportgenerator.statistic_window=-1;
+the script prints a warning for such labels.
 Throughput per label: samples / (last sample end - first sample start), as the dashboard's "Transactions/s".
 """
 import argparse
@@ -26,6 +31,8 @@ import re
 import sys
 from collections import Counter, defaultdict
 from datetime import datetime
+
+DASHBOARD_DEFAULT_WINDOW = 20000  # jmeter.reportgenerator.statistic_window default (JMeter 5.6.3)
 
 
 def percentile(sorted_values, p):
@@ -176,12 +183,21 @@ def main():
         result["windows"] = windows(rows, a.window)
     if a.resources:
         result["resources"] = resources(a.resources)
+    over = sorted(k for k, v in result["labels"].items() if v["samples"] > DASHBOARD_DEFAULT_WINDOW)
+    result["over_dashboard_window"] = over
+    warning = (f"Labels with more than {DASHBOARD_DEFAULT_WINDOW} samples: {', '.join(over)}. Their percentiles here use "
+               "every sample; the dashboard gives the same values only if it was generated with "
+               "-Jjmeter.reportgenerator.statistic_window=-1 (default: the last 20000 samples).") if over else ""
+    if warning:
+        print("WARNING: " + warning, file=sys.stderr)
 
     if a.json:
         print(json.dumps(result, indent=2, ensure_ascii=False))
         return
     print(f"# Statistics of `{a.jtl}`\n")
     print(f"Label filter: include `{a.include}`, exclude `{a.exclude}`. Percentiles and throughput as in the JMeter dashboard.\n")
+    if warning:
+        print(f"**Warning:** {warning}\n")
     labels = [dict(label=k, **v) for k, v in sorted(result["labels"].items(), key=lambda kv: (kv[0] == "Total", kv[0]))]
     print(md_table(labels, ["label", "samples", "errors", "error_pct", "avg_ms", "min_ms", "max_ms",
                             "median_ms", "p90_ms", "p95_ms", "p99_ms", "throughput_per_s",

@@ -17,7 +17,9 @@ An AI that reads a results file writes a fluent analysis, but its numbers are of
 - **Wrong unit or field:** ms read as s, bytes read as KB; `Latency` or `Connect` taken for the response time (`elapsed`); samples counted as users.
 - **Invented causes and fixes:** a bottleneck that the data does not show; an optimisation that the system cannot use (a connection pool for a single-file database, an index on a column that does not exist).
 
-This skill keeps the AI's analysis **verbatim** and checks every number against values computed from the raw file by [scripts/jtl_stats.py](scripts/jtl_stats.py). The script uses the same percentile method and throughput span as the JMeter dashboard, and was checked against the dashboard's `statistics.json` (0 differences).
+This skill keeps the AI's analysis **verbatim** and checks every number against values computed from the raw file by [scripts/jtl_stats.py](scripts/jtl_stats.py). The script uses the same percentile method and throughput span as the JMeter dashboard, and was checked against the dashboard's `statistics.json` (0 differences on a run with fewer than 20 000 samples per label).
+
+**Percentile window.** The dashboard computes the percentiles of each label from its last `jmeter.reportgenerator.statistic_window` samples only (default 20 000, [JM] properties reference; `-1` = all samples, [CMATH] `DescriptiveStatistics`); the script always uses every sample. For a label or a Total row above 20 000 samples (long stress or soak runs) the two agree only if the report was generated with `-Jjmeter.reportgenerator.statistic_window=-1`. The script prints a warning naming those labels; then check the report command, and regenerate the report from the `.jtl` with that option (`jmeter -g <jtl> -o <new empty folder> -Jjmeter.reportgenerator.statistic_window=-1`) instead of quoting a mismatch.
 
 | Step | Writes | Who decides |
 | --- | --- | --- |

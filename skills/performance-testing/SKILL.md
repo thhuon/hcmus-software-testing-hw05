@@ -3,7 +3,7 @@ name: performance-testing
 description: Use when the backend API of a system must be load, stress, spike or soak (endurance) tested with Apache JMeter (or k6) step by step with an AI and a human review — designing one end-to-end workflow that covers several endpoint groups, CSV test data and one test account per virtual user, choosing threads / ramp-up / think-time / duration / timeouts with a citable source or an explicit assumption for every number, generating a .jmx test plan or adapting a reviewed plan to a new scenario, reviewing an AI-generated plan (status-only assertions, account lockout, a backend that was not restarted, unsourced parameters, a wrong run command), measuring a single-user baseline, or running the plan in CLI mode beside a resource monitor with screenshots.
 ---
 
-# Performance Testing (JMeter, one scenario at a time)
+# Performance Testing (JMetreview lại plan vừa được sinh ra cho mục Stress, nếu bạn có góp ý về các thông số thì bên cạnh mục comment cũng kèm theo giải thích (tương tự với cách giải thích trong file thuật ngữ)er, one scenario at a time)
 
 **Topic:** Performance testing of a backend API. **Sources:** [SLIDE] 7-step process, [CT-PT], [JM], [K6], [MSPP], [SRE], [NNG], [NODE], [LITTLE], [CODE]; codes in `../SOURCES.md`.
 
@@ -137,10 +137,11 @@ Restart the backend. Run the plan with 1 thread, no think-time and the decided n
    ```bash
    jmeter -n -t <plan>.jmx -l <results>/<plan>.jtl -e -o <reports>/<scenario> \
      -Jsummariser.interval=5 -Jjmeter.reportgenerator.overall_granularity=5000 \
+     -Jjmeter.reportgenerator.statistic_window=-1 \
      -Jjmeter.reportgenerator.sample_filter="<labels of the measured samplers>"
    ```
 
-   Let JMeter finish: the report is generated after the test. Take the screenshot of the tool and the monitor in one frame.
+   `statistic_window=-1` makes the dashboard compute percentiles from all samples of a label instead of the last 20 000 (the default, [JM] properties reference; `-1` = all, [CMATH]), so the report and the analysis script give the same p90 / p95 / p99 in long runs. Let JMeter finish: the report is generated after the test. Take the screenshot of the tool and the monitor in one frame.
 5. Count the refused logins (403) with the analysis script. Document the lockout reset when the count is above 0 (or as the project says).
 6. If the run is aborted or invalid: delete its `.jtl` and report, restart the backend, run again.
 7. Stop the backend. Commit the `.jtl`, the report and the screenshots together.
