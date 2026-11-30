@@ -103,10 +103,10 @@ Tổng hợp verdict từ Mục 3 và điền vào bảng dưới.
 
 | Chỉ số | Số lượng | Tỉ lệ |
 | --- | --- | --- |
-| Tổng artifact AI sinh đã audit | 41 | 100% |
-| VALID (đúng, dùng nguyên) | 33 | 80.5% |
+| Tổng artifact AI sinh đã audit | 42 | 100% |
+| VALID (đúng, dùng nguyên) | 34 | 81.0% |
 | INVALID (sai; loại bỏ) | 1 | 2.4% |
-| INCOMPLETE (chấp nhận sau khi sửa) | 7 | 17.1% |
+| INCOMPLETE (chấp nhận sau khi sửa) | 7 | 16.7% |
 
 ## 5. Kết luận — Khi nào nên / không nên dùng AI?
 
