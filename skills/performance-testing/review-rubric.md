@@ -43,7 +43,7 @@ Scoring, gate and output as in [../review-rubric-shared.md](../review-rubric-sha
 | 4 | M | Named status failures survive in the CSV `.jtl` | The plan-wide status check skips samplers that check their own status |
 | 5 | M | Fresh-state check in setUp | A request that fails on a used backend → Stop Test with a "restart" message |
 | 6 | M | A failed step ends the iteration | *Start Next Thread Loop* on the main thread group |
-| 7 | M | One listener of the scenario's report view | Type not used by another scenario of the project |
+| 7 | M | One listener of the scenario's report view | The view the project names for this scenario; if the project requires distinct views, a type no other scenario of the project uses |
 | 8 | M | The commands in the plan comment equal those in the design file | Same text; no `-f` with an empty-file-name listener |
 | 9 | M | The generated plan is committed before the review | Its own commit |
 
