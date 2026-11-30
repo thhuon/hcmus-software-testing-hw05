@@ -33,6 +33,7 @@ Scoring, gate and output as in [../review-rubric-shared.md](../review-rubric-sha
 | 5 | M | Pass criteria are set before the official run | Each criterion has a value or is recorded-only, as the tester decided |
 | 6 | S | The offered load is computed | Users × requests / (processing + think time), in req/s |
 | 7 | M | Accounts ≥ the threads of the plan | Row count of the accounts file ≥ the threads of all main thread groups together (a staircase: all steps added up); with an Open Model Thread Group, shown by the "One account per thread" check |
+| 8 | M | Every row of the design template is filled | Load profile, think-time and pacing, timeouts and other settings, pass criteria, baseline: each row has an AI proposal and a final value, or N/A with the reason |
 
 ## Generate the plan
 
