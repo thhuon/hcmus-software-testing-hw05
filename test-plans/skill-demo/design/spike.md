@@ -80,14 +80,15 @@ Skill demo scope: the "Same workflow" check and one smoke run only (CLAUDE.md "S
 
 | Check | Result |
 | --- | --- |
-| Same workflow (element names and samplers against the reviewed Load plan) | |
-| Smoke | |
+| Same workflow (element names and samplers against the reviewed Load plan) | 01/12/2026, plan as generated (commit 5be5c7f). `diff` of the sorted `testname` lists: the names differ only in the Test Plan name, the main thread groups (`Load – read-heavy virtual users` → `Spike base – …`, `Spike burst – …`) and the listener (`Summary Report (Load report view)` → `Response Time Graph (Spike report view)`). `uniq -c` of the HTTP samplers: `01 Search products` 2, `02 Product detail` 2 = once per main thread group (no setUp). Content check (Python, agent): the base and the burst subtrees are character-for-character the subtree of the reviewed Load thread group; the plan-level elements are identical apart from the name, the comment and the `think_scale` default (0.005) |
+| Smoke | Scratch copy (data path absolute), scaled down with properties only: `-Jbase_threads=2 -Jbase_rampup=1 -Jburst_threads=5 -Jpre_burst=5 -Jburst_hold=5 -Jrecovery=10` (total 20 s), `think_scale` default 0.005, fresh backend (04:29:14–04:29:38): 2 659 samples, **0 errors**, p95 3 ms on both labels. Base threads ran 0.0–19.8 s, burst threads 4.9–9.9 s (startup delay and duration as set); throughput per 5 s window 81 · 288 · 83 · 82 req/s (≈ 41 req/s per thread, computed 43.7) – the burst rises and the load returns to the base |
 | Base alone (skill check for a burst over a base load) | N/A – not run (student, 01/12/2026): outside the skill demo scope (CLAUDE.md "Skill demo": Same workflow + one smoke run), and the plan is never run officially, so the check would change no conclusion |
 
 ### 4.2 What the AI got wrong or missed
 
 | # | What the AI got wrong or missed | Why (prompt quality / model limitation / endpoint characteristic) | Fix | Decided by |
 | ---: | --- | --- | --- | --- |
+| – | Nothing found by the two checks of the skill demo scope (Same workflow, smoke). Not checked here (scope, CLAUDE.md "Skill demo"): a full-length run, Base alone, the report view in the GUI, the run command run twice | – | – | Student, 01/12/2026 (scope) |
 
 ## 5. Official run
 
