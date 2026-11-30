@@ -6899,3 +6899,64 @@ Repeat the Soak with OS disk statistics recorded once per second (e.g. `iostat -
 - **Used in:** `analysis/ai_analysis.md` §2 (nguyên văn), `analysis/ai_session/` (prompt, context, script của AI)
 
 ---
+
+## Prompt091 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 21:34 30/11/2026
+- **Output received:** 21:34 30/11/2026
+- **Feature / step:** TODO
+- **Purpose:** TODO
+- **Prompt (verbatim):**
+
+```text
+lưu kết quả này vào 1 file md
+```
+
+- **AI output (verbatim):**
+
+```text
+Bash Confirm the analysis markdown file exists and is current
+Kết quả này đã có sẵn trong file Markdown [output/ai_analysis.md](output/ai_analysis.md), nên tôi không tạo file mới. File dài 382 dòng (38 KB) và giống hệt nguyên văn tài liệu ở câu trả lời trước, kể cả các chỉnh sửa cuối cùng.
+
+Các script đã dùng để tính số liệu cũng nằm trong `output/`:
+- `analyze.py`: script chính, toàn bộ đầu ra của nó được lưu ở `analysis_results.txt`.
+- `regime.py`, `regime_detail.py`, `overlap_check.py`, `resources_detail.py`, `final_checks.py`, `overview.py`: các phân tích bổ sung.
+
+Nếu bạn muốn một bản thứ hai ở chỗ khác hoặc tên khác, ví dụ ở thư mục gốc, hãy cho tôi biết đường dẫn.
+```
+
+- **Used in:** TODO
+
+---
+
+## Prompt092 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 21:35 30/11/2026
+- **Output received:** 21:35 30/11/2026
+- **Feature / step:** TODO
+- **Purpose:** TODO
+- **Prompt (verbatim):**
+
+```text
+lưu 2 prompt đầu tiên, nguyên văn cả message và output vào 1 file md riêng
+```
+
+- **AI output (verbatim):**
+
+```text
+Write /tmp/claude-1000/-home-hg-hw05-ai-analysis/e8ea9f3f-463b-4e23-b8b2-f075037fc2a0/scratchpad/part1.md
+Write /tmp/claude-1000/-home-hg-hw05-ai-analysis/e8ea9f3f-463b-4e23-b8b2-f075037fc2a0/scratchpad/part2.md
+Bash Assemble the prompt log markdown file
+Tôi đã lưu vào [output/prompt_log.md](output/prompt_log.md) (442 dòng). File gồm bốn phần theo thứ tự:
+
+1. **Prompt 1:** nguyên văn prompt phân tích bằng tiếng Việt mà bạn dán vào, đặt trong khối code để các tiêu đề và đường kẻ `---` bên trong không lẫn vào cấu trúc file.
+2. **Output 1:** câu trả lời cuối cùng của tôi, gồm dòng "Written for: …" và toàn bộ tài liệu phân tích. Phần tài liệu được ghép trực tiếp từ `output/ai_analysis.md`, nên giống từng ký tự với bản đã in ra.
+3. **Prompt 2:** "lưu kết quả này vào 1 file md".
+4. **Output 2:** câu trả lời của tôi cho prompt đó.
+
+File không có các lệnh tool tôi đã chạy và các ghi chú tiến độ ngắn giữa chừng ở phiên đầu. Nếu bạn cần cả phần đó thì nói tôi biết.
+```
+
+- **Used in:** TODO
+
+---
