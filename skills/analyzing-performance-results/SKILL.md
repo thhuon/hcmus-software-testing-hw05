@@ -78,7 +78,9 @@ Save the output verbatim, together with the tool, the model, the time sent / rec
 
 Compare **every number and every claim** of the AI output with the statistics. The table:
 
-`# | AI statement (verbatim, with its location) | Correct value (from the .jtl: value, unit, command) | Why the AI was wrong (proposed)`
+`# | AI statement (verbatim, with its location) | Correct value (from the .jtl: value, unit, command) | Why the AI was wrong (prompt quality / model limitation / data characteristic, proposed)`
+
+The three causes are the same kind as in the plan review of performance-testing (there the third one is "endpoint characteristic"), so an AI critique can count both reviews together.
 
 | Check | How to tell |
 | --- | --- |
