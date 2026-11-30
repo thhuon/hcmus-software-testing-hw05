@@ -30,7 +30,7 @@ Severity from the group README §7.4: go through the questions in order, the fir
 
 | Bug ID | Type (bug / performance) | Endpoint | Title | Found by (plan › sampler, scenario, load) | Evidence (`.jtl` rows, report) | Tracker | Severity / Priority |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| PERF-01 | performance | all W6 endpoints; slowest `POST /api/forgot-password`, `POST /api/reset-password`, `POST /api/checkout` | Throughput falls from ≈ 275 to ≈ 134–147 req/s and p95 rises from ≈ 7 ms to 0.25–1.5 s after ≈ 75–120 s of sustained writes (SQLite commit path) | Stress › `01`, `02`, `07`, `03` (20 → 100 threads); Spike (after the burst); Soak (20 threads, 15 min) | `results/stress/…jtl` from ≈ line 18 118; `results/soak/…jtl` from ≈ line 18 107; `reports/stress/`, `reports/soak/`; WAL check in `results/checks/` | not filed yet – draft `issues/PERF-01.md`, waits for the student's approval | Low / Medium (đề xuất – SV xác nhận) |
+| PERF-01 | performance | all W6 endpoints; slowest `POST /api/forgot-password`, `POST /api/reset-password`, `POST /api/checkout` | Throughput halves (275 → 134 req/s) and p95 rises from 7 to 249 ms after 75 s at 20 threads, with no error (SQLite write path); in Stress 143–147 req/s from 40 threads, p95 up to 1.5 s | Stress › `01`, `02`, `07`, `03` (20 → 100 threads); Spike (after the burst); Soak (20 threads, 15 min) | `results/stress/…jtl` from ≈ line 18 118; `results/soak/…jtl` from ≈ line 18 107; `reports/stress/`, `reports/soak/`; WAL check in `results/checks/` | not filed yet – draft `issues/PERF-01.md`, waits for the student's approval | Low / Medium (đề xuất – SV xác nhận) |
 | #14 (HW02) | bug (functional, memory effect under load) | `POST /api/cart`, `POST /api/checkout` | Cart is not cleared after a successful checkout: under load the in-memory carts grow, RSS +0.55 MB/min | Soak › `06 Add to cart` (18 359 calls), 20 threads, 15 min | `evidence/soak/resources.csv`, `results/soak/…jtl` | [group #14](https://github.com/angquoc/software-testing-2026-HW02-group/issues/14) – HW05 comment not posted yet, draft `issues/14-comment.md` | Medium (HW02, unchanged) |
 
 ## 3. Details
@@ -41,7 +41,7 @@ Severity from the group README §7.4: go through the questions in order, the fir
 
 | Field | Value |
 | --- | --- |
-| Issue title (draft) | `[23120046][FR-03][API][Stress] Throughput falls from ≈ 275 to ≈ 146 req/s and p95 rises from 9 ms to 1.5 s after ≈ 75 s of sustained writes (SQLite commit path)` |
+| Issue title (draft) | `[23120046][FR-03][API][Soak] Throughput halves (275 → 134 req/s) and p95 rises from 7 to 249 ms after 75 s at 20 threads, with no error (SQLite write path)` |
 | Labels (draft) | `severity: low`, `pool: A`, `platform: api`, `scenario: stress`, `scenario: spike`, `scenario: soak`, `hw: HW05`, `kind: performance` (+ `bug` from the template) |
 | Feature | FR-03 Quên & đặt lại mật khẩu (pool A of the student, group README §1); every W6 endpoint is affected (one SQLite connection, `backend/database.js:5`) |
 | Environment | EShop backend @ `85af3ba`, Node.js v22.22.1, `sqlite3` 6.0.1 (SQLite 3.46.1), JMeter 5.6.3 on the same laptop (HW05_Report.md §1) |
