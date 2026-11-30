@@ -1,6 +1,6 @@
 # Review of the AI analysis – read-heavy Load run (skill demo)
 
-<!-- Step "Misreading hunt" of skill analyzing-performance-results. Every number and claim of analysis/skill-demo/ai_analysis.md §2 checked against values computed from the raw files. Not Task 1. The AI output itself is never edited. "Why" and every verdict are (proposed) until the student decides. -->
+<!-- Step "Misreading hunt" of skill analyzing-performance-results. Every number and claim of analysis/skill-demo/ai_analysis.md §2 checked against values computed from the raw files. Not Task 1. The AI output itself is never edited. "Why" and every verdict decided by the student on 2026-12-01 ("đồng ý các đề xuất"). -->
 
 **Checked against:** `results/skill-demo/load/23120046_ReadHeavy_Load_20261201.jtl` and `evidence/skill-demo/resources.csv` (the files the AI got, byte-identical), with
 
@@ -13,7 +13,7 @@ python3 -I skills/analyzing-performance-results/scripts/jtl_stats.py results/ski
 
 ## 1. Misreadings
 
-| # | AI statement (verbatim, location in `ai_analysis.md` §2) | Correct value (from the raw files: value, unit, command) | Why the AI was wrong (proposed) |
+| # | AI statement (verbatim, location in `ai_analysis.md` §2) | Correct value (from the raw files: value, unit, command) | Why the AI was wrong (student, 2026-12-01) |
 | ---: | --- | --- | --- |
 | 1 | "Here `elapsed − Latency` is at most 1 ms, because the bodies are only 448–827 bytes." (§1.2); "response compression (bodies are 448–827 B, smaller than one TCP segment)" (§4, last paragraph); "the largest response (`Pro`, 3 rows) is only 827 B" (§4 row 4) | The `.jtl` column `bytes` is the **whole response, headers included**, not the body: 448–827 B is the range of that column (`review_checks.py`, "fields"). Measured with `curl`: body 180 B (`/api/products/3`), 183 B (`/1`), 182 B (`?search=MacBook`), **558 B** (`?search=Pro`); headers 268–269 B. `elapsed − Latency` ≤ 1 ms is correct | Model limitation (unit / field): JMeter's `bytes` field read as the body size. The conclusions that use it (no compression, `Pro` is the largest answer) still hold, because the bodies are even smaller |
 | 2 | "Logger jitter: one second is duplicated or skipped around 04:07:15–04:07:22" (§0); "The resource logger itself skipped or duplicated seconds at 04:07:15–04:07:22, which is a sign of host scheduling delays." (§2.1) | Two seconds duplicated (04:07:17, 04:07:22) and three missing (04:07:16, 04:07:21, 04:07:23). They fall at 78–85 s, inside the AI's own **fast** phase 75–115 s (mean 2.59 ms), not in a slow episode (115–130 s, 305–348 s) | Model limitation: miscounted, and used as support for the slow episodes although it happened outside them. Duplicated / missing seconds can also come from the logging loop itself (`date` taken when each `pidstat` line is read, `scripts/monitor-backend.sh:19–23`) |
@@ -58,7 +58,7 @@ Every other number of the AI output matches the raw files (`review_checks.py` an
 
 The project's pass criteria for this run (`test-plans/skill-demo/design/load.md` §2): 0 errors; p95 ≤ max(2 × `p95_base`, `p95_base` + 5 ms) = 8.00 / 7.95 ms, with `p95_base` 3.00 / 2.95 ms (single-user baseline). The AI did not get the baseline (on purpose: no design file was given).
 
-| Threshold (metric, value) | Verdict (proposed) | Reason |
+| Threshold (metric, value) | Verdict (student, 2026-12-01) | Reason |
 | --- | --- | --- |
 | p95 per label and total ≤ 50 ms | Too loose – not adopted | 50 ms is ≈ 17 × the single-user `p95_base` (3 ms): a 10× slowdown of these endpoints would still pass, and the 5 windows at 7.45–15.4 ms that failed the project criterion are invisible to it. The AI set it from this noisy run (5 × the measured value) because it had no baseline |
 | p99 per label ≤ 100 ms (secondary) | Useful as a recorded value | Consistent with NN/g response times (0.1 s "feels instantaneous"); the run's p99 is 13–15 ms and max 70 ms, so it only catches stalls far larger than the one observed |
@@ -71,6 +71,6 @@ The project's pass criteria for this run (`test-plans/skill-demo/design/load.md`
 
 N/A – not part of the skill demo (CLAUDE.md "Skill demo": "No optimisation check").
 
-## 5. Summary (proposed)
+## 5. Summary (decided by the student, 2026-12-01)
 
 Of the AI's figures, **5 statements are wrong or claim more than the data shows** (§1), all classed as model limitations: one field misread (`bytes` taken for the body size), two pieces of evidence that do not support the claim they are used for (the logger jitter and the RSS step), and two minor inconsistencies. **Every computed statistic is correct** (§2): the AI stated its rows, span and percentile method, and its values match the dashboard. Its two main thresholds (p95 ≤ 50 ms, errors ≤ 0.1 %) are too loose for this group (§3).
