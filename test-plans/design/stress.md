@@ -118,7 +118,7 @@ Each run used a scratch copy with absolute data paths (`sed "s#\.\./data/#$PWD/d
 
 ## 5. Official run
 
-Run by the student, recorded for the demo video (brief §6 Task 1). The screenshots are frames of that recording (17:36 and 17:41), taken by the agent with `ffmpeg` without changing them.
+Run by the student, recorded for the demo video (brief §6 Task 1). One screenshot was taken by the student during the run; the two others are frames of the recording (17:36:55 and 17:41), taken by the agent with `ffmpeg` without changing them.
 
 | Item | Value |
 | --- | --- |
@@ -127,7 +127,7 @@ Run by the student, recorded for the demo video (brief §6 Task 1). The screensh
 | Command | `jmeter -n -t test-plans/23120046_Stress_20261130.jmx -l results/stress/23120046_Stress_20261130.jtl -e -o reports/stress -Jsummariser.interval=5 -Jjmeter.reportgenerator.overall_granularity=5000 -Jjmeter.reportgenerator.statistic_window=-1 -Jjmeter.reportgenerator.sample_filter="^0[1-7] .*"` (§1.3; the properties are confirmed in `jmeter.log`) |
 | `.jtl` | `results/stress/23120046_Stress_20261130.jtl`: 67 351 rows (1 setUp check + 100 registrations, all passed, + 67 250 measured), at most 100 active threads |
 | HTML report | `reports/stress/` (measured labels `01`–`07`). Its p90 / p95 / p99, max, samples and errors equal `jtl_stats.py --exclude '^00 '` (8 rows incl. Total, 0 differences) |
-| Screenshots | `evidence/stress/official_run_step2_jmeter_htop.png` (17:36, step 2 ramping up: the console rate falls from ≈ 275 to ≈ 140 req/s) · `evidence/stress/official_run_step5_jmeter_htop.png` (17:41, 100 threads, ≈ 170 req/s overall, one `node` thread in state `D`, waiting for the disk) · Aggregate Report screenshot (the `.jtl` loaded into the Stress report view): **to do by the student** |
+| Screenshots | `evidence/stress/official_run_step1_jmeter_htop.png` (screenshot by the student, 17:36:08, step 1 at 20 threads: ≈ 275 req/s, `node` 18.9 % CPU, RES 103 MB) · `evidence/stress/official_run_step2_jmeter_htop.png` (17:36, step 2 ramping up: the console rate falls from ≈ 275 to ≈ 140 req/s) · `evidence/stress/official_run_step5_jmeter_htop.png` (17:41, 100 threads, ≈ 170 req/s overall, one `node` thread in state `D`, waiting for the disk) · Aggregate Report screenshot (the `.jtl` loaded into the Stress report view): **to do by the student** |
 | Refused logins (403) | **0** (`grep -c ',03 Login,403,'` on the `.jtl`); no reset steps needed (workflow.md §5) |
 
 **Result per step** (§2): errors over the whole step, throughput and p95 on the hold window. Commands: `python3 skills/analyzing-performance-results/scripts/jtl_stats.py results/stress/23120046_Stress_20261130.jtl --exclude '^00 ' --from <s> --to <s>` (hold window `(i − 1) × 80 + 20` – `i × 80`; whole step `(i − 1) × 80` – `i × 80`) and `--window 5`.
