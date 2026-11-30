@@ -6,7 +6,7 @@ Every skill has a `review-rubric.md` with its own criteria. This file holds what
 
 | Score | Meaning |
 | --- | --- |
-| 2 | Met; the evidence names concrete IDs (control code, requirement #, item #, P0x, commit hash) |
+| 2 | Met; the evidence is concrete: a file and line or section, a command and its output, a measured value with its unit, a requirement or criterion by name, a commit hash |
 | 1 | Partly met; say what is missing |
 | 0 | Missing or wrong |
 | N/A | Does not apply here; give the reason |
@@ -29,7 +29,7 @@ Reviewing a finished file (the human asks for a review instead of a step): score
 
 | M/S | Criterion | How to check |
 | --- | --- | --- |
-| M | Only the current step was done | Only that step's file section changed (plus count lines and the AI-use log entry) |
+| M | Only the current step was done | Only that step's file section changed (plus summary counts that depend on it and the AI-use log entry) |
 | M | The previous step is committed before this one starts | `git status --short` of the working folder was clean, or the reply stopped with the commit commands |
 | M | The human's corrections from the last reply are applied | Every requested change is in the file, as its own commit; nothing rejected is still there |
 | M | Human-only content is left to the human | Verdicts and severities only as `(proposed)`; no result, observation, quote, score, screenshot or "why the AI missed it" the human did not give |
