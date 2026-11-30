@@ -18,7 +18,7 @@ Scoring, gate and output as in [../review-rubric-shared.md](../review-rubric-sha
 
 | # | M/S | Criterion | How to check |
 | ---: | --- | --- | --- |
-| 1 | M | The AI got the raw files, not the script output | The prompt and the attached files |
+| 1 | M | The AI got the raw files, in a session that has not seen the script output | The prompt and the attached files; the session is new (or a subagent whose prompt holds no statistics) |
 | 2 | M | The output is saved verbatim | No edits; tool, model, time and prompt recorded |
 | 3 | S | The prompt asks for statistics, bottlenecks, thresholds and optimisations | The four points are in the prompt |
 
