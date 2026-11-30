@@ -70,24 +70,31 @@ Method: workflow.md §6 (Spike row): errors during and after the burst, and whet
 
 ## 4. Review of the AI-generated plan
 
-### 4.1 Check runs
+### 4.1 Check runs (30/11/2026, agent, scratch copies of the plan, fresh backend before each run unless stated, not committed)
+
+Each run used a scratch copy with absolute data paths (`sed "s#\.\./data/#$PWD/data/#g"`), except "Run command", which ran the plan file itself in a scratch work folder (`test-plans/`, `data/`, `results/`, `reports/`). Short settings are overrides on the command line; the plan defaults were not changed.
 
 | Check | Result |
 | --- | --- |
-| Smoke | |
-| One account per thread | |
-| Think-time | |
-| Assertions fail on wrong answers | |
-| Lockout | |
-| Stale state | |
-| Run command | |
-| Numbers | |
-| Same workflow (new scenario only) | |
+| Smoke (18:23:49–18:23:57): `-Jbase_threads=1 -Jbase_rampup=0 -Jburst_threads=2 -Jpre_burst=3 -Jburst_hold=5 -Jrecovery=3 -Jthink_scale=0 -Jloops=2` | 101 setUp samples (fresh-database check + 100 registrations) and 42 measured samples (3 threads × 2 iterations × 7), **0 errors**; the base thread starts at 0.0 s, the 2 burst threads at 3.0 s (= `pre_burst`) |
+| Burst timing, both thread groups in parallel | Shortened spike (18:24:08–18:24:53, `-Jpre_burst=15 -Jburst_hold=10 -Jrecovery=15`, plan defaults otherwise: 5 + 95 threads, `think_scale` 0.02, burst ramp-up 0): the 95 burst threads start between 15.01 and 15.08 s (ramp-up 0 works); the last burst sample starts at 25.07 s and ends at 25.13 s, so 83 burst samples (of 6 956) end after the burst's end, by at most 0.13 s; the base runs 0–40 s. Highest active-thread count (`na`) per 5 s window: 5 · 5 · 5 · 100 · 100 · 66 · 5 · 5 (the 66 = burst threads finishing their last request). `serialize_threadgroups` = false works. The burst ends mid-iteration, so its per-label counts fall from `01` to `07` (1 052 → 962): expected, not an error |
+| One account per thread | Same run, XML output with `-Jjmeter.save.saveservice.output_format=xml -Jjmeter.save.saveservice.samplerData=true`: **100 threads of 2 thread groups → 100 different e-mails**, one e-mail per thread in every step; the base gets accounts 001–005 (it reads the file first), the burst 006–100; 9 264 measured samples, 0 errors |
+| Think-time | Multiplier 0 (smoke): no pause. Multiplier 0.02 (shortened spike), gap between a sample's end and the next sample's start, per label (ms, min / median / max, ≈ 1 300 gaps each): 02 60 / 89 / 169 (range 60–120) · 03 20 / 39 / 61 (20–60) · 04 40 / 61 / 136 (40–80) · 05 60 / 89 / 121 (60–120) · 06 60 / 90 / 120 (60–120) · 07 80 / 120 / 162 (80–160). Timers are before their sampler; the minimum always equals the lower bound. The maximum is up to 56 ms above the upper bound (Stress: 29 ms), during the burst: the gap also holds JMeter's own work between two samples on the machine it shares with the backend (the limitation already decided for Stress, stress.md §6 Review 3) |
+| Assertions fail on wrong answers | **Not re-run (proposed: covered, as decided for Stress, stress.md §6 Review 2).** The two thread-group subtrees are byte-identical to the reviewed Load plan's (same assertions, extractors, timers; checked when the plan was generated); the Load check runs (load.md §4.1) showed each content assertion failing on its wrong answer |
+| Lockout (18:25:24): fresh-database check disabled in the scratch copy; `w6.user001@perf.test` registered and locked with 2 wrong logins (`curl`) before the run; `-Jbase_threads=1 -Jbase_rampup=0 -Jburst_threads=1 -Jpre_burst=1 -Jburst_hold=2 -Jrecovery=1 -Jthink_scale=0 -Jloops=1` | `03 Login` of the base thread (account 001): **403, failure message `LOCKED (403): account locked by the FR-02 lockout`** in the CSV `.jtl`; the iteration ended there (no `04`–`07` for that thread); the burst thread (account 002) ran `01`–`07` with 200 |
+| Stale state (18:23:57–18:24:01): smoke run again on the same backend | the test stopped after 1 sample: `00 setUp check fresh database` → `DATABASE NOT FRESH: the first test account already exists – restart the backend before the run`; no measured sample |
+| Run command (18:25:40–18:25:57): the official command text taken from the plan comment, run as is twice in the work folder with `-Jbase_threads=2 -Jburst_threads=4 -Jpre_burst=3 -Jburst_hold=3 -Jrecovery=3` appended | Run 1: 371 measured samples, 0 errors, `.jtl` and HTML report written; the report's p90 / p95 / p99, max, samples and errors equal `jtl_stats.py --exclude '^00 '` (8 rows incl. Total, 0 differences; `statistic_window=-1` in `jmeter.log`). Run 2: `Cannot write to '…/reports/spike' as folder is not empty`, nothing run, the `.jtl` unchanged (473 lines), **exit code 0** (as Stress). As planned: the folders are checked empty before the official run (no `-f`) |
+| Numbers | Every row of §1–§3 has a source of sources.md, the code, a measurement (the official Stress run) or **(assumption)** in the Final value; the Spike rows are in sources.md §3. The official command is written twice (plan comment, §1.3): identical text (compared character by character when the plan was generated) |
+| Same workflow (new scenario only) | `diff` of the sorted element names against `23120046_Load_20261129.jmx`: only the test-plan name, the 2 thread groups (`Spike base`, `Spike burst` instead of `Load – W6 virtual users`) and the listener (`Response Time Graph (Spike report view)` instead of `Summary Report (Load report view)`) differ. `01`–`07` appear twice each (once per thread group), `00 setUp …` once. Byte comparison: both subtrees, the variables, HTTP Request Defaults, header manager and setUp group equal the Load plan's (with `think_scale` default 0.02) |
+| Response Time Graph listener | Not checked in the GUI (CLI only here). Its property names (`RespTimeGraph.interval`, `…seriesselection`, `…seriesselectionmatchlabel`, `…seriesselectionregexp`) were taken from `ApacheJMeter_components.jar` of JMeter 5.6.3; the plan loads in CLI without a warning. To check when the student loads the official `.jtl` into it |
 
 ### 4.2 What the AI got wrong or missed
 
+No finding: every check gave the expected result, so the plan is not changed. The think-time overshoot (up to 56 ms during the burst) is the limitation already recorded for Stress, not a plan defect.
+
 | # | What the AI got wrong or missed | Why (prompt quality / model limitation / endpoint characteristic) | Fix | Decided by |
 | ---: | --- | --- | --- | --- |
+| – | – | – | – | – |
 
 ## 5. Official run
 
