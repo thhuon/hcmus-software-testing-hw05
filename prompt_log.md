@@ -6960,3 +6960,467 @@ File không có các lệnh tool tôi đã chạy và các ghi chú tiến độ
 - **Used in:** `analysis/ai_session/session_prompt_log.md` (bản chép `output/prompt_log.md` của phiên đó); `analysis/ai_analysis.md` §1
 
 ---
+
+## Prompt093 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 20:47 30/11/2026
+- **Output received:** 20:47 30/11/2026 (UNFINISHED – run the skill again after this turn to complete)
+- **Feature / step:** Task 2 – Statistics (skill analyzing-performance-results)
+- **Purpose:** Tính số liệu Task 2 từ 4 file `.jtl` bằng `jtl_stats.py` (lượt bị dừng giữa chừng, tiếp tục ở Prompt094)
+- **Prompt (verbatim):**
+
+```text
+dùng skill /analyzing-performance-results tính số liệu Task 2
+```
+
+- **AI output (verbatim):**
+
+```text
+Skill
+I'll start by locating Task 2 and the project's performance-test files.
+Bash List workspace and find instruction files
+Bash Read week05 instructions and layout
+Bash Read Task 2 in brief and plan
+Task 2's statistics step: I'll gather the result files, the label filter and the step/phase timings from the design files.
+Bash List results, analysis, design files, git state
+Bash Read analysis stubs, script help, labels
+Now the stress step times, spike phases and soak results already recorded in the design files.
+Bash List headings of design files
+Bash Read stress profile, judging and official run
+Bash Read spike profile and official run
+Bash Read soak and load criteria and official runs
+Bash Run stats script on Load and Spike
+No response requested.
+```
+
+- **Used in:** `analysis/stats/{load,stress,spike,soak}.md` (commit a2afe81); AI-02 Artifact #29
+
+---
+
+## Prompt094 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 20:47 30/11/2026
+- **Output received:** 20:50 30/11/2026
+- **Feature / step:** Task 2 – Statistics (skill analyzing-performance-results)
+- **Purpose:** Tiếp tục tính số liệu: chạy script, đối chiếu `statistics.json` của 4 HTML report, ghi file, commit, AI-02
+- **Prompt (verbatim):**
+
+```text
+tiêp tục
+```
+
+- **AI output (verbatim):**
+
+```text
+Continuing with the statistics step: I'll run the script on the four `.jtl` files.
+Bash Compute Load statistics with and without setUp filter
+Load matches the earlier result. Next I'll check what the window and resource output looks like before building the files.
+Bash Preview soak window and resources output
+Next I'll check the script values against each HTML report's `statistics.json` before writing the files.
+Bash Inspect JSON output format and report keys
+Output is as expected. I'll put a small generator script in the repo so each statistics file can be reproduced with exact commands, then write one file per scenario under `analysis/stats/`.
+Write /home/hg/source/software-testing/week05/scripts/make-task2-stats.sh
+Bash Compare script values with each HTML report
+Fixing a quoting bug before running: the regex was being passed with literal quote characters.
+Bash Fix quoting and generate the four statistics files
+All four reports match the script (8 rows each, 0 differences in samples, errors, avg, min, max, median, p90/p95/p99 and throughput). Now I'll write the four statistics files.
+Bash Generate the four statistics files
+Generated. Now cross-checking every scenario's Total and per-label figures against the HTML reports' `statistics.json`.
+Bash Compare script values with each HTML report
+Bash Inspect JSON shape of script output
+Bash Compare script values with each HTML report
+All 32 rows (8 per scenario, Total included) match the HTML reports. Now pulling the key figures per section for the summary.
+Bash Extract Total rows and resource lines per section
+The Load file came out with an empty "Without the label filter" section and a repeated window heading. Fixing both:
+Bash Fix generator and regenerate statistics files
+The generated files contain headings I didn't write, so the script must have changed on disk since my last edit. Reading its current content.
+Bash Show current generator script and file times
+The generator is my version, but `load.md` has the latest timestamp even though my script writes it first. Something else seems to be writing to `analysis/stats/`. Checking the file contents.
+Bash Inspect stats files and look for other writers
+Now I'll cross-check the per-step and per-period Totals against the values already recorded in the design files.
+Bash Extract Total rows per section for cross-check
+Mình dừng lại, chưa commit gì, vì có **hai phiên Claude cùng ghi vào `analysis/stats/`**.
+
+**Chuyện gì đang xảy ra:** `ps` cho thấy một tiến trình Claude khác được resume với đúng session id của phiên này (`c1c8d611…`). Tiến trình đó đang chạy `gen.py` trong scratchpad và gọi `jtl_stats.py` (lúc mình kiểm tra là Stress, bậc 240–320 s). Nó đã ghi đè lên 4 file `analysis/stats/{load,stress,spike,soak}.md` mà script của mình vừa sinh ra, và có thể sẽ còn ghi tiếp. Nếu cả hai phiên cùng làm tiếp và cùng commit thì lịch sử commit sẽ bị trộn lẫn.
+
+**Kết quả của phiên này, phòng khi bạn chọn giữ nó:**
+- Script sinh số liệu: [scripts/make-task2-stats.sh](scripts/make-task2-stats.sh), chưa commit. Mỗi kịch bản một file, mỗi mục có lệnh chính xác, bộ lọc `--exclude '^00 '`:
+  - **Load:** cả lượt chạy, theo cửa sổ 30 s.
+  - **Stress:** theo cửa sổ 5 s, mỗi bậc tính cả bậc 80 s và riêng phần hold 60 s.
+  - **Spike:** trước đợt tăng vọt, trong đợt tăng vọt, sau đợt tăng vọt, và 180–270 s.
+  - **Soak:** theo cửa sổ 60 s và 5 s, các khoảng 20–75 / 75–900 / 60–900 s, kèm `resources.csv`.
+  - Kịch bản nào cũng có thêm một mục **không lọc**, dùng để nhận ra số AI đếm cả dòng setUp.
+- **Đã kiểm với HTML report** (`reports/*/statistics.json`): khớp cả 32 dòng (4 kịch bản × 7 label + Total), **0 chênh lệch** ở samples, errors, min, median, p90, p95, p99, max, avg và throughput.
+- Số chính ra từ `.jtl` (p95 và lỗi tính trên Total; throughput tính trong đúng khoảng thời gian ghi kèm):
+
+| Kịch bản | Số liệu |
+| --- | --- |
+| Load | 4 655 samples, 0 lỗi, p95 Total 5 ms, 13.30 req/s |
+| Stress | Phần hold của bậc 1→5: 266.1 → 143.5 → 146.5 → 147.0 → 145.1 req/s; p95 9 → 581 → 901 → 1 195 → 1 499 ms; 0 lỗi ở mọi bậc |
+| Spike | Trước đợt tăng vọt: p95 5 ms, 68.8 req/s. Trong đợt: p95 218 ms, 576.2 req/s. Sau đợt: p95 30 ms, 61.7 req/s. 0 lỗi |
+| Soak | Trước điểm sụt (20–75 s): 275.2 req/s, p95 7 ms. Sau điểm sụt (75–900 s): 134.0 req/s, p95 249 ms. 0 lỗi / 128 554 samples |
+
+Các số này trùng với những gì đã ghi trong `stress.md`, `spike.md` và `soak.md` (§5).
+
+Phiên kia đã ghi được header chi tiết hơn: có ghi chú về `statistic_window` và kết quả đối chiếu với report.
+
+**Bạn cần quyết định:**
+- **Giữ phiên kia (mình khuyên chọn cách này):** nó đang chạy và có header đầy đủ hơn. Mình sẽ xóa [scripts/make-task2-stats.sh](scripts/make-task2-stats.sh) (chưa commit) và không đụng vào `analysis/stats/` nữa.
+- **Giữ phiên này:** bạn dừng phiên kia, rồi mình chạy lại script để sinh lại 4 file, sau đó làm commit `[T2][analysis]` và dòng AI-02.
+
+Bước tiếp theo, sau khi chốt phiên: commit phần số liệu, rồi soạn prompt cho bước AI phân tích. Bước này đưa các file `.jtl` thô cho AI, không đưa các file thống kê này.
+Every step, period and soak figure matches what stress.md, spike.md and soak.md already recorded. Next: the commit, then the AI-02 row. First I'll check the AI-02 table format.
+Bash Inspect AI-02 section 3 format
+Bash List AI-02 artifact rows and prompt numbers
+The new AI-02 row will be Artifact #29. Committing the statistics first, then adding the row.
+Bash Commit and push the statistics files
+Bash Add AI-02 row, commit and push
+Now the self-review: I'll read the rubric files.
+Bash Read shared and skill review rubrics
+Bash Check empty and partial windows, git status
+An untracked `scripts/make-task2-stats.sh` showed up that I didn't create. I'll look at it before going further.
+Bash Inspect untracked stats script
+Tôi đã tính xong số liệu Task 2 cho cả 4 lần chạy chính thức (Load, Stress, Spike, Soak). Số khớp đúng HTML report của JMeter, và đã commit, push.
+
+## Bước "Statistics"
+
+**Kết quả:** 4 file [analysis/stats/load.md](analysis/stats/load.md), [stress.md](analysis/stats/stress.md), [spike.md](analysis/stats/spike.md), [soak.md](analysis/stats/soak.md).
+- Mỗi phần ghi kèm nguyên lệnh `jtl_stats.py … --exclude '^00 '` đã chạy, nên ai cũng chạy lại được.
+- Bộ lọc `--exclude '^00 '` bỏ các dòng setUp, giống bộ lọc của report.
+- Mỗi file còn có một phần **không lọc setUp**. Phần này chỉ dùng ở bước săn chỗ AI đọc sai, để nhận ra khi AI đếm cả các dòng setUp.
+
+**Đối chiếu với report:** so với `reports/<kịch bản>/statistics.json`, 4 report × 8 dòng (7 label + Total) đều **0 chênh lệch** ở samples, lỗi, avg, min, max, median, p90, p95, p99 và throughput.
+- Load chưa có `statistic_window=-1`, nhưng mỗi label dưới 20 000 mẫu nên report vẫn dùng đủ mẫu.
+- Các số theo bậc (Stress), giai đoạn (Spike) và trước / sau lúc tụt (Soak) trùng với số đã ghi ở mục §5 của `stress.md`, `spike.md`, `soak.md`.
+
+| Kịch bản | Số chính (mẫu đo, không tính setUp) |
+| --- | --- |
+| Load | 4 655 mẫu, 0 lỗi, p95 Total 5 ms (từng label 2–6 ms), 13.30 req/s. Nếu tính cả setUp: 4 756 mẫu, 13.57 req/s |
+| Stress | 67 250 mẫu, 0 lỗi, p95 1 243 ms, 168.07 req/s. Bậc 1 (20 thread): 266.1 req/s, p95 9 ms. Từ bậc 2 trở đi chỉ còn ≈ 143–147 req/s, p95 tăng 581 → 1 499 ms |
+| Spike | 33 036 mẫu, 0 lỗi, p95 180 ms. Trước đợt tăng vọt: 68.8 req/s, p95 5 ms. Trong đợt: 576.2 req/s, p95 218 ms. Sau đợt: 61.7 req/s, p95 30 ms |
+| Soak | 128 554 mẫu, 0 lỗi, p95 243 ms. Từ 20 đến 75 s: 275.2 req/s, p95 7 ms. Từ 75 đến 900 s: 134.0 req/s, p95 249 ms. RSS tối đa 108.6 MB, tăng +0.552 MB/phút (giây 60–900). CPU trung bình 13.8 %, tối đa 38 % (cả lần chạy) |
+
+Cách đọc từng kịch bản (điểm bão hòa ở bậc 2, Spike không hồi phục trong 180 s, Soak trụ được 75 s rồi giữ ở 134 req/s) giữ nguyên như bạn đã duyệt ở `stress.md`, `spike.md`, `soak.md` §5. Tôi không đổi gì.
+
+Không có cửa sổ nào thiếu mẫu. Cửa sổ cuối của mỗi file chỉ ngắn hơn bình thường (`partial window`), không phải throughput bị tụt.
+
+**Commit:**
+- `a2afe81 [T2][analysis] Add the statistics …`
+- `c67971e [forms] Add AI-02 row for the Task 2 statistics` (Artifact #29, đang chờ bạn review)
+
+## AI tự review
+
+| Tiêu chí | Điểm | Bằng chứng | Việc cần làm |
+| --- | --- | --- | --- |
+| Only the current step was done | 2 | Chỉ thêm `analysis/stats/` và dòng AI-02 | – |
+| The previous step is committed before this one starts | 2 | Trước khi làm, repo không có thay đổi nào chưa commit (commit cuối 596b41f) | – |
+| The human's corrections from the last reply are applied | N/A | Bạn chưa có sửa nào cho bước này | – |
+| Human-only content is left to the human | 2 | Không có kết luận mới. Cách đọc các kịch bản dùng lại bản bạn đã duyệt | – |
+| Commit and log follow the project rules | 2 | Commit `[T2][analysis]` và `[forms]` riêng, đã push. Dòng AI-02 ghi trong cùng lượt | – |
+| Computed from the raw results file with the script | 2 | Lệnh ghi phía trên mỗi bảng | – |
+| setUp samples are filtered out | 2 | Total của Load là 4 655 mẫu, không phải 4 756 | – |
+| Every value has its unit | 2 | Tên cột có đơn vị: `_ms`, `_per_s`, `kb_per_s`, `_mb`, `mb_per_min` | – |
+| The scenario-specific reading is given | 2 | Bảng trên và các file thiết kế §5 | – |
+| Pass / fail only as a proposal | 2 | Không có kết luận đạt / trượt mới | – |
+| Report percentiles are comparable with the script's | 2 | Stress, Spike, Soak có `statistic_window=-1`. Load dưới 20 000 mẫu mỗi label. Đối chiếu 0 chênh lệch | – |
+| Empty and partial windows are read correctly | 2 | Không có cửa sổ trống. Cửa sổ cuối được ghi là `partial window` | – |
+
+**Gate: passed**
+
+## Cần bạn quyết định
+
+1. **File lạ `scripts/make-task2-stats.sh`**
+   - File này xuất hiện lúc 20:48 (chưa commit). Không phải tôi tạo; có thể một phiên Claude khác đang làm cùng bước này.
+   - Nếu chạy, nó sẽ **ghi đè** `analysis/stats/*.md` với nội dung tương tự (Load dùng cửa sổ 30 s thay vì 60 s).
+   - Tôi chưa động vào file đó. Bạn chọn:
+     - (a) giữ bản đã commit và xóa script;
+     - (b) commit script để sau này tạo lại số liệu được;
+     - (c) dùng bản của phiên kia.
+   - **Đề xuất: (a)**, và chỉ để một phiên làm Task 2.
+2. **Dùng AI nào cho bước "AI analysis"**
+   - `CLAUDE.md` chưa ghi tool này, và bước này kiểm chính cách AI tự đọc số nên bạn quyết định.
+   - Các phương án:
+     - (a) Bạn tự gửi 4 file `.jtl` lên ChatGPT hoặc Gemini trong một phiên mới. Lưu ý file Soak 18 MB và Stress 10 MB có thể vượt giới hạn tải lên; nếu chỉ gửi được một phần thì phải ghi rõ đã gửi những dòng nào.
+     - (b) Tôi mở một subagent mới, prompt chỉ có 4 câu hỏi và đường dẫn các file.
+   - **Đề xuất: (a)**, vì một AI khác cho cách đọc độc lập hơn và đúng tinh thần đề §6 Task 2. Sau khi chọn, tôi sẽ ghi vào `CLAUDE.md`.
+
+**Bước tiếp theo:** "AI analysis". Tôi viết prompt (4 câu hỏi và danh sách file), bạn gửi lên tool đã chọn, rồi tôi lưu nguyên văn output vào `analysis/ai_analysis.md`.
+```
+
+- **Used in:** `analysis/stats/{load,stress,spike,soak}.md` (commit a2afe81); AI-02 Artifact #29 (commit c67971e)
+
+---
+
+## Prompt095 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 21:55 30/11/2026
+- **Output received:** 21:56 30/11/2026
+- **Feature / step:** Task 1 – Video demo
+- **Purpose:** Hỏi tình trạng dựng video demo Task 1
+- **Prompt (verbatim):**
+
+```text
+các video demo cho task 1 đã được edit chưa
+```
+
+- **AI output (verbatim):**
+
+```text
+Bash Find video status lines in PLAN.md
+Bash Check shot list status and video files
+Bash List edited video outputs and check final-cut status
+Bash Inspect Load demo build and raw recording durations
+Chưa xong. Mới có clip Load được dựng (mới là bản nháp), còn Stress và Spike chưa cắt, và chưa có video Task 1 hoàn chỉnh.
+
+| Clip | File quay gốc | Trạng thái |
+| --- | --- | --- |
+| Load | `/home/hg/2026-11-30 02-48-03.mp4` (10:15) | **Đã dựng bản nháp** lúc 03:14 ngày 30/11: `/home/hg/Videos/hw05/load/load_demo.mp4`, dài 7:57, 1920×1080, 18 đoạn, có phụ đề tiếng Việt (`load_demo.vi.srt`). Chưa có lời thuyết minh |
+| Stress | `/home/hg/2026-11-30 17-32-55.mp4` (9:42) | **Chưa edit** |
+| Spike | `/home/hg/2026-11-30 19-10-58.mp4` (7:54) | **Chưa edit** |
+| Video Task 1 hoàn chỉnh | – | **Chưa ghép**, chưa lồng tiếng, chưa đăng YouTube. Bảng kiểm bản dựng cuối ở `demo/shot_list.md` §4 còn trống |
+
+Có hai vấn đề với clip Load:
+- **Quá dài:** riêng clip Load đã 7:57, trong khi `shot_list.md` dự kiến cả video 3 kịch bản sau khi dựng chỉ khoảng 7:20 (nhắm 6–8 phút). Khi ghép phải cắt hoặc tua nhanh clip Load nhiều hơn, nếu không cả video sẽ thành khoảng 15–20 phút.
+- **Dòng AI-02 cũ:** dòng Artifact #16 trong AI-02 vẫn mô tả bản nháp của lần chạy 02:06 (lần đã bị loại, file `load_demo_draft.mp4`). Bản dựng 03:14 từ lần chạy chính thức có thể chưa được ghi vào dòng đó. Tôi sẽ cập nhật khi dựng lại.
+
+Bạn có muốn tôi dùng skill `editing-demo-videos` làm tiếp không? Tôi sẽ cắt clip Stress và Spike, rút ngắn clip Load, rồi ghép thành video Task 1 khoảng 6–8 phút có phụ đề, để bạn lồng tiếng sau. Nếu làm, tôi sẽ tạm dừng Task 2 ở bước "AI analysis".
+```
+
+- **Used in:** Câu trả lời trong chat (chỉ clip Load có bản nháp); không thay đổi file
+
+---
+
+## Prompt096 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 21:58 30/11/2026
+- **Output received:** 21:58 30/11/2026
+- **Feature / step:** Task 1 – Video demo
+- **Purpose:** Hỏi nên gom 3 clip thành 1 video hay đăng 3 clip
+- **Prompt (verbatim):**
+
+```text
+video demo cho task 1 sẽ được gom vào 1 clip hay up 3 clip?
+```
+
+- **AI output (verbatim):**
+
+```text
+Bash Find video requirements in brief and plans
+Đề cho phép cả hai cách. Đề §6 Task 1 ghi: *"An unlisted YouTube video of at least 6 minutes total (you may split it into one clip per scenario)"*. Nghĩa là có thể nộp 1 video, hoặc 3 clip mỗi kịch bản một clip, miễn tổng thời lượng ≥ 6 phút.
+
+Kế hoạch hiện tại là **ghép thành 1 video**. PLAN.md ghi "Dựng video 1 sau clip Spike (ghép 3 clip, …, nhắm 6–8 phút)". Còn "3 clip" trong `demo/shot_list.md` là 3 lần quay, không phải 3 lần đăng.
+
+**Tôi đề xuất giữ 1 video khoảng 6–8 phút**, vì:
+- **Một link:** README và report chỉ cần dán một link. Mục nộp bài của đề (§13–14) cũng ghi "the demo video link", số ít.
+- **Dễ kiểm điều kiện ≥ 6 phút:** nhìn một video là thấy ngay. Nếu chia 3 clip thì người chấm phải tự cộng thời lượng.
+- **Giải thích W6 một lần:** 7 bước và 3 nhóm endpoint chỉ cần nói ở đầu video. Chia 3 clip thì phải nói lại ở mỗi clip, hoặc clip Stress và Spike sẽ thiếu bối cảnh.
+
+Chia 3 clip có lợi ở chỗ mỗi lần dựng, lồng tiếng và upload nhẹ hơn, và sửa một clip không phải xuất lại cả video. Nếu chọn cách này, nên gom 3 clip vào một playlist YouTube Unlisted để vẫn chỉ có một link.
+
+Bạn chọn cách nào? Tôi sẽ ghi quyết định vào `demo/shot_list.md` và PLAN.md, rồi dựng theo cách đó.
+```
+
+- **Used in:** Câu trả lời trong chat; quyết định của SV ghi ở PLAN.md §0 "Lịch quay video" (commit 6e91db7)
+
+---
+
+## Prompt097 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 22:01 30/11/2026
+- **Output received:** 22:20 30/11/2026
+- **Feature / step:** Task 1 – Video demo (skill editing-demo-videos)
+- **Purpose:** Dựng video Task 1: cắt đoạn không liên quan, không tua nhanh, thẻ "1. Load / 2. Stress / 3. Spike", phụ đề giải thích từng bước
+- **Prompt (verbatim):**
+
+```text
+yêu cầu video dài 6-8 phút ko là bắt buộc thì ko cần phải speed up phần nào, chỉ cần cắt các phần chuyển sang vs code hoặc chuyển sang các màn hình ko liên quan đến nội dung chính của video, nếu các doạn gõ lệnh quá nhanh thì có thể làm chậm 1 xíu 
+rồi ghép các video demo vào, chú thích các mục là 1, Load 2. Stress .... trước phần bắt đầu của mỗi đoạn demo để người xem hiểu được dang xem đoạn demo cho phần nào và thêm sub giải thích ngắn gọn bước đang thực hiện, chú ý mang tính giải thích chứ ko phải in lại câu lệnh gây mất thời gian và khó hiểu và dùng để chú thích bước thực hiện
+```
+
+- **AI output (verbatim):**
+
+```text
+Skill
+Bash Read build_video.py usage header
+Bash Read existing Load segments and probe recordings
+Two recordings left to review: Stress and Spike (1280×720, silent). The Load cuts from the earlier review can be reused, with the subtitles rewritten. I'll make contact sheets first.
+Bash Read contact sheet script usage
+Bash Make Stress overview contact sheet
+Read /tmp/claude-1000/-home-hg-source-software-testing/c1c8d611-8b73-4f78-9477-879e880e61ad/scratchpad/vid/stress_overview.png
+Bash Measure colour of terminal vs VS Code frames
+Bash Histogram of frame chroma for Stress clip
+Bash Segment Stress clip into terminal and other
+Now I'll look closer at the head (0–125 s) and the tail (515–581 s) of Stress to read what each step shows.
+Bash Contact sheet of Stress head, left terminal
+Read /tmp/claude-1000/-home-hg-source-software-testing/c1c8d611-8b73-4f78-9477-879e880e61ad/scratchpad/vid/stress_head.png
+The Stress head is clear. Now the tail (end of the run, the 403 check, and anything after):
+Bash Contact sheet of Stress tail
+Read /tmp/claude-1000/-home-hg-source-software-testing/c1c8d611-8b73-4f78-9477-879e880e61ad/scratchpad/vid/stress_tail.png
+The Stress tail shows the run ending (~8:44), then the grep that counts 403 logins (~9:20–9:29), with VS Code in between. I'll zoom in on the grep result.
+Bash Zoom on Stress grep and end-of-run lines
+Read /tmp/claude-1000/-home-hg-source-software-testing/c1c8d611-8b73-4f78-9477-879e880e61ad/scratchpad/vid/stress_grep.png
+Read /tmp/claude-1000/-home-hg-source-software-testing/c1c8d611-8b73-4f78-9477-879e880e61ad/scratchpad/vid/stress_end.png
+Bash Zoom on Stress grep result frames
+Read /tmp/claude-1000/-home-hg-source-software-testing/c1c8d611-8b73-4f78-9477-879e880e61ad/scratchpad/vid/stress_grep2.png
+Stress cut points are clear: the 403 count (result 0) is at 9:13–9:27. Now the same classification for the Spike recording:
+Bash Classify Spike clip and make overview sheet
+Read /tmp/claude-1000/-home-hg-source-software-testing/c1c8d611-8b73-4f78-9477-879e880e61ad/scratchpad/vid/spike_overview.png
+Bash Contact sheet of Spike head
+Read /tmp/claude-1000/-home-hg-source-software-testing/c1c8d611-8b73-4f78-9477-879e880e61ad/scratchpad/vid/spike_head.png
+The Spike head is clear. Now the tail: end of run, 403 count, JMeter GUI and HTML report.
+Bash Contact sheet of Spike tail
+Read /tmp/claude-1000/-home-hg-source-software-testing/c1c8d611-8b73-4f78-9477-879e880e61ad/scratchpad/vid/spike_tail.png
+Bash Find overlays by brightness jumps in mid-screen
+Two possible overlays to check: Stress 187–190 s and Spike 66–76 s.
+Bash Sheets around suspected overlays
+Read /tmp/claude-1000/-home-hg-source-software-testing/c1c8d611-8b73-4f78-9477-879e880e61ad/scratchpad/vid/s_ov.png
+Read /tmp/claude-1000/-home-hg-source-software-testing/c1c8d611-8b73-4f78-9477-879e880e61ad/scratchpad/vid/p_ov.png
+Both are clutter: Stress 3:07–3:10 is the GNOME screenshot tool, and Spike 1:14 opens the home folder in the file manager (private) before VS Code. I'll find the exact edges at 10 fps.
+Bash Find exact edges of the two overlays
+Cut points: Stress 187.0–192.6 s (screenshot tool), Spike 73.8–79.1 s (file manager + VS Code). Now the Spike tail in detail, from the end of the run to opening the JMeter GUI:
+Bash Zoom on Spike end of run and grep
+Read /tmp/claude-1000/-home-hg-source-software-testing/c1c8d611-8b73-4f78-9477-879e880e61ad/scratchpad/vid/p_end.png
+Read /tmp/claude-1000/-home-hg-source-software-testing/c1c8d611-8b73-4f78-9477-879e880e61ad/scratchpad/vid/p_grep.png
+Bash Sheets of Spike GUI and report parts
+Read /tmp/claude-1000/-home-hg-source-software-testing/c1c8d611-8b73-4f78-9477-879e880e61ad/scratchpad/vid/p_gui.png
+Read /tmp/claude-1000/-home-hg-source-software-testing/c1c8d611-8b73-4f78-9477-879e880e61ad/scratchpad/vid/p_rep.png
+I have all the cut points. To write subtitles that only state what's on screen, I'll read the JMeter console lines at key moments: each Stress step, the Spike phases, and the htop side in Load.
+Bash Grab console bottom lines at key times
+Read /tmp/claude-1000/-home-hg-source-software-testing/c1c8d611-8b73-4f78-9477-879e880e61ad/scratchpad/vid/s_cons.png
+Read /tmp/claude-1000/-home-hg-source-software-testing/c1c8d611-8b73-4f78-9477-879e880e61ad/scratchpad/vid/p_cons.png
+Console numbers are readable. Stress steps start at about 123, 203, 283, 363 and 443 s in the recording. Spike's burst runs about 125–156 s. One more check, the Load layout (which side htop is on):
+Bash Grab Load frames for layout and mask check
+Read /tmp/claude-1000/-home-hg-source-software-testing/c1c8d611-8b73-4f78-9477-879e880e61ad/scratchpad/vid/load316.png
+In Load, htop is on the left and JMeter on the right. The mask at 314–318 s hides the quick-settings panel (Wi-Fi name). I'll check whether that panel also opens in Stress or Spike:
+Bash Detect quick-settings panel in top-right region
+No quick-settings panel in Stress or Spike, so the only mask needed is the one in Load. Before writing the segment list I'll check how the build script handles cards and slow-down (speed < 1).
+Bash Read build_video segment handling
+The build script handles both. Writing the segment list for the whole video:
+Bash Write segments.tsv for the Task 1 video
+57 segments. Building the video now (about 23 minutes of footage, so the encode runs in the background):
+Bash Build the Task 1 demo video
+The build is running in the background. Once it finishes I'll check one frame per segment boundary and the total length before reporting.
+Bash Show build log and output properties
+Built: 23:30, 1920×1080, 69.6 MB. Now the check, one frame from the middle of each of the 57 segments:
+Bash Extract mid-segment frames into check sheets
+Read /tmp/claude-1000/-home-hg-source-software-testing/c1c8d611-8b73-4f78-9477-879e880e61ad/scratchpad/vid/check1.png
+Read /tmp/claude-1000/-home-hg-source-software-testing/c1c8d611-8b73-4f78-9477-879e880e61ad/scratchpad/vid/check2.png
+Bash Find 6–8 minute target references
+Bash Record video decision in PLAN and shot list, commit
+Next, the AI-02 row and the timestamp table:
+Bash Compute timestamps of key scenes
+Bash Add AI-02 row for the video edit, commit, push
+The latest commit isn't mine: `[T2][optimize] …` came from another session. Checking that my commit went through:
+Bash Check recent commits and AI-02 rows
+Bash Renumber my AI-02 row to #34, commit, push
+Tôi đã ghép xong video Task 1: 3 phần Load, Stress, Spike trong một video, không tua nhanh đoạn nào, có thẻ tiêu đề trước mỗi phần và phụ đề tiếng Việt. Video chưa có thuyết minh, vì đề §6 yêu cầu giọng của chính bạn.
+
+**File:** `/home/hg/Videos/hw05/task1/task1_demo.mp4`
+- Dài 23:30, 1920×1080, 69,6 MB.
+- Cùng thư mục: phụ đề rời `task1_demo.vi.srt` và danh sách đoạn cắt `segments.tsv` (sửa file này rồi chạy lại là dựng lại được).
+- Bản nháp Load cũ ở `~/Videos/hw05/load/` vẫn giữ nguyên.
+
+**Đã làm:**
+- **Cắt bỏ:** các đoạn chuyển sang VS Code; cửa sổ quản lý file làm lộ thư mục home (Spike, 1:14); công cụ chụp màn hình (Stress, 3:07–3:12); các đoạn terminal đứng yên sau khi chạy xong; các lệnh gõ sai hoặc gõ lặp (Stress `ls` ở sai thư mục, Spike lần mở report bị lỗi).
+- **Tốc độ:** phần chạy test giữ ×1. Các đoạn gõ lệnh làm chậm còn ×0,75.
+- **Che:** bảng cài đặt nhanh có tên Wi-Fi ở Load (bằng một khung đen).
+- **Thẻ tiêu đề:** "1. Load", "2. Stress", "3. Spike", mỗi thẻ 3 giây.
+- **Phụ đề:** 54 câu, giải thích bước đang làm chứ không in lại lệnh. Mọi số liệu đều đọc từ màn hình (console JMeter, kết quả `grep`, report). Ví dụ: "Bậc 2 – 40 người dùng: throughput không tăng mà tụt còn khoảng 140 request/s".
+- **Kiểm tra:** tôi xem một khung hình ở giữa mỗi đoạn (57 đoạn). Cảnh đúng, phụ đề nằm trong dải trắng, dấu tiếng Việt hiển thị đúng, khung che đúng chỗ.
+
+| Thời điểm | Nội dung |
+| --- | --- |
+| 0:00 | **1. Load**: kiểm tra máy, khởi động lại backend, mở htop |
+| 0:49 | Chạy chính thức Load, 50 người dùng |
+| 6:31 | Kết thúc: 4 756 mẫu, 0 lỗi → đếm login 403 → HTML report |
+| 7:14 | Summary Report trong JMeter GUI |
+| 8:00 | **2. Stress**: chuẩn bị |
+| 9:43 | Chạy chính thức Stress; bậc 1 lúc 10:19, bậc 2 lúc 11:06, bậc 3 lúc 12:26, bậc 4 lúc 13:46, bậc 5 lúc 15:06 |
+| 16:26 | Kết thúc: 67 351 mẫu, 0 lỗi → đếm login 403 = 0 |
+| 16:48 | **3. Spike**: chuẩn bị |
+| 17:48 | Chạy chính thức Spike; đợt tăng vọt lúc 18:51, sau đợt tăng vọt từ 19:28 |
+| 22:21 | Kết thúc: 33 137 mẫu, 0 lỗi → đếm login 403 = 0 |
+| 22:34 | Response Time Graph trong JMeter GUI |
+| 23:16 | HTML report Spike |
+
+**Còn thiếu:**
+- **Thuyết minh giọng bạn:** bắt buộc theo đề. Khi bạn thu xong file âm thanh, tôi có thể canh hình cho khớp lời bằng `transcribe.py` của skill. Nếu lời dài hơn đoạn hình thì sẽ giữ khung hình cuối, không bịa thêm cảnh.
+- **Stress không có cảnh mở report:** bản quay Stress dừng sau lệnh `grep`, không có đoạn mở HTML report hay Aggregate Report. Hai cảnh này chỉ có ảnh bạn chụp lúc 17:55 trong `evidence/stress/`. Nếu muốn, tôi chèn 2 ảnh đó dạng ảnh tĩnh, ghi rõ "ảnh chụp sau lần chạy".
+- **Biểu đồ Spike là bản cũ:** Response Time Graph trong video là bản điểm 10 s, còn lẫn 2 đường setUp. Ảnh trong `evidence/spike/` đã thay bằng bản điểm 1 s (`spike.md` §4.2). Phụ đề chỉ nói "vọt lên rồi hạ xuống" nên không sai, nhưng hình chưa khớp với ảnh nộp.
+- **Đăng YouTube:** việc của bạn, chế độ Unlisted. Thử mở link trong cửa sổ ẩn danh trước khi dán vào README.
+
+**Đã ghi lại:**
+- Quyết định "1 video, không tua nhanh" của bạn: PLAN.md (commit `6e91db7`) và `demo/shot_list.md`.
+- Dòng AI-02: **Artifact #34**. Lúc đầu tôi đặt là #30, nhưng trùng với #30–#33 mà một phiên Claude khác ghi cho Task 2 trong lúc tôi dựng video, nên đã đổi số (commit `f79a5ad`).
+
+Phiên kia đã làm xong các bước còn lại của Task 2 (AI phân tích, săn chỗ đọc sai, kiểm đề xuất tối ưu), nên bước "AI analysis" tôi đề xuất trước đó không cần làm nữa.
+```
+
+- **Used in:** `~/Videos/hw05/task1/task1_demo.mp4` (không commit); PLAN.md §0 (commit 6e91db7); AI-02 Artifact #34
+
+---
+
+## Prompt098 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 22:41 30/11/2026
+- **Output received:** 22:41 30/11/2026
+- **Feature / step:** Task 1 – Video demo
+- **Purpose:** Hỏi có cần chèn 2 ảnh report Stress vào video không
+- **Prompt (verbatim):**
+
+```text
+có cần thiết phải chèn 2 ảnh report Stress vào video
+```
+
+- **AI output (verbatim):**
+
+```text
+Bash Read video requirement list and brief Task 1
+Không cần chèn. Đề chỉ yêu cầu video đạt 3 điều (§6 Task 1, "Record a demo video"):
+
+- dài ít nhất 6 phút;
+- JMeter và trình theo dõi tài nguyên cùng một khung hình;
+- thuyết minh tiếng Việt bằng giọng của bạn.
+
+Phần report đề yêu cầu ở mục khác, không gắn với video:
+
+- **"Use three different report views"** chỉ đòi 3 plan dùng 3 listener khác nhau. Bằng chứng là chính các plan và ảnh `evidence/stress/aggregate_report.png`.
+- **"Produce the raw `.jtl` logs and the HTML report folders"** là thư mục `reports/stress/` nộp kèm bài.
+
+Việc mở listener và HTML report trong video (yêu cầu số 9 trong `demo/shot_list.md`) là kế hoạch quay của mình, không phải yêu cầu của đề. Bản quay Stress đã có đủ những gì đề cần: lệnh chạy chính thức, JMeter cạnh htop suốt 5 bậc, kết thúc 0 lỗi.
+
+**Đề xuất:** giữ video như hiện tại. Khi thuyết minh đến cuối phần Stress, bạn có thể nói một câu kiểu "kết quả Stress xem bằng Aggregate Report, ảnh chụp có trong report" để người xem không thắc mắc. Nếu bạn vẫn muốn 3 phần đều có cảnh report, tôi chèn 2 ảnh đó dạng ảnh tĩnh, có ghi rõ "ảnh chụp lúc 17:55, sau lần chạy". Ghi rõ như vậy để video không bị hiểu là cảnh quay trực tiếp (đề §11 yêu cầu video thật).
+```
+
+- **Used in:** Câu trả lời trong chat (không bắt buộc theo đề §6); không thay đổi file
+
+---
+
+## Prompt099 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 22:41 30/11/2026
+- **Output received:** 22:42 30/11/2026 (UNFINISHED – run the skill again after this turn to complete)
+- **Feature / step:** Prompt log
+- **Purpose:** Ghi log các prompt của phiên này bằng skill logging-ai-prompts
+- **Prompt (verbatim):**
+
+```text
+/logging-ai-prompts
+```
+
+- **AI output (verbatim):**
+
+```text
+Bash Find newest session transcripts
+My session is `c1c8d611…` (it matches the scratchpad path). The newest transcript belongs to the parallel Task 2 session, so I'll log only my own. Previewing:
+Bash Preview prompts to log from this session
+The first prompt of this session (the Task 2 statistics) is flagged "unfinished", probably because that turn ended without a text reply. I'll check the script's options before deciding how to log it:
+Bash Read extract_prompts options
+Bash Read how unfinished turns are detected
+Bash Preview with unfinished turns included
+Bash Append entries and show TODO fields
+```
+
+- **Used in:** `prompt_log.md` Prompt093–Prompt099
+
+---
