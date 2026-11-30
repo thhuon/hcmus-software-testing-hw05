@@ -118,15 +118,49 @@ Each run used a scratch copy with absolute data paths (`sed "s#\.\./data/#$PWD/d
 
 ## 5. Official run
 
+Run by the student, recorded for the demo video (brief §6 Task 1). The screenshots are frames of that recording (17:36 and 17:41), taken by the agent with `ffmpeg` without changing them.
+
 | Item | Value |
 | --- | --- |
-| Start – end (ISO) | |
-| Before the run | backend restarted at …; `results/stress/` and `reports/stress/` empty |
-| Command | |
-| `.jtl` | `results/stress/` |
-| HTML report | `reports/stress/` |
-| Screenshots | `evidence/stress/` |
-| Refused logins (403) | count; reset documented only if > 0 |
+| Start – end (ISO) | 2026-11-30T17:34:58+07:00 – 2026-11-30T17:41:38+07:00 (first and last sample in the `.jtl`; `jmeter.log`: "Loading file: test-plans/23120046_Stress_20261130.jmx" at 17:34:56) |
+| Before the run | Backend freshly started (`node server.js`, PID 2241203 in `htop`); `00 setUp check fresh database` answered 404 and passed; `results/stress/` and `reports/stress/` new (JMeter wrote the report, which it refuses in a non-empty folder) |
+| Command | `jmeter -n -t test-plans/23120046_Stress_20261130.jmx -l results/stress/23120046_Stress_20261130.jtl -e -o reports/stress -Jsummariser.interval=5 -Jjmeter.reportgenerator.overall_granularity=5000 -Jjmeter.reportgenerator.statistic_window=-1 -Jjmeter.reportgenerator.sample_filter="^0[1-7] .*"` (§1.3; the properties are confirmed in `jmeter.log`) |
+| `.jtl` | `results/stress/23120046_Stress_20261130.jtl`: 67 351 rows (1 setUp check + 100 registrations, all passed, + 67 250 measured), at most 100 active threads |
+| HTML report | `reports/stress/` (measured labels `01`–`07`). Its p90 / p95 / p99, max, samples and errors equal `jtl_stats.py --exclude '^00 '` (8 rows incl. Total, 0 differences) |
+| Screenshots | `evidence/stress/official_run_step2_jmeter_htop.png` (17:36, step 2 ramping up: the console rate falls from ≈ 275 to ≈ 140 req/s) · `evidence/stress/official_run_step5_jmeter_htop.png` (17:41, 100 threads, ≈ 170 req/s overall, one `node` thread in state `D`, waiting for the disk) · Aggregate Report screenshot (the `.jtl` loaded into the Stress report view): **to do by the student** |
+| Refused logins (403) | **0** (`grep -c ',03 Login,403,'` on the `.jtl`); no reset steps needed (workflow.md §5) |
+
+**Result per step** (§2): errors over the whole step, throughput and p95 on the hold window. Commands: `python3 skills/analyzing-performance-results/scripts/jtl_stats.py results/stress/23120046_Stress_20261130.jtl --exclude '^00 ' --from <s> --to <s>` (hold window `(i − 1) × 80 + 20` – `i × 80`; whole step `(i − 1) × 80` – `i × 80`) and `--window 5`.
+
+| Step | Threads | Offered load (req/s, §1.1) | Measured (req/s) | Measured / offered | Errors (whole step) | p95 Total (ms) | Highest p95 per label (ms) | p95 ≤ 100 ms for every label |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| 1 | 20 | 279 | 266.1 | 95 % | 0 / 18 890 | 9 | 01 Forgot password 14 | yes |
+| 2 | 40 | 559 | 143.5 | 26 % | 0 / 12 336 | 581 | 01 Forgot password 677 | no |
+| 3 | 60 | 838 | 146.5 | 17 % | 0 / 12 006 | 901 | 01 Forgot password 1 045 | no |
+| 4 | 80 | 1 118 | 147.0 | 13 % | 0 / 12 060 | 1 195 | 01 Forgot password 1 354 | no |
+| 5 | 100 | 1 397 | 145.1 | 10 % | 0 / 11 913 | 1 499 | 01 Forgot password 1 765 | no |
+
+The limit max(2 × `p95_base`, 100 ms) is 100 ms for every label (`p95_base` 2–5.95 ms, load.md §3). Whole run: 67 250 samples, 0 errors, p95 1 243 ms, 168.07 req/s.
+
+Reading (proposed; the verdicts are the student's):
+
+- **Breaking point: not reached.** 0 errors in every step, up to 100 threads (as expected in §2: the backend slows down instead of failing).
+- **Saturation point: step 2 (40 threads).** The throughput stops at ≈ 146 req/s from step 2 on (26 % → 10 % of the offered load) while the response time grows with the threads: Total p95 581 → 901 → 1 195 → 1 499 ms. Closed model, Little's law: more threads only add waiting.
+- **Maximum stable load: step 1 (20 threads, 266 req/s measured).** But the drop already starts at its end: the 5 s window 75–80 s has 21 threads, 175 req/s and p95 142 ms (per-window table). Step 1 passes only because that window is 5 s of its 60 s hold.
+- **The capacity is far below the probe of §1.0** (≈ 810–920 req/s, 20 s runs). The slow labels are the ones that write to SQLite: `01 Forgot password` (UPDATE, `server.js:74`), `02 Reset password` (UPDATE, `server.js:90`), `07 Checkout` (INSERT, `server.js:302`), `03 Login` (UPDATE on success, `server.js:48`); `06 Add to cart` keeps the cart in memory (`server.js:293`). In step 5 their average is 1 438 / 1 238 / 988 / 389 ms, against 41–61 ms for the read labels `04`, `05` and 19 ms for `06` (the cart). The backend sends every query through one `sqlite3` connection (`eshop-sut/backend/database.js:5`) with the default rollback journal, so each write is a transaction that waits for the disk.
+- **Recorded, not judged:** backend `node` in `htop` at 17:41: 3–4 % CPU per thread, RES 112 MB; machine RAM 7.56 / 14.5 GiB, swap 2.63 / 4 GiB in use.
+
+**Check run after the official run (agent, 17:44–17:47, scratch copy, fresh backend, no screen recording, not committed).** The aim was to tell whether the drop comes from the backend or from the screen recording, which wrote a video file on the same disk partition (`/home`) as `database.sqlite` during the run. Command: the official plan with `-Jstep_threads=8 -Jstep_rampup=4 -Jstep_hold=26` (steps of 8 → 40 threads, 30 s each), with `pidstat -u -r -p <backend PID> 1` and `vmstat 1`.
+
+| Step | Threads | Measured (req/s) | p95 Total (ms) | `node` CPU (% of one core) | iowait (%) |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 8 | 109 | 6 | 12–21 | 0.3–1.9 |
+| 2 | 16 | 222 | 6 | 26–32 | 0.7–1.0 |
+| 3 | 24 | 331 | 6 | 35–42 | 1.0–1.1 |
+| 4 | 32 | 437 | 9 | 46–53 | 1.2–2.0 |
+| 5 | 40 | 184 | 389 | 38 → 20 | 3.6–6.1 |
+
+Reading (proposed): the same drop happens without the recording, so it belongs to the system on this machine, not to the recorder. During the drop the backend uses **less** CPU and the processes blocked on I/O rise, so the limit is the disk write path of SQLite, not the CPU. When it starts differs: 75 s and ≈ 270 req/s in the official run, 120 s and ≈ 440 req/s in the check. Other writes to the same disk (the video) may make it come sooner; this is a hypothesis, not measured. A 20 s probe (§1.0) is too short to see it, which is a limitation of §1.0.
 
 ## 6. Decisions
 
