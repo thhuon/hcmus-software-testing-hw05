@@ -1,6 +1,6 @@
 ---
 name: performance-testing
-description: Use when the backend API of a system must be load, stress, spike or soak (endurance) tested with Apache JMeter (or k6) step by step with an AI and a human review — designing one end-to-end workflow that covers several endpoint groups, CSV test data and one test account per virtual user, choosing threads / ramp-up / think-time / duration / timeouts and where each value comes from, generating a .jmx test plan or adapting a reviewed plan to a new scenario, reviewing an AI-generated plan (status-only assertions, account lockout, a backend that was not restarted, unsourced parameters, a wrong run command), measuring a single-user baseline, or running the plan in CLI mode beside a resource monitor with screenshots.
+description: Use when the backend API of a system must be load, stress, spike or soak (endurance) tested with Apache JMeter (or k6) step by step with an AI and a human review — designing one end-to-end workflow that covers several endpoint groups (or the workflow of a single endpoint group, also one with no login and no writes), CSV test data and one test account per virtual user, choosing threads / ramp-up / think-time / duration / timeouts and where each value comes from, generating a .jmx test plan or adapting a reviewed plan to a new scenario, reviewing an AI-generated plan (status-only assertions, account lockout, a backend that was not restarted, unsourced parameters, a wrong run command), measuring a single-user baseline, or running the plan in CLI mode beside a resource monitor with screenshots.
 ---
 
 # Performance Testing (JMeter, one scenario at a time)
@@ -56,6 +56,16 @@ One iteration of one virtual user, in order. Each step uses what the previous on
 - the design principles shared by all plans: one workflow, several load profiles; one account per virtual user at a time; varied think-time; check the content, not only the status; a failed step ends the iteration; every request has a timeout; a fresh backend before every run; CLI runs only;
 - the account lockout: the rule in the requirements **and** in the code (they often differ), when the workflow can trigger it, and how it is prevented (a failed step ends the iteration), made visible (a named failure, counted after every run) and reset (restart; document the reset only when the count is above 0, or as the project says);
 - how each scenario is judged, without numbers: Load (no errors, latency close to a single-user baseline); Stress (saturation point, breaking point, maximum stable load); Spike (errors during and after the burst, recovery); Soak (endurance threshold in numbers: maximum stable request rate, memory ceiling and trend, CPU). Latency is judged on percentiles [SRE].
+
+### An endpoint group with no login and no writes
+
+Some groups need no account and change nothing (e.g. public search and product detail). First check this in the code: no `INSERT` / `UPDATE` / `DELETE` on the path, and no server-side state that grows with requests. Then the workflow is that group alone, and these items are **N/A, each with its reason written in the design file**:
+
+- the accounts and the accounts file (Test data), and "Accounts ≥ the threads" (Parameters);
+- the lockout: rule, named failure, refused-login count after the run, reset steps;
+- the fresh-state check in setUp, and the checks "One account per thread", "Lockout" and "Stale state" of the review.
+
+Everything else stays: content assertions shown to fail on wrong answers, think-time, timeouts, the report view, the baseline, and a restarted backend before the baseline and the official run (the same starting conditions for both, not a stale-state guard). Without setUp samplers, the analysis runs without `--exclude` and the report needs no `sample_filter`.
 
 ## Test data
 

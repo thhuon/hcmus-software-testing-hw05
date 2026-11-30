@@ -62,7 +62,7 @@ Read from it, per scenario:
 | Spike | errors and p95 during the burst; the recovery time: from the end of the burst until the errors stop and the per-window p95 is back within the tolerance of its pre-burst level. The tolerance is set by the tester before the analysis (an **assumption** unless a source gives it) and written with the result. The limit is never tighter than the pre-burst windows themselves: use max(k × the pre-burst p95, the highest pre-burst window p95), otherwise one slow window of the base reads as "not recovered" |
 | Soak | errors; maximum stable request rate; memory ceiling (RSS maximum) and trend; CPU against one core for a Node.js backend [NODE]. If the run leaves the stable range, give three results instead of one rate: the time to the drop (from the 5 s windows, not the 60 s ones), the level before it and the level kept after it (`--from` / `--to`, req/s, p95, errors). The rate before the drop alone is not an endurance threshold |
 
-Write the values with their unit, the label filter and the command. The `--exclude` / `--include` filter keeps the same labels as the report's `jmeter.reportgenerator.sample_filter`; if the two keep different labels, the Total rows differ, so name the difference instead of comparing them. A pass / fail line is only `(proposed)`.
+A plan with no setUp samplers (e.g. a read-only endpoint group) runs without `--exclude`. Write the values with their unit, the label filter and the command. The `--exclude` / `--include` filter keeps the same labels as the report's `jmeter.reportgenerator.sample_filter`; if the two keep different labels, the Total rows differ, so name the difference instead of comparing them. A pass / fail line is only `(proposed)`.
 
 ## AI analysis
 
