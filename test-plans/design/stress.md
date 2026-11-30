@@ -142,7 +142,7 @@ Run by the student, recorded for the demo video (brief §6 Task 1). One screensh
 
 The limit max(2 × `p95_base`, 100 ms) is 100 ms for every label (`p95_base` 2–5.95 ms, load.md §3). Whole run: 67 250 samples, 0 errors, p95 1 243 ms, 168.07 req/s.
 
-Reading (proposed; the verdicts are the student's):
+Reading (agent's proposal, accepted by the student on 30/11/2026, decision Run 2):
 
 - **Breaking point: not reached.** 0 errors in every step, up to 100 threads (as expected in §2: the backend slows down instead of failing).
 - **Saturation point: step 2 (40 threads).** The throughput stops at ≈ 146 req/s from step 2 on (26 % → 10 % of the offered load) while the response time grows with the threads: Total p95 581 → 901 → 1 195 → 1 499 ms. Closed model, Little's law: more threads only add waiting.
@@ -160,11 +160,11 @@ Reading (proposed; the verdicts are the student's):
 | 4 | 32 | 437 | 9 | 46–53 | 1.2–2.0 |
 | 5 | 40 | 184 | 389 | 38 → 20 | 3.6–6.1 |
 
-Reading (proposed): the same drop happens without the recording, so it belongs to the system on this machine, not to the recorder. During the drop the backend uses **less** CPU and the processes blocked on I/O rise, so the limit is the disk write path of SQLite, not the CPU. When it starts differs: 75 s and ≈ 270 req/s in the official run, 120 s and ≈ 440 req/s in the check. Other writes to the same disk (the video) may make it come sooner; this is a hypothesis, not measured. A 20 s probe (§1.0) is too short to see it, which is a limitation of §1.0.
+Reading (agent's proposal, accepted by the student on 30/11/2026, decision Run 1): the same drop happens without the recording, so it belongs to the system on this machine, not to the recorder. During the drop the backend uses **less** CPU and the processes blocked on I/O rise, so the limit is the disk write path of SQLite, not the CPU. When it starts differs: 75 s and ≈ 270 req/s in the official run, 120 s and ≈ 440 req/s in the check. Other writes to the same disk (the video) may make it come sooner; this is a hypothesis, not measured. A 20 s probe (§1.0) is too short to see it, which is a limitation of §1.0.
 
 ## 6. Decisions
 
-Student, 30/11/2026: "tôi đồng ý với các đề xuất của bạn" (all recommended options below). Decisions 1–5 were asked when the parameters were proposed; R1–R5 in the parameter review. Review decisions 1–3 were asked after the plan review (student, 30/11/2026: "đồng ý các đề xuất, chọn (a) cho quyết định 2").
+Student, 30/11/2026: "tôi đồng ý với các đề xuất của bạn" (all recommended options below). Decisions 1–5 were asked when the parameters were proposed; R1–R5 in the parameter review. Review decisions 1–3 were asked after the plan review (student, 30/11/2026: "đồng ý các đề xuất, chọn (a) cho quyết định 2"). Run decisions 1–4 were asked after the official run (student, 30/11/2026: "đồng ý các đề xuất").
 
 | # | Decision | Options | Chosen |
 | --- | --- | --- | --- |
@@ -181,3 +181,7 @@ Student, 30/11/2026: "tôi đồng ý với các đề xuất của bạn" (all 
 | Review 1 | "Why" of §4.2 row 1 (`serialize_threadgroups`) | prompt quality or model limitation | prompt quality |
 | Review 2 | Assertions on wrong answers in the Stress plan | (a) covered by the Load check runs, the subtrees being byte-identical; (b) re-run the 4 bad-data cases | (a) |
 | Review 3 | Think-time gaps up to 29 ms above the upper bound | a limitation in the report, or ignored | a limitation in the report |
+| Run 1 | Keep the official run, although the throughput falls from step 2 | keep it (the check run without the screen recording shows the same drop, §5), or delete it and run again | keep it |
+| Run 2 | Verdicts | breaking point not reached; saturation point step 2 (40 threads); maximum stable load step 1 (20 threads, 266 req/s), noting that the drop starts at the end of step 1 | as proposed |
+| Run 3 | Soak load | (a) 20 threads (the maximum stable load) at the Stress `think_scale` 0.02, to see whether it holds for the whole soak; (b) 16 threads (held 30 s in the check run) | (a); the other soak values are set in the Soak parameters step |
+| Run 4 | The SQLite write path as a performance issue | write it in the bug report and file an issue on the HW02 group repo (label `hw: HW05`) in the Bug step, after Spike; or only mention it in the report | in the Bug step |
