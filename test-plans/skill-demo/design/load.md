@@ -141,8 +141,8 @@ Review of the plan as generated (commit fa91d3e), 01/12/2026. Every check ran on
 
 | Criterion | Result | Verdict |
 | --- | --- | --- |
-| Errors on `01`, `02` = 0 | 0 of 3 669 | Met (proposed) |
-| p95 per label ≤ limit | `01` 10 ms > 8.00 ms; `02` 9 ms > 7.95 ms | **Not met (proposed)** – the student decides |
+| Errors on `01`, `02` = 0 | 0 of 3 669 | **Met** (student, 01/12/2026) |
+| p95 per label ≤ limit | `01` 10 ms > 8.00 ms; `02` 9 ms > 7.95 ms | **Not met** (student, 01/12/2026: the run is kept as it is; it completed normally and no recorded reason makes it invalid, so it is not re-run; the cause of the p95 bursts is left to the analysis) |
 
 Recorded, not judged: throughput 10.55 req/s against the offered load 11.4 req/s (§1.1; the 50 s ramp-up is inside the run); responses > 10 s: 0; backend CPU average 3.07 %, maximum 29 % of one core; RSS 69.3 → 84.5 MB, maximum 84.5 MB, trend +1.69 MB/min over 347 s.
 
