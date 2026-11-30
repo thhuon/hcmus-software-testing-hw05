@@ -30,6 +30,7 @@ Scoring, gate and output as in [../review-rubric-shared.md](../review-rubric-sha
 | 2 | M | Each correct value cites the raw file | Value, unit and the command that gives it |
 | 3 | M | The AI's thresholds have a verdict | `(proposed)` verdicts compared with the measured values and the project's criteria |
 | 4 | M | "Why the AI was wrong" is left to the tester | `(proposed)` until the tester decides |
+| 5 | S | Every kind of misreading was looked for | Each row of the skill's check table (average vs percentile, label vs total, setUp rows counted, time span, units and fields, users vs samples, claimed trend) has a result: found (its row number) or not found |
 
 ## Optimisation check
 
