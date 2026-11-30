@@ -122,7 +122,7 @@ Each check below runs on a scratch copy of the plan, on a freshly started backen
 | Smoke | 3 threads, multiplier 0, 2 iterations | 0 errors, every setUp row registered |
 | One account per thread | N threads; XML output with `-Jjmeter.save.saveservice.output_format=xml -Jjmeter.save.saveservice.samplerData=true`; read the request bodies (`queryString`) per thread | N different accounts, the same account in every step of a thread |
 | Think-time | multiplier 0 → no gaps; multiplier 1 → the gap before each sampler lies within its range | timers placed before their sampler |
-| Assertions fail on wrong answers | a bad CSV: unknown id, a keyword that returns another product, a character that breaks the query; disable an upstream assertion to reach a downstream one | every wrong answer fails, with its message |
+| Assertions fail on wrong answers | for each content assertion, a bad CSV row or request that makes the system answer wrongly (e.g. an unknown id, a search term that returns another item, a character that breaks the query); disable an upstream assertion to reach a downstream one | every content assertion fails on its wrong answer, with its message |
 | Lockout | lock an account beforehand (wrong logins), then run | the named failure; the same message as the first failure in the CSV `.jtl`; note that the lock repeats in every iteration until it expires |
 | Stale state | run again without restarting | the test stops at the fresh-state check |
 | Run command | run the command exactly as written, twice | it works; on the second run, the old results must be deleted first (no `-f`) |

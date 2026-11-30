@@ -51,7 +51,7 @@ Scoring, gate and output as in [../review-rubric-shared.md](../review-rubric-sha
 | # | M/S | Criterion | How to check |
 | ---: | --- | --- | --- |
 | 1 | M | Every check of the skill's table was run or marked N/A with a reason | Check results in the design file with the commands used |
-| 2 | M | Assertions were shown to fail on wrong answers | At least: unknown id, wrong result for a keyword, a query-breaking character |
+| 2 | M | Assertions were shown to fail on wrong answers | Every content assertion has at least one check run in which the system gave a wrong answer and the assertion failed with its message (e.g. an unknown id, a search term that returns another item, a character that breaks the query) |
 | 3 | M | Lockout and stale state were tested | A locked account → named failure kept in the `.jtl`; a rerun without restart → the test stops |
 | 4 | M | Every finding is in the review table | `What the AI got wrong or missed | Why | Fix | Decided by`; "Why" `(proposed)` until the tester decides |
 | 5 | M | Only agreed fixes were applied, then re-checked | Each fix has its decision and its check run |
