@@ -446,7 +446,7 @@ Agent Skills ([skills/README.md](skills/README.md)); they hold no HW05 values (t
 
 ## 11. AI Critique
 
-See [AI_Critique.md](AI_Critique.md) (written by the student).
+See [AI_Critique.md](AI_Critique.md).
 
 ## 12. Appendix – AI Audit Report
 
