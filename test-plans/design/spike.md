@@ -98,7 +98,7 @@ The `.jmx` itself has no defect: every check gave the expected result, so the pl
 | 1 | The recovery criterion compares the latency after the burst with the latency before it, but nothing showed that the base alone keeps its level for 270 s. Stress slowed down by itself after 75 s at a constant load (stress.md §5), and the base writes about as many samples (≈ 19 000) as Stress step 1 had when it slowed down, so a "not recovered" could not be put down to the burst | (proposed) Prompt quality: the skill's Spike reading ("back within the tolerance of its pre-burst level") does not ask to show that the pre-burst level holds without the burst; the Stress result that makes it necessary was in this file | Base-only control run with `-Jburst_threads=0`, before the official run (§4.1): flat, p95 4–5 ms per window, 0 errors. Skill: a "Spike: base alone" check in the review table | Student, 30/11/2026 (Review 1) |
 | 2 | The recovery limit 2 × `p95_pre` (≈ 10–12 ms) was not compared with the spread of the base's own 5 s windows: one slow window of the base would already break it, so the run could show "not recovered" while the system behaves as before the burst | (proposed) Prompt quality: the skill asks for a tolerance set by the tester, not for a check that the tolerance holds on the pre-burst windows | §2 "Recovered": limit = max(2 × `p95_pre`, the highest pre-burst window p95), set before the run. Skills: the same rule in the Spike reading | Student, 30/11/2026 (Review 2) |
 | 3 | The Response Time Graph listener was left "to check when the student loads the official `.jtl`": a wrong setting found then would mean fixing the plan after its run, and the submitted plan would not be the plan that ran | (proposed) Model limitation: the AI saw that the GUI check was missing but placed it after the run, without weighing that a plan is not changed after its run | §4.1 "Response Time Graph listener": checked by the student in the GUI on the control `.jtl` before the official run. Skill: a listener check in the review table | Student, 30/11/2026 (Review 3) |
-| 4 | The run steps given to the student for the report view (open the plan, *Browse…* the `.jtl`, *Display Graph*) left out *Apply interval* and *Apply filter*. The Settings tab showed the plan's values (1 000 ms, `^0[1-7] .*`), but the graph of the official `.jtl` was drawn with 10 s points and with the two `00 setUp` lines (screenshot `evidence/spike/response_time_graph.png`). Found after the official run | (proposed) Model limitation: the AI had read JMeter component reference §18.3.13 ("Before display the graph, click on Apply interval button", the same for the filter) but did not carry it into the run steps | No plan change (the values in the plan are right). The student loads the `.jtl` again, clicks *Apply interval* and *Apply filter*, then *Display Graph*, and replaces the screenshot; the plan is opened as a scratch copy, so closing the GUI cannot save over it | Student to decide (Run 3) |
+| 4 | The run steps given to the student for the report view (open the plan, *Browse…* the `.jtl`, *Display Graph*) left out *Apply interval* and *Apply filter*. The Settings tab showed the plan's values (1 000 ms, `^0[1-7] .*`), but the graph of the official `.jtl` was drawn with 10 s points and with the two `00 setUp` lines (screenshot `evidence/spike/response_time_graph.png`). Found after the official run | Model limitation: the AI had read JMeter component reference §18.3.13 ("Before display the graph, click on Apply interval button", the same for the filter) but did not carry it into the run steps | No plan change (the values in the plan are right). The student loads the `.jtl` again, clicks *Apply interval* and *Apply filter*, then *Display Graph*, and replaces the screenshot; the plan is opened as a scratch copy, so closing the GUI cannot save over it | Student, 30/11/2026 (Run 3) |
 
 ## 5. Official run
 
@@ -130,7 +130,7 @@ p95 per label, pre-burst → after the burst (ms): `01 Forgot password` 6.4 → 
 
 **Recovery** (§2): limit = max(2 × `p95_pre`, the highest pre-burst window p95) = max(2 × 5.0, 6.0) = **10 ms**. After 90 s no 5 s window comes under it: the per-window p95 stays between 25.6 and 45.3 ms (and 34.5 ms in 90–95 s) up to the end, with no downward trend (90–180 s: 30 ms; 180–270 s: 29 ms). Recovery time: **not recovered within 180 s**.
 
-Reading (proposed; the verdicts are the student's):
+Reading (agent's proposal, accepted by the student on 30/11/2026, decisions Run 1–2):
 
 - **Errors: 0** during the burst and after it, 0 refused logins. The burst did not break the system (as expected in a closed model with a 30 s timeout).
 - **During the burst** the backend first served ≈ 740 req/s for 20 s (p95 140–205 ms), then, from ≈ 80 s, the same drop as in Stress: 145 req/s, p95 1.5 s (stress.md §5).
@@ -158,11 +158,11 @@ Plan review (second review, student 30/11/2026: "tôi đồng ý với các đ�
 | Review 4 | The screen recording writes to the same disk (`/dev/nvme0n1p4`, the only disk) as `database.sqlite`, and the slowdown of Stress is on the SQLite write path | (a) a limitation in the report; (b) record to `/tmp` (tmpfs, RAM) — but the machine already used ≈ 2.6 GiB of swap during Stress, so a video in RAM may cause swap writes to the same disk | (a) |
 | Review 5 | Assertion failure check | (a) covered by the Load check runs (the subtrees are byte-identical); (b) re-run the wrong-data cases | (a) |
 
-Official run (student 30/11/2026, after the run):
+Official run (student 30/11/2026, after the run: "tôi đồng ý với các quyết định trên"):
 
 | # | Decision | Options | Chosen |
 | --- | --- | --- | --- |
-| Run 1 | Keep the official run | keep it; or delete it and run again | |
-| Run 2 | Verdict | 0 errors; not recovered within 180 s (p95 ≈ 30 ms vs 5 ms) → Spike fails on recovery | |
-| Run 3 | Report-view screenshot | (a) take it again after *Apply interval* / *Apply filter* (1 s points, 7 lines); (b) keep the current one (10 s points, 9 lines) and note it | |
-| Run 4 | The slower level after the burst | add it to the SQLite write-path issue of the Bug step (stress.md §6 Run 4); or a separate issue; or only in the report | |
+| Run 1 | Keep the official run | keep it; or delete it and run again | keep it |
+| Run 2 | Verdict | 0 errors; not recovered within 180 s (p95 ≈ 30 ms vs 5 ms) → Spike fails on recovery | as proposed |
+| Run 3 | Report-view screenshot | (a) take it again after *Apply interval* / *Apply filter* (1 s points, 7 lines); (b) keep the current one (10 s points, 9 lines) and note it | (a) |
+| Run 4 | The slower level after the burst | add it to the SQLite write-path issue of the Bug step (stress.md §6 Run 4); or a separate issue; or only in the report | add it to the SQLite write-path issue |
