@@ -44,7 +44,7 @@ Chỉ quay khi đề bắt buộc (SV 30/11). Các bước có **[QUAY]** cần 
 | Skill | khi bắt đầu bước Video skill, sau khi **đã viết xong các skill** | dùng skill trọn **một nhóm endpoint** | khi xong | Video 2 (đề §7) |
 | Baseline | lúc chạy baseline Load | chỉ để cùng điều kiện tài nguyên | ngay khi baseline xong | **không dùng**, xóa đoạn quay |
 
-Không cắt giữa lệnh chạy và kết quả của nó. Dựng video 1 sau clip Spike (ghép 3 clip, tua nhanh phần chạy dài, nhắm **6–8 phút**, đề cần ≥ 6 phút – riêng lần chạy Load đã gần 6 phút), video 2 sau khi quay skill; YouTube Unlisted; link vào README ở bước cập nhật README. Đoạn đã quay lúc AI sinh plan Load không dùng.
+Không cắt giữa lệnh chạy và kết quả của nó. Dựng video 1 sau clip Spike: **ghép 3 clip thành 1 video**, có thẻ tiêu đề "1. Load", "2. Stress", "3. Spike" trước mỗi phần; **không tua nhanh** (đề chỉ cần ≥ 6 phút, không giới hạn trên), chỉ cắt các đoạn chuyển sang VS Code / màn hình không liên quan, đoạn gõ lệnh quá nhanh thì làm chậm một chút; phụ đề tiếng Việt giải thích ngắn từng bước, không in lại câu lệnh (SV 30/11). Bản dựng 30/11: `~/Videos/hw05/task1/task1_demo.mp4`, 23:30, video 2 sau khi quay skill; YouTube Unlisted; link vào README ở bước cập nhật README. Đoạn đã quay lúc AI sinh plan Load không dùng.
 
 ### Giai đoạn 0 – Chuẩn bị môi trường (≈ 1 giờ)
 
