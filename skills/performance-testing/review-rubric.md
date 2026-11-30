@@ -11,6 +11,7 @@ Scoring, gate and output as in [../review-rubric-shared.md](../review-rubric-sha
 | 3 | M | The lockout rule is taken from the code and the requirements | Both rules quoted with `file:line`; the differences named |
 | 4 | M | No numbers in the workflow file | No user counts, durations, think-times, tolerances or row counts |
 | 5 | S | How each scenario is judged is stated | One line per scenario; percentiles, not the mean |
+| 6 | M | The shared design principles are stated | One workflow with several load profiles; one account per virtual user at a time; varied think-time; content checks, not only the status; a failed step ends the iteration; a timeout on every request; a fresh backend before every run; CLI runs only |
 
 ## Test data
 
