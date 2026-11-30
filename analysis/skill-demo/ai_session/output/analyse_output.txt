@@ -1,0 +1,188 @@
+Rows: 3669  labels: ['01 Search products', '02 Product detail']
+First sample start 04:05:58.326  last sample end 04:11:46.200  span 347.874 s
+
+== Whole run (each label: own first start..last end; total: first start..last end) ==
+label                      n  err   err%    mean    p50    p90    p95  p95nr     p99  p99nr  min   max   span_s   req/s   KB/s
+01 Search products      1844    0   0.00    2.99    2.0    7.0   10.0     10   15.00     15    0    67  347.779   5.302   2.78
+02 Product detail       1825    0   0.00    2.72    2.0    7.0    9.0      9   13.00     13    0    70  345.677   5.279   2.38
+TOTAL                   3669    0   0.00    2.85    2.0    7.0    9.0      9   14.00     14    0    70  347.874  10.547   5.14
+
+== Whole run, every label over the common span ==
+label                      n  err   err%    mean    p50    p90    p95  p95nr     p99  p99nr  min   max   span_s   req/s   KB/s
+01 Search products      1844    0   0.00    2.99    2.0    7.0   10.0     10   15.00     15    0    67  347.874   5.301   2.78
+02 Product detail       1825    0   0.00    2.72    2.0    7.0    9.0      9   13.00     13    0    70  347.874   5.246   2.36
+TOTAL                   3669    0   0.00    2.85    2.0    7.0    9.0      9   14.00     14    0    70  347.874  10.547   5.14
+
+Steady state starts at 04:06:45.194 (first sample with allThreads=50), 46.9 s after the first sample
+
+== Steady state (start of 50 threads .. last end) ==
+label                      n  err   err%    mean    p50    p90    p95  p95nr     p99  p99nr  min   max   span_s   req/s   KB/s
+01 Search products      1708    0   0.00    3.06    2.0    8.0   10.0     10   15.00     15    0    67  301.006   5.674   2.98
+02 Product detail       1710    0   0.00    2.79    2.0    7.0    9.0      9   13.00     13    0    70  301.006   5.681   2.56
+TOTAL                   3418    0   0.00    2.92    2.0    7.0    9.0      9   14.00     14    0    70  301.006  11.355   5.54
+
+== 5 s windows (bucket by sample start) ==
+ win    t_s  thr    n  req/s   mean    p95   max err
+   0      0    6    4    0.8   8.00   24.0    24   0
+   1      5   11    7    1.4   2.71    3.0     3   0
+   2     10   18   15    3.0   2.27    3.0     3   0
+   3     15   22   18    3.6   1.89    3.0     3   0
+   4     20   27   29    5.8   1.76    2.0     2   0
+   5     25   33   31    6.2   1.68    2.0     2   0
+   6     30   38   37    7.4   1.73    3.0     3   0
+   7     35   42   40    8.0   1.80    3.0     3   0
+   8     40   48   48    9.6   1.73    3.0     3   0
+   9     45   50   56   11.2   1.80    3.0     8   0
+  10     50   50   61   12.2   1.61    3.0     4   0
+  11     55   50   57   11.4   1.63    3.0     3   0
+  12     60   50   56   11.2   1.77    3.0     3   0
+  13     65   50   56   11.2   1.61    3.0     3   0
+  14     70   50   62   12.4   1.63    2.0     5   0
+  15     75   50   53   10.6   2.28    9.6    11   0
+  16     80   50   55   11.0   3.13   10.4    14   0
+  17     85   50   57   11.4   2.58    3.1     4   0
+  18     90   50   50   10.0   2.50    3.0     3   0
+  19     95   50   65   13.0   2.58    3.0     5   0
+  20    100   50   56   11.2   2.48    3.1     4   0
+  21    105   50   55   11.0   2.55    4.0     4   0
+  22    110   50   54   10.8   2.57    3.2     4   0
+  23    115   50   55   11.0   9.51   19.6    23   0
+  24    120   50   59   11.8   6.93   23.0    27   0
+  25    125   50   54   10.8   5.56   14.0    17   0
+  26    130   50   61   12.2   1.80    3.0     3   0
+  27    135   50   59   11.8   2.12    3.0     3   0
+  28    140   50   59   11.8   3.07   11.0    13   0
+  29    145   50   56   11.2   2.34    3.0     4   0
+  30    150   50   67   13.4   2.94   11.2    13   0
+  31    155   50   56   11.2   2.23    3.0     4   0
+  32    160   50   61   12.2   2.84    9.0    16   0
+  33    165   50   50   10.0   2.36    3.4    11   0
+  34    170   50   61   12.2   1.84    3.0     3   0
+  35    175   50   55   11.0   2.67    8.2    10   0
+  36    180   50   55   11.0   2.42    4.8    12   0
+  37    185   50   54   10.8   2.26    3.0     3   0
+  38    190   50   59   11.8   2.12    3.0     4   0
+  39    195   50   49    9.8   1.41    2.5     3   0
+  40    200   50   56   11.2   1.20    2.0     3   0
+  41    205   50   54   10.8   1.35    2.0     2   0
+  42    210   50   56   11.2   1.39    2.0     3   0
+  43    215   50   66   13.2   1.44    2.0     6   0
+  44    220   50   47    9.4   1.79    6.6    10   0
+  45    225   50   52   10.4   1.38    2.0     2   0
+  46    230   50   56   11.2   1.39    2.0     3   0
+  47    235   50   55   11.0   1.35    2.0     2   0
+  48    240   50   62   12.4   1.37    2.0     3   0
+  49    245   50   63   12.6   1.46    2.0     3   0
+  50    250   50   54   10.8   1.39    2.0     3   0
+  51    255   50   60   12.0   1.43    2.0     3   0
+  52    260   50   53   10.6   1.38    2.0     2   0
+  53    265   50   62   12.4   1.40    2.0     3   0
+  54    270   50   48    9.6   1.40    2.5     3   0
+  55    275   50   61   12.2   1.25    2.0     2   0
+  56    280   50   56   11.2   1.32    2.0     3   0
+  57    285   50   64   12.8   1.48    2.8     3   0
+  58    290   50   53   10.6   1.49    2.3     3   0
+  59    295   50   52   10.4   1.37    2.0     3   0
+  60    300   50   49    9.8   1.49    4.0     5   0
+  61    305   50   63   12.6   4.46    9.8    11   0
+  62    310   50   58   11.6   4.05    9.0    11   0
+  63    315   50   55   11.0   7.42   11.2    14   0
+  64    320   50   58   11.6   6.50   11.0    11   0
+  65    325   50   49    9.8   7.31   12.0    13   0
+  66    330   50   63   12.6   7.87   13.2    17   0
+  67    335   50   60   12.0  13.08   63.1    70   0
+  68    340   50   59   11.8   8.34   13.0    15   0
+  69    345   32   33    6.6   3.36    9.3    10   0
+
+== Slowest 15 samples ==
+04:11:33.503 + 335.18s 02 Product detail  el=  70 lat=  70 con=  0 thr=50 s 1-35 http://localhost:3000/api/products/1
+04:11:33.736 + 335.41s 01 Search products el=  67 lat=  67 con=  0 thr=50 s 1-37 http://localhost:3000/api/products?search=Tai+nghe
+04:11:33.526 + 335.20s 01 Search products el=  64 lat=  64 con=  8 thr=50 s 1-11 http://localhost:3000/api/products?search=B%C3%A0n+ph%C3%ADm
+04:11:33.541 + 335.21s 01 Search products el=  46 lat=  46 con=  0 thr=50 s 1-42 http://localhost:3000/api/products?search=Ultra
+04:11:33.687 + 335.36s 01 Search products el=  43 lat=  43 con=  8 thr=50 rs 1-7 http://localhost:3000/api/products?search=Pro
+04:08:03.090 + 124.76s 01 Search products el=  27 lat=  27 con=  3 thr=50 s 1-26 http://localhost:3000/api/products?search=galaxy+s24
+04:05:58.326 +   0.00s 01 Search products el=  24 lat=  24 con= 17 thr= 3 rs 1-1 http://localhost:3000/api/products?search=iPhone
+04:07:58.650 + 120.32s 02 Product detail  el=  24 lat=  24 con=  0 thr=50 s 1-33 http://localhost:3000/api/products/4
+04:07:55.569 + 117.24s 01 Search products el=  23 lat=  23 con=  4 thr=50 s 1-40 http://localhost:3000/api/products?search=Pro
+04:08:01.940 + 123.61s 01 Search products el=  23 lat=  22 con=  4 thr=50 s 1-16 http://localhost:3000/api/products?search=B%C3%A0n+ph%C3%ADm
+04:07:58.127 + 119.80s 01 Search products el=  22 lat=  21 con=  0 thr=50 rs 1-3 http://localhost:3000/api/products?search=Pro
+04:11:33.441 + 335.12s 02 Product detail  el=  21 lat=  21 con=  0 thr=50 s 1-12 http://localhost:3000/api/products/4
+04:07:55.830 + 117.50s 02 Product detail  el=  19 lat=  19 con=  0 thr=50 rs 1-5 http://localhost:3000/api/products/4
+04:07:58.051 + 119.72s 01 Search products el=  19 lat=  19 con=  4 thr=50 rs 1-7 http://localhost:3000/api/products?search=pro+m3
+04:11:33.721 + 335.39s 02 Product detail  el=  18 lat=  18 con=  0 thr=50 s 1-16 http://localhost:3000/api/products/1
+
+01 Search products: connect>0 in 552 rows; elapsed-latency max 1 ms; bytes min/max 450/827
+  elapsed histogram (ms, 20 = >=20): {0: 2, 1: 542, 2: 782, 3: 229, 4: 21, 5: 15, 6: 40, 7: 40, 8: 40, 9: 39, 10: 24, 11: 20, 12: 13, 13: 8, 14: 6, 15: 8, 16: 1, 17: 4, 19: 1, 20: 9}
+
+02 Product detail: connect>0 in 225 rows; elapsed-latency max 1 ms; bytes min/max 448/480
+  elapsed histogram (ms, 20 = >=20): {0: 7, 1: 639, 2: 713, 3: 188, 4: 12, 5: 23, 6: 46, 7: 57, 8: 33, 9: 38, 10: 25, 11: 17, 12: 6, 13: 8, 14: 3, 15: 2, 17: 2, 18: 2, 19: 1, 20: 3}
+
+== First 10 samples ==
++  0.00s 01 Search products el=24 con=17 thr=3
++  2.20s 02 Product detail  el=3 con=0 thr=5
++  2.36s 01 Search products el=3 con=1 thr=5
++  3.54s 01 Search products el=2 con=0 thr=6
++  6.71s 01 Search products el=3 con=0 thr=9
++  6.76s 01 Search products el=2 con=1 thr=9
++  6.80s 02 Product detail  el=2 con=0 thr=9
++  7.45s 01 Search products el=3 con=1 thr=10
++  7.65s 01 Search products el=3 con=1 thr=10
++  7.86s 02 Product detail  el=3 con=1 thr=10
+
+== 01 Search products by URL ==
+  http://localhost:3000/api/products?search=AirPods                      n= 123 mean= 2.76 p95=  9.0 max= 13 bytes=461
+  http://localhost:3000/api/products?search=B%C3%A0n+ph%C3%ADm           n= 122 mean= 3.46 p95= 11.0 max= 64 bytes=469
+  http://localhost:3000/api/products?search=Keychron                     n= 123 mean= 2.91 p95= 11.0 max= 15 bytes=469
+  http://localhost:3000/api/products?search=Keychron+Q1                  n= 123 mean= 2.90 p95= 10.8 max= 17 bytes=469
+  http://localhost:3000/api/products?search=MacBook                      n= 123 mean= 2.85 p95=  9.8 max= 17 bytes=450
+  http://localhost:3000/api/products?search=Pro                          n= 369 mean= 3.12 p95= 10.0 max= 43 bytes=827
+  http://localhost:3000/api/products?search=Samsung                      n= 123 mean= 2.80 p95=  9.0 max= 17 bytes=480
+  http://localhost:3000/api/products?search=Tai+nghe                     n= 122 mean= 3.10 p95=  9.0 max= 67 bytes=461
+  http://localhost:3000/api/products?search=Ultra                        n= 123 mean= 3.20 p95= 10.8 max= 46 bytes=480
+  http://localhost:3000/api/products?search=galaxy+s24                   n= 123 mean= 3.07 p95= 10.0 max= 27 bytes=480
+  http://localhost:3000/api/products?search=iPhone                       n= 123 mean= 2.98 p95=  9.0 max= 24 bytes=453
+  http://localhost:3000/api/products?search=iphone+15                    n= 124 mean= 2.85 p95=  8.8 max= 16 bytes=453
+  http://localhost:3000/api/products?search=pro+m3                       n= 123 mean= 2.56 p95=  8.0 max= 19 bytes=450
+
+== 02 Product detail by URL ==
+  http://localhost:3000/api/products/1               n= 369 mean= 2.80 p95=  8.0 max= 70
+  http://localhost:3000/api/products/2               n= 366 mean= 2.72 p95=  9.6 max= 18
+  http://localhost:3000/api/products/3               n= 363 mean= 2.80 p95= 10.0 max= 15
+  http://localhost:3000/api/products/4               n= 363 mean= 2.69 p95=  8.0 max= 24
+  http://localhost:3000/api/products/5               n= 364 mean= 2.58 p95=  9.0 max= 13
+
+Threads seen: 50; samples per thread min/max: 62/86
+
+== Resources: 365 rows, 2026-12-01T04:05:54+07:00 .. 2026-12-01T04:11:59+07:00; 349 rows during the run ==
+CPU during run: mean 3.06 %  p95 10.00 %  max 29.00 %  (of one core)
+CPU steady state: mean 3.41 %  max 29.00 %
+RSS: before 69.1 MiB, first in run 69.3 MiB, max 84.5 MiB, last 84.5 MiB
+PIDs: {'3394733'}
+RSS slope in steady state: 0.671 MiB/min over 301 s
+
+RSS / CPU every 15 s:
+  04:05:54  cpu   0.00 %  rss   69.1 MiB  vsz  1301.5 MiB
+  04:06:09  cpu   0.00 %  rss   70.6 MiB  vsz  1302.5 MiB
+  04:06:24  cpu   0.00 %  rss   72.5 MiB  vsz  1303.8 MiB
+  04:06:39  cpu   2.00 %  rss   74.9 MiB  vsz  1306.0 MiB
+  04:06:54  cpu   2.00 %  rss   80.1 MiB  vsz  1309.7 MiB
+  04:07:09  cpu   2.00 %  rss   80.7 MiB  vsz  1310.2 MiB
+  04:07:25  cpu   4.00 %  rss   81.1 MiB  vsz  1310.2 MiB
+  04:07:40  cpu   2.00 %  rss   82.1 MiB  vsz  1311.2 MiB
+  04:07:55  cpu   6.00 %  rss   82.1 MiB  vsz  1311.2 MiB
+  04:08:10  cpu   2.00 %  rss   82.2 MiB  vsz  1311.2 MiB
+  04:08:25  cpu   2.00 %  rss   82.4 MiB  vsz  1311.2 MiB
+  04:08:40  cpu   2.00 %  rss   83.1 MiB  vsz  1311.6 MiB
+  04:08:55  cpu   3.00 %  rss   83.6 MiB  vsz  1311.6 MiB
+  04:09:10  cpu   2.00 %  rss   83.4 MiB  vsz  1311.6 MiB
+  04:09:25  cpu   2.00 %  rss   83.4 MiB  vsz  1311.6 MiB
+  04:09:40  cpu   1.00 %  rss   83.1 MiB  vsz  1311.1 MiB
+  04:09:55  cpu   1.00 %  rss   83.1 MiB  vsz  1311.1 MiB
+  04:10:10  cpu   2.00 %  rss   83.1 MiB  vsz  1311.1 MiB
+  04:10:25  cpu   1.00 %  rss   82.8 MiB  vsz  1311.1 MiB
+  04:10:40  cpu   3.00 %  rss   82.8 MiB  vsz  1311.1 MiB
+  04:10:55  cpu   2.00 %  rss   83.4 MiB  vsz  1311.3 MiB
+  04:11:10  cpu   6.00 %  rss   83.4 MiB  vsz  1311.3 MiB
+  04:11:25  cpu   6.00 %  rss   83.4 MiB  vsz  1311.3 MiB
+  04:11:40  cpu  10.00 %  rss   84.5 MiB  vsz  1311.3 MiB
+  04:11:55  cpu   0.00 %  rss   84.5 MiB  vsz  1311.3 MiB
