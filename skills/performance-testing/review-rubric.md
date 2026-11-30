@@ -20,7 +20,7 @@ Scoring, gate and output as in [../review-rubric-shared.md](../review-rubric-sha
 | 1 | M | One fixed account per thread is designed | The accounts file is read with `__CSVRead` (one row per thread, kept) or an equivalent, and has no header row; the N-thread check itself runs in "Review the plan" |
 | 2 | M | The account count is stated | Row count in the data description, marked to be confirmed against the threads in each scenario's parameters |
 | 3 | M | The data lets every assertion check the content | Each keyword / id / payload has a known expected answer |
-| 4 | S | No real person's data | Reserved domains, invented names and addresses |
+| 4 | M | No real person's data | Reserved domains, invented names and addresses |
 
 ## Parameters
 
