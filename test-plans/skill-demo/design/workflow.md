@@ -4,7 +4,7 @@
 
 **Endpoint group:** read-heavy, the steps "search products" and "product detail" of W6 (CLAUDE.md "Skill demo"; the student chose this group on 30/11/2026).
 
-**Status:** draft by the agent, 01/12/2026 – waiting for the student's approval. The approval will cover the workflow and the approach below, **not any numeric value**; numbers are decided, with sources, in each scenario's parameters step.
+**Status:** the student approved this workflow on 01/12/2026, with both reasons for the restart in §3 (same starting conditions; the catalogue can be changed without a token). The approval covers the workflow and the approach below, **not any numeric value**; numbers are decided, with sources, in each scenario's parameters step.
 
 ## 1. The workflow of one virtual user
 
