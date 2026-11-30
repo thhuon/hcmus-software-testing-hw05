@@ -64,25 +64,32 @@ Method: workflow.md §6 (Soak row): at the maximum stable load, no errors, and t
 
 ## 4. Review of the AI-generated plan
 
-### 4.1 Check runs
+### 4.1 Check runs (30/11/2026, agent, scratch copies of the plan, fresh backend before each run unless stated, not committed)
+
+Each run used a scratch copy with absolute data paths (`sed "s#\.\./data/#$PWD/data/#g"`), except "Run command", which ran the plan file itself in a scratch work folder with the repository layout (`test-plans/`, `data/`, `results/`, `reports/`). Short settings are overrides on the command line; the plan defaults were not changed.
 
 | Check | Result |
 | --- | --- |
-| Smoke | |
-| One account per thread | |
-| Think-time | |
-| Assertions fail on wrong answers | |
-| Lockout | |
-| Stale state | |
-| Run command | |
-| Numbers | |
-| Same workflow (new scenario only) | |
-| Report view | |
+| Smoke (19:36:29–19:36:33): `-Jthreads=3 -Jrampup=0 -Jthink_scale=0 -Jloops=2` | 101 setUp samples (fresh-database check + 100 registrations) and 42 measured samples (3 threads × 2 iterations × 7), **0 errors** |
+| One account per thread (19:36:47–19:37:22): plan defaults (20 threads, ramp-up 20 s, `think_scale` 0.02) with `-Jduration=30`, XML output with `-Jjmeter.save.saveservice.output_format=xml -Jjmeter.save.saveservice.samplerData=true` | 5 582 measured samples, 0 errors; **20 threads → 20 different e-mails** (`w6.user001`–`w6.user020`), one e-mail per thread in every step |
+| Think-time | Multiplier 0 (smoke): no pause. Multiplier 0.02 (the load-level probe below, ≈ 8 280 gaps per label), gap between a sample's end and the next sample's start (ms, min / median / max): 02 59 / 90 / 213 (range 60–120) · 03 20 / 40 / 60 (20–60) · 04 40 / 60 / 108 (40–80) · 05 60 / 90 / 121 (60–120) · 06 59 / 90 / 125 (60–120) · 07 80 / 120 / 166 (80–160). Timers are before their sampler; the medians are the middle of each range; 59 = the 1 ms rounding of the timestamps; only 9 of ≈ 49 700 gaps are above the upper bound (JMeter's own work on the machine it shares with the backend, the limitation decided for Stress, stress.md §6 Review 3) |
+| Assertions fail on wrong answers | **Not re-run (proposed: covered, as decided for Stress and Spike).** The main thread-group subtree is byte-identical to the reviewed Load plan's (`diff` of the two files: only the test-plan name and comment, the `think_scale` default 1 → 0.02, the thread group's name and its threads / ramp-up / duration defaults, and the listener differ); the Load check runs (load.md §4.1) showed each content assertion failing on its wrong answer |
+| Lockout (19:37:29): fresh-database check disabled in the scratch copy; `w6.user001@perf.test` registered and locked with 2 wrong logins (`curl`: 401, 401) before the run; `-Jthreads=2 -Jrampup=0 -Jthink_scale=0 -Jloops=1` | `03 Login` of thread 1-1 (account 001): **403, failure message `LOCKED (403): account locked by the FR-02 lockout`** in the CSV `.jtl`; the iteration ended there (no `04`–`07`); thread 1-2 (account 002) ran `01`–`07` with 200 |
+| Stale state (19:36:34–19:36:38): smoke run again on the same backend | the test stopped after 1 sample: `00 setUp check fresh database` → `DATABASE NOT FRESH: the first test account already exists – restart the backend before the run`; no measured sample |
+| Run command (19:37:57–19:38:14): the official command text taken from the plan comment, run as is twice in the work folder with `-Jthreads=2 -Jrampup=1 -Jduration=10` appended | Run 1: 362 rows, 0 errors, `.jtl` and HTML report written (JMeter created `results/soak/` and `reports/soak/`); the report's `statistics.json` (samples, errors, max, p90 / p95 / p99) equals `jtl_stats.py --exclude '^00 '` (8 rows incl. Total, 0 differences); `jmeter.reportgenerator.statistic_window=-1` in `jmeter.log`. Run 2: `Cannot write to '…/reports/soak' as folder is not empty`, nothing run, the `.jtl` unchanged (363 lines), exit code 1. As planned: the folders are checked empty before the official run (no `-f`). A first attempt in a work folder without `reports/` failed with "folder does not exist and parent folder is not writable"; the repository has `reports/`, so the official run is not affected |
+| Numbers | Every row of §1–§3 has a source of sources.md, the code, a measurement or **(assumption)** in the Final value. The official command is written twice (plan comment, §1.3): identical text (compared as strings); the resource-log command is the same in both places |
+| Same workflow (new scenario only) | `diff` of the sorted element names against `23120046_Load_20261129.jmx`: only the test-plan name, the thread group (`Soak – W6 virtual users` instead of `Load – W6 virtual users`) and the listener (`Aggregate Graph (Soak report view)` instead of `Summary Report (Load report view)`) differ; each of the 9 HTTP samplers appears once |
+| Report view | **To check by the student before the official run**: open the plan in the GUI, load `scratch/soak-review/probe.jtl` (git-ignored) into *Aggregate Graph (Soak report view)* (*Browse…*), type `^0[1-7] .*` in *Column label selection*, *Apply filter*, *Display Graph*; the table and the chart show `01`–`07` only. Do not save the plan (the filter is not stored in the `.jmx` anyway, JMeter component reference §18.3.12) |
+| Load level and resource log (soak only; 19:38:35–19:43:40): plan defaults with `-Jduration=300` (5 min), no screen recording, `scripts/monitor-backend.sh` (as in §1.3) and `vmstat 1` | 58 085 measured samples, **0 errors**, 0 refused logins. `jtl_stats.py --exclude '^00 ' --window 60 --resources <csv>`: req/s · p95 Total per 60 s window = 230 · 6 ms (ramp-up), 246 · 79 ms, 162 · 176 ms, 164 · 169 ms, 164 · 170 ms. `--window 5`: 270–278 req/s with p95 5–7 ms from 20 s to 100 s, then **from 100–105 s 150–174 req/s with p95 135–209 ms until the end**. Resources (306 rows of the CSV, read by the script without error): backend CPU 35–39 % before the drop, 20–24 % after; RSS 76 → 120 MB, flat at 117–120 MB from 30 s; `vmstat`: disk writes ≈ 9.5 → ≈ 6 MB/s and iowait 1 → 5 % at the drop. `database.sqlite` is 1 MB at the end. **Reading:** the same drop as the official Stress run (75 s) and its check run (120 s), here without screen recording: the backend waits for the disk (less CPU, more iowait, fewer bytes written), not for data growth. At 20 threads the soak would leave the stable range of §2 after ≈ 100 s and stay at ≈ 163 req/s, p95 ≈ 170 ms, for the rest of the run |
 
 ### 4.2 What the AI got wrong or missed
 
+The `.jmx` itself has no defect: every plan check gave the expected result. The findings are in the parameters (§1.1) and in the reading of the result (§2); the "Why" stays `(proposed)` until the student decides.
+
 | # | What the AI got wrong or missed | Why (prompt quality / model limitation / endpoint characteristic) | Fix | Decided by |
 | ---: | --- | --- | --- | --- |
+| 1 | The soak load (20 threads, `think_scale` 0.02) was taken from the hold window of Stress step 1, which ended at 80 s; the design quoted that its last 5 s window had already dropped (175 req/s, p95 142 ms) but did not test the level for longer. The probe shows the drop at ≈ 100 s without recording, so a 15 min soak at this level is known in advance to leave the stable range after ≈ 100 s | (proposed) Endpoint characteristic: the SQLite write path on this disk slows after ≈ 100 s of sustained writes, which a 60 s hold cannot show | Pending: student decision Review 1 | – |
+| 2 | §2 "Maximum stable request rate" gives, for a run that stops being stable, "the rate before the first unstable window": here ≈ 276 req/s, a rate that holds ≈ 100 s, not an endurance threshold. The level the system keeps after the drop (≈ 163 req/s, p95 ≈ 170 ms, 0 errors) is not asked for, and a 60 s window places the drop only to the minute (window 60–120 s still passes with p95 79 ms) | (proposed) Model limitation: the AI wrote the "otherwise" branch without working out what it would report for the drop it had already seen in Stress | Pending: student decision Review 2 | – |
 
 ## 5. Official run
 
