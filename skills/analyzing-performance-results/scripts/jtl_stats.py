@@ -10,7 +10,8 @@ Usage:
                        [--resources RESOURCES.csv] [--json]
 
   --include / --exclude  keep / drop sampler labels by regular expression (e.g. --exclude '^00 ' for setUp samples)
-  --window               also print throughput and errors per time window of that many seconds
+  --window               also print throughput, errors and p95 per time window of that many seconds (windows with
+                         no sample are listed with 0 req/s; the last window is partial and divided by its real length)
   --resources            also summarise a resource CSV with columns timestamp, cpu_percent, rss_kb
   --json                 print JSON instead of Markdown tables
 
@@ -118,23 +119,32 @@ def error_table(rows):
 
 
 def windows(rows, seconds):
+    """Samples grouped by start time. Every window from the first to the last sample start is listed,
+    also a window in which no sample started (the system stopped answering: req/s 0, p95 and threads
+    unknown). The last window ends at the last sample end, so its req/s is divided by its real length,
+    not by `seconds`, and it is marked partial."""
     if not rows:
         return []
+    w = seconds * 1000
     t0 = min(r["ts"] for r in rows)
-    buckets = defaultdict(lambda: {"samples": 0, "errors": 0, "elapsed": [], "threads": 0})
+    t_end = max(r["ts"] + r["elapsed"] for r in rows)
+    n = (max(r["ts"] for r in rows) - t0) // w + 1
+    buckets = [{"samples": 0, "errors": 0, "elapsed": [], "threads": 0} for _ in range(n)]
     for r in rows:
-        b = buckets[(r["ts"] - t0) // (seconds * 1000)]
+        b = buckets[(r["ts"] - t0) // w]
         b["samples"] += 1
         b["errors"] += 0 if r["ok"] else 1
         b["elapsed"].append(r["elapsed"])
         b["threads"] = max(b["threads"], r["threads"])
     out = []
-    for k in sorted(buckets):
-        b = buckets[k]
+    for k, b in enumerate(buckets):
+        span_ms = max(min(w, t_end - (t0 + k * w)), 1)
         el = sorted(b["elapsed"])
-        out.append({"from_s": k * seconds, "to_s": (k + 1) * seconds, "threads": b["threads"],
-                    "req_per_s": round(b["samples"] / seconds, 2), "errors": b["errors"],
-                    "p95_ms": round(percentile(el, 95), 2)})
+        note = "no sample started" if not b["samples"] else ("partial window" if span_ms < w else "")
+        out.append({"from_s": k * seconds, "to_s": round((k * w + span_ms) / 1000.0, 1),
+                    "threads": b["threads"] if b["samples"] else None,
+                    "req_per_s": round(b["samples"] * 1000.0 / span_ms, 2), "errors": b["errors"],
+                    "p95_ms": round(percentile(el, 95), 2) if el else None, "note": note})
     return out
 
 
@@ -160,7 +170,7 @@ def resources(path):
 def md_table(dicts, cols):
     lines = ["| " + " | ".join(cols) + " |", "| " + " | ".join("---" for _ in cols) + " |"]
     for d in dicts:
-        lines.append("| " + " | ".join(str(d.get(c, "")) for c in cols) + " |")
+        lines.append("| " + " | ".join("–" if d.get(c) is None else str(d.get(c)) for c in cols) + " |")
     return "\n".join(lines)
 
 
@@ -208,7 +218,7 @@ def main():
     print(md_table(result["errors"], ["label", "code", "message", "count"]) if result["errors"] else "No failed samples.")
     if a.window:
         print(f"\n## Per {a.window} s window\n")
-        print(md_table(result["windows"], ["from_s", "to_s", "threads", "req_per_s", "errors", "p95_ms"]))
+        print(md_table(result["windows"], ["from_s", "to_s", "threads", "req_per_s", "errors", "p95_ms", "note"]))
     if a.resources:
         print("\n## Resources\n")
         print(md_table([result["resources"]], list(result["resources"].keys())))

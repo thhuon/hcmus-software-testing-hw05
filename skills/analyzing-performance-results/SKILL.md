@@ -50,6 +50,8 @@ python3 <skill>/scripts/jtl_stats.py <results>/<plan>.jtl --exclude '<setUp labe
 
 Output: one table per label (samples, errors, error %, avg, min, max, median, p90, p95, p99, throughput, KB/s, threads), the run's first start and last end, errors by label × status code × message (e.g. the count of refused logins), and, with the options, the per-window throughput / errors / p95 and the resources (CPU average / maximum, RSS first / last / maximum, RSS trend in MB per minute by least squares).
 
+In the per-window table, a window in which no sample started is still listed (`no sample started`, 0 req/s, p95 `–`): it is a period when the system stopped answering, not a gap in the table. The last window is shorter (`partial window`) and its req/s is divided by its real length, so a lower rate there is not a drop.
+
 Read from it, per scenario:
 
 | Scenario | Read |
