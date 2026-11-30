@@ -116,12 +116,30 @@ The setUp check and the 100 registrations (labels `00 …`) are not in the table
 
 ## 5. Official run
 
+Run by the student, recorded for the demo video (brief §6 Task 1). It replaces a first official run at 02:06 the same night, discarded and deleted by the student because `htop` had been started on a stale PID and showed no backend process.
+
 | Item | Value |
 | --- | --- |
-| Start – end (ISO) | |
-| Before the run | `results/load/` and `reports/load/` are empty (no `-f`, §4.2 row 7) |
+| Start – end (ISO) | 2026-11-30T02:49:10+07:00 – 2026-11-30T02:55:00+07:00 (first and last sample in the `.jtl`; JMeter "Starting standalone test @ 2026 Nov 30 02:49:09") |
+| Before the run | Backend freshly started (PID 836074); `results/load/` and `reports/load/` empty (no `-f`, §4.2 row 7); `00 setUp check fresh database` answered 404 and passed |
 | Command | `jmeter -n -t test-plans/23120046_Load_20261129.jmx -l results/load/23120046_Load_20261129.jtl -e -o reports/load -Jsummariser.interval=5 -Jjmeter.reportgenerator.overall_granularity=5000 -Jjmeter.reportgenerator.sample_filter="^0[1-7] .*"` (the final values of §1 are the plan defaults; same text in the plan comment) |
-| `.jtl` | `results/load/` |
-| HTML report | `reports/load/` |
-| Screenshots | `evidence/load/` |
-| Refused logins (403) | count; reset steps in `evidence/lockout/` only if > 0 (workflow.md §5) |
+| `.jtl` | `results/load/23120046_Load_20261129.jtl`: 4 756 rows (1 setUp check + 100 registrations + 4 655 measured), at most 50 active threads |
+| HTML report | `reports/load/` (generated at the end of the run, measured labels `01`–`07` only) |
+| Screenshots | `evidence/load/official_run_jmeter_htop.png` (JMeter CLI + `htop` on the backend `node server.js`, 02:49:46, ramp-up at 30 threads) · `evidence/load/summary_report.png` (the `.jtl` loaded into the Summary Report listener, the Load report view: 4 756 samples, Error 0.00 %, 13.6/sec incl. setUp) · `evidence/load/baseline_report_statistics.png` (HTML report of the baseline, §3) |
+| Refused logins (403) | **0** (`03 Login` rows with response code 403 in the `.jtl`); no reset steps needed (workflow.md §5) |
+
+**Result** against the criteria of §2 – values from `reports/load/statistics.json` (the HTML report, *Statistics* table):
+
+| Label | Samples | Errors | p95 (ms) | Limit 2 × `p95_base` (ms) | Max (ms) | Throughput (req/s) | Met |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| 01 Forgot password | 689 | 0 | 5 | 10.0 | 16 | 1.97 | yes |
+| 02 Reset password | 679 | 0 | 5 | 9.9 | 15 | 1.96 | yes |
+| 03 Login | 672 | 0 | 2 | 4.0 | 7 | 1.95 | yes |
+| 04 Search products | 665 | 0 | 2 | 4.0 | 11 | 1.95 | yes |
+| 05 Product detail | 659 | 0 | 2 | 4.0 | 5 | 1.96 | yes |
+| 06 Add to cart | 652 | 0 | 2 | 4.0 | 11 | 1.96 | yes |
+| 07 Checkout | 639 | 0 | 6 | 11.9 | 34 | 1.95 | yes |
+| Total | 4 655 | 0 | 5 | – | 34 | 13.30 | – |
+
+- **Errors 0, refused logins 0, every p95 within 2 × `p95_base`: the Load run passes** (proposed; the verdict is the student's).
+- Recorded, not judged (§2): throughput reached 13.30 req/s against the ≈ 14.3 req/s offered load of §1.1 (the ramp-up and the end of the run lower the average); backend `node` process in `htop` at 02:49:46 (30 threads): CPU 1.3 %, RES ≈ 69 MB.
