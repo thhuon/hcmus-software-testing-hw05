@@ -102,7 +102,7 @@ Details: [load.md](test-plans/design/load.md) §1–§4. Eight findings in the A
 | 2 | The `LOCKED` / `WRONG PASSWORD` names were hidden in the `.jtl` by the plan-wide "status 200" assertion | Model limitation | JSR223 status check on every step except `03 Login`, which checks 200 / 401 / 403 itself |
 | 3 | Nothing detected a forgotten backend restart (duplicate registrations, old locks) | Prompt quality | setUp check "fresh database" (first test account must answer 404), otherwise Stop Test |
 | 4 | Ramp-up 60 s, above the 5–15 % of k6 load | Prompt quality | 50 s (JMeter manual: ramp-up = threads), duration 350 s |
-| 5 | Think-time ranges without a source | Prompt quality | Kept, marked assumption, with the MS p&p method |
+| 5 | Think-time ranges without a source | Prompt quality; model limitation | Kept, marked assumption, with the MS p&p method |
 | 6 | The reason for 50 users contradicted the design | Model limitation | 50 users stated as an assumption (no usage data) |
 | 7 | Run command without the dashboard granularity; `summariser.interval` taken for it | Model limitation | `-Jjmeter.reportgenerator.overall_granularity=5000`; no `-f` (it fails with the empty-file-name listener), folders checked empty instead |
 | 8 | Baseline command written twice in two different versions | Model limitation | One command, the same text in the plan and in load.md |
