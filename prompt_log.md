@@ -9110,3 +9110,1480 @@ Bash Write log entries and list TODO fields
 - **Used in:** `prompt_log.md` Prompt119–Prompt125, cập nhật Prompt099
 
 ---
+
+## Prompt126 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 03:10 01/12/2026
+- **Output received:** 03:12 01/12/2026
+- **Feature / step:** Skill demo – Workflow (performance-testing)
+- **Purpose:** Dùng skill performance-testing cho nhóm read-heavy: bước Workflow, kiểm code để áp dụng mục nhóm không đăng nhập / không ghi
+- **Prompt (verbatim):**
+
+```text
+dùng skill /performance-testing cho nhóm endpoint read heavy bao gồm bước itm kiếm và chi tiết sản phẩm, trình bày lý do cụ thể cho các thông số
+```
+
+- **AI output (verbatim):**
+
+```text
+Skill
+Đang dùng skill performance-testing. Trước hết mình đọc bối cảnh dự án (CLAUDE.md, các file thiết kế đã có).
+Bash List project files and read project instructions
+Bash Explore week05 folder and its instructions
+Đây là phần demo skill (video 2) cho nhóm read-heavy. Mình kiểm tra những gì đã có trong `test-plans/skill-demo/` và PLAN.md.
+Bash Check git state, skill-demo files and PLAN section
+Chưa có file nào trong `skill-demo/`, nên bước đầu tiên của skill là **Workflow**. Mình đọc template, rubric, workflow Task 1 làm mẫu và code của 2 endpoint.
+Bash Compare skill copies and read the review rubrics
+Bash Read search and product detail handlers and seed data
+Bash Read the Task 1 workflow design as a model
+Bash Read the video 2 plan in the shot list
+Bash Check git status, middleware and requirements for products
+Bash Find product requirements, API spec and sources list
+Bash Read FR-05/FR-06, product data and design template head
+Bash Get exact line numbers for the cited code
+Bash Check whether product write endpoints need a token
+Bash Find AI-02 table layout and last artifact rows
+Bash Read AI-02 table header and a full sample row
+Bash Find the next artifact and prompt numbers
+Bước tiếp theo là Artifact #38 / Prompt126. Giờ mình viết file workflow.
+Write /home/hg/source/software-testing/week05/test-plans/skill-demo/design/workflow.md
+Kiểm các số dòng đã dẫn, rồi thêm dòng AI-02 và commit.
+Bash Verify cited code lines and that the file is tracked
+Handler login bắt đầu ở dòng 32, không phải 33 — sửa lại.
+Edit /home/hg/source/software-testing/week05/test-plans/skill-demo/design/workflow.md
+Edit /home/hg/source/software-testing/week05/AI-02_AI_Audit_Report.md
+Chỉ là cảnh báo markdownlint có sẵn của bảng AI-02 (thẻ `<br>`), không phải lỗi mới. Commit và push mỗi phần một commit.
+Bash Commit workflow and AI-02 row, then push
+## Bước Workflow — nhóm read-heavy (skill demo)
+
+Skill quy định mỗi prompt làm một bước, và bước đầu là **Workflow**. File này cố ý **không có con số nào**. Lý do cho từng thông số (số user, ramp-up, think-time, timeout…) sẽ nằm ở bước **Parameters**: mỗi số có nguồn trong `sources.md`, có dòng code hoặc số đo, còn không thì ghi là **assumption**.
+
+File: [test-plans/skill-demo/design/workflow.md](test-plans/skill-demo/design/workflow.md), commit `64bb78d`, đã push.
+
+**Một vòng của một user ảo:**
+1. **Search**: `GET /api/products?search=<keyword>` ([server.js:141-157](eshop-sut/backend/server.js#L141-L157)).
+2. **Detail**: `GET /api/products/:id` ([server.js:159-165](eshop-sut/backend/server.js#L159-L165)). Id lấy từ response của search, nên search sai thì bỏ phần còn lại của vòng.
+
+**Mình đã đọc code để xem mục "nhóm không đăng nhập, không ghi" của skill có áp dụng được không:**
+
+| Kiểm | Kết quả |
+| --- | --- |
+| Có cần đăng nhập không | Không: cả 2 route đều không có `authenticateToken` (dòng 141, 159) |
+| Có ghi dữ liệu không | Không: chỉ có `SELECT` (dòng 144, 153, 160) |
+| Có trạng thái trong bộ nhớ tăng theo request không | Không: `userCarts` chỉ dùng ở các route giỏ hàng |
+
+Vì vậy các mục sau ghi **N/A** kèm lý do trong file (§3, §4): một tài khoản mỗi user ảo, khóa tài khoản, đếm 403, các bước reset, kiểm trạng thái mới trong setUp.
+
+**Các điểm cụ thể trong file:**
+- **Vẫn khởi động lại backend trước baseline và trước lần chạy chính thức**, dù nhóm này chỉ đọc. Lý do: `POST/PUT/DELETE /api/products` **không cần token** (dòng 167, 179, 191), nên catalogue có thể bị đổi. Mỗi lần khởi động, backend tạo lại và seed lại bảng `products` ([database.js:18](eshop-sut/backend/database.js#L18), dòng 96–103). Như vậy từ khóa vẫn trả đúng sản phẩm mà assertion chờ.
+- **Assertion kiểm nội dung, không chỉ kiểm status**: id không tồn tại vẫn trả `200 {}`, search không khớp trả `200 []`.
+- **Các hành vi của SUT có ảnh hưởng tới thiết kế:**
+  - Search nối chuỗi SQL, nên từ khóa có `'` trả 500. Lúc review sẽ cố ý dùng từ khóa này để chứng minh assertion bắt được lỗi.
+  - Search dùng `LIKE '%…%'`, nên assertion phải tìm sản phẩm trong cả danh sách, không kiểm ở một vị trí cố định.
+- **Cách đánh giá:**
+  - Load: chạy đầy đủ.
+  - Stress và Spike: chỉ sinh plan rồi kiểm "Same workflow" và chạy smoke.
+  - Soak: ngoài phạm vi.
+
+Dòng AI-02 là **Artifact #38**, ở commit riêng `37838db`.
+
+### AI self-review
+
+| Criterion | Score | Evidence | Action |
+| --- | --- | --- | --- |
+| Only the current step was done | 2 | Chỉ thêm `workflow.md` và dòng AI-02 | – |
+| The previous step is committed before this one starts | 2 | Trước khi làm, `git status --short` sạch | – |
+| The human's corrections from the last reply are applied | N/A | Đây là bước đầu của phiên demo | – |
+| Human-only content is left to the human | 2 | File ghi "draft, waiting for approval"; cột duyệt của AI-02 để `[SV điền]` | – |
+| Open points are questions | 2 | Xem phần "Cần bạn quyết định" | – |
+| Commit and log follow the project rules | 2 | `[skill][design]` và `[forms]` là 2 commit riêng, không có trailer, đã push | Prompt log ghi cuối buổi |
+| Every required endpoint group is covered | 2 | §2 có bảng nhóm → bước → lý do | – |
+| Each step's input comes from the previous step | 2 | §1: id lấy từ response search | – |
+| The lockout rule is taken from the code and the requirements | N/A | §4: luật khóa chỉ có ở `/api/login` (FR-02, server.js:32), workflow không gọi route này | – |
+| No numbers in the workflow file | 2 | Số trong file chỉ là số dòng code và ngày | – |
+| How each scenario is judged is stated | 2 | Bảng §5; đánh giá theo percentile (Google SRE ch. 4) | – |
+| The shared design principles are stated | 2 | §3 đủ 8 nguyên tắc; mục tài khoản ghi N/A kèm lý do | – |
+
+**Gate: passed** (khi bạn duyệt workflow)
+
+### Cần bạn quyết định
+
+- **Duyệt workflow và cách làm**
+  - Vấn đề: dùng workflow search → detail, các mục N/A như trên, và vẫn khởi động lại backend.
+  - Vì sao bạn quyết: bạn duyệt cách làm, các con số chưa được duyệt ở bước này.
+  - Lựa chọn: đồng ý, hoặc nêu chỗ cần đổi.
+  - Đề xuất: **đồng ý**.
+- **Lý do khởi động lại backend**
+  - Vấn đề: ghi lý do là "cùng điều kiện ban đầu và catalogue có thể bị đổi không cần token", hay chỉ ghi "cùng điều kiện ban đầu".
+  - Vì sao bạn quyết: điều này ảnh hưởng tới phần giới hạn của kết quả demo.
+  - Đề xuất: **giữ cả hai lý do**. Đây là sự thật đọc được từ code, và nó giải thích vì sao một nhóm chỉ đọc vẫn cần restart.
+
+**Bước tiếp theo:** Test data. Gõ "đồng ý các đề xuất, bước Test data" (hoặc nêu chỗ cần đổi trước tên bước). Sau đó là bước Parameters cho Load, nơi trình bày lý do cụ thể cho từng thông số như bạn yêu cầu.
+```
+
+- **Used in:** `test-plans/skill-demo/design/workflow.md`; AI-02 Artifact #38
+
+---
+
+## Prompt127 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 03:15 01/12/2026
+- **Output received:** 03:17 01/12/2026
+- **Feature / step:** Skill demo – Test data (performance-testing)
+- **Purpose:** Duyệt workflow, làm bước Test data: CSV từ khóa → sản phẩm mong đợi, kiểm trên backend
+- **Prompt (verbatim):**
+
+```text
+đồng ý các đề xuất, tiếp tục thực hiện bước Test data
+```
+
+- **AI output (verbatim):**
+
+```text
+Bước **Test data**. Trước hết mình ghi việc bạn đã duyệt workflow (một commit riêng), sau đó xem dữ liệu sản phẩm của Task 1 để tái sử dụng.
+Bash Check git state and existing product data files
+Bash See how Task 1 described products.csv
+Bash Find where products.csv is documented and used
+Edit /home/hg/source/software-testing/week05/test-plans/skill-demo/design/workflow.md
+Bash Commit the approval and check the backend port
+Giờ mình tạo file CSV, rồi kiểm từng dòng trên một backend vừa khởi động lại.
+Bash Create the keyword CSV and a check script
+Bash Start fresh backend, check every CSV row, stop it
+Bash Test SQLite LIKE case handling for accented text
+Bash Save the data check script into scripts/
+Write /home/hg/source/software-testing/week05/test-plans/skill-demo/design/data.md
+Thêm dòng AI-02 #39, ghi việc bạn đã duyệt vào dòng #38, rồi commit.
+Bash Update AI-02 rows, commit data and form, push
+## Bước Test data — nhóm read-heavy (skill demo)
+
+Mình đã ghi việc bạn duyệt workflow vào file (commit `76fba17`). Dữ liệu ở commit `3b39ce1`, đã push.
+
+**File:** [data/skill-demo/search.csv](data/skill-demo/search.csv), 15 dòng, gồm 3 cột: `keyword`, `expected_id`, `expected_name`. Giải thích từng dòng ở [data.md](test-plans/skill-demo/design/data.md).
+
+| Loại dòng | Ví dụ | Vì sao có |
+| --- | --- | --- |
+| Một từ trong tên, giữ đúng chữ | `iPhone`, `Keychron` | Kiểu tìm kiếm thông thường |
+| Chữ thường, có 2 từ | `iphone 15`, `pro m3` | `LIKE` bỏ qua hoa thường với chữ ASCII; dấu cách phải được URL-encode |
+| Tiếng Việt | `Tai nghe`, `Bàn phím` | Kiểm UTF-8 và encode. Phải giữ đúng chữ hoa: mình đo được `LIKE '%BÀN PHÍM%'` cho kết quả 0, vì SQLite chỉ bỏ qua hoa thường với chữ ASCII |
+| Một từ khóa ra nhiều sản phẩm | `Pro` ×3, chờ id 1, 3, 4 | Assertion phải tìm sản phẩm trong cả danh sách, không kiểm ở vị trí cố định |
+
+**Cột nào gắn với assertion nào:**
+- `expected_id` phải có trong danh sách trả về của search. Id này cũng được lấy ra để dùng ở bước detail.
+- Ở bước detail, `id` và `name` trong body phải khớp `expected_id` và `expected_name`. Đây là cách bắt trường hợp id không tồn tại vẫn trả `200 {}`.
+
+**Đã kiểm trên backend vừa khởi động lại** (bằng [scripts/check-search-csv.py](scripts/check-search-csv.py); đã xác nhận PID và thư mục làm việc, chạy xong thì dừng backend):
+- 15/15 dòng đạt.
+- 3 input sai được giữ lại cho bước review, không đưa vào file CSV:
+  - `zzzz` → `200 []`
+  - id `9999` → `200 {}`
+  - `iPhone'` → `500` kèm trang HTML báo lỗi database
+
+**Hai con số và lý do của chúng:**
+- **15 dòng** = 5 sản phẩm × 3 từ khóa. Số này chọn để phủ các loại dòng ở bảng trên, không phải theo tải. Không cần ≥ số thread, vì các thread dùng chung các dòng và không giữ trạng thái riêng cho từng user.
+- **Mỗi sản phẩm chiếm 1/5 lượt tìm kiếm** là một **assumption**. EShop không có dữ liệu sử dụng thực tế, mà theo ISTQB CT-PT §4.2.3 tỉ lệ này phải lấy từ dữ liệu sử dụng. Điểm này sẽ được ghi vào phần giới hạn của report.
+
+Python chỉ kiểm được dữ liệu. Việc JMeter có encode đúng từ khóa hay không sẽ được kiểm khi chạy smoke ở bước review.
+
+AI-02: thêm dòng **#39**, và ghi việc bạn đã duyệt vào dòng #38 (commit `326541e`).
+
+### AI self-review
+
+| Criterion | Score | Evidence | Action |
+| --- | --- | --- | --- |
+| Only the current step was done | 2 | Chỉ có CSV, `data.md`, script kiểm, AI-02, và dòng trạng thái của workflow | – |
+| The previous step is committed before this one starts | 2 | Việc duyệt workflow được commit riêng (`76fba17`) trước khi làm dữ liệu | – |
+| The human's corrections from the last reply are applied | 2 | Bạn duyệt cả hai lý do khởi động lại backend → đã ghi vào Status của `workflow.md` | – |
+| Human-only content is left to the human | 2 | `data.md` ghi "draft"; cột duyệt của dòng #39 để `[SV điền]` | – |
+| Open points are questions | 2 | Xem phần "Cần bạn quyết định" | – |
+| Commit and log follow the project rules | 2 | `[skill][data]` và `[forms]` là 2 commit riêng, đã push | Prompt log ghi cuối buổi |
+| One fixed account per thread is designed | N/A | `data.md` §1: không bước nào đăng nhập (`workflow.md` §2.1) | – |
+| The account count is stated | N/A | Như trên | – |
+| The data lets every assertion check the content | 2 | `data.md` §2: mỗi cột gắn với một assertion; 15/15 dòng đã kiểm bằng request thật | – |
+| No real person's data | 2 | Chỉ có tên sản phẩm lấy từ seed (`database.js:98–102`) | – |
+
+**Gate: passed** (khi bạn quyết định 2 mục dưới)
+
+### Cần bạn quyết định
+
+- **Tỉ lệ giữa các sản phẩm**
+  - Vấn đề: chia đều 5 sản phẩm, và `Pro` chiếm 1/5 lượt tìm kiếm.
+  - Vì sao bạn quyết: đây là giả định về thói quen của người dùng, không có nguồn nào cho con số này.
+  - Lựa chọn: (a) chia đều, ghi là assumption; (b) dồn nhiều lượt hơn cho sản phẩm nào đó, nhưng cũng sẽ là assumption.
+  - Đề xuất: **(a)**. Không có dữ liệu thực tế, chia đều là giả định đơn giản nhất và dễ giải thích nhất.
+- **Từ khóa `Pro` ra 3 sản phẩm**
+  - Vấn đề: giữ 3 dòng này hay bỏ.
+  - Vì sao bạn quyết: response của `Pro` dài hơn (3 sản phẩm), nên thời gian của label search sẽ trộn hai loại response.
+  - Lựa chọn: giữ, hoặc thay bằng từ khóa chỉ ra một sản phẩm.
+  - Đề xuất: **giữ**. Đây là tìm kiếm thực tế, và nó là cách duy nhất để chứng minh assertion tìm đúng sản phẩm trong cả danh sách.
+
+**Bước tiếp theo:** Parameters cho Load. Mỗi thông số (số thread, ramp-up, steady state, think-time, timeout, tiêu chí đạt, baseline) sẽ có lý do cụ thể: một nguồn trong `sources.md`, một dòng code, một số đo, hoặc ghi rõ **assumption**. Bạn gõ "đồng ý các đề xuất, bước Parameters cho Load" (hoặc nêu chỗ cần đổi).
+```
+
+- **Used in:** `data/skill-demo/search.csv`, `test-plans/skill-demo/design/data.md`, `scripts/check-search-csv.py`; AI-02 Artifact #39
+
+---
+
+## Prompt128 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 03:26 01/12/2026
+- **Output received:** 03:29 01/12/2026
+- **Feature / step:** Skill demo – Parameters Load (performance-testing)
+- **Purpose:** Duyệt dữ liệu kèm 2 lưu ý (tỉ lệ sản phẩm vào giới hạn report, đo size `Pro` ở review), làm bước Parameters cho Load
+- **Prompt (verbatim):**
+
+```text
+đồng ý các đề xuất, bước Parameters cho Load
+nhưng có một số lưu ý 
+- tỉ lệ giữa các sản phẩm cần ghi rõ trong phần giới hạn của report
+- từ khóa pro: ghi vào data.md các ý là label search trộn response 1 sản phẩm và 3 sản phẩm; khi ở bước review, khi chạy smoke test đo thêm response size của pro so với từ khóa ra 1 sản phẩm, nếu chênh lêch ko đáng kể thì giữ chung 1 label
+```
+
+- **AI output (verbatim):**
+
+```text
+Áp dụng 2 lưu ý trước (mỗi lưu ý một commit), rồi làm bước Parameters. Mình đọc template, `load.md` của Task 1 và `sources.md` để dùng lại nguồn và số đo đã có.
+Bash Read the full scenario design template
+Bash Read Task 1 Load parameters as a model
+Bash Read the remaining parts of sources.md
+Tiếp theo, mình tìm phần giới hạn trong report và mục video skill.
+Bash Locate limitations and skill sections in the report
+Bash Read report section 10 on videos and skills
+Bash Check Task 1 search/detail stats and jtl_stats usage
+Bash Find jtl_stats.py and the stats column header
+Bash Record data approval and commit
+Lưu ý 1: ghi tỉ lệ giữa các sản phẩm vào phần giới hạn của report.
+Edit /home/hg/source/software-testing/week05/HW05_Report.md
+Bash Link data.md to the report limitation and commit
+Lưu ý 2: từ khóa `Pro` và cách quyết định có tách label hay không.
+Bash Add the Pro label note to data.md, commit, push
+Bash Compute search/detail processing time from Task 1 baseline
+Bash Read jtl_stats options and check scratch is ignored
+Đã đủ dữ liệu. Giờ mình viết file thông số Load từ template của skill. Phần review và lần chạy chính thức để trống, sẽ điền ở các bước sau.
+Write /home/hg/source/software-testing/week05/test-plans/skill-demo/design/load.md
+Kiểm lại một khẳng định trong file (cột `elapsed` toàn số nguyên), rồi commit cùng dòng AI-02.
+Bash Verify elapsed integers, add AI-02 rows, commit and push
+## Bước Parameters — Load (skill demo, read-heavy)
+
+**Hai lưu ý của bạn đã được áp dụng**, mỗi lưu ý một commit (đã push):
+- Tỉ lệ đều giữa các sản phẩm đã ghi vào [HW05_Report.md §10](HW05_Report.md), mục "Agent Skill demo – limitations" (`78c4edc`).
+- Về từ khóa `Pro`: [data.md §3](test-plans/skill-demo/design/data.md) giờ ghi rằng label search trộn response 1 sản phẩm với response 3 sản phẩm. Khi chạy smoke ở bước review sẽ đo size response của `Pro` so với các từ khóa ra 1 sản phẩm; chênh lệch không đáng kể thì giữ chung 1 label (`f051daa`). Check này cũng đã được đưa sẵn vào dòng Smoke của bảng review trong `load.md` §4.1.
+
+**Thông số đề xuất:** [load.md](test-plans/skill-demo/design/load.md), commit `afcd854`. Cột Final value đang để *waiting*, chờ bạn chốt.
+
+**Số đo dùng làm căn cứ**, lấy từ `.jtl` baseline của Task 1 (cùng 2 endpoint này):
+- Thời gian xử lý khoảng 1 ms mỗi request.
+- p95 = 2 ms.
+- Response 450–480 bytes.
+- JMeter ghi thời gian bằng số nguyên ms (đã kiểm 801/801 dòng).
+
+| Thông số | Đề xuất | Lý do cụ thể |
+| --- | --- | --- |
+| Threads | 50 | **Assumption**: EShop không có dữ liệu sử dụng (ISTQB CT-PT §4.2.3). Chọn 50 vì bằng Task 1 Load, nên so được 2 endpoint này ở cùng số user |
+| Ramp-up | 50 s | JMeter §3.1: ramp-up = số thread. 50/350 = 14,3 %, nằm trong khoảng 5–15 % của k6 |
+| Steady state | 300 s | k6 yêu cầu ≥ 5 × ramp-up, tức ≥ 250 s. Nhưng 250 s làm ramp-up chiếm 16,7 %, vượt 15 %. Muốn ≤ 15 % thì cần ≥ 283 s, làm tròn lên 300 s |
+| Duration | 350 s | Tính ra: 50 + 300, vì thời lượng của thread group trong JMeter đã bao gồm ramp-up |
+| Offered load | ≈ 11,4 req/s | Công thức ISTQB §4.2.5: 50 × 2 / (0,002 + 8,75 s). Dự kiến khoảng 1 700 sample mỗi label |
+| Think-time trước search | 2–8 s, uniform | Theo MS p&p: lấy thời gian điển hình t, khoảng là t/2 đến 2t. Ở đây t = 4 s, là **assumption** |
+| Think-time trước detail | 1,5–6 s, uniform | Cùng cách, t = 3 s, là **assumption** |
+| Pacing | không | Think-time trước search đã đóng vai thời gian giữa 2 lượt tìm kiếm |
+| Timeout | connect 5 s, response 30 s | **Assumption**, giống Task 1. Các response > 10 s (giới hạn tập trung của user theo NN/g) được đếm riêng khi phân tích |
+| Report view | Summary Report | Bảng theo từng label. Stress dùng Aggregate Report, Spike dùng Response Time Graph |
+| Tiêu chí: lỗi | 0 | Theo README nhóm §7.4 |
+| Tiêu chí: p95 | ≤ max(2 × p95_base, p95_base + 5 ms) | **Assumption**. Thêm "+5 ms" vì p95_base chỉ khoảng 2 ms: nếu chỉ dùng ×2 thì giới hạn còn đúng 2 ms (2 đơn vị đo). Laptop chạy chung JMeter với backend, một lúc máy bận cũng có thể làm run fail |
+| Baseline | 1 thread, không think-time, 100 vòng | **Assumption**: với 100 sample, p95 dựa trên 5 giá trị chậm nhất (20 vòng thì chỉ còn 1–2) |
+
+Lệnh baseline và lệnh chạy chính thức đã ghi trong `load.md` §3. Không dùng `-f`. Không cần `sample_filter` vì plan không có setUp.
+
+AI-02: thêm dòng **#40**; ghi việc bạn duyệt dữ liệu kèm 2 lưu ý vào dòng #39 (`95b2ee5`).
+
+### AI self-review
+
+| Criterion | Score | Evidence | Action |
+| --- | --- | --- | --- |
+| Only the current step was done | 2 | Ngoài việc sửa theo 2 lưu ý, chỉ thêm `load.md` §1–§3 và AI-02 | – |
+| The previous step is committed before this one starts | 2 | `git status` sạch; việc duyệt dữ liệu ở commit `7ebbb66` | – |
+| The human's corrections from the last reply are applied | 2 | Mỗi lưu ý một commit: `78c4edc` và `f051daa` | – |
+| Human-only content is left to the human | 2 | Mọi Final value đều *waiting* | – |
+| Open points are questions | 2 | Xem phần "Cần bạn quyết định" | – |
+| Commit and log follow the project rules | 2 | Các commit `[skill]`, `[report]`, `[forms]` riêng, đã push | – |
+| Every number has a source or is marked assumption | 2 | Cột Justification của `load.md` §1–§3 | – |
+| No design file is cited as a source | 2 | `workflow.md` chỉ được dẫn cho cách làm; con số lấy từ nguồn, code hoặc `.jtl` | – |
+| The reasons do not contradict the design | 2 | Tải tăng bằng `think_scale`; số thread không bị giới hạn bởi tài khoản | – |
+| Durations match the load profile | 2 | 350 = 50 + 300, một thread group | – |
+| Pass criteria are set before the official run | 1 | Đã có đề xuất | Chờ bạn chốt |
+| The offered load is computed | 2 | ≈ 11,4 req/s | – |
+| Accounts ≥ the threads of the plan | N/A | Không có tài khoản (`workflow.md` §2.1) | – |
+| Every row of the design template is filled | 2 | §1–§3 điền đủ; §4–§5 để cho các bước sau | – |
+
+**Gate: blocked by "Pass criteria are set before the official run"**. Mục này chỉ chờ bạn chốt.
+
+### Cần bạn quyết định
+
+- **Think-time**
+  - Vấn đề: t = 4 s và t = 3 s đang là ước lượng.
+  - Vì sao bạn quyết: chỉ bạn bấm giờ được thao tác thật.
+  - Lựa chọn: (a) giữ, ghi là assumption; (b) bạn tự bấm giờ 2 thao tác trên web 2–3 lần, khi đó t thành số đo.
+  - Đề xuất: **(a)** cho video demo, vì Task 1 cũng để think-time là assumption. Nếu muốn mọi số có căn cứ thì chọn (b).
+- **Tiêu chí p95**
+  - Vấn đề: có thêm sàn "+5 ms" hay không.
+  - Vì sao bạn quyết: đây là ngưỡng đạt/không đạt.
+  - Lựa chọn: (a) max(2×base, base+5 ms); (b) 2 × base như Task 1.
+  - Đề xuất: **(a)**, vì base chỉ khoảng 2 ms và JMeter đo theo ms nguyên.
+- **Cái gì chỉ ghi lại, không chấm**
+  - Vấn đề: throughput so với tải đề xuất, CPU, bộ nhớ, số response > 10 s.
+  - Đề xuất: **chỉ ghi lại**, như Load của Task 1.
+- **Các thông số còn lại** (50 thread, 50/300/350 s, timeout, Summary Report, baseline 100 vòng)
+  - Đề xuất: **đồng ý**.
+
+**Bước tiếp theo:** Generate the plan cho Load. Bạn gõ quyết định của mình, rồi "bước Generate the plan cho Load".
+```
+
+- **Used in:** `HW05_Report.md` §10 (giới hạn), `data.md` §3, `test-plans/skill-demo/design/load.md` §1–§3; AI-02 Artifact #40
+
+---
+
+## Prompt129 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 03:33 01/12/2026
+- **Output received:** 03:35 01/12/2026
+- **Feature / step:** Skill demo – Generate the plan Load (performance-testing)
+- **Purpose:** Chốt thông số Load, sinh plan Load
+- **Prompt (verbatim):**
+
+```text
+đồng ý các đề xuất, bước Generate the plan cho Load
+```
+
+- **AI output (verbatim):**
+
+```text
+Ghi các quyết định vào `load.md` (một commit riêng), rồi sinh plan. Mình đọc plan Load của Task 1 để giữ cùng cấu trúc các phần tử đã chạy được trên JMeter 5.6.3.
+Bash Read the head of the Task 1 Load plan
+Bash Locate main thread group, samplers and listener
+Bash Read status check, search/detail samplers and listener
+Bash Fill final values from the approved proposals
+Dòng pacing cũng là assumption nhưng chưa được gắn nhãn; sửa lại cho đúng.
+Bash Mark pacing as assumption and commit decisions
+Giờ sinh plan theo từng mục "Generate the plan" của skill.
+Write /home/hg/source/software-testing/week05/test-plans/skill-demo/23120046_ReadHeavy_Load_20261201.jmx
+Chỉ kiểm XML có hợp lệ không (không chạy plan, vì chạy là việc của bước review), rồi commit plan đúng như vừa sinh.
+Bash Check the plan XML is well-formed
+Bash Parse the XML and commit the generated plan
+Bash Add AI-02 rows, commit and push
+## Bước Generate the plan — Load (skill demo, read-heavy)
+
+**Quyết định của bạn đã được ghi:** Final value trong `load.md` giờ là các giá trị đề xuất, vẫn giữ nhãn assumption ở các dòng think-time, threads, timeout, pacing, tiêu chí p95 và số vòng baseline (`eb12883`).
+
+**Plan đã được lưu đúng như lúc sinh:** [23120046_ReadHeavy_Load_20261201.jmx](test-plans/skill-demo/23120046_ReadHeavy_Load_20261201.jmx), commit `fa91d3e`, đã push. Plan **chưa chạy lần nào**; mình chỉ kiểm XML hợp lệ. Các lần chạy kiểm là việc của bước review.
+
+| Phần tử | Nội dung |
+| --- | --- |
+| Thông số | Đều là property `${__P(…)}`, mặc định = Final value: threads 50, rampup 50, duration 350, loops -1, think_scale 1, host, port, connect_timeout 5000, response_timeout 30000. Baseline và lần chạy chính thức chỉ khác nhau ở các `-J…` |
+| Comment của plan | Lệnh baseline và lệnh chạy chính thức, giống từng chữ với `load.md` §3 |
+| HTTP Request Defaults | Host, port và 2 timeout đều là property. Plan của Task 1 để timeout là hằng số; plan này làm theo skill |
+| setUp | Không có (`workflow.md` §4) |
+| CSV Data Set | `../../data/skill-demo/search.csv`: UTF-8, đọc tên cột từ header, các thread dùng chung, recycle |
+| Thread group | Gặp lỗi thì sang vòng tiếp theo (Start Next Thread Loop); bật scheduler |
+| Kiểm status | Một JSR223 kiểm 200 cho mọi sampler, vì không bước nào tự kiểm status của mình |
+| `01 Search products` | Timer 2–8 s đặt trước sampler. Tham số `search` luôn được URL-encode. Extractor lấy `product_id` từ chính response, mặc định `NOT_FOUND`. Assertion: danh sách `$[*].id` phải chứa `expected_id` |
+| `02 Product detail` | Timer 1,5–6 s. Path dùng `product_id` vừa lấy được. Assertion: `$.id` = `expected_id` và `$.name` = `expected_name` |
+| Listener | Summary Report, tên file để trống (vì vậy lệnh chạy không dùng `-f`) |
+
+AI-02: thêm dòng **#41**, cột đánh giá ghi "chờ review"; ghi các quyết định của bạn vào dòng #40 (`cd8ee22`).
+
+### AI self-review
+
+| Criterion | Score | Evidence | Action |
+| --- | --- | --- | --- |
+| Only the current step was done | 2 | Chỉ có Final value trong `load.md`, file `.jmx` và AI-02 | – |
+| The previous step is committed before this one starts | 2 | `95b2ee5` đã push trước khi bắt đầu | – |
+| The human's corrections from the last reply are applied | 2 | Các quyết định đã vào `load.md` (`eb12883`), commit riêng | – |
+| Human-only content is left to the human | 2 | Đánh giá của plan để "chờ review"; cột SV để `[SV điền]` | – |
+| Open points are questions | 2 | Không có quyết định mới | – |
+| Commit and log follow the project rules | 2 | `[skill][design]`, `[skill][plan]`, `[forms]` là các commit riêng, đã push | – |
+| Parameters are properties with the final values as defaults | 2 | Các `${__P(…)}` trong Thread Group, User Defined Variables và HTTP Request Defaults | – |
+| The plan follows the workflow exactly | 2 | Thứ tự `01 Search products` → `02 Product detail` đúng `workflow.md` §1 | – |
+| Content assertions on every measured sampler | 2 | Search: 1 assertion nội dung; detail: 2 assertion nội dung | Review phải chứng minh các assertion fail khi response sai |
+| Named status failures survive in the CSV `.jtl` | N/A | Không sampler nào tự kiểm status (không có login) | – |
+| Fresh-state check in setUp | N/A | Không ghi dữ liệu, không có setUp (`workflow.md` §4) | – |
+| A failed step ends the iteration | 2 | `on_sample_error` = `startnextloop` | – |
+| One listener of the scenario's report view | 2 | Summary Report | – |
+| The commands in the plan comment equal those in the design file | 2 | Giống từng chữ với `load.md` §3; không có `-f` | Review chạy mỗi lệnh 2 lần |
+| The generated plan is committed before the review | 2 | `fa91d3e` | – |
+| Every request has a timeout | 2 | `connect_timeout` và `response_timeout` trong HTTP Request Defaults; không sampler nào ghi đè | – |
+| Each timer precedes its sampler | 2 | Mỗi Uniform Random Timer nằm dưới đúng sampler mà nó đứng trước, tính theo `think_scale` | Review đo khoảng nghỉ thực tế |
+| setUp samples can be filtered out | N/A | Không có setUp | – |
+| Several main thread groups run at the same time | N/A | Chỉ có một thread group chính | – |
+
+**Gate: passed**
+
+### Cần bạn quyết định
+
+Không có quyết định mới ở bước này. Plan được giữ nguyên bản để bước review cho thấy AI sai ở đâu (nếu có).
+
+**Bước tiếp theo:** Review the plan cho Load. Bước này chạy các check trên bản nháp của plan và trên backend vừa khởi động lại:
+- smoke, kèm đo size response của `Pro`
+- think-time
+- assertion phải fail với `zzzz`, `9999`, `iPhone'`
+- chạy lệnh đúng như đã ghi, 2 lần
+- đối chiếu các con số với nguồn
+- report view
+
+Bạn gõ "bước Review the plan cho Load".
+```
+
+- **Used in:** `load.md` (Final value), `test-plans/skill-demo/23120046_ReadHeavy_Load_20261201.jmx` (bản AI sinh); AI-02 Artifact #41
+
+---
+
+## Prompt130 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 03:37 01/12/2026
+- **Output received:** 03:55 01/12/2026
+- **Feature / step:** Skill demo – Review the plan Load (performance-testing)
+- **Purpose:** Review plan Load bằng các lần chạy kiểm: smoke, size `Pro`, think-time, assertion fail, lệnh chạy 2 lần, số liệu
+- **Prompt (verbatim):**
+
+```text
+bước Review the plan cho Load
+```
+
+- **AI output (verbatim):**
+
+```text
+Plan vừa thay đổi trên đĩa sau khi bạn mở nó, nên mình kiểm tra thay đổi đó trước khi review.
+Bash Check what changed in the plan file
+Bash Read Task 1 Load check-run table
+Bash Prepare scratch plan copy and backend wrapper
+Bash Run smoke check and list every sample
+Bash Compare Pro vs one-product search times over 300 iterations
+Bash Measure think-time gaps at multiplier 0 and 1
+Bash Run wrong-answer checks A and B and show failures
+Lệnh bị chặn vì có `rm` dùng biến shell. Mình viết lại: đường dẫn ghi rõ, tên file `.jtl` mới (nên không cần xóa), không dùng `bash -c`.
+Bash Write bad CSVs and the two check plan copies
+Bash Run wrong-answer checks A and B and show failures
+Bash Rerun the wrong-name row with XML assertion results
+Bash Test whether the leading space breaks JMeter loading
+Bash Compare plan defaults and commands with load.md
+Bash Run the exact official command once (350 s)
+Trong lúc lần chạy 350 s đang chạy, mình ghi kết quả các check đã xong vào `load.md` §4. Đọc lại phần đó trước, vì file đã đổi sau lần chỉnh trước.
+Bash Locate section 4 lines in load.md
+Lần chạy báo xong ngay, sớm hơn nhiều so với 350 s, nên mình xem log.
+Bash Read the run-command log
+Bash Create parent folders and rerun the exact command
+Lệnh đang chạy 350 s. Trong lúc chờ, mình ghi kết quả các check vào `load.md` §4.
+Read /home/hg/source/software-testing/week05/test-plans/skill-demo/design/load.md
+Edit /home/hg/source/software-testing/week05/test-plans/skill-demo/design/load.md
+Edit /home/hg/source/software-testing/week05/test-plans/skill-demo/design/load.md
+Bash Fix the port line reference and the unverified claim
+Đã sửa xong. Lần chạy lệnh chính thức thứ hai vẫn đang chạy (khoảng 6 phút); mình chờ thông báo rồi mới ghi kết quả check "Run command".
+Bash Read result of the exact-command run and its stats
+Bash Rerun without deleting old results
+Bash Delete check results and run the command a second time
+Lần chạy thứ hai đầy đủ (350 s) đang chạy. Khi có thông báo, mình sẽ ghi kết quả, xóa sạch các thư mục kết quả để chừa chỗ cho lần chạy chính thức, rồi chốt bước review.
+Bash Read the second run result and stats
+Bash Remove check-run outputs from the official folders
+Bash Record run-command result and commit the review
+Bash Add AI-02 review row, commit and push
+## Bước Review the plan — Load (skill demo, read-heavy)
+
+Review chạy trên plan đúng như lúc sinh (`fa91d3e`), mỗi check trên một backend vừa khởi động lại. Kết quả nằm ở [load.md §4](test-plans/skill-demo/design/load.md), commit `1de75c9`, đã push. **Plan chưa được sửa gì**, chờ bạn quyết định.
+
+### Kết quả các check
+
+| Check | Kết quả |
+| --- | --- |
+| Smoke | 3 thread × 5 vòng = 30 sample, **0 lỗi**. Dùng 5 vòng để đọc hết 15 dòng CSV. Tiếng Việt được gửi đúng: `B%C3%A0n+ph%C3%ADm` |
+| Size của `Pro` (lưu ý của bạn) | **827 bytes**, so với 450–480 bytes của các từ khóa ra 1 sản phẩm. Đo thêm 300 vòng: `Pro` có p95 2 ms, các từ khóa khác p95 3 ms, nên **`Pro` không chậm hơn** |
+| Think-time | Hệ số 1: trước search 2,5–6,2 s (khoảng đặt 2–8 s), trước detail 2,3–5,7 s (khoảng đặt 1,5–6 s). Hệ số 0: 1–3 ms; riêng vòng đầu khoảng 120 ms, có lẽ là khởi động lạnh |
+| Assertion fail khi response sai | `zzzz` → fail, found `[]`. `iPhone` nhưng chờ id 2 → fail, found `[1]`. `iPhone'` → fail `STATUS 500`. `NOT_FOUND` (trả `200 {}`) → fail `No results for path`. **Sai tên sản phẩm → fail nhưng message trong `.jtl` bị rỗng** (lỗi 1) |
+| Run command | Lần đầu **dừng ngay vì chưa có thư mục `reports/skill-demo/`** (lỗi 2). Sau khi tạo thư mục, chạy được 2 lần đầy đủ: 3 656 và 3 729 sample, 0 lỗi, p95 2 ms. Nếu không xóa kết quả cũ thì JMeter chặn và `.jtl` cũ không bị đụng tới. Kết quả của các lần check đã được xóa, thư mục để trống cho lần chạy chính thức |
+| Numbers | 9 property và các timer khớp `load.md`; 2 lệnh trong comment của plan giống từng chữ |
+| Accounts / Lockout / Stale state / Same workflow | N/A, đã ghi lý do |
+| Report view | **Bạn làm trong GUI**: mở plan → chọn "Summary Report (Load report view)" → *Browse…* → `scratch/skill-demo/review/smoke.jtl`, không save plan. Chỉ được thấy 2 label `01` và `02` |
+
+### Những gì AI sai hoặc bỏ sót
+
+| # | Lỗi | Vì sao (đề xuất) | Cách sửa (đề xuất) |
+| ---: | --- | --- | --- |
+| 1 | `02 Product detail` có 2 assertion JSON. Assertion `$.id` đạt nhưng để lại message **rỗng**, và `.jtl` CSV giữ chính message rỗng đó, nên khi sai sản phẩm thì **không còn lý do fail** trong file kết quả. Skill yêu cầu mỗi sampler chỉ một assertion nội dung | Giới hạn của model: thêm một assertion cho mỗi trường, không theo quy tắc "one per sampler" của skill | Giữ một assertion `$.name` = `expected_name`, bỏ `$.id`. Tên sản phẩm trong seed là duy nhất, và id trên URL chính là id mà search trả về. Sau khi sửa sẽ kiểm lại rằng `200 {}` vẫn fail |
+| 2 | Các bước chạy chỉ ghi "kiểm thư mục rỗng", không tạo thư mục cha, nên trên một bản clone mới lệnh dừng ngay | Giới hạn của model: chép các bước của Task 1, nơi `reports/` đã có sẵn | Thêm `mkdir -p results/skill-demo/load reports/skill-demo scratch/skill-demo` vào §3 và §5; giữ nguyên lệnh chạy |
+
+AI-02: thêm dòng **#42** cho bước review; dòng #41 đổi đánh giá thành INCOMPLETE (đề xuất), vì plan có 2 lỗi (`3bcaae1`).
+
+### AI self-review
+
+| Criterion | Score | Evidence | Action |
+| --- | --- | --- | --- |
+| Only the current step was done | 2 | Chỉ ghi `load.md` §4 và AI-02; plan chưa sửa | – |
+| The previous step is committed before this one starts | 2 | `cd8ee22` đã push. Thay đổi duy nhất chưa commit là dấu cách trong `.jmx`, không do agent | Xem phần quyết định |
+| The human's corrections from the last reply are applied | 2 | Đã đo size của `Pro` như lưu ý ở bước Test data | – |
+| Human-only content is left to the human | 2 | Cột "Vì sao" và "Cách sửa" ghi (proposed); "Decided by" để *waiting* | – |
+| Open points are questions | 2 | Xem phần "Cần bạn quyết định" | – |
+| Commit and log follow the project rules | 2 | `[skill][review]` và `[forms]` là 2 commit riêng, đã push | – |
+| Every check of the skill's table was run or marked N/A with a reason | 1 | Đủ, trừ check Report view vì cần GUI | Bạn kiểm trong GUI |
+| Assertions were shown to fail on wrong answers | 2 | Cả 4 assertion đều fail khi có response sai, kèm lệnh và giờ chạy | – |
+| Lockout and stale state were tested | N/A | Không có login, không ghi dữ liệu (`workflow.md` §4) | – |
+| Every finding is in the review table | 2 | §4.2 có 2 dòng | – |
+| Only agreed fixes were applied, then re-checked | 1 | Chưa sửa gì | Sửa sau khi bạn quyết |
+
+**Gate: blocked by "Only agreed fixes were applied, then re-checked"**. Điểm chặn này chỉ chờ bạn quyết định 4 mục dưới, và chờ bạn kiểm Report view.
+
+### Cần bạn quyết định
+
+- **Lỗi 1 (assertion của detail)**
+  - Vì sao bạn quyết: bạn chốt cách sửa và nguyên nhân.
+  - Lựa chọn: (a) chỉ giữ `$.name`; (b) thay cả hai bằng một JSR223 kiểm cả id lẫn name, ghi một message chung; (c) giữ nguyên và chấp nhận mất message.
+  - Đề xuất: **(a)**, đơn giản và đúng quy tắc "mỗi sampler một assertion". Nguyên nhân đề xuất: giới hạn của model.
+- **Lỗi 2 (thư mục)**
+  - Lựa chọn: thêm `mkdir -p` vào các bước, hoặc không.
+  - Đề xuất: **thêm**. Nguyên nhân đề xuất: giới hạn của model.
+- **Label `Pro`**
+  - Theo lưu ý của bạn: số đo cho thấy `Pro` không chậm hơn (p95 2 ms so với 3 ms), size 827 bytes so với 450–480 bytes.
+  - Đề xuất: **giữ chung 1 label search**.
+- **Dấu cách thừa trước `<?xml`** trong `.jmx`
+  - Đây không phải thay đổi của agent; có vẻ phát sinh khi bạn mở file trong IDE. JMeter vẫn đọc được.
+  - Đề xuất: **bỏ đi** (`git checkout -- test-plans/skill-demo/23120046_ReadHeavy_Load_20261201.jmx`), để plan đã review chỉ khác bản AI sinh ở các chỗ sửa. Mình làm khi bạn đồng ý.
+
+**Bước tiếp theo:** áp dụng các cách sửa bạn chọn, kiểm lại smoke và check assertion, rồi commit plan đã review. Sau đó là bước Baseline.
+```
+
+- **Used in:** `load.md` §4; AI-02 Artifact #42
+
+---
+
+## Prompt131 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 03:58 01/12/2026
+- **Output received:** 04:00 01/12/2026
+- **Feature / step:** Skill demo – Sửa plan + Baseline Load (performance-testing)
+- **Purpose:** Chốt 2 cách sửa, bỏ dấu cách thừa, giữ 1 label search, chạy baseline
+- **Prompt (verbatim):**
+
+```text
+đồng ý các đề xuất, sửa plan rồi bước Baseline
+```
+
+- **AI output (verbatim):**
+
+```text
+Thứ tự làm: bỏ dấu cách thừa → sửa lỗi 1 (một commit) → sửa lỗi 2 (một commit) → ghi các quyết định → chạy lại các check bị ảnh hưởng → Baseline.
+Bash Drop the stray space and locate detail assertions
+Đã bỏ dấu cách thừa. **Sửa lỗi 1**: bỏ assertion `$.id`, chỉ giữ một assertion `$.name` cho detail.
+Read /home/hg/source/software-testing/week05/test-plans/skill-demo/23120046_ReadHeavy_Load_20261201.jmx
+Edit /home/hg/source/software-testing/week05/test-plans/skill-demo/23120046_ReadHeavy_Load_20261201.jmx
+Kiểm lại lỗi 1 trên bản copy mới của plan đã sửa:
+- smoke;
+- dòng sai tên (lần C trước đây, giờ với CSV output);
+- `NOT_FOUND` → `200 {}` (lần B).
+Bash Re-run smoke and wrong-answer checks on the fixed plan
+Bash Find the rows to update in load.md
+Bash Record fix 1 in the review table and commit with the plan
+**Sửa lỗi 2**: thêm bước tạo thư mục vào §3 (baseline và lệnh chính thức) và §5.
+Read /home/hg/source/software-testing/week05/test-plans/skill-demo/design/load.md
+Bash Add folder creation steps and commit fix 2
+Ghi quyết định về label `Pro` vào `data.md`, kèm số đo.
+Bash Record the Pro label decision and push
+Các cách sửa đã commit và push. Giờ đến **bước Baseline**: tạo thư mục, kiểm đầu ra chưa tồn tại, khởi động lại backend, chạy đúng lệnh ở §3.
+Bash Run the baseline on a fresh backend
+Bash Compute p95_base with jtl_stats and cross-check the report
+Bash Read p95 from the dashboard statistics.json
+Kết quả của script và của HTML report khớp nhau ở mọi label. Mình ghi kết quả vào `load.md` §3, kèm ngưỡng p95 tính từ tiêu chí đã chốt.
+Bash Record the baseline result and commit
+Bash Update AI-02 rows, commit and push
+## Sửa plan, rồi bước Baseline — Load (skill demo, read-heavy)
+
+### Plan đã sửa theo các quyết định của bạn (mỗi quyết định một commit, đã push)
+
+| Quyết định | Commit | Đã kiểm lại |
+| --- | --- | --- |
+| Lỗi 1: detail chỉ còn một assertion `$.name` = `expected_name` | `15c35a1` | Trên plan đã sửa: sai tên sản phẩm → `.jtl` CSV có message đầy đủ (`expected to be 'iPhone 15 Pro Max', but found 'MacBook Pro M3'`); `200 {}` → `No results for path: $['name']`; smoke 30 sample, 0 lỗi |
+| Lỗi 2: `mkdir -p` các thư mục kết quả trước baseline và trước lần chạy chính thức (`load.md` §3, §5) | `3e44399` | Lệnh baseline chạy được. Lưu ý: `scratch/skill-demo/` đã có sẵn từ lúc review, nên lần này chưa thử được tình huống thư mục bị thiếu |
+| Giữ chung 1 label search, kèm số đo size và thời gian | `93a7f60` | – |
+| Bỏ dấu cách thừa trước `<?xml` | – | Đã khôi phục bản đã commit; plan đã review chỉ khác bản AI sinh ở assertion của detail |
+
+### Baseline
+
+Lệnh chạy đúng như `load.md` §3. Backend vừa khởi động lại; đã kiểm PID qua thư mục làm việc và dừng sau khi chạy xong.
+
+Thời gian: **03:59:35.569 – 03:59:36.289**. Kết quả: 200 sample, **0 lỗi**. Commit `6518cf7`.
+
+| Label | Samples | p95_base | Max | Ngưỡng p95 cho lần chạy chính thức |
+| --- | ---: | ---: | ---: | ---: |
+| 01 Search products | 100 | **3,00 ms** | 44 ms | **8,00 ms** |
+| 02 Product detail | 100 | **2,95 ms** | 4 ms | **7,95 ms** |
+
+- Số liệu do `jtl_stats.py` tính, khớp `statistics.json` của HTML report (*95th pct* 3,00 / 2,95 / 3,00).
+- Max 44 ms của search là sample đầu tiên (khởi động lạnh). Nó kéo p99 lên 43,59 ms nhưng không ảnh hưởng p95.
+- Sàn "+5 ms" đã có tác dụng thật: nếu chỉ dùng ×2 thì ngưỡng của search là 6 ms; với sàn, ngưỡng là 8 ms.
+
+AI-02: thêm dòng **#43**; ghi các quyết định của bạn vào dòng #42 (`163fb9f`).
+
+### AI self-review
+
+| Criterion | Score | Evidence | Action |
+| --- | --- | --- | --- |
+| Only the current step was done | 2 | Các cách sửa đã duyệt, baseline và AI-02 | – |
+| The previous step is committed before this one starts | 2 | Các cách sửa đã commit (`15c35a1`, `3e44399`, `93a7f60`) trước khi chạy baseline | – |
+| The human's corrections from the last reply are applied | 2 | Đủ 4 quyết định, mỗi quyết định một commit hoặc một lần khôi phục | – |
+| Human-only content is left to the human | 2 | Cột duyệt của dòng #43 để `[SV điền]` | – |
+| Open points are questions | 2 | Xem phần "Cần bạn quyết định" | – |
+| Commit and log follow the project rules | 2 | `[skill][review]`, `[skill][data]`, `[skill][run]`, `[forms]`; đã push | – |
+| Only agreed fixes were applied, then re-checked | 2 | Lỗi 1 kiểm lại bằng 3 lần chạy; lỗi 2 kiểm qua lần chạy baseline | – |
+| Fresh backend, 1 thread, no think-time, the decided iterations | 2 | Backend khởi động 03:59:33; `-Jthreads=1 -Jthink_scale=0 -Jloops=100`; 100 sample mỗi label | – |
+| p95 from the analysis script, checked against the report | 2 | `jtl_stats.py` khớp `statistics.json`; có giờ của sample đầu và sample cuối | – |
+| Result in the scenario design file | 2 | `load.md` §3, không ghi vào `workflow.md` | – |
+
+**Gate: passed**
+
+### Cần bạn quyết định
+
+- **Kiểm Report view (bạn làm)**
+  - Đây là check duy nhất của review còn mở. Skill yêu cầu làm **trước lần chạy chính thức**, vì sau khi chạy thì không được sửa plan nữa.
+  - Cách làm: mở plan trong JMeter GUI → chọn "Summary Report (Load report view)" → *Browse…* → `scratch/skill-demo/review/fix_smoke.jtl` → **không save plan**.
+  - Kết quả mong đợi: chỉ có 2 label `01 Search products` và `02 Product detail`.
+  - Bạn cho mình biết kết quả để ghi vào `load.md` §4.1.
+
+**Bước tiếp theo:** Official run cho Load. Mình sẽ đưa đủ các bước để bạn tự chạy cạnh `htop`: tạo thư mục, khởi động lại backend và lấy PID, kiểm thư mục rỗng, chạy lệnh, chụp ảnh. Bạn gõ kết quả kiểm Report view, rồi "bước Official run cho Load".
+```
+
+- **Used in:** `.jmx` đã review, `load.md` §3–§4, `data.md` §3; AI-02 Artifact #42 (cột SV), #43
+
+---
+
+## Prompt132 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 04:03 01/12/2026
+- **Output received:** 04:03 01/12/2026
+- **Feature / step:** Skill demo – Report view (performance-testing)
+- **Purpose:** Hỏi lệnh mở JMeter GUI để kiểm report view
+- **Prompt (verbatim):**
+
+```text
+lệnh mở jmeter gui
+```
+
+- **AI output (verbatim):**
+
+````text
+Chạy lệnh này trong terminal, ở thư mục `week05/`:
+
+```bash
+cd /home/hg/source/software-testing/week05
+jmeter -t test-plans/skill-demo/23120046_ReadHeavy_Load_20261201.jmx &
+```
+
+`-t` mở GUI và nạp sẵn plan; `&` để terminal vẫn dùng được. JMeter in vài dòng WARN lúc khởi động, không sao.
+
+**Sau khi GUI mở:**
+1. Ở cây bên trái, chọn **Summary Report (Load report view)**.
+2. Ở ô *Write results to file / Read from file*, bấm **Browse…** rồi chọn `scratch/skill-demo/review/fix_smoke.jtl`.
+3. Kiểm: bảng chỉ có 2 dòng `01 Search products`, `02 Product detail` (cộng dòng TOTAL), mỗi dòng 15 sample, Error % = 0.
+4. Đóng JMeter. Nếu nó hỏi lưu thay đổi thì chọn **No**: plan đã review không được sửa, và bước Browse… đã ghi tên file vào listener.
+
+Nếu muốn, bạn chụp màn hình bảng này vào `evidence/skill-demo/`, ví dụ `report-view-check.png`. Sau đó gõ kết quả cho mình, rồi "bước Official run cho Load".
+````
+
+- **Used in:** not used (trả lời lệnh; kết quả kiểm ghi ở `load.md` §4.1 lượt sau)
+
+---
+
+## Prompt133 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 04:05 01/12/2026
+- **Output received:** 04:13 01/12/2026
+- **Feature / step:** Skill demo – Official run Load (performance-testing)
+- **Purpose:** Báo report view đúng 2 label, chạy chính thức Load không chụp ảnh
+- **Prompt (verbatim):**
+
+```text
+report view đúng 2 label, bước Official run cho Load
+ko cần chụp màn hình, chạy tiếp
+```
+
+- **AI output (verbatim):**
+
+```text
+Ghi kết quả check Report view trước, rồi chuẩn bị lần chạy chính thức. Mình xem script đo tài nguyên để lần chạy có bằng chứng CPU/RAM của backend.
+Bash Read the resource monitor script
+Bash Record report view check, prepare empty folders
+Bash Start the backend for the official run
+Bash Verify the backend PID, folder and port
+Bash Record backend CPU and memory each second
+Bash Run the official read-heavy Load test (350 s)
+Kiểm tra script ghi tài nguyên đã bám đúng PID của backend:
+Bash Check the resource monitor attached to the backend
+Script đang ghi đúng PID 3394733. Lần chạy chính thức bắt đầu khoảng 04:05:5x và kéo dài 350 s. Khi có thông báo xong, mình sẽ dừng script ghi tài nguyên và backend, tính thống kê rồi commit kết quả.
+Bash Read the official run log
+Lần chạy xong (exit 0), có `.jtl` và HTML report. Giờ dừng script ghi tài nguyên rồi dừng backend theo đúng PID.
+Bash Stop the resource monitor and the backend by PID
+Bash Check pidstat and stop the backend by PID
+Bash Compute official run statistics and cross-check the report
+Bash Show p95 per 30 s window and current machine load
+Bash Backend CPU per 30 s window of the run
+Bash Check files are tracked and read section 5
+Bash Record the official run and commit results together
+Bash Fix wording, add AI-02 row, commit and push
+## Bước Official run — Load (skill demo, read-heavy)
+
+Kết quả check Report view đã ghi vào `load.md` §4.1 (`1f98126`). Lần chạy chính thức đã xong; `.jtl`, HTML report và log tài nguyên ở cùng một commit `725cf03`, đã push.
+
+### Lần chạy
+
+| Mục | Giá trị |
+| --- | --- |
+| Thời gian | 04:05:58 – 04:11:46, lệnh đúng như §3, exit 0 |
+| Trước khi chạy | Đã tạo thư mục; `results/…/load/` trống, `reports/…/load/` chưa có. Backend mới, PID 3394733 (đã kiểm thư mục làm việc và cổng 3000) |
+| `.jtl` / report | [results/skill-demo/load/…jtl](results/skill-demo/load/23120046_ReadHeavy_Load_20261201.jtl), [reports/skill-demo/load/index.html](reports/skill-demo/load/index.html). Không sửa tay; `jtl_stats.py` khớp `statistics.json` |
+| Tài nguyên | [evidence/skill-demo/resources.csv](evidence/skill-demo/resources.csv), 347 dòng trong khoảng chạy. Không có ảnh chụp, theo ý bạn |
+| 403 | N/A: không có login, `.jtl` chỉ có mã 200 |
+
+### So với tiêu chí đã chốt
+
+| Label | Samples | Lỗi | p95 | Ngưỡng | p99 | Max |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 01 Search products | 1 844 | 0 | **10 ms** | 8,00 ms | 15 | 67 |
+| 02 Product detail | 1 825 | 0 | **9 ms** | 7,95 ms | 13 | 70 |
+
+- **Tiêu chí lỗi: đạt (đề xuất).** 0 / 3 669 sample lỗi.
+- **Tiêu chí p95: không đạt (đề xuất).** Cả 2 label đều vượt ngưỡng.
+- Chỉ ghi lại, không chấm:
+  - throughput 10,55 req/s (tải đề xuất 11,4 req/s, có tính cả thời gian ramp-up);
+  - 0 response > 10 s;
+  - CPU backend trung bình 3,1 %, cao nhất 29 %;
+  - RSS 69,3 → 84,5 MB (+1,69 MB/phút).
+
+**p95 không cao suốt lần chạy mà tăng theo từng đợt.** Theo từng cửa sổ 30 s: 3, 3, 4, **13, 12**, 7, 3, 2, 2, 2, **10, 15** ms. Trong khi đó số thread (50) và tải (≈ 11 req/s) giữ nguyên.
+
+Những gì đã biết:
+- Trong các đợt p95 cao, CPU của backend cũng tăng (3,8–10 %, so với khoảng 2 %).
+- Hai lần kiểm lúc review dùng đúng lệnh này có p95 2 ms.
+- Trên máy lúc đó còn một app Node.js khác dùng 53 % CPU, cùng OBS, Docker, Firefox và VS Code.
+
+Mình **chưa xác định được nguyên nhân** và không đoán trong file. Phần này dành cho bước phân tích.
+
+**Một sơ suất của agent:** lệnh dừng script ghi tài nguyên dùng `pgrep -f`, mẫu này khớp luôn shell của chính lệnh đó nên lệnh tự dừng giữa chừng. Script ghi tài nguyên vẫn đã dừng, và backend được dừng theo đúng PID ở lệnh tiếp theo. Lần chạy và các file kết quả không bị ảnh hưởng. Đã ghi vào AI-02.
+
+AI-02: thêm dòng **#44** (`31ce2f4`).
+
+### AI self-review
+
+| Criterion | Score | Evidence | Action |
+| --- | --- | --- | --- |
+| Only the current step was done | 2 | Report view, lần chạy, §5, AI-02 | – |
+| The previous step is committed before this one starts | 2 | `163fb9f` đã push; `git status` sạch | – |
+| The human's corrections from the last reply are applied | 2 | Kết quả Report view đã ghi; không chụp ảnh theo ý bạn | – |
+| Human-only content is left to the human | 2 | Verdict ghi (proposed); nguyên nhân p95 để mở | – |
+| Open points are questions | 2 | Xem phần "Cần bạn quyết định" | – |
+| Commit and log follow the project rules | 2 | `.jtl`, report và log tài nguyên chung một commit `[skill][run]`; AI-02 commit riêng | – |
+| Fresh backend, empty result folders | 2 | Backend khởi động 04:05:41, PID đã kiểm; thư mục đã kiểm lúc 04:05 | – |
+| CLI run with the commands of the design file | 2 | Lệnh §3 nguyên văn: interval 5, granularity 5000, `statistic_window=-1` | – |
+| Tool and resource monitor in one screenshot | 0 | Bạn chọn không chụp. Thay bằng log CPU/RSS mỗi giây | Bạn quyết định (xem dưới) |
+| Refused logins counted | N/A | Không có login; `.jtl` chỉ có mã 200 | – |
+| Results are untouched | 2 | `.jtl` và report đúng như JMeter ghi; đã đối chiếu với script | – |
+
+**Gate: blocked by "Tool and resource monitor in one screenshot"**. Điểm chặn này chờ bạn quyết định.
+
+### Cần bạn quyết định
+
+- **Verdict của lần chạy Load**
+  - Vì sao bạn quyết: verdict là của bạn.
+  - Lựa chọn:
+    - (a) Giữ lần chạy này, verdict **không đạt p95**, kèm bảng p95 theo cửa sổ.
+    - (b) Coi lần chạy là không hợp lệ (máy bị nhiễu), xóa và chạy lại.
+  - Đề xuất: **(a)**. Lần chạy hoàn thành bình thường và không có lý do được ghi lại nào để loại nó; chạy lại cho đến khi đạt là chọn lọc kết quả. Nguyên nhân sẽ được tìm ở bước phân tích.
+- **Ảnh chụp màn hình**
+  - Vấn đề: skill yêu cầu ảnh JMeter + `htop` cùng khung, nhưng lần này không có.
+  - Lựa chọn: (a) chấp nhận log CPU/RSS thay ảnh và ghi vào phần giới hạn; (b) dùng một khung hình từ video bạn đang quay, nếu có quay lần chạy này.
+  - Đề xuất: **(b) nếu có khung hình, không thì (a)**.
+
+**Bước tiếp theo:** theo kế hoạch, phần còn lại của video là tạo plan Stress và Spike, rồi dùng skill analyzing-performance-results để làm bước Statistics và đi tìm chỗ AI đọc sai số liệu trên `.jtl` này. Bạn gõ quyết định của mình, rồi "bước Parameters + Generate cho Stress".
+```
+
+- **Used in:** `load.md` §4.1, §5; `results/skill-demo/load/`, `reports/skill-demo/load/`, `evidence/skill-demo/resources.csv`; AI-02 Artifact #44
+
+---
+
+## Prompt134 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 04:15 01/12/2026
+- **Output received:** 04:20 01/12/2026
+- **Feature / step:** Skill demo – Parameters + Generate Stress (performance-testing)
+- **Purpose:** Chốt verdict Load và giới hạn ảnh chụp, probe năng lực, thông số và plan Stress
+- **Prompt (verbatim):**
+
+```text
+đồng ý các đề xuất, bước Parameters + Generate cho Stress
+ko cần thêm ảnh chụp màn hình
+```
+
+- **AI output (verbatim):**
+
+```text
+Ghi 2 quyết định của bạn trước (verdict và giới hạn về ảnh chụp), mỗi quyết định một commit.
+Bash Record the Load verdict and commit
+Bash Add the screenshot limitation to the report and commit
+Giờ đến **Stress**. Mình đọc cách Task 1 chọn thông số Stress (có lần đo năng lực tối đa), để đi theo cùng phương pháp nhưng với số đo của nhóm read-heavy.
+Bash Read Task 1 Stress parameter section
+Bash Capacity probe at 1, 4, 16, 64 threads without think-time
+Bash See how the Task 1 Stress plan builds its staircase
+Write /home/hg/source/software-testing/week05/test-plans/skill-demo/design/stress.md
+Kiểm lại hai con số tính tay trong file: cỡ mỗi dòng `.jtl` và khoảng think-time trước detail sau khi làm tròn.
+Bash Check jtl row size and rounded timer values
+Bash Fix the rounded ranges and commit the Stress design
+Bash Generate the Stress plan from the reviewed Load plan
+Bash Commit the generated Stress plan and AI-02 row, push
+## Bước Parameters + Generate the plan — Stress (skill demo, read-heavy)
+
+**Các quyết định của bạn về Load đã được ghi:**
+- Verdict: lỗi **đạt**, p95 **không đạt**, giữ nguyên lần chạy, không chạy lại (`edc809b`).
+- Không có ảnh chụp: đã ghi vào phần giới hạn trong [HW05_Report.md §10](HW05_Report.md) (`4119fa6`).
+
+### Đo năng lực trước khi chọn thông số
+
+Lý do phải đo: lần chạy Load chỉ dùng khoảng 3 % CPU, nên không cho biết backend sẽ chậm lại ở mức tải nào. Mình chạy plan Load đã review, không think-time, mỗi mức 20 s, mỗi lần một backend mới:
+
+| Threads | Throughput ở các cửa sổ 5 s cuối (req/s) | p95 | Lỗi |
+| ---: | --- | ---: | ---: |
+| 1 | 1 578 · 1 970 | 1 ms | 0 |
+| 4 | 2 667 · 2 667 | 3 ms | 0 |
+| 16 | 2 574 · 2 490 | 11 ms | 0 |
+| 64 | 2 598 · 2 653 | 40 ms | 0 |
+
+**Năng lực ≈ 2 600 req/s.** Từ 4 thread trở lên, throughput không tăng thêm mà chỉ thời gian phản hồi tăng. Không có lỗi: mỗi thread chờ response xong mới gửi request tiếp, nên backend quá tải thì chậm đi chứ không báo lỗi.
+
+### Thông số đề xuất
+
+File: [stress.md](test-plans/skill-demo/design/stress.md), commit `95fa974`. Cột Final value đang để *waiting*, chờ bạn chốt.
+
+| Thông số | Đề xuất | Lý do cụ thể |
+| --- | --- | --- |
+| Cách tăng tải | 5 bậc, mỗi bậc là một bản copy của thread group | ISTQB §4.2.4 (tăng theo bậc). JMeter không có thread group tăng theo bậc nếu không cài plugin |
+| Thread mỗi bậc × số bậc | 20 × 5 | **Assumption**: 2 bậc dưới năng lực, 1 bậc bằng, 2 bậc trên |
+| `think_scale` | **0,005** | Tính theo công thức ISTQB §4.2.5 để bậc 3 (60 thread) đúng bằng năng lực đo được. Nếu giữ nhịp như Load thì cần khoảng 11 400 thread, một laptop không tạo nổi |
+| Ramp-up / hold mỗi bậc | 20 s / 60 s | Ramp-up theo JMeter §3.1. Hold 60 s là **assumption** |
+| Tổng thời gian | 400 s | Tính ra: 5 × 80 s; mọi bậc kết thúc cùng lúc |
+| Tải mỗi bậc | 874 · 1 749 · 2 623 · 3 497 · 4 372 req/s | Tương ứng 34 · 67 · 101 · 134 · 168 % năng lực |
+| Kích thước kết quả | khoảng 800 000 sample, khoảng 120 MB | Ước tính để bạn cân nhắc độ dài hold |
+| Tiêu chí | bão hòa: throughput < 90 % tải đặt ra (**assumption**); điểm gãy: lỗi đầu tiên; tải ổn định tối đa: 0 lỗi và p95 ≤ max(2 × base, 100 ms) | Mốc 100 ms là ngưỡng "tức thì" của NN/g |
+| Report view | Aggregate Report | Khác Summary Report của Load |
+| Baseline | Dùng lại baseline của Load | Cùng plan, cùng các request |
+
+### Plan đã sinh
+
+[23120046_ReadHeavy_Stress_20261201.jmx](test-plans/skill-demo/23120046_ReadHeavy_Stress_20261201.jmx), commit `ebbdb43`, đúng như lúc sinh, **chưa chạy**.
+
+Plan được sinh bằng script từ plan Load đã review:
+- 5 bậc: độ trễ 0/80/160/240/320 s, thời lượng 400/320/240/160/80 s, tính từ các property;
+- `serialize_threadgroups` = false, để các bậc chạy chồng lên nhau;
+- `think_scale` mặc định 0,005;
+- listener Aggregate Report;
+- sampler, assertion, extractor và timer giữ nguyên.
+
+AI-02: thêm dòng **#45**; ghi quyết định của bạn vào dòng #44 (`ff1a2cd`).
+
+### AI self-review
+
+| Criterion | Score | Evidence | Action |
+| --- | --- | --- | --- |
+| Only the current step was done | 2 | Hai bước bạn yêu cầu, mỗi bước một commit | – |
+| The previous step is committed before this one starts | 2 | Các quyết định về Load đã commit trước | – |
+| The human's corrections from the last reply are applied | 2 | Verdict và giới hạn về ảnh chụp đã ghi | – |
+| Human-only content is left to the human | 2 | Final value *waiting*; cách đọc kết quả probe ghi (proposed) | – |
+| Every number has a source or is marked assumption | 2 | `stress.md` §1–§2 | – |
+| No design file is cited as a source | 2 | Năng lực từ probe; base từ `.jtl` baseline | – |
+| Durations match the load profile | 2 | Thời lượng bậc i = 400 − độ trễ của bậc i | – |
+| The offered load is computed | 2 | 43,7 req/s mỗi thread | – |
+| Pass criteria are set before the official run | 1 | Mới là đề xuất | Chờ bạn |
+| Accounts ≥ the threads of the plan | N/A | Không có tài khoản | – |
+| Parameters are properties with the final values as defaults | 1 | Mặc định là giá trị đề xuất | Đổi nếu bạn chốt khác |
+| The plan follows the workflow exactly | 1 | Sinh từ plan Load đã review | Check "Same workflow" ở bước review |
+| Several main thread groups run at the same time | 2 | `serialize_threadgroups` = false | – |
+| One listener of the scenario's report view | 2 | Aggregate Report | – |
+| The commands in the plan comment equal those in the design file | 2 | Cùng nội dung với `stress.md` §3 | – |
+| The generated plan is committed before the review | 2 | `ebbdb43` | – |
+
+**Gate: blocked by "Pass criteria are set before the official run"**. Điểm chặn này chỉ chờ bạn chốt.
+
+### Cần bạn quyết định
+
+- **Các thông số Stress**
+  - Lựa chọn: đồng ý tất cả, hoặc nêu chỗ cần đổi.
+  - Đề xuất: **đồng ý**.
+- **Hold 60 s**
+  - Vấn đề: khoảng 120 MB `.jtl` nếu chạy thật.
+  - Lựa chọn: (a) 60 s, giống Task 1; (b) 30 s, khoảng 70 MB, vẫn đủ sample cho p95/p99.
+  - Đề xuất: **(a)**. Plan này không chạy chính thức trong demo, và giữ giống Task 1 thì so sánh được với nhau.
+
+**Bước tiếp theo:** Review cho Stress, chỉ gồm 2 lệnh check "Same workflow" so với plan Load và một lần smoke ngắn. Sau đó là Parameters + Generate cho Spike. Bạn gõ quyết định, rồi "bước Review cho Stress".
+```
+
+- **Used in:** `load.md` §5.1, `HW05_Report.md` §10, `test-plans/skill-demo/design/stress.md`, `23120046_ReadHeavy_Stress_20261201.jmx`; AI-02 Artifact #45
+
+---
+
+## Prompt135 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 04:21 01/12/2026
+- **Output received:** 04:23 01/12/2026
+- **Feature / step:** Skill demo – Review Stress (performance-testing)
+- **Purpose:** Chốt thông số Stress, kiểm Same workflow + smoke
+- **Prompt (verbatim):**
+
+```text
+đồng ý các đề xuất, bước Review cho Stress
+```
+
+- **AI output (verbatim):**
+
+```text
+Ghi các quyết định về Stress trước: Final value = giá trị đề xuất, giữ nguyên nhãn assumption.
+Bash Fill Stress final values and commit decisions
+Còn 2 dòng là assumption nhưng chưa được gắn nhãn: think-time trước `02` (lý do ghi "Same as above") và ngưỡng bão hòa 90 %. Sửa lại cho đủ:
+Bash Mark two remaining assumptions and commit
+Giờ đến **Review cho Stress**. Đầu tiên là 2 lệnh "Same workflow" của skill, so với plan Load đã review:
+Bash Run the two Same workflow commands
+Bash Compare each step subtree with the Load subtree
+Bash Smoke-run a scaled-down Stress staircase
+Bash Record Stress review, AI-02 row, commit and push
+## Bước Review cho Stress (skill demo, read-heavy)
+
+**Các quyết định của bạn đã được ghi:** Final value = giá trị đề xuất, hold 60 s (`495c0a1`). Mình bổ sung nhãn assumption còn thiếu ở 2 dòng: think-time trước detail và ngưỡng bão hòa 90 % (`6377e53`).
+
+### Các check
+
+Phạm vi theo CLAUDE.md "Skill demo": chỉ "Same workflow" và một lần smoke. Kết quả ở [stress.md §4](test-plans/skill-demo/design/stress.md), commit `3153836`, đã push.
+
+| Check | Kết quả |
+| --- | --- |
+| Same workflow: tên phần tử | Chỉ khác ở tên plan, 5 thread group (`Stress step 1…5`) và listener (Aggregate Report), đúng như skill cho phép |
+| Same workflow: số sampler | `01 Search products` ×5, `02 Product detail` ×5, tức mỗi thread group một lần |
+| Same workflow: nội dung (kiểm thêm) | Cây con của cả 5 bậc **giống từng ký tự** cây con của plan Load đã review. Phần tử cấp plan chỉ khác tên, comment và `think_scale` = 0,005 |
+| Smoke | Bậc thang thu nhỏ chỉ bằng property: 2 thread mỗi bậc, ramp-up 1 s, hold 4 s, tổng 25 s. Kết quả 6 265 sample, **0 lỗi**, p95 2 ms. Các bậc bắt đầu lúc 0 / 4,9 / 9,9 / 15,0 / 20,0 s và đều chạy đến 24,9 s, tức **chồng lên nhau đúng thiết kế**. Khoảng 42 req/s mỗi thread, khớp con số 43,7 req/s đã tính |
+
+**Những gì AI sai hoặc bỏ sót:** không tìm thấy lỗi nào trong phạm vi 2 check này. Bảng có ghi rõ những gì **không** được kiểm vì nằm ngoài phạm vi demo: chạy đủ 400 s, report view trong GUI, chạy lệnh 2 lần.
+
+AI-02: thêm dòng **#46**; dòng #45 ghi quyết định của bạn, đánh giá đổi thành VALID (`780c7bd`).
+
+### AI self-review
+
+| Criterion | Score | Evidence | Action |
+| --- | --- | --- | --- |
+| Only the current step was done | 2 | Ghi quyết định, 2 check, AI-02 | – |
+| The previous step is committed before this one starts | 2 | `ff1a2cd` đã push | – |
+| The human's corrections from the last reply are applied | 2 | Final value đã ghi; bổ sung 2 nhãn assumption còn thiếu | – |
+| Human-only content is left to the human | 2 | Cột "Decided by" ghi phạm vi bạn đã chọn; cột duyệt của dòng #46 để `[SV điền]` | – |
+| Commit and log follow the project rules | 2 | `[skill][design]`, `[skill][review]`, `[forms]`; đã push | – |
+| Every check of the skill's table was run or marked N/A with a reason | 2 | Các check ngoài phạm vi ghi rõ lý do: CLAUDE.md "Skill demo" | – |
+| Assertions were shown to fail on wrong answers | N/A | Assertion giống từng ký tự plan Load, và plan Load đã kiểm điều này | – |
+| Lockout and stale state were tested | N/A | Không có login, không ghi dữ liệu | – |
+| Every finding is in the review table | 2 | §4.2 ghi "không có", kèm những gì chưa kiểm | – |
+| The plan follows the workflow exactly | 2 | Kiểm cả tên lẫn nội dung | – |
+
+**Gate: passed**
+
+### Cần bạn quyết định
+
+Không có quyết định mới.
+
+**Bước tiếp theo:** Parameters + Generate cho Spike. Plan Spike cũng dựng từ plan Load đã review: tải nền thấp cộng một đợt tăng đột biến (burst), listener Response Time Graph. Trước khi chọn tải nền, mình sẽ đề xuất lần kiểm "Base alone" của skill (chạy riêng tải nền, không có burst). Bạn gõ "bước Parameters + Generate cho Spike".
+```
+
+- **Used in:** `stress.md` §1, §4; AI-02 Artifact #46
+
+---
+
+## Prompt136 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 04:23 01/12/2026
+- **Output received:** 04:25 01/12/2026
+- **Feature / step:** Skill demo – Parameters + Generate Spike (performance-testing)
+- **Purpose:** Thông số và plan Spike
+- **Prompt (verbatim):**
+
+```text
+bước Parameters + Generate cho Spike
+```
+
+- **AI output (verbatim):**
+
+```text
+Đầu tiên mình xem plan Spike của Task 1 khai báo thread group burst và listener Response Time Graph bằng những thuộc tính nào, để dùng cùng các phần tử đã chạy được trên JMeter 5.6.3.
+Bash Read Task 1 Spike thread groups, listener and parameters
+Bash Read Response Time Graph settings and burst thread group
+Viết `spike.md`. Dùng `think_scale` 0,005 như Stress, để đỉnh burst bằng đúng bậc cao nhất của Stress.
+Write /home/hg/source/software-testing/week05/test-plans/skill-demo/design/spike.md
+Bash Cite the listener section and commit the Spike design
+Giờ sinh plan Spike từ plan Load đã review, theo cùng cách đã làm với Stress: 2 bản copy của thread group (base + burst), `think_scale` 0,005, listener Response Time Graph.
+Bash Generate the Spike plan from the reviewed Load plan
+Bash Commit generated Spike plan and AI-02 row, push
+## Bước Parameters + Generate the plan — Spike (skill demo, read-heavy)
+
+### Thông số đề xuất
+
+File: [spike.md](test-plans/skill-demo/design/spike.md), commit `dc9548e`. Cột Final value đang để *waiting*, chờ bạn chốt.
+
+| Thông số | Đề xuất | Lý do cụ thể |
+| --- | --- | --- |
+| Cách tạo burst | 2 thread group chạy cùng lúc: **base** chạy suốt bài test, **burst** bắt đầu trễ hơn, không ramp-up, chạy ngắn | k6 spike: tải tăng vọt, ramp-up rất ngắn hoặc không có. ISTQB §1.2: sau burst phải quay lại trạng thái ổn định |
+| `think_scale` | 0,005, như Stress | **Assumption**: cả 2 thread group dùng chung một biến; nếu giữ nhịp như Load thì burst không thể tới gần năng lực |
+| Base | 5 thread, khoảng 219 req/s | **Assumption**: khoảng 8 % năng lực đo được (2 600 req/s), nên p95 trước burst là một mốc sạch để so sánh |
+| Burst | 95 thread, đỉnh 100 thread | **Assumption**: đỉnh bằng bậc cao nhất của Stress (khoảng 4 372 req/s ≈ 1,7 × năng lực) |
+| Ramp-up base / burst | 5 s / 0 s | JMeter §3.1 cho base; k6 spike ("non-existent ramp-up") cho burst |
+| Trước burst / burst / hồi phục | 60 / 30 / 180 s, tổng 270 s | **Assumption**: 55 s đủ khoảng 12 000 sample làm mốc; 30 s là "very brief" theo k6; thời gian hồi phục = 6 × thời gian burst |
+| Kích thước kết quả | khoảng 137 000 sample, khoảng 21 MB | Ước tính |
+| Report view | Response Time Graph, mỗi điểm 1 s, lọc label `^0[12] .*` | JMeter §18.3.13: biểu đồ theo thời gian, thấy được burst và lúc hồi phục. Khác với 2 view của Load và Stress |
+| Tiêu chí hồi phục | 3 cửa sổ 5 s liên tiếp sau giây 90: 0 lỗi và p95 ≤ max(2 × p95 trước burst, p95 trước burst + 5 ms) | **Assumption**. Thêm sàn +5 ms cùng lý do như ở Load (JMeter đo theo ms nguyên) |
+
+### Plan đã sinh
+
+[23120046_ReadHeavy_Spike_20261201.jmx](test-plans/skill-demo/23120046_ReadHeavy_Spike_20261201.jmx), commit `5be5c7f`, đúng như lúc sinh, **chưa chạy**.
+
+Sinh bằng script từ plan Load đã review:
+- thread group được nhân thành base và burst; độ trễ và thời lượng lấy từ property;
+- `serialize_threadgroups` = false;
+- listener Response Time Graph với interval và bộ lọc label như trên.
+
+AI-02: thêm dòng **#47** (`065a349`).
+
+### AI self-review
+
+| Criterion | Score | Evidence | Action |
+| --- | --- | --- | --- |
+| Only the current step was done | 2 | Thiết kế và plan, mỗi phần một commit | – |
+| The previous step is committed before this one starts | 2 | `780c7bd` đã push | – |
+| Human-only content is left to the human | 2 | Final value *waiting* | – |
+| Every number has a source or is marked assumption | 2 | `spike.md` §1–§2 | – |
+| No design file is cited as a source | 2 | Năng lực lấy từ lần probe (số đo). `stress.md` chỉ được nhắc tới như nơi ghi lần đo, không phải nguồn | – |
+| Durations match the load profile | 2 | Base 270 = 60 + 30 + 180; burst trễ 60 s, chạy 30 s | – |
+| The offered load is computed | 2 | Base 219, đỉnh 4 372 req/s | – |
+| Pass criteria are set before the official run | 1 | Mới là đề xuất | Chờ bạn |
+| Accounts ≥ the threads of the plan | N/A | Không có tài khoản | – |
+| Parameters are properties with the final values as defaults | 1 | Mặc định là giá trị đề xuất | Đổi nếu bạn chốt khác |
+| The plan follows the workflow exactly | 1 | Sinh từ plan Load đã review | Check "Same workflow" ở bước review |
+| Several main thread groups run at the same time | 2 | `serialize_threadgroups` = false | – |
+| One listener of the scenario's report view | 2 | Response Time Graph | – |
+| The commands in the plan comment equal those in the design file | 2 | Cùng nội dung với `spike.md` §3 | – |
+| The generated plan is committed before the review | 2 | `5be5c7f` | – |
+
+**Gate: blocked by "Pass criteria are set before the official run"**. Điểm chặn này chỉ chờ bạn chốt.
+
+### Cần bạn quyết định
+
+- **Các thông số Spike**
+  - Lựa chọn: đồng ý tất cả, hoặc nêu chỗ cần đổi.
+  - Đề xuất: **đồng ý**.
+- **Check "Base alone"** (skill đề xuất cho kịch bản burst chồng lên tải nền: chạy plan đủ 270 s với burst = 0 thread)
+  - Vì sao bạn quyết: CLAUDE.md giới hạn Spike trong demo chỉ gồm "Same workflow" và smoke; check này tốn thêm khoảng 4,5 phút.
+  - Lựa chọn: (a) bỏ qua, ghi N/A theo phạm vi demo; (b) chạy.
+  - Đề xuất: **(a)**. Plan không chạy chính thức, nên check này không đổi kết luận nào.
+
+**Bước tiếp theo:** Review cho Spike ("Same workflow" + smoke). Sau đó dùng skill analyzing-performance-results cho `.jtl` của Load. Bạn gõ quyết định, rồi "bước Review cho Spike".
+```
+
+- **Used in:** `test-plans/skill-demo/design/spike.md`, `23120046_ReadHeavy_Spike_20261201.jmx`; AI-02 Artifact #47
+
+---
+
+## Prompt137 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 04:28 01/12/2026
+- **Output received:** 04:30 01/12/2026
+- **Feature / step:** Skill demo – Review Spike (performance-testing)
+- **Purpose:** Chốt thông số Spike, bỏ Base alone, kiểm Same workflow + smoke
+- **Prompt (verbatim):**
+
+```text
+đồng ý các đề xuất, bước Review cho Spike
+```
+
+- **AI output (verbatim):**
+
+```text
+Ghi các quyết định về Spike trước: Final value = giá trị đề xuất, check Base alone ghi N/A theo phạm vi demo.
+Bash Fill Spike final values and the Base alone row
+Bash Commit decisions and run Same workflow checks for Spike
+Bash Smoke-run a scaled-down Spike plan
+Bash Record Spike review, AI-02 rows, commit and push
+## Bước Review cho Spike (skill demo, read-heavy)
+
+**Các quyết định của bạn đã được ghi:** Final value = giá trị đề xuất; check Base alone ghi N/A kèm lý do (ngoài phạm vi demo) (`30da976`).
+
+### Các check
+
+Kết quả ở [spike.md §4](test-plans/skill-demo/design/spike.md), commit `d123036`, đã push.
+
+| Check | Kết quả |
+| --- | --- |
+| Same workflow: tên phần tử | Chỉ khác ở tên plan, `Spike base` / `Spike burst` và listener (Response Time Graph) |
+| Same workflow: số sampler | Mỗi sampler 2 lần, mỗi thread group một lần |
+| Same workflow: nội dung | Cây con của base và burst **giống từng ký tự** plan Load đã review |
+| Smoke | Thu nhỏ chỉ bằng property: base 2 thread, burst 5 thread, trước burst 5 s / burst 5 s / hồi phục 10 s. Kết quả 2 659 sample, **0 lỗi**. Burst chạy 4,9–9,9 s, base chạy suốt 0–19,8 s. Throughput 81 → **288** → 83 → 82 req/s: tải tăng vọt lúc burst rồi về lại mức base |
+| Base alone | N/A, theo quyết định của bạn |
+
+**Những gì AI sai hoặc bỏ sót:** không tìm thấy lỗi nào trong phạm vi 2 check. Bảng có ghi rõ những gì không được kiểm.
+
+AI-02: thêm dòng **#48**; dòng #47 ghi quyết định của bạn, đánh giá đổi thành VALID (`4da4208`).
+
+**Tóm tắt phần dùng skill performance-testing trong demo:** đã sinh đủ 3 plan Load / Stress / Spike cho cùng một workflow. Load được review đầy đủ: tìm ra 2 lỗi thật và đã sửa, chạy baseline, chạy chính thức. Stress và Spike được kiểm cùng workflow và chạy smoke.
+
+### AI self-review
+
+| Criterion | Score | Evidence | Action |
+| --- | --- | --- | --- |
+| Only the current step was done | 2 | Ghi quyết định, 2 check, AI-02 | – |
+| The previous step is committed before this one starts | 2 | `065a349` đã push | – |
+| The human's corrections from the last reply are applied | 2 | Final value và N/A của Base alone đã ghi | – |
+| Human-only content is left to the human | 2 | Cột duyệt của dòng #48 để `[SV điền]` | – |
+| Commit and log follow the project rules | 2 | `[skill][design]`, `[skill][review]`, `[forms]`; đã push | – |
+| Every check of the skill's table was run or marked N/A with a reason | 2 | Các check ngoài phạm vi có ghi lý do | – |
+| Every finding is in the review table | 2 | §4.2 ghi "không có", kèm những gì chưa kiểm | – |
+| The plan follows the workflow exactly | 2 | Kiểm cả tên lẫn nội dung | – |
+
+**Gate: passed**
+
+### Cần bạn quyết định
+
+Không có quyết định mới.
+
+**Bước tiếp theo:** chuyển sang skill **analyzing-performance-results**, bước Statistics cho `.jtl` Load của demo: tính p90/p95/p99, lỗi, throughput theo đúng cách của JMeter dashboard, và đối chiếu với HTML report. Bạn gõ "dùng skill analyzing-performance-results, bước Statistics cho `.jtl` Load của skill-demo".
+```
+
+- **Used in:** `spike.md` §1, §4; AI-02 Artifact #48
+
+---
+
+## Prompt138 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 04:31 01/12/2026
+- **Output received:** 04:32 01/12/2026
+- **Feature / step:** Skill demo – Statistics (analyzing-performance-results)
+- **Purpose:** Thống kê `.jtl` Load bằng `jtl_stats.py`, đối chiếu dashboard
+- **Prompt (verbatim):**
+
+```text
+dùng skill analyzing-performance-results, bước Statistics cho .jtl Load
+```
+
+- **AI output (verbatim):**
+
+```text
+Skill
+Đang dùng skill analyzing-performance-results cho bước **Statistics**. Mình đọc rubric của bước này và file thống kê Load của Task 1 để giữ cùng định dạng.
+Bash Read Statistics rubric and Task 1 stats file layout
+Bash Inspect the script JSON output for the cross-check
+Bash Write the statistics file and cross-check with the dashboard
+Bash Trim duplicate table and add the Load reading
+Bash Commit statistics and AI-02 row, push
+## Bước Statistics — Load (skill demo, read-heavy)
+
+File: [analysis/skill-demo/stats/load.md](analysis/skill-demo/stats/load.md), commit `146d812`, đã push. Mọi bảng trong file do `jtl_stats.py` sinh ra từ `.jtl` thô, kèm lệnh đã chạy; không có số nào gõ tay.
+
+| Label | Samples | Lỗi | Avg | Median | p90 | p95 | p99 | Max | Throughput |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 01 Search products | 1 844 | 0 | 2,99 ms | 2 ms | 7 ms | **10,0 ms** | 15,0 ms | 67 ms | 5,30 req/s |
+| 02 Product detail | 1 825 | 0 | 2,72 ms | 2 ms | 7 ms | **9,0 ms** | 13,0 ms | 70 ms | 5,28 req/s |
+| Total | 3 669 | 0 | 2,85 ms | 2 ms | 7 ms | 9,0 ms | 14,0 ms | 70 ms | 10,55 req/s |
+
+**Những điểm cần biết khi đọc bảng:**
+- **Không lọc label**, vì plan không có setUp. HTML report cũng không có `sample_filter`, nên hai bên giữ cùng các label.
+- **Khớp dashboard:** 30 giá trị (samples, lỗi, avg, min, max, median, p90, p95, p99, throughput của 2 label và Total) so tự động với `statistics.json`: **0 khác biệt**. Script không báo cảnh báo về cửa sổ percentile.
+- **So với tiêu chí:** lỗi đạt; p95 vượt ngưỡng (8,00 / 7,95 ms). Verdict này bạn đã chốt ở `load.md` §5.1, ở đây không quyết lại.
+- **Theo cửa sổ 30 s:** p95 là 2–4 ms ở 7 cửa sổ, và 7,45–15,4 ms ở 5 cửa sổ (90–180 s và 300 s đến hết). Không có cửa sổ nào trống.
+  - Cửa sổ đầu (3,47 req/s) thấp vì đang ramp-up, không phải sụt tải.
+  - Cửa sổ cuối là cửa sổ thiếu (17,9 s), nên con số 12,03 req/s không phải sụt tải.
+- **Tài nguyên backend:** CPU trung bình 3,07 %, cao nhất 29,0 %; RSS từ 69,3 lên 84,5 MB, tăng +1,69 MB/phút. Các số này chỉ ghi lại, không chấm.
+
+AI-02: thêm dòng **#49** (`8716e36`).
+
+### AI self-review
+
+| Criterion | Score | Evidence | Action |
+| --- | --- | --- | --- |
+| Only the current step was done | 2 | Chỉ có file thống kê và AI-02 | – |
+| The previous step is committed before this one starts | 2 | `4da4208` đã push | – |
+| Human-only content is left to the human | 2 | Verdict lấy lại từ quyết định của bạn, không quyết lại | – |
+| Commit and log follow the project rules | 2 | `[skill][analysis]` và `[forms]`, đã push | – |
+| Computed from the raw results file with the script | 2 | Có lệnh ở trên mỗi bảng | – |
+| setUp samples are filtered out | N/A | Plan không có setUp (`workflow.md` §4); report cũng không lọc | – |
+| Every value has its unit | 2 | ms, req/s, KB/s, %, MB, MB/phút | – |
+| The scenario-specific reading is given | 2 | Phần đọc cho Load: lỗi, p95 so với tiêu chí | – |
+| Pass / fail only as a proposal | 2 | Verdict là của bạn (`load.md` §5.1), có ghi nguồn | – |
+| Report percentiles are comparable with the script's | 2 | Không có cảnh báo; report sinh với `statistic_window=-1`; 0 khác biệt | – |
+| Empty and partial windows are read correctly | 2 | Không có cửa sổ trống; cửa sổ thiếu và ramp-up được đọc đúng | – |
+
+**Gate: passed**
+
+### Cần bạn quyết định
+
+- **Ai gửi prompt phân tích cho AI** (bước tiếp theo)
+  - Vấn đề: skill yêu cầu một phiên AI **mới**, chưa thấy file thống kê này, và chỉ nhận file thô (`.jtl` + `resources.csv`).
+  - Vì sao bạn quyết: bạn chọn công cụ AI và cách gửi.
+  - Lựa chọn: (a) agent tạo một subagent chỉ nhận prompt và đường dẫn file; (b) agent viết prompt, bạn tự gửi trong một phiên AI riêng (Claude.ai hoặc một phiên Claude Code mới) rồi dán kết quả lại.
+  - Đề xuất: **(a)**. Nhanh và quay được trong video; subagent không có ngữ cảnh của phiên này, nên đúng là "chưa thấy kết quả của script".
+
+**Bước tiếp theo:** AI analysis, rồi Misreading hunt (lập bảng: AI nói gì → giá trị đúng tính từ `.jtl` → vì sao AI sai). Bạn gõ lựa chọn của mình, rồi "bước AI analysis".
+```
+
+- **Used in:** `analysis/skill-demo/stats/load.md`; AI-02 Artifact #49
+
+---
+
+## Prompt139 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 04:32 01/12/2026
+- **Output received:** 04:38 01/12/2026
+- **Feature / step:** Skill demo – AI analysis (analyzing-performance-results)
+- **Purpose:** Cho subagent phân tích `.jtl` thô, lưu nguyên văn
+- **Prompt (verbatim):**
+
+```text
+đồng ý các đề xuất, bước AI analysis
+```
+
+- **AI output (verbatim):**
+
+```text
+Đầu tiên mình xem file AI analysis của Task 1 để giữ cùng định dạng: phần đầu ghi công cụ, model, giờ gửi/nhận và prompt nguyên văn.
+Bash Read the Task 1 AI analysis header format
+Bash Build the isolated input folder for the AI analysis
+Tiếp theo là `CONTEXT.md` (chỉ sự thật, không có số thống kê hay kết luận nào) và `PROMPT.md` (4 yêu cầu của skill).
+Write /tmp/claude-1000/-home-hg-source-software-testing/ed6b2ea6-c0db-44fb-a4b7-48f0828c85a3/scratchpad/ai-analysis/CONTEXT.md
+Write /tmp/claude-1000/-home-hg-source-software-testing/ed6b2ea6-c0db-44fb-a4b7-48f0828c85a3/scratchpad/ai-analysis/PROMPT.md
+Ghi lại giờ gửi, rồi chạy subagent. Prompt gồm đường dẫn thư mục và nội dung `PROMPT.md`, không thêm gì khác.
+Bash Record the time the prompt is sent
+Agent AI analysis of Load jtl
+Prompt đã gửi lúc **04:33:22**. Subagent đang phân tích trong thư mục riêng và chưa trả kết quả. Khi có thông báo xong, mình sẽ chép nguyên văn kết quả vào `analysis/skill-demo/ai_analysis.md` (không sửa một chữ), ghi công cụ, model, giờ gửi/nhận và prompt, rồi commit.
+Subagent đã xong. Mình ghi giờ nhận, rồi lưu kết quả **nguyên văn** cùng với các script và output của nó.
+Bash Record receive time and list the AI output files
+Bash Save the AI output verbatim with its input record
+Sha256 của phần đã nhúng khớp với file gốc, và 4 file script/output giống từng byte. Commit và ghi AI-02.
+Bash Commit the AI analysis and AI-02 row, push
+Bash Read the AI analysis rubric criteria
+## Bước AI analysis — Load (skill demo, read-heavy)
+
+### Cách gửi cho AI
+
+| Mục | Giá trị |
+| --- | --- |
+| Công cụ | Claude Code (`claude-opus-5-5`), một **subagent mới** do agent chạy (theo lựa chọn của bạn). Subagent không thấy cuộc trò chuyện này; prompt của nó chỉ có đúng nội dung bên dưới |
+| Gửi → nhận | 04:33:22 → 04:37:33, ngày 01/12 |
+| Prompt | Dòng đường dẫn thư mục + [PROMPT.md](analysis/skill-demo/ai_session/PROMPT.md), gồm đủ 4 yêu cầu của skill |
+| Đầu vào | Thư mục riêng **ngoài repo**: `.jtl` và `resources.csv` giống từng byte bản trong repo; plan, `search.csv`, code backend, thông số phần cứng; [CONTEXT.md](analysis/skill-demo/ai_session/CONTEXT.md) chỉ ghi sự thật, không có thống kê |
+| Cố ý không đưa | HTML report, file thống kê, các file design (trong đó có verdict của bạn) |
+
+### Output đã lưu
+
+[analysis/skill-demo/ai_analysis.md](analysis/skill-demo/ai_analysis.md), commit `ebd81d9`.
+- §2 là output của AI, **chép nguyên văn** (sha256 khớp với file gốc).
+- 2 script Python AI tự viết, cùng output của chúng, nằm trong [ai_session/output/](analysis/skill-demo/ai_session/output/).
+
+**AI nói gì, tóm tắt. Mình chưa kiểm số nào; việc kiểm là của bước sau.**
+- **Thống kê:** p95 10 / 9 / 9 ms; 0 % lỗi; 10,55 req/s cho cả lần chạy, 11,36 req/s ở steady state. AI nói đã dùng phương pháp percentile mà JMeter dùng.
+- **Nút thắt:**
+  - các đợt chậm ở 115–130 s và 305–348 s, tương quan với CPU mỗi request (r = 0,75);
+  - một lần nghẽn ở 335 s;
+  - `keepAliveTimeout` mặc định 5 s ngắn hơn think-time, nên 21,2 % request phải mở kết nối mới.
+- **Ngưỡng đề xuất:** p95 ≤ 50 ms, p99 ≤ 100 ms, lỗi ≤ 0,1 %, throughput ≥ 10,8 req/s.
+- **Tối ưu:** 7 đề xuất, như tăng `keepAliveTimeout`, query có tham số, cache catalogue, `LIMIT` / FTS5, xử lý lỗi ở route detail.
+
+**Giới hạn**, đã ghi vào file và AI-02:
+- Subagent chạy trong phiên Claude Code của bạn, nên có thể đã nhận `CLAUDE.md` (file này không chứa thống kê nào của lần chạy).
+- "Chỉ đọc trong thư mục" là theo lời subagent báo; mình chưa kiểm transcript.
+
+AI-02: thêm dòng **#50** (`d404282`).
+
+### AI self-review
+
+| Criterion | Score | Evidence | Action |
+| --- | --- | --- | --- |
+| Only the current step was done | 2 | Chỉ có output, thư mục `ai_session`, AI-02; chưa đánh giá gì | – |
+| The previous step is committed before this one starts | 2 | `8716e36` đã push | – |
+| Human-only content is left to the human | 2 | Đánh giá ghi "chờ săn chỗ đọc sai" | – |
+| Commit and log follow the project rules | 2 | `[skill][analysis]` và `[forms]`, đã push | – |
+| The AI got the raw files, in a session that has not seen the script output | 2 | Subagent chỉ nhận prompt; file `.jtl` thô giống từng byte bản trong repo; không đưa file thống kê. Có ghi giới hạn về `CLAUDE.md` | – |
+| The output is saved verbatim | 2 | sha256 khớp; có ghi công cụ, model, giờ gửi/nhận, prompt | – |
+| The prompt asks for statistics, bottlenecks, thresholds and optimisations | 2 | Đủ 4 ý trong `PROMPT.md` | – |
+
+**Gate: passed**
+
+### Cần bạn quyết định
+
+Không có quyết định mới.
+
+**Bước tiếp theo:** Misreading hunt. Mình sẽ đối chiếu **từng con số và từng nhận định** của AI với `jtl_stats.py` và các file thô, rồi lập bảng: AI nói gì → giá trị đúng (kèm lệnh) → vì sao AI sai (đề xuất). Cùng bước đó là bảng đánh giá các ngưỡng AI đề xuất. Theo phạm vi demo, không làm bước kiểm các đề xuất tối ưu. Bạn gõ "bước Misreading hunt".
+```
+
+- **Used in:** `analysis/skill-demo/ai_analysis.md`, `analysis/skill-demo/ai_session/`; AI-02 Artifact #50
+
+---
+
+## Prompt140 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 04:40 01/12/2026
+- **Output received:** 04:44 01/12/2026
+- **Feature / step:** Skill demo – Misreading hunt (analyzing-performance-results)
+- **Purpose:** Kiểm từng số / nhận định của AI với file thô, đánh giá ngưỡng
+- **Prompt (verbatim):**
+
+```text
+bước Misreading hunt
+```
+
+- **AI output (verbatim):**
+
+```text
+Mình đọc toàn bộ output của AI để kiểm từng con số.
+Bash Read the AI output part 1
+Bash Read the AI output part 2
+Bash Recompute every AI claim from the raw files
+Bash Check hardware, Node default, code and real body sizes
+Write /home/hg/source/software-testing/week05/analysis/skill-demo/ai_analysis_review.md
+Bash Fix three wordings and commit the review
+Bash Add AI-02 row for the review, commit and push
+Bash Read the Misreading hunt rubric
+Bash Add the misreading kinds table and commit
+## Bước Misreading hunt — Load (skill demo, read-heavy)
+
+File: [ai_analysis_review.md](analysis/skill-demo/ai_analysis_review.md), commit `3b38af7` và `96a5c22`, đã push.
+
+**Cách kiểm:** [review_checks.py](analysis/skill-demo/review_checks.py) tính lại **từng con số** của AI từ `.jtl` và `resources.csv` thô. Script không dùng lại script của AI; percentile tính theo đúng phương pháp của dashboard. Mình đo thêm size response bằng `curl` trên backend mới, và giá trị mặc định `keepAliveTimeout` của Node v22.
+
+### AI sai hoặc suy diễn quá dữ liệu: 5 chỗ
+
+| # | AI nói | Giá trị đúng | Vì sao (đề xuất) |
+| ---: | --- | --- | --- |
+| 1 | "bodies are only 448–827 bytes" | Cột `bytes` là **cả response, gồm header**. Body thật: 180–183 B, `Pro` 558 B; header khoảng 268 B (đo bằng `curl`) | Giới hạn của model: đọc nhầm trường. Kết luận "không cần nén" vẫn đúng |
+| 2 | Log tài nguyên "one second duplicated or skipped", và đó là "sign of host scheduling delays" | Thực tế lặp **2** giây, thiếu **3** giây, ở giây 78–85, tức nằm trong pha **nhanh** nên không ủng hộ cho giải thích các đợt chậm | Giới hạn của model |
+| 3 | Lúc nghẽn, "RSS rose from 83.4 to 84.5 MiB around the same seconds" | RSS chỉ tăng một lần lúc 04:11:25→26, **7 s trước** lần nghẽn 04:11:33,5. Đây là bằng chứng duy nhất AI đưa ra cho giả thuyết GC | Giới hạn của model |
+| 4 | "04:06:54 (end of ramp-up)" | Ramp-up hết lúc 04:06:45,194, chính AI cũng ghi vậy ở §0 | Giới hạn của model (nhỏ) |
+| 5 | "13 keywords are requested about 3,669 times" | 3 669 là tổng số request; số lần tìm kiếm là 1 844 | Giới hạn của model (nhỏ) |
+
+### AI đúng
+
+**Mọi thống kê khác đều khớp đến chữ số cuối**: bảng cả lần chạy và steady state, 6 pha, lần nghẽn ở giây 335, số liệu keep-alive, lần khởi động lạnh, RSS.
+- Hệ số r = 0,75 là đúng khi ghép mỗi giây với dòng `pidstat` in ra cuối giây đó; nếu ghép cùng timestamp thì ra 0,58. AI không nói nó ghép thế nào.
+
+Theo bảng kiểm của skill, chỉ tìm thấy 2 loại đọc sai: "units and fields" (dòng 1) và "claimed trend" (dòng 2, 3).
+
+### Ngưỡng AI đề xuất (verdict đề xuất)
+
+| Ngưỡng của AI | Verdict | Lý do |
+| --- | --- | --- |
+| p95 ≤ 50 ms | Quá lỏng | Khoảng 17 × p95_base (3 ms); 5 cửa sổ chậm mà tiêu chí dự án bắt được thì ngưỡng này không thấy |
+| Lỗi ≤ 0,1 % | Quá lỏng | Quy tắc là 0 lỗi; ở nhóm này lỗi nghĩa là trả sai sản phẩm |
+| Throughput ≥ 10,8 req/s | Dùng được nếu ghi rõ khoảng thời gian | Steady state 11,36 thì đạt; tính cả ramp-up thì 10,55, không đạt |
+| p99 ≤ 100 ms, tỉ lệ 02/01, CPU/RSS | Chỉ ghi lại | – |
+
+Theo phạm vi demo, **không làm** bước kiểm các đề xuất tối ưu.
+
+AI-02: thêm dòng **#51**; dòng #50 đổi đánh giá thành INCOMPLETE (`8079526`).
+
+### AI self-review
+
+| Criterion | Score | Evidence | Action |
+| --- | --- | --- | --- |
+| Only the current step was done | 2 | File review, script kiểm, AI-02; output của AI không sửa | – |
+| The previous step is committed before this one starts | 2 | `d404282` đã push | – |
+| Human-only content is left to the human | 2 | "Vì sao" và verdict đều ghi (proposed) | – |
+| Commit and log follow the project rules | 2 | `[skill][analysis]` và `[forms]`, đã push | – |
+| Every number and every claim in the AI output was checked | 2 | §1 (5 dòng sai) + §2 (từng mục AI viết, ghi đúng) | – |
+| Each correct value cites the raw file | 2 | Có giá trị, đơn vị, lệnh `review_checks.py` / `jtl_stats.py` / `curl` | – |
+| The AI's thresholds have a verdict | 2 | §3, so với số đo và tiêu chí trong `load.md` §2 | – |
+| "Why the AI was wrong" is left to the tester | 2 | (proposed) | – |
+| Every kind of misreading was looked for | 2 | §1.1: đủ 7 loại, mỗi loại có kết quả | – |
+
+**Gate: passed**
+
+### Cần bạn quyết định
+
+- **Nguyên nhân của 5 chỗ sai**
+  - Vấn đề: cả 5 đang được đề xuất là "giới hạn của model".
+  - Vì sao bạn quyết: "vì sao AI sai" là của bạn.
+  - Lựa chọn: đồng ý, hoặc đổi dòng nào đó. Ví dụ dòng 1 có thể là "prompt quality", vì `CONTEXT.md` không định nghĩa cột `bytes`.
+  - Đề xuất: **đồng ý**. JMeter đã ghi rõ nghĩa của cột `bytes`, đây là kiến thức của công cụ.
+- **Verdict các ngưỡng**
+  - Lựa chọn: đồng ý bảng §3, hoặc đổi.
+  - Đề xuất: **đồng ý**.
+
+**Bước tiếp theo:** đây là bước cuối của phần dùng skill trong demo (theo kế hoạch: cảnh 2.12, `git log` các commit của buổi và mở HTML report). Sau khi bạn chốt 2 mục trên, mình ghi quyết định vào file review và cột duyệt của AI-02, rồi tóm tắt chuỗi commit của buổi để bạn kết thúc video.
+```
+
+- **Used in:** `analysis/skill-demo/ai_analysis_review.md`, `analysis/skill-demo/review_checks.py`; AI-02 Artifact #51
+
+---
+
+## Prompt141 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 04:45 01/12/2026
+- **Output received:** 04:46 01/12/2026
+- **Feature / step:** Skill demo – Kết thúc video
+- **Purpose:** Chốt nguyên nhân và verdict ngưỡng, tóm tắt commit cho cảnh cuối
+- **Prompt (verbatim):**
+
+```text
+đồng ý các đề xuất, bước kết thúc video
+```
+
+- **AI output (verbatim):**
+
+````text
+Ghi các quyết định của bạn vào file review và AI-02 trước.
+Bash Record review decisions and AI-02, commit, push
+Giờ tổng hợp chuỗi commit của buổi để làm cảnh cuối video (cảnh 2.12).
+Bash List this session's commits for the closing scene
+Cập nhật tiến độ bước "Video skill" trong PLAN.md. Bước này chưa đánh dấu xong, vì video còn phải dựng và đăng.
+Bash Record the session progress in PLAN.md and push
+## Bước kết thúc video (skill demo, read-heavy)
+
+**Các quyết định của bạn đã được ghi:** cả 5 chỗ AI đọc sai được xếp là giới hạn của model; 2 ngưỡng p95 ≤ 50 ms và lỗi ≤ 0,1 % không dùng vì quá lỏng (`f329ed2`, AI-02 `30ec73e`). PLAN.md ghi phiên skill đã xong; video vẫn còn phải dựng và đăng (`c5478f3`). Tất cả đã push, `git status` sạch.
+
+### Cảnh cuối (2.12): bạn gõ trong terminal
+
+```bash
+cd /home/hg/source/software-testing/week05
+git log --oneline --reverse 733b75a..HEAD | grep -v '\[forms\]'
+xdg-open reports/skill-demo/load/index.html
+```
+
+Lệnh đầu in ra 34 commit kỹ thuật, theo đúng thứ tự các bước của skill. Lệnh thứ hai mở HTML report của lần chạy Load.
+
+### Toàn bộ buổi: 49 commit
+
+Gồm 34 commit kỹ thuật, 15 commit `[forms]` cho AI-02, và commit PLAN.md vừa rồi.
+
+| Bước | Kết quả chính | Commit |
+| --- | --- | --- |
+| Workflow | search → detail; tài khoản, khóa tài khoản và kiểm trạng thái mới là N/A, có lý do lấy từ code | `64bb78d` |
+| Test data | 15 từ khóa → id mong đợi, đã kiểm trên backend | `3b39ce1` |
+| Parameters (Load) | Mỗi số có nguồn hoặc ghi là assumption | `afcd854` |
+| Generate (Load) | Lưu plan đúng như AI sinh | `fa91d3e` |
+| Review (Load) | **Tìm được 2 lỗi thật bằng lần chạy thật**: mất message khi assertion fail, thiếu thư mục cha. Đã sửa và kiểm lại | `1de75c9` → `3e44399` |
+| Baseline | p95_base 3,00 / 2,95 ms | `6518cf7` |
+| Official run | 3 669 sample, 0 lỗi, p95 10 / 9 ms → **không đạt p95** (bạn chốt) | `725cf03`, `edc809b` |
+| Stress, Spike | Đo năng lực khoảng 2 600 req/s; plan dựng từ plan Load đã review; kiểm Same workflow + smoke | `95fa974` → `d123036` |
+| Statistics | Khớp dashboard, 0 khác biệt | `146d812` |
+| AI analysis | Subagent đọc file thô, output lưu nguyên văn | `ebd81d9` |
+| Misreading hunt | 5 chỗ sai hoặc suy diễn quá dữ liệu; mọi thống kê đúng; 2 ngưỡng quá lỏng | `3b38af7` |
+
+### Gợi ý ý thuyết minh cho cảnh cuối (bạn tự nói bằng giọng của mình)
+
+- Skill chung theo chủ đề; muốn dùng cho nhóm endpoint khác thì chỉ cần sửa `CLAUDE.md` và gõ lại các prompt như trong buổi này.
+- Điều đáng nói nhất của video:
+  - review bằng các lần chạy thật đã tìm ra 2 lỗi trong plan AI sinh;
+  - lần chạy chính thức không đạt p95 nhưng vẫn được giữ, không chạy lại cho tới khi đạt;
+  - AI tính số rất đúng, nhưng vẫn suy diễn quá dữ liệu ở 2 chỗ.
+
+### Việc còn lại sau buổi quay
+
+1. **Prompt log:** CLAUDE.md yêu cầu ghi `prompt_log.md` bằng skill logging-ai-prompts vào cuối mỗi buổi; phiên này là Prompt126–Prompt141. Bạn gõ "ghi log prompt" khi muốn.
+2. **Dựng video 2** theo `demo/shot_list.md`, đăng YouTube Unlisted, rồi dán link vào README và report §10.
+3. **Có thể cải thiện skill** (chỉ làm khi bạn yêu cầu, sẽ là Artifact #S14):
+   - thêm bước `mkdir -p` thư mục cha vào phần "Official run";
+   - cảnh báo rằng một assertion JSON đã đạt vẫn để lại message rỗng, làm mất message của assertion fail sau nó trong `.jtl` CSV;
+   - không dừng tiến trình bằng `pgrep -f` khi mẫu có thể khớp với chính shell đang chạy lệnh.
+````
+
+- **Used in:** `ai_analysis_review.md` (quyết định), AI-02 Artifact #51 (cột SV), `PLAN.md` "Video skill"
+
+---
