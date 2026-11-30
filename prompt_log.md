@@ -7429,8 +7429,8 @@ Bash Append entries and show TODO fields
 
 - **Prompt sent:** 20:47 30/11/2026
 - **Output received:** 20:49 30/11/2026
-- **Feature / step:** TODO
-- **Purpose:** TODO
+- **Feature / step:** Biểu mẫu AI – log prompt
+- **Purpose:** Ghi log Prompt037–052 của phiên này
 - **Prompt (verbatim):**
 
 ```text
@@ -7496,7 +7496,7 @@ Nếu bạn sửa gì trong log, commit riêng phần sửa đó, ví dụ `[for
 **Gate: passed**
 ```
 
-- **Used in:** TODO
+- **Used in:** `prompt_log.md`; số prompt gắn vào các dòng AI-02 của phiên này
 
 ---
 
@@ -7504,8 +7504,8 @@ Nếu bạn sửa gì trong log, commit riêng phần sửa đó, ví dụ `[for
 
 - **Prompt sent:** 20:52 30/11/2026
 - **Output received:** 20:53 30/11/2026
-- **Feature / step:** TODO
-- **Purpose:** TODO
+- **Feature / step:** Task 2 – AI analysis
+- **Purpose:** SV dán 2 quyết định từ phiên khác (script lạ `make-task2-stats.sh`, chọn AI cho bước AI analysis) và hỏi ý kiến
 - **Prompt (verbatim):**
 
 ```text
@@ -7569,7 +7569,7 @@ Mình đồng ý với cả hai đề xuất. Riêng file script, mình khuyên 
 **Câu trả lời ngắn cho phiên kia:** "1: (a), nhưng chuyển script vào `scratch/` thay vì xóa, chỉ một phiên làm Task 2; 2: (a), tôi tự gửi lên ChatGPT/Gemini."
 ```
 
-- **Used in:** TODO
+- **Used in:** câu trả lời (không ghi file)
 
 ---
 
@@ -7577,8 +7577,8 @@ Mình đồng ý với cả hai đề xuất. Riêng file script, mình khuyên 
 
 - **Prompt sent:** 20:54 30/11/2026
 - **Output received:** 20:55 30/11/2026
-- **Feature / step:** TODO
-- **Purpose:** TODO
+- **Feature / step:** Task 2 – AI analysis
+- **Purpose:** Hỏi có thể dùng một session Claude Code mới cho bước AI analysis không
 - **Prompt (verbatim):**
 
 ```text
@@ -7615,7 +7615,7 @@ Mình đã kiểm: máy không có `~/.claude/CLAUDE.md` chung. Các skill nằm
 **Khuyên:** chọn session mới theo cách trên, vì nó tránh được giới hạn tải file mà vẫn giữ được việc AI tự đọc. Báo phiên Task 2: "2: một session Claude Code mới ở `~/hw05-ai-analysis`, chỉ có 4 file `.jtl`", để phiên đó ghi vào `CLAUDE.md` và viết prompt.
 ````
 
-- **Used in:** TODO
+- **Used in:** câu trả lời (không ghi file)
 
 ---
 
@@ -7623,8 +7623,8 @@ Mình đã kiểm: máy không có `~/.claude/CLAUDE.md` chung. Các skill nằm
 
 - **Prompt sent:** 20:56 30/11/2026
 - **Output received:** 20:59 30/11/2026
-- **Feature / step:** TODO
-- **Purpose:** TODO
+- **Feature / step:** Task 2 – AI analysis
+- **Purpose:** Tạo thư mục ngoài repo có đủ dữ liệu cho phiên phân tích độc lập và một prompt chi tiết
 - **Prompt (verbatim):**
 
 ```text
@@ -7700,7 +7700,7 @@ AI ghi kết quả vào `output/ai_analysis.md` và in nguyên văn ra màn hìn
 - `3b2c28b`: sửa bảng tổng. Trước khi mình thêm dòng, bảng đã ghi 40 artifact trong khi thực tế có 41 dòng, lệch từ một lần cập nhật của phiên khác. Giờ bảng khớp với 42 dòng: VALID 34, INVALID 1, INCOMPLETE 7.
 ```
 
-- **Used in:** TODO
+- **Used in:** `~/hw05-ai-analysis/` (bản chép: `analysis/ai_session/CONTEXT.md`, `PROMPT.md`); AI-02 #30
 
 ---
 
@@ -7708,8 +7708,8 @@ AI ghi kết quả vào `output/ai_analysis.md` và in nguyên văn ra màn hìn
 
 - **Prompt sent:** 21:01 30/11/2026
 - **Output received:** 21:02 30/11/2026
-- **Feature / step:** TODO
-- **Purpose:** TODO
+- **Feature / step:** Task 2 – AI analysis
+- **Purpose:** Viết lại prompt phân tích bằng tiếng Việt
 - **Prompt (verbatim):**
 
 ```text
@@ -7732,7 +7732,7 @@ Dòng #30 trong AI-02 đã ghi thêm thay đổi này (commit `9d24e92`, đã pu
 Cách dùng: `cd ~/hw05-ai-analysis && claude`, rồi dán phần dưới đường kẻ trong `PROMPT.md`.
 ```
 
-- **Used in:** TODO
+- **Used in:** `analysis/ai_session/PROMPT.md`; AI-02 #30
 
 ---
 
@@ -7740,8 +7740,8 @@ Cách dùng: `cd ~/hw05-ai-analysis && claude`, rồi dán phần dưới đư�
 
 - **Prompt sent:** 21:16 30/11/2026
 - **Output received:** 21:17 30/11/2026
-- **Feature / step:** TODO
-- **Purpose:** TODO
+- **Feature / step:** Task 2 – AI analysis
+- **Purpose:** Hỏi các bước sau khi phiên phân tích chạy xong
 - **Prompt (verbatim):**
 
 ```text
@@ -7792,7 +7792,7 @@ Bạn có thể nhắn phiên kia:
 Nếu bạn muốn phiên này làm luôn thì báo mình. Khi đó phải dừng phiên Task 2 trước.
 ```
 
-- **Used in:** TODO
+- **Used in:** câu trả lời (không ghi file)
 
 ---
 
@@ -7800,8 +7800,8 @@ Nếu bạn muốn phiên này làm luôn thì báo mình. Khi đó phải dừn
 
 - **Prompt sent:** 21:18 30/11/2026
 - **Output received:** 21:21 30/11/2026
-- **Feature / step:** TODO
-- **Purpose:** TODO
+- **Feature / step:** Task 2 – AI analysis
+- **Purpose:** Lưu output của phiên phân tích nguyên văn, log prompt, AI-02
 - **Prompt (verbatim):**
 
 ```text
@@ -7885,7 +7885,7 @@ Mình đã lưu bản phân tích của phiên riêng vào repo, nguyên văn, k
 - Sau đó là phán quyết cho các ngưỡng AI đề xuất (§1). Tối ưu hóa O1–O7 để sang bước sau.
 ```
 
-- **Used in:** TODO
+- **Used in:** `analysis/ai_analysis.md`, `analysis/ai_session/`, Prompt090 trong log, AI-02 #31
 
 ---
 
@@ -7893,8 +7893,8 @@ Mình đã lưu bản phân tích của phiên riêng vào repo, nguyên văn, k
 
 - **Prompt sent:** 21:36 30/11/2026
 - **Output received:** 21:37 30/11/2026
-- **Feature / step:** TODO
-- **Purpose:** TODO
+- **Feature / step:** Task 2 – AI analysis
+- **Purpose:** Kiểm thư mục kết quả của phiên phân tích và ghi 2 prompt mới của phiên đó vào log
 - **Prompt (verbatim):**
 
 ```text
@@ -7950,7 +7950,7 @@ Vậy phiên phân tích có tổng cộng 3 mục trong log bài tập: Prompt0
 Bạn chốt hai việc này thì mình làm tiếp bước săn chỗ AI đọc sai.
 ```
 
-- **Used in:** TODO
+- **Used in:** Prompt091–092 trong log, `analysis/ai_session/session_prompt_log.md`, `analysis/ai_analysis.md` §1
 
 ---
 
@@ -7958,8 +7958,8 @@ Bạn chốt hai việc này thì mình làm tiếp bước săn chỗ AI đọc
 
 - **Prompt sent:** 21:49 30/11/2026
 - **Output received:** 21:50 30/11/2026
-- **Feature / step:** TODO
-- **Purpose:** TODO
+- **Feature / step:** Task 2 – AI analysis
+- **Purpose:** Không cần dịch §2; hỏi vì sao chuyển script lạ vào `scratch/`
 - **Prompt (verbatim):**
 
 ```text
@@ -7995,7 +7995,7 @@ Không bắt buộc phải chuyển. Nhưng để nguyên trong `scripts/` có 3
 Bạn chọn cách nào thì mình làm. Sau đó mình bắt đầu bước săn chỗ AI đọc sai.
 ```
 
-- **Used in:** TODO
+- **Used in:** câu trả lời; `analysis/ai_analysis.vi.md`
 
 ---
 
@@ -8003,8 +8003,8 @@ Bạn chọn cách nào thì mình làm. Sau đó mình bắt đầu bước să
 
 - **Prompt sent:** 21:50 30/11/2026
 - **Output received:** 21:58 30/11/2026
-- **Feature / step:** TODO
-- **Purpose:** TODO
+- **Feature / step:** Task 2 – săn chỗ AI đọc sai
+- **Purpose:** Chuyển script lạ vào `scratch/`, rồi so mọi con số và nhận định của AI với `.jtl`, verdict các ngưỡng
 - **Prompt (verbatim):**
 
 ```text
@@ -8126,7 +8126,7 @@ Bản đọc tiếng Việt `ai_analysis_review.vi.md` đã cập nhật (không
 **Bước tiếp theo:** kiểm 7 đề xuất tối ưu hóa O1–O7, xếp mỗi cái vào khả thi / không áp dụng / ảo, kèm bằng chứng trong code và trong kết quả, ghi vào `ai_analysis_review.md` §3.
 ```
 
-- **Used in:** TODO
+- **Used in:** `scratch/task2-unknown/`, `analysis/ai_analysis_review.md` §1–§2, `analysis/review_checks.py`; AI-02 #32
 
 ---
 
@@ -8134,8 +8134,8 @@ Bản đọc tiếng Việt `ai_analysis_review.vi.md` đã cập nhật (không
 
 - **Prompt sent:** 22:01 30/11/2026
 - **Output received:** 22:02 30/11/2026
-- **Feature / step:** TODO
-- **Purpose:** TODO
+- **Feature / step:** Task 2 – săn chỗ AI đọc sai
+- **Purpose:** SV đồng ý các verdict và commit 2 log nháp làm bằng chứng
 - **Prompt (verbatim):**
 
 ```text
@@ -8170,7 +8170,7 @@ Bản đọc tiếng Việt `ai_analysis_review.vi.md` cũng đã cập nhật (
 Bạn nói "làm tiếp" là mình bắt đầu.
 ```
 
-- **Used in:** TODO
+- **Used in:** `results/checks/`, `analysis/ai_analysis_review.md` §1–§2; AI-02 #32
 
 ---
 
@@ -8178,8 +8178,8 @@ Bạn nói "làm tiếp" là mình bắt đầu.
 
 - **Prompt sent:** 22:04 30/11/2026
 - **Output received:** 22:17 30/11/2026
-- **Feature / step:** TODO
-- **Purpose:** TODO
+- **Feature / step:** Task 2 – kiểm tối ưu hóa
+- **Purpose:** Phân loại O1–O7, R1–R3, chạy kiểm WAL theo cặp
 - **Prompt (verbatim):**
 
 ```text
@@ -8269,7 +8269,7 @@ Bản tiếng Việt `ai_analysis_review.vi.md` đã cập nhật (không commit
 **Bước tiếp theo:** sau khi bạn chốt, mình ghi quyết định vào review và AI-02. Khi đó Task 2 xong và có thể sang Task 3 (đề xuất kiểm thử hiệu năng liên tục).
 ```
 
-- **Used in:** TODO
+- **Used in:** `analysis/ai_analysis_review.md` §3; AI-02 #33
 
 ---
 
@@ -8277,8 +8277,8 @@ Bản tiếng Việt `ai_analysis_review.vi.md` đã cập nhật (không commit
 
 - **Prompt sent:** 22:18 30/11/2026
 - **Output received:** 22:20 30/11/2026
-- **Feature / step:** TODO
-- **Purpose:** TODO
+- **Feature / step:** Task 2 – kiểm tối ưu hóa
+- **Purpose:** SV đồng ý phân loại, commit log lần chạy kiểm WAL, verdict INCOMPLETE cho bản phân tích của AI
 - **Prompt (verbatim):**
 
 ```text
@@ -8316,7 +8316,7 @@ Bản tiếng Việt `ai_analysis_review.vi.md` cũng đã cập nhật (không 
 Bạn nói "làm tiếp" thì mình bắt đầu.
 ```
 
-- **Used in:** TODO
+- **Used in:** `results/checks/o1_*`, review §3; AI-02 #31, #33
 
 ---
 
@@ -8324,8 +8324,8 @@ Bạn nói "làm tiếp" thì mình bắt đầu.
 
 - **Prompt sent:** 22:24 30/11/2026
 - **Output received:** 22:28 30/11/2026
-- **Feature / step:** TODO
-- **Purpose:** TODO
+- **Feature / step:** Task 3 – đề xuất CI hiệu năng
+- **Purpose:** Viết mô hình kiểm thử hiệu năng liên tục và sơ đồ Mermaid
 - **Prompt (verbatim):**
 
 ```text
@@ -8391,7 +8391,7 @@ Bảng trên chỉ chấm theo rubric chung, vì skill không có rubric riêng 
 **Bước tiếp theo** (theo `PLAN.md`): ghép các mục còn trống của report (§2–§7: tiêu chí, kết quả, ngưỡng chịu tải, tóm tắt Task 2) từ các file design và analysis. Sau đó là Giai đoạn 6: hoàn thiện 2 skill và quay video skill.
 ```
 
-- **Used in:** TODO
+- **Used in:** `HW05_Report.md` §8, `PLAN.md`; AI-02 #35
 
 ---
 
@@ -8399,8 +8399,8 @@ Bảng trên chỉ chấm theo rubric chung, vì skill không có rubric riêng 
 
 - **Prompt sent:** 22:41 30/11/2026
 - **Output received:** 22:42 30/11/2026
-- **Feature / step:** TODO
-- **Purpose:** TODO
+- **Feature / step:** Task 3 – đề xuất CI hiệu năng
+- **Purpose:** SV giữ các ngưỡng giả định, không thêm file CI
 - **Prompt (verbatim):**
 
 ```text
@@ -8436,7 +8436,7 @@ Mình đã ghi quyết định của bạn vào report. Task 3 xong, mọi thay 
 Sau đó là Giai đoạn 6: hoàn thiện 2 skill và quay video skill. Bạn nói "làm tiếp" thì mình bắt đầu với report.
 ```
 
-- **Used in:** TODO
+- **Used in:** `HW05_Report.md` §8.6; AI-02 #35
 
 ---
 
@@ -8444,8 +8444,8 @@ Sau đó là Giai đoạn 6: hoàn thiện 2 skill và quay video skill. Bạn n
 
 - **Prompt sent:** 22:43 30/11/2026
 - **Output received:** 22:48 30/11/2026
-- **Feature / step:** TODO
-- **Purpose:** TODO
+- **Feature / step:** Report – ghép report
+- **Purpose:** Điền các mục còn trống của report từ các file design và analysis, bảng bằng chứng cho AI Critique
 - **Prompt (verbatim):**
 
 ```text
@@ -8521,7 +8521,7 @@ Report đã được ghép xong: §2–§7 và §9–§12 điền từ các file
 **Bước tiếp theo:** cập nhật `README.md`: bảng 4 plan, ngưỡng chịu tải, skill, và đổi các dòng "to be written" thành link tới skill. Sau đó là bước Bug, nếu bạn chốt mục 2.
 ```
 
-- **Used in:** TODO
+- **Used in:** `HW05_Report.md` §2–§7, §9–§12, `AI_Critique.md`; AI-02 #36
 
 ---
 
@@ -8529,8 +8529,8 @@ Report đã được ghép xong: §2–§7 và §9–§12 điền từ các file
 
 - **Prompt sent:** 23:14 30/11/2026
 - **Output received:** 23:15 30/11/2026
-- **Feature / step:** TODO
-- **Purpose:** TODO
+- **Feature / step:** Report – ghép report
+- **Purpose:** SV chốt Load đạt, báo 2 bug đầu; cập nhật README
 - **Prompt (verbatim):**
 
 ```text
@@ -8569,7 +8569,7 @@ Working tree sạch.
 Mình cũng ghi 2 mục này vào `bugs/BUG_REPORT.md`. Đăng lên repo nhóm là thao tác ra bên ngoài, nên mình sẽ gửi bản nháp cho bạn duyệt trước rồi mới đăng bằng tài khoản `thhuon`.
 ```
 
-- **Used in:** TODO
+- **Used in:** `load.md` §5, `HW05_Report.md` §5, §9, `README.md`; AI-02 #36
 
 ---
 
@@ -8577,8 +8577,8 @@ Mình cũng ghi 2 mục này vào `bugs/BUG_REPORT.md`. Đăng lên repo nhóm l
 
 - **Prompt sent:** 23:16 30/11/2026
 - **Output received:** 23:20 30/11/2026
-- **Feature / step:** TODO
-- **Purpose:** TODO
+- **Feature / step:** T1 – bug
+- **Purpose:** Soạn issue hiệu năng PERF-01 và bình luận HW05 cho issue #14, chưa đăng
 - **Prompt (verbatim):**
 
 ```text
@@ -8648,7 +8648,7 @@ Mình đã đọc README nhóm (mục 4, 7.4), template "Bug report" và danh s�
 Bạn trả lời "đăng" (kèm mức độ nếu muốn đổi) thì mình làm.
 ```
 
-- **Used in:** TODO
+- **Used in:** `bugs/BUG_REPORT.md`, `bugs/issues/` (đã xóa sau khi đăng); AI-02 #37
 
 ---
 
@@ -8656,8 +8656,8 @@ Bạn trả lời "đăng" (kèm mức độ nếu muốn đổi) thì mình là
 
 - **Prompt sent:** 23:30 30/11/2026
 - **Output received:** 23:32 30/11/2026
-- **Feature / step:** TODO
-- **Purpose:** TODO
+- **Feature / step:** T1 – bug
+- **Purpose:** Đăng issue #119 và bình luận #14 lên repo nhóm
 - **Prompt (verbatim):**
 
 ```text
@@ -8703,6 +8703,6 @@ Mình đã đăng cả hai lên repo nhóm bằng tài khoản `thhuon`, sau khi
 - xuất PDF khi bạn yêu cầu.
 ```
 
-- **Used in:** TODO
+- **Used in:** issue nhóm #119, bình luận #14; `bugs/BUG_REPORT.md`, report §9, README; AI-02 #37
 
 ---
