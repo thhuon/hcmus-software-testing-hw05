@@ -1,0 +1,16 @@
+keyword,expected_id,expected_name
+iPhone,1,iPhone 15 Pro Max
+iphone 15,1,iPhone 15 Pro Max
+Pro,1,iPhone 15 Pro Max
+Samsung,2,Samsung Galaxy S24 Ultra
+galaxy s24,2,Samsung Galaxy S24 Ultra
+Ultra,2,Samsung Galaxy S24 Ultra
+MacBook,3,MacBook Pro M3
+pro m3,3,MacBook Pro M3
+Pro,3,MacBook Pro M3
+AirPods,4,Tai nghe AirPods Pro 2
+Tai nghe,4,Tai nghe AirPods Pro 2
+Pro,4,Tai nghe AirPods Pro 2
+Keychron,5,Bàn phím cơ Keychron Q1
+Bàn phím,5,Bàn phím cơ Keychron Q1
+Keychron Q1,5,Bàn phím cơ Keychron Q1
