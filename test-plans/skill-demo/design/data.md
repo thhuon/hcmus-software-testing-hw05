@@ -32,6 +32,8 @@ Every product name and id comes from the seed in `eshop-sut/backend/database.js:
 | One keyword, several products | `Pro` three times, expecting ids 1, 3 and 4 | `Pro` returns ids 1, 3, 4: the assertion has to find the expected product anywhere in the list, not at a fixed position (`workflow.md` §6) |
 | A second unique word | `Ultra`, `Keychron Q1` | Gives products 2 and 5 three rows each, like the others |
 
+**One search label for two answer sizes.** The search label mixes two kinds of response: one product for 12 of the 15 rows, three products for the 3 `Pro` rows. If the `Pro` answer were much larger, its response time could differ, and the label's percentiles would mix two populations. Check in the plan review (student, 01/12/2026): during the smoke run, record the response size (bytes, `.jtl` column `bytes`) of `Pro` against the keywords that return one product. If the difference is not significant, keep one search label; otherwise give the `Pro` searches their own label. The student decides on the measured sizes.
+
 **Mix of requests.** The file is read in order and recycled, so each product gets the same share of the searches (3 rows of 15), and `Pro` is a fifth of the searches. EShop has no usage data that would give the real mix (ISTQB CT-PT §4.2.3: the mix comes from stakeholders or usage data), so the equal share is an **assumption**, stated in the report's limitations (`HW05_Report.md` §10, "Agent Skill demo – limitations"; student, 01/12/2026).
 
 **Row count.** 15 rows = 5 products × 3 keywords, chosen for coverage (table above), not for the load. It does not have to match the number of threads: the rows are shared by all threads and hold no per-user state (`workflow.md` §3). To be confirmed in each scenario's parameters.
