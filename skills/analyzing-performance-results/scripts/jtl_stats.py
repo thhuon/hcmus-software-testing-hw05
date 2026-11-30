@@ -14,7 +14,10 @@ Usage:
                          same time axis as the --window table), e.g. one step of a stress staircase
   --window               also print throughput, errors and p95 per time window of that many seconds (windows with
                          no sample are listed with 0 req/s; the last window is partial and divided by its real length)
-  --resources            also summarise a resource CSV with columns timestamp, cpu_percent, rss_kb
+  --resources            also summarise a resource CSV with columns timestamp, cpu_percent, rss_kb; only its rows
+                         inside the kept samples' time span are used (first kept sample start to last kept sample
+                         end, or the --from / --to range), so a logger started early or stopped late does not
+                         change the figures; the rows left out are counted
   --json                 print JSON instead of Markdown tables
 
 Percentiles: the dashboard uses Apache Commons Math `Percentile` (default estimation): position
@@ -153,20 +156,25 @@ def windows(rows, seconds, t0=None, t_stop=None):
     return out
 
 
-def resources(path):
+def resources(path, lo_ms=None, hi_ms=None):
     t, cpu, rss = [], [], []
+    outside = 0
     with open(path, newline="", encoding="utf-8") as f:
         for r in csv.DictReader(f):
-            t.append(datetime.fromisoformat(r["timestamp"]).timestamp())
+            ts = datetime.fromisoformat(r["timestamp"]).timestamp()
+            if (lo_ms is not None and ts * 1000 < lo_ms) or (hi_ms is not None and ts * 1000 > hi_ms):
+                outside += 1
+                continue
+            t.append(ts)
             cpu.append(float(r["cpu_percent"]))
             rss.append(int(r["rss_kb"]) / 1024.0)
     if not t:
-        return {}
+        return {"samples": 0, "rows_outside_run": outside}
     n = len(t)
     mt, mr = sum(t) / n, sum(rss) / n
     var = sum((x - mt) ** 2 for x in t)
     slope = (sum((x - mt) * (y - mr) for x, y in zip(t, rss)) / var * 60.0) if var else 0.0
-    return {"samples": n, "duration_s": round(t[-1] - t[0], 1),
+    return {"samples": n, "rows_outside_run": outside, "duration_s": round(t[-1] - t[0], 1),
             "cpu_avg_pct": round(sum(cpu) / n, 2), "cpu_max_pct": round(max(cpu), 2),
             "rss_first_mb": round(rss[0], 1), "rss_last_mb": round(rss[-1], 1),
             "rss_max_mb": round(max(rss), 1), "rss_trend_mb_per_min": round(slope, 3)}
@@ -208,7 +216,9 @@ def main():
         stop = t0 + a.to_s * 1000 if a.to_s is not None else None
         result["windows"] = windows(rows, a.window, t0, stop)
     if a.resources:
-        result["resources"] = resources(a.resources)
+        lo = t0 + (a.from_s or 0) * 1000
+        hi = t0 + a.to_s * 1000 if a.to_s is not None else max(r["ts"] + r["elapsed"] for r in rows)
+        result["resources"] = resources(a.resources, lo, hi)
     over = sorted(k for k, v in result["labels"].items() if v["samples"] > DASHBOARD_DEFAULT_WINDOW)
     result["over_dashboard_window"] = over
     warning = (f"Labels with more than {DASHBOARD_DEFAULT_WINDOW} samples: {', '.join(over)}. Their percentiles here use "
