@@ -38,7 +38,7 @@ Whole run, setUp samples excluded, computed from the raw `.jtl` with `jtl_stats.
 - **Endurance threshold** (this machine, `hostname` = `hg`): 275 req/s with p95 7 ms holds only **75 s**; then the backend **sustains 134 req/s with 0 errors at p95 249 ms** for the rest of the 15 min; memory ceiling **108.6 MB** RSS (+0.55 MB/min); CPU **13 %** of one core after the drop (max 38 %). Cause: the synchronous SQLite write path (a WAL check removes the drop) (details: [HW05_Report.md §6](HW05_Report.md#6-endurance-threshold))
 - Hardware: [HW05_Report.md §1](HW05_Report.md#1-environment-and-hardware) · screenshots [evidence/hardware/](evidence/hardware/)
 - Bugs / performance issues: 1 performance issue, SQLite write path ([#119](https://github.com/angquoc/software-testing-2026-HW02-group/issues/119)); HW05 evidence added to the existing cart issue ([#14](https://github.com/angquoc/software-testing-2026-HW02-group/issues/14#issuecomment-7284794199)) ([bugs/BUG_REPORT.md](bugs/BUG_REPORT.md) · [GitHub Issues, label hw: HW05](https://github.com/angquoc/software-testing-2026-HW02-group/issues?q=label%3A%22hw%3A+HW05%22))
-- Demo video: `<YouTube link – SV dán>` (unlisted, own voice)
+- Demo video (Task 1): https://youtu.be/INXnOJJBzrs (27:36, unlisted, own Vietnamese voice; one video with the three official runs, timeline in [HW05_Report.md §10](HW05_Report.md#10-demo-videos-and-agent-skills))
 - Main report: [HW05_Report.md](HW05_Report.md) · PDF: [pdf/](pdf/)
 
 ## 3. Agent Skills

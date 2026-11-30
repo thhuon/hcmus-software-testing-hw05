@@ -406,8 +406,34 @@ Details: [bugs/BUG_REPORT.md](bugs/BUG_REPORT.md); tracker: the group repository
 
 | Video | Link | Length | Content |
 | --- | --- | --- | --- |
-| Task 1 demo (JMeter + resource monitor, own Vietnamese narration) | `<YouTube link – SV dán>` | `<SV điền>` | The three official runs (Load, Stress, Spike): JMeter CLI with the 5 s console summary beside `htop -p <backend PID>`, the workflow explained in the voice-over |
+| Task 1 demo (JMeter + resource monitor, own Vietnamese narration) | https://youtu.be/INXnOJJBzrs | 27:36 | The three official runs (Load, Stress, Spike) in one video, a title card before each: JMeter CLI with the 5 s console summary beside `htop -p <backend PID>`, the workflow explained in the voice-over, Vietnamese subtitles for each step |
 | Agent Skill demo | `<YouTube link – SV dán>` | `<SV điền>` | The skills used end to end on the read-heavy group of W6 (search + product detail): Load, Stress and Spike plans generated, the Load plan run and its `.jtl` analysed (PLAN.md "Video skill") |
+
+**Task 1 demo – how it was edited.** Cut from the student's screen recordings of the three official runs (30/11/2026 02:48, 17:32, 19:10): switches to the editor, the file manager, the screenshot tool, idle terminal time and mistyped or repeated commands were removed; the runs play at normal speed; typing is slowed to 0.75×; the Wi-Fi name in the quick-settings panel is masked (Load, ≈ 6:06). Where the narration is longer than its scene, the last frame of that scene is held (title cards and identity checks mostly, 4:07 in total). Every number in the subtitles is read from the screen.
+
+**Task 1 demo – timeline.**
+
+| Time | Scene |
+| --- | --- |
+| 0:00 | **1. Load** – introduction |
+| 0:24 | Identity check (`whoami`, `hostname` = hg, `date`), backend restarted (fresh database) |
+| 1:12 | Backend PID → `htop` on the backend process; results and report folders empty |
+| 2:02 | Official Load run, JMeter CLI (`23120046_Load_20261129.jmx`) |
+| 2:15 | Ramp-up to 50 users; the W6 workflow, the three endpoint groups and the CSV data explained |
+| 3:46 | Steady load: 13–14 req/s, 0 errors, backend CPU low in `htop` |
+| 7:44 | End: 4 756 samples, 0 errors · 7:54 refused logins (403) = 0 |
+| 8:14 | HTML report · 8:42 Summary Report (Load report view) |
+| 9:35 | **2. Stress** – introduction |
+| 10:12 | Identity check, backend restarted, PID, `htop`, empty folders |
+| 12:09 | Official Stress run (`23120046_Stress_20261130.jmx`): 5 steps of 20 users |
+| 12:45 | Step 1, 20 users · 13:32 step 2, 40 users (saturation) · 14:52 step 3 · 16:12 step 4 · 17:32 step 5, 100 users |
+| 18:52 | End: 67 351 samples, 0 errors · 18:58 refused logins (403) = 0; Aggregate Report: screenshot in `evidence/stress/` |
+| 19:38 | **3. Spike** – introduction |
+| 20:10 | Identity check, backend restarted, PID, `htop`, empty folders |
+| 21:07 | Official Spike run (`23120046_Spike_20261130.jmx`): 5 base users |
+| 22:10 | Burst: 95 more users for 30 s · 22:46 after the burst: 5 users, slower than before |
+| 25:39 | End: 33 137 samples, 0 errors · 25:45 refused logins (403) = 0 |
+| 26:03 | Response Time Graph (Spike report view) · 26:42 HTML report and conclusion (to 27:36) |
 
 Agent Skills ([skills/README.md](skills/README.md)); they hold no HW05 values (those are in [CLAUDE.md](CLAUDE.md)), so they can be reused on other endpoints:
 
