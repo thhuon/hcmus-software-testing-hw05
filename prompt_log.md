@@ -7424,3 +7424,1285 @@ Bash Append entries and show TODO fields
 - **Used in:** `prompt_log.md` Prompt093–Prompt099
 
 ---
+
+## Prompt100 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 20:47 30/11/2026
+- **Output received:** 20:49 30/11/2026
+- **Feature / step:** TODO
+- **Purpose:** TODO
+- **Prompt (verbatim):**
+
+```text
+/logging-ai-prompts
+```
+
+- **AI output (verbatim):**
+
+```text
+Bash Find the session transcript and the log's last entries
+Bash Preview the prompts of this session not yet logged
+Bash Append this session's prompts to the log
+Bash Commit the raw log, then inspect the TODO field format
+Bash Find AI-02 rows that reference prompts of this session
+Bash Fill the TODO fields of Prompt037–Prompt052
+Bash Fix one Used-in field, commit and push the filled log
+Next I'll link the AI-02 rows of this session to their PromptNNN numbers. First I'll check rows #17 and #23 for prompt references.
+Bash List prompt references in the AI-02 rows of this session
+Bash Read sent and received times of the logged prompts
+Bash Read received times of the logged prompts
+Bash Replace prompt times with PromptNNN in this session's AI-02 rows
+Bash Read the logging skill rubric
+Bash Check that log numbers increase by one
+Bash Inspect the first entries of the log for the numbering check
+Bash Look for duplicate entry numbers
+Mình đã ghi xong log prompt của phiên này: 16 mục mới, **Prompt037–Prompt052** (09:08–19:47, ngày 30/11/2026). Tất cả đã commit và push.
+
+| Prompt | Bước |
+| --- | --- |
+| 037–042 | Review và sửa 2 skill hiệu năng và rubric, bản đọc tiếng Việt |
+| 043–045 | Review và chốt thông số Stress; đề xuất trả lời các quyết định của review plan Stress |
+| 046–050 | Review lại plan Spike, chạy đối chứng chỉ tải nền, file đối chứng, kiểm listener |
+| 051–052 | Review plan Soak và chốt các quyết định |
+
+- **Chưa ghi:** lượt hiện tại (`/logging-ai-prompts`, 20:47), vì lượt này chưa chạy xong. Muốn ghi thì gọi lại skill sau lượt này.
+- **AI-02:** các dòng của phiên này (#17, #23, #25, #27, #S5–#S8, #S10, #S11) giờ ghi số PromptNNN thay cho giờ gửi. Mình sửa luôn giờ của #S10, #S11 và #27 cho khớp log, ví dụ #S11 thực tế gửi 19:47, không phải 19:48.
+- **Không động tới:** câu "graph đúng chưa" lúc 19:53 ở dòng #27 do phiên khác ghi. Hai file chưa commit `analysis/stats/` và `scripts/make-task2-stats.sh` cũng của phiên khác.
+
+**Commit** (đã push, theo quy ước `[forms]` của `CLAUDE.md`):
+- `15cfdba` [forms] Log Prompt037–Prompt052
+- `47ff0b5` [forms] Fill the step, purpose and use of Prompt037–Prompt052
+- `9ce78ee` [forms] Link the AI-02 rows of this session to Prompt037–Prompt052
+
+Nếu bạn sửa gì trong log, commit riêng phần sửa đó, ví dụ `[forms] <nội dung bạn sửa trong log>`.
+
+### Tự đánh giá
+
+| ID | Score | Evidence | Action |
+| --- | --- | --- | --- |
+| LOG-1 | 2 | `--list` ra 16 prompt, `--write` thêm 16; 52 mục, không trùng số | – |
+| LOG-2 | 2 | đúng phiên `68827a70…`, ngày 30/11, đúng bài HW05 | – |
+| LOG-3 | 2 | prompt và output do script ghi nguyên văn, không chỉnh tay | – |
+| LOG-4 | 2 | giờ UTC+7 dạng `HH:MM dd/mm/yyyy`, giờ gửi luôn trước giờ nhận | – |
+| LOG-5 | 2 | Prompt001–Prompt052 liên tục; mục mới nối tiếp Prompt036 | – |
+| LOG-6 | 2 | lượt 20:47 chưa xong nên bị bỏ qua, đã báo ở trên | gọi lại skill sau lượt này nếu muốn ghi |
+| LOG-12 | N/A | không có prompt nào bạn dặn không ghi | – |
+| LOG-7 | 2 | không còn `TODO` trong Prompt037–052 | bạn xác nhận các ô Feature / step, Purpose, Used in |
+| LOG-8 | 2 | không yêu cầu ảnh chụp phiên làm việc | – |
+| LOG-9 | N/A | chỉ dùng Claude Code | – |
+| LOG-10 | 2 | transcript chỉ đọc qua `extract_prompts.py` | – |
+| LOG-11 | 2 | đã tự commit và push 3 commit theo quy ước `[forms]` của dự án | – |
+
+**Gate: passed**
+```
+
+- **Used in:** TODO
+
+---
+
+## Prompt101 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 20:52 30/11/2026
+- **Output received:** 20:53 30/11/2026
+- **Feature / step:** TODO
+- **Purpose:** TODO
+- **Prompt (verbatim):**
+
+```text
+<pasted_content id="814c">
+File lạ scripts/make-task2-stats.sh
+File này xuất hiện lúc 20:48 (chưa commit). Không phải tôi tạo; có thể một phiên Claude khác đang làm cùng bước này.
+Nếu chạy, nó sẽ ghi đè analysis/stats/*.md với nội dung tương tự (Load dùng cửa sổ 30 s thay vì 60 s).
+Tôi chưa động vào file đó. Bạn chọn:
+(a) giữ bản đã commit và xóa script;
+(b) commit script để sau này tạo lại số liệu được;
+(c) dùng bản của phiên kia.
+Đề xuất: (a), và chỉ để một phiên làm Task 2.
+Dùng AI nào cho bước "AI analysis"
+CLAUDE.md chưa ghi tool này, và bước này kiểm chính cách AI tự đọc số nên bạn quyết định.
+Các phương án:
+(a) Bạn tự gửi 4 file .jtl lên ChatGPT hoặc Gemini trong một phiên mới. Lưu ý file Soak 18 MB và Stress 10 MB có thể vượt giới hạn tải lên; nếu chỉ gửi được một phần thì phải ghi rõ đã gửi những dòng nào.
+(b) Tôi mở một subagent mới, prompt chỉ có 4 câu hỏi và đường dẫn các file.
+Đề xuất: (a), vì một AI khác cho cách đọc độc lập hơn và đúng tinh thần đề §6 Task 2. Sau khi chọn, tôi sẽ ghi vào CLAUDE.md.
+</pasted_content id="814c">
+
+các quyết định này thì sao
+```
+
+- **AI output (verbatim):**
+
+```text
+Bash Inspect the unknown script, analysis stats and jtl sizes
+Bash Check whether the committed statistics came from the unknown script
+That command copied the whole repo into a temp folder by mistake. I'll remove the copy first.
+Bash Remove the accidental temp copy of the repo
+ListAgents
+Mình đồng ý với cả hai đề xuất. Riêng file script, mình khuyên chuyển vào `scratch/` thay vì xóa. Mình chưa thay đổi gì cho hai quyết định này. Lúc kiểm tra, một lệnh của mình lỡ chép cả repo vào một thư mục tạm trong `/tmp`; mình đã xóa bản chép đó, repo không bị ảnh hưởng.
+
+### 1. File lạ `scripts/make-task2-stats.sh`: khuyên (a), nhưng **chuyển** file vào `scratch/` thay vì xóa
+
+**Những gì mình kiểm được:**
+- **Không phải phiên này tạo.** Ở phiên này mình chỉ dùng `monitor-backend.sh` trong `scripts/`.
+- **Script chưa từng chạy.** Bản số liệu đã commit (`a2afe81`, 20:49:34) khác với thứ script này sinh ra: phần đầu file không có dòng "regenerate with `scripts/make-task2-stats.sh`", và Load dùng cửa sổ 60 s chứ không phải 30 s. Các file `analysis/stats/*.md` hiện giống hệt bản đã commit.
+- **Đang có 3 phiên Claude khác mở trên máy**, mở cách đây khoảng 5 phút, một phiên đang chạy. Rất có thể một trong số đó viết file này.
+
+**Vì sao chọn (a):**
+- Bản đã commit đã đủ. Skill yêu cầu mỗi phần số liệu ghi kèm lệnh đã chạy ra nó, nên muốn tạo lại số liệu thì chạy lại từng lệnh là được, không cần script này.
+- Nếu ai đó chạy script, nó sẽ **ghi đè** số liệu đã commit bằng một bản khác: cửa sổ khác, mốc thời gian Soak khác.
+- Hai phiên cùng làm Task 2 sẽ giẫm lên nhau, như vừa xảy ra. Nên chỉ để một phiên làm.
+
+**Vì sao chuyển mà không xóa:** file chưa từng commit, xóa là mất hẳn. Chuyển vào `scratch/` (git-ignored) thì vẫn giữ được, phòng khi đó là việc dở của một phiên khác.
+
+### 2. AI nào làm bước "AI analysis": khuyên (a), **bạn tự gửi lên ChatGPT hoặc Gemini**
+
+**Vì sao không nên dùng subagent:**
+- Bước này kiểm xem AI **tự đọc số liệu** đúng hay sai.
+- Subagent là cùng một model với mình và chạy ngay trong repo. Nó có thể mở `analysis/stats/`, skill (có sẵn danh sách các lỗi đọc sai thường gặp), hay `stress.md`. Đọc những file đó thì nó "biết trước đáp án", và phần review AI đọc sai mất ý nghĩa.
+- Một AI khác, trong phiên mới, chỉ có 4 file `.jtl` và 4 câu hỏi, cho cách đọc độc lập thật sự.
+
+**Khi làm, cần lưu ý:**
+- **Dung lượng file:** Load 0,66 MB, Spike 4,9 MB, Stress 10 MB, Soak 18 MB. Nếu công cụ không nhận hết thì ghi rõ đã gửi file nào, những dòng nào. Không gửi bản tóm tắt thay cho file gốc.
+- **Ghi lại:** tên công cụ, model, giờ gửi và giờ nhận. Lưu câu trả lời nguyên văn vào `analysis/ai_analysis.md`.
+- **Log prompt:** công cụ ngoài không có transcript như Claude Code. Mục trong `prompt_log.md` sẽ để `TODO`, rồi bạn dán prompt và câu trả lời từ lịch sử chat vào.
+- **Phân việc:** phiên làm Task 2 viết sẵn prompt (4 câu hỏi và danh sách file), bạn gửi.
+
+**Câu trả lời ngắn cho phiên kia:** "1: (a), nhưng chuyển script vào `scratch/` thay vì xóa, chỉ một phiên làm Task 2; 2: (a), tôi tự gửi lên ChatGPT/Gemini."
+```
+
+- **Used in:** TODO
+
+---
+
+## Prompt102 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 20:54 30/11/2026
+- **Output received:** 20:55 30/11/2026
+- **Feature / step:** TODO
+- **Purpose:** TODO
+- **Prompt (verbatim):**
+
+```text
+ở ý 2 tôi mở một session mới được ko
+```
+
+- **AI output (verbatim):**
+
+````text
+Bash Check user-level and parent instructions and skills
+Được, nhưng session mới phải **mở ở ngoài thư mục `software-testing`**. Nếu mở ngay trong repo, session đó tự nạp `CLAUDE.md`, các skill của dự án và memory. Lúc đó nó đã biết trước các lỗi đọc sai và có thể mở `analysis/stats/`, nên bước "AI tự đọc số" mất ý nghĩa.
+
+Mình đã kiểm: máy không có `~/.claude/CLAUDE.md` chung. Các skill nằm trong `software-testing/.claude/skills`, và memory tính theo thư mục. Vậy một thư mục ở chỗ khác sẽ là phiên "sạch".
+
+**Cách làm:**
+1. Tạo thư mục riêng và **chép** (không symlink) 4 file vào đó:
+   ```bash
+   mkdir -p ~/hw05-ai-analysis
+   cp ~/source/software-testing/week05/results/*/23120046_*.jtl ~/hw05-ai-analysis/
+   cd ~/hw05-ai-analysis && claude
+   ```
+2. Dán prompt do phiên Task 2 viết sẵn: 4 câu hỏi và tên 4 file. Thêm một câu "chỉ dùng các file trong thư mục này".
+3. Nếu session đó xin đọc file ngoài thư mục (Claude Code sẽ hỏi quyền), bấm **từ chối**.
+4. Lưu câu trả lời nguyên văn vào `analysis/ai_analysis.md`, ghi rõ: Claude Code, model gì, giờ gửi và giờ nhận, chạy trong thư mục riêng chỉ có 4 file `.jtl`.
+
+**Lợi so với ChatGPT / Gemini:**
+- **Không vướng giới hạn tải file:** AI đọc thẳng file từ ổ đĩa, nên Soak 18 MB và Stress 10 MB vẫn gửi trọn vẹn.
+- **Log dễ hơn:** session có transcript, nên skill `logging-ai-prompts` trích được prompt và output nguyên văn, bạn không phải chép tay.
+
+**Thiệt so với ChatGPT / Gemini:**
+- Đây vẫn là Claude, cùng họ model với agent sẽ review nó. Cách đọc độc lập kém hơn một AI của hãng khác. Nên ghi điều này vào phần giới hạn trong report.
+- Session có thể tự viết code Python để tính, nên số liệu có thể đúng hơn và ít lỗi đọc sai để phân tích. Đó vẫn là kết quả thật, chỉ cần ghi rõ AI đã tính bằng cách nào.
+
+**Khuyên:** chọn session mới theo cách trên, vì nó tránh được giới hạn tải file mà vẫn giữ được việc AI tự đọc. Báo phiên Task 2: "2: một session Claude Code mới ở `~/hw05-ai-analysis`, chỉ có 4 file `.jtl`", để phiên đó ghi vào `CLAUDE.md` và viết prompt.
+````
+
+- **Used in:** TODO
+
+---
+
+## Prompt103 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 20:56 30/11/2026
+- **Output received:** 20:59 30/11/2026
+- **Feature / step:** TODO
+- **Purpose:** TODO
+- **Prompt (verbatim):**
+
+```text
+tạo một folder bên ngoài folder này chứa các tài liệu liên quan để agent có thể chạy được analysis ko bị ảnh hưởng bởi skill ở folder này và cũng đủ dữ kiện để chạy ko bị lệch những gì đang làm
+và một prompt chi tiết
+```
+
+- **AI output (verbatim):**
+
+```text
+Bash Read the brief's Task 2 section
+Mình sẽ gom các sự kiện trung tính cần cho bản phân tích: thời gian chạy, cấu hình tải, phần cứng, nhãn sampler. Không lấy kết luận hay số liệu đã tính.
+Bash Collect run times, commands and evidence files of the four runs
+Bash Read the hardware spec, Load profile and backend file list
+Bash Check plan comments for results or conclusions
+Bash Get endpoints, backend dependencies and tool versions
+Bash Check what the user-level skills folder contains
+Bash List the synced user-level skills
+Bash Create the outside analysis folder and copy the raw files
+Đã chép xong và kiểm từng byte: 4 file `.jtl` giống hệt bản gốc. Giờ mình viết `CONTEXT.md`, chỉ ghi sự kiện, không ghi kết luận, và `PROMPT.md`.
+Write /home/hg/hw05-ai-analysis/CONTEXT.md
+Write /home/hg/hw05-ai-analysis/PROMPT.md
+Mình kiểm lại cấu hình Stress trong `CONTEXT.md` với chính file plan.
+Bash Verify the Stress thread group settings in the plan
+Cấu hình khớp với plan. Mình thêm dòng AI-02 cho tài liệu này, chỉ commit file AI-02. `prompt_log.md` đang có thay đổi của phiên khác nên mình không đụng tới.
+Bash Check repo state and the latest AI-02 numbering
+Bash Add AI-02 row 30, recount, commit and push
+Đếm lại thì bảng tổng AI-02 lệch với số dòng thật. Mình kiểm xem lệch ở đâu.
+Bash Count AI-02 rows before and after this change
+Bash Fix the AI-02 totals to match the 42 rows
+Written for: bạn, và session phân tích sẽ đọc thư mục này.
+
+Mình đã tạo thư mục **`~/hw05-ai-analysis/`** (33 MB), nằm ngoài `software-testing/`, kèm `CONTEXT.md` và `PROMPT.md`. Session mở ở đó không nạp `CLAUDE.md`, skill hay memory của dự án. Mình đã kiểm: không có `CLAUDE.md` nào ở các thư mục cha, và skill cấp người dùng chỉ có loại chung (pdf, docx…).
+
+**Trong thư mục có:**
+
+| Đường dẫn | Nội dung |
+| --- | --- |
+| `results/{load,stress,spike,soak}/*.jtl` | bản chép 4 file kết quả, so từng byte giống hệt bản gốc |
+| `resources/soak_resources.csv` | CPU và RSS của backend trong lần soak |
+| `test-plans/*.jmx`, `data/*.csv` | 4 plan và dữ liệu, giữ đúng cấu trúc thư mục |
+| `backend/server.js`, `database.js`, `package.json` | code backend, để AI đề xuất tối ưu hóa có dẫn dòng code |
+| `hardware_spec.txt` | thông số máy |
+| `CONTEXT.md` | chỉ ghi sự kiện: trích nguyên văn đề Task 2, hệ thống, ý nghĩa từng nhãn `01`–`07` và `00 setUp`, think-time, timeout, giờ chạy và cấu hình tải của 4 lần chạy (cấu hình Stress đã đối chiếu với plan), lệnh chạy |
+| `PROMPT.md` | prompt chi tiết để dán vào session mới |
+| `output/` | trống, AI sẽ ghi `ai_analysis.md` vào đây |
+
+**Cố ý không đưa vào:** HTML report, `analysis/stats/`, các file design (có kết luận của mình và bạn), skill. AI có đủ dữ kiện để đọc đúng từng kịch bản, nhưng không thấy trước đáp án.
+
+**Prompt yêu cầu AI 5 việc:**
+1. Thống kê theo label, và phải nói rõ tính trên những dòng nào, khoảng thời gian nào, percentile tính thế nào, dùng trường thời gian nào. Đây là chỗ để sau này bắt lỗi đọc sai.
+2. Đọc từng kịch bản:
+   - Stress: điểm bão hòa, điểm gãy, tải ổn định tối đa;
+   - Spike: hồi phục, với dung sai AI tự chọn;
+   - Soak: ngưỡng chịu tải bằng số.
+3. Nút thắt, kèm bằng chứng.
+4. Ngưỡng đề xuất.
+5. Tối ưu hóa, kèm `file:line`.
+
+AI ghi kết quả vào `output/ai_analysis.md` và in nguyên văn ra màn hình.
+
+**Cách chạy:**
+1. `cd ~/hw05-ai-analysis && claude`
+2. Dán phần dưới đường kẻ của `PROMPT.md`.
+3. Nếu session xin đọc hay chạy gì ngoài thư mục này, bấm **từ chối**.
+4. Chạy xong, chép `output/ai_analysis.md` nguyên văn vào `week05/analysis/ai_analysis.md`, ghi kèm tool, model, giờ gửi và giờ nhận.
+5. Muốn ghi log prompt của session đó thì gọi skill `logging-ai-prompts` trên transcript của nó, nằm ở `~/.claude/projects/-home-hg-hw05-ai-analysis/`.
+
+**Cần bạn báo phiên Task 2:** đã chọn phương án "một session Claude Code mới ở `~/hw05-ai-analysis`" và prompt đã có sẵn, để phiên đó không viết lại prompt mà chỉ ghi lựa chọn này vào `CLAUDE.md`. File `scripts/make-task2-stats.sh` mình vẫn để nguyên, chờ phiên đó xử lý theo quyết định 1.
+
+**AI-02** (đã push):
+- `14824ae`: thêm dòng #30 cho thư mục và prompt này.
+- `3b2c28b`: sửa bảng tổng. Trước khi mình thêm dòng, bảng đã ghi 40 artifact trong khi thực tế có 41 dòng, lệch từ một lần cập nhật của phiên khác. Giờ bảng khớp với 42 dòng: VALID 34, INVALID 1, INCOMPLETE 7.
+```
+
+- **Used in:** TODO
+
+---
+
+## Prompt104 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 21:01 30/11/2026
+- **Output received:** 21:02 30/11/2026
+- **Feature / step:** TODO
+- **Purpose:** TODO
+- **Prompt (verbatim):**
+
+```text
+prompt bằng tiếng việt giúp toi
+```
+
+- **AI output (verbatim):**
+
+```text
+Write /home/hg/hw05-ai-analysis/PROMPT.md
+Bash Note the Vietnamese prompt in AI-02 row 30, commit and push
+Mình đã viết lại `~/hw05-ai-analysis/PROMPT.md` bằng tiếng Việt. Nội dung giữ nguyên như bản tiếng Anh: các quy tắc (chỉ dùng file trong thư mục, không dùng internet, không hỏi lại), yêu cầu ghi rõ cách tính, và đủ 5 việc. Các thuật ngữ như p95, throughput, label, `file:line` vẫn để tiếng Anh.
+
+Có một chỗ bạn cần biết: prompt vẫn yêu cầu AI **viết bản phân tích bằng tiếng Anh**, vì `analysis/ai_analysis.md` trong repo là file tiếng Anh. Nếu bạn muốn AI viết bằng tiếng Việt, sửa từ "bằng tiếng Anh" ở câu cuối của prompt.
+
+`CONTEXT.md` vẫn để tiếng Anh vì file đó dành cho AI đọc. Nếu bạn muốn, mình dịch luôn.
+
+Dòng #30 trong AI-02 đã ghi thêm thay đổi này (commit `9d24e92`, đã push).
+
+Cách dùng: `cd ~/hw05-ai-analysis && claude`, rồi dán phần dưới đường kẻ trong `PROMPT.md`.
+```
+
+- **Used in:** TODO
+
+---
+
+## Prompt105 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 21:16 30/11/2026
+- **Output received:** 21:17 30/11/2026
+- **Feature / step:** TODO
+- **Purpose:** TODO
+- **Prompt (verbatim):**
+
+```text
+khi session kia chạy xong rồi thì sao
+```
+
+- **AI output (verbatim):**
+
+```text
+Bash Check the analysis files in the repo and the output folder
+Phiên phân tích đã ghi kết quả vào `output/`. Mình kiểm xem nó đã chạy xong chưa.
+Bash Check the analysis output files, headings and session transcript
+Phiên phân tích đã chạy xong lúc 21:16. Kết quả nằm trong `~/hw05-ai-analysis/output/`: bản phân tích `ai_analysis.md` (382 dòng), 7 script Python mà AI tự viết, và file `analysis_results.txt`. Mình chưa đụng vào các file này.
+
+### Các bước tiếp theo (theo skill `analyzing-performance-results`)
+
+Ở mỗi bước, phần ghi lại là việc của AI, còn mọi phán quyết là của bạn. Mỗi bước một commit.
+
+**1. Lưu output nguyên văn** → `analysis/ai_analysis.md`, commit `[T2][analysis]`
+- §1 "Input given to the AI": thư mục `~/hw05-ai-analysis`, danh sách file đã đưa (và những gì cố ý không đưa), `CONTEXT.md` và prompt nguyên văn, tool và model, giờ gửi và nhận. Giờ và model lấy từ transcript bằng script, không ghi theo trí nhớ.
+- §2: chép `output/ai_analysis.md` nguyên văn, không sửa chữ nào. Nếu AI đọc sai thì lỗi đó ghi vào file review, không sửa trong output.
+- Nên chép thêm các script và `analysis_results.txt` vào repo, ví dụ `analysis/ai_scripts/`. Khi review sẽ cần xem AI đã tính percentile thế nào, tính trên những dòng nào.
+- Ghi log prompt bằng `logging-ai-prompts` trên transcript `~/.claude/projects/-home-hg-hw05-ai-analysis/e8ea9f3f….jsonl`, rồi thêm dòng AI-02.
+
+**2. Săn chỗ AI đọc sai** → `analysis/ai_analysis_review.md` §2
+- So **từng con số và từng nhận định** với `analysis/stats/`, mỗi dòng ghi giá trị đúng kèm lệnh đã tính ra nó.
+- AI này tự viết Python để tính, nên con số có thể đúng nhiều hơn. Lỗi dễ nằm ở **cách đọc**.
+- Nhìn qua các tiêu đề, đã có vài nhận định cần kiểm:
+  - "Stress: saturation at the first step": trong `stress.md`, bạn chốt điểm bão hòa ở bậc 2;
+  - "Soak … ~134 req/s once in the slow state";
+  - "per-commit cost ×3.5 after ~10–12k commits": AI cho rằng hệ thống chậm vì số lần commit cộng dồn.
+- Mình chưa đánh giá đúng sai, chỉ ghi lại để kiểm.
+
+**3. Ngưỡng AI đề xuất** → `ai_analysis_review.md` §1: mỗi ngưỡng một phán quyết, so với số đo và tiêu chí đã chốt.
+
+**4. Đề xuất tối ưu hóa** (O1–O7) → phân loại *feasible / not applicable / hallucinated*, mỗi loại kèm bằng chứng trong code (`server.js`, `database.js`) và trong kết quả.
+
+Sau đó cập nhật bản đọc tiếng Việt `ai_analysis.vi.md` và `ai_analysis_review.vi.md` cho khớp.
+
+### Bạn cần quyết định: phiên nào làm các bước 1–4
+
+Trước đó đã thống nhất chỉ một phiên làm Task 2. Mình khuyên giao cho **phiên Task 2 đang chạy**, vì phiên đó đã tính `analysis/stats/` và đang giữ Task 2. Làm ở phiên này dễ giẫm lên file của phiên kia.
+
+Bạn có thể nhắn phiên kia:
+
+> AI analysis đã chạy xong trong session Claude Code mới ở `~/hw05-ai-analysis` (prompt `PROMPT.md`, context `CONTEXT.md`; output `output/ai_analysis.md` + script, transcript `~/.claude/projects/-home-hg-hw05-ai-analysis/e8ea9f3f-463b-4e23-b8b2-f075037fc2a0.jsonl`). Làm bước "AI analysis" (lưu nguyên văn vào `analysis/ai_analysis.md`, chép script vào `analysis/ai_scripts/`, log prompt, AI-02), rồi tới săn lỗi đọc sai, ngưỡng, tối ưu hóa.
+
+Nếu bạn muốn phiên này làm luôn thì báo mình. Khi đó phải dừng phiên Task 2 trước.
+```
+
+- **Used in:** TODO
+
+---
+
+## Prompt106 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 21:18 30/11/2026
+- **Output received:** 21:21 30/11/2026
+- **Feature / step:** TODO
+- **Purpose:** TODO
+- **Prompt (verbatim):**
+
+```text
+làm luôn ở phiên này đi
+```
+
+- **AI output (verbatim):**
+
+```text
+Skill
+Bash Check repo state and read the current AI analysis file
+Next, the timing, model and verbatim prompt of the analysis session, through the logging script only. It writes to a scratch log, not to the real one.
+Bash Extract the analysis session's prompt and times into a scratch log
+Bash Read the extracted prompt of the analysis session
+Bash List the analysis session's tool calls and look for outside paths
+Bash Compare the session's final answer with output/ai_analysis.md
+Bash Copy the AI session input, scripts and script output into analysis/ai_session
+Bash List the analysis folder to find the prompt file
+Bash Write the verbatim prompt from the transcript extract
+Now I'll write `analysis/ai_analysis.md`: §1 holds the input and how the session ran, §2 holds the output copied byte for byte.
+Bash Write ai_analysis.md with the input table and the verbatim output
+Write /home/hg/source/software-testing/week05/analysis/ai_analysis.vi.md
+Bash Commit and push the verbatim AI analysis
+Next is the prompt log for the analysis session, written into the real `prompt_log.md`.
+Bash Log the analysis session prompt and commit at once
+Bash Fill Prompt090 fields, commit and push
+Next is AI-02. This row is the AI analysis itself, and its verdict depends on the misreading-hunt step that comes after. So I'll mark it as waiting for review and keep it out of the totals for now.
+Bash Add AI-02 row 31 for the AI analysis, commit and push
+Bash Read the AI analysis rubric and the shared criteria
+Bash List the shared process criteria
+Bash Show the shared rubric table rows
+**Bước: AI analysis** (lưu output của AI nguyên văn)
+
+Mình đã lưu bản phân tích của phiên riêng vào repo, nguyên văn, kèm prompt, file bối cảnh và các script AI tự viết. Mình chưa đánh giá nội dung; việc đó là bước sau.
+
+### Đã lưu (đều đã commit và push)
+
+| Commit | Nội dung |
+| --- | --- |
+| `89e6b02` | `analysis/ai_analysis.md`:<br>• §1 ghi đã đưa cho AI những gì: tool, model, giờ 21:03–21:18, prompt, `CONTEXT.md`, 4 file `.jtl` và log tài nguyên Soak (giống hệt từng byte với file trong repo), những gì cố ý không đưa;<br>• §2 là output của AI, chép **nguyên từng byte** (382 dòng); mình đã kiểm phần cuối file khớp với `output/ai_analysis.md`.<br>`analysis/ai_session/`: prompt, context, 7 script Python của AI và output của chúng |
+| `38be0f3`, `2d2156f` | Ghi **Prompt090** vào `prompt_log.md` bằng script trên transcript của phiên kia, và điền các trường TODO |
+| `498edce` | AI-02 dòng **#31**: verdict để "chờ review" và chưa tính vào bảng tổng. Verdict sẽ điền sau bước săn lỗi đọc sai |
+
+**Vài điều đã kiểm được:**
+- Câu trả lời cuối trong chat giống hệt file output, chỉ thêm một dòng đầu "Written for: …".
+- Mô tả các lệnh trong transcript chỉ nhắc tới file trong thư mục của phiên đó.
+- AI tự viết script Python, chỉ dùng thư viện chuẩn ("No pandas available").
+- `PROMPT.md` đã bị xóa khỏi `~/hw05-ai-analysis/` lúc 21:03, ngay trước khi phiên chạy, có lẽ bạn xóa để AI không đọc được. Vì vậy mình lấy lại prompt nguyên văn từ transcript.
+- Bạn đã dán cả file prompt, kể cả đoạn đầu vốn là hướng dẫn cho bạn. Mình ghi đúng như vậy.
+
+### Tự đánh giá
+
+| Criterion | Score | Evidence | Action |
+| --- | --- | --- | --- |
+| The AI got the raw files, in a session that has not seen the script output | 2 | phiên mới ở `~/hw05-ai-analysis`, không có `analysis/stats/`; file thô so bằng `cmp` | – |
+| The output is saved verbatim | 2 | kiểm `endswith` khớp; tool, model, giờ, prompt có ở §1 | – |
+| The prompt asks for statistics, bottlenecks, thresholds and optimisations | 2 | `ai_session/PROMPT.md` mục 1–5 | – |
+| Only the current step was done | 2 | chỉ §1–§2 của `ai_analysis.md`, `ai_session/`, log, AI-02 | – |
+| The previous step is committed before this one starts | 2 | `git status` sạch, trừ script lạ của phiên khác | – |
+| The human's corrections from the last reply are applied | N/A | không có chỗ nào cần sửa | – |
+| Human-only content is left to the human | 2 | không có verdict; AI-02 để "chờ review" | – |
+| Open points are questions | 2 | xem phần dưới | – |
+| Commit and log follow the project rules | 2 | `[T2][analysis]` và `[forms]` tách riêng; Prompt090 đã ghi | – |
+
+**Gate: passed**
+
+### Bạn cần quyết định
+
+1. **Có dịch §2 sang tiếng Việt không**
+   - Ở bước tiếp theo, bạn phải tự chốt từng chỗ AI đọc sai và từng đề xuất tối ưu hóa, trên 382 dòng tiếng Anh.
+   - Hiện `ai_analysis.vi.md` mới có §1.
+   - Phương án: (a) dịch §2; (b) bạn đọc bản tiếng Anh.
+   - **Khuyên (a):** bản dịch không commit, xóa sau khi bạn duyệt xong.
+2. **Phiên Task 2 cũ**
+   - Phiên này đã nhận làm Task 2, nên hai phiên cùng làm sẽ ghi đè file của nhau.
+   - **Khuyên dừng phiên kia.**
+   - Còn file `scripts/make-task2-stats.sh` (chưa commit): **khuyên chuyển vào `scratch/`**, không xóa hẳn. Bạn đồng ý thì mình chuyển.
+
+**Bước tiếp theo: săn chỗ AI đọc sai.**
+- So từng con số và từng nhận định của §2 với `analysis/stats/`, ghi bảng vào `analysis/ai_analysis_review.md` §2 (giá trị đúng kèm lệnh, lý do đề xuất).
+- Sau đó là phán quyết cho các ngưỡng AI đề xuất (§1). Tối ưu hóa O1–O7 để sang bước sau.
+```
+
+- **Used in:** TODO
+
+---
+
+## Prompt107 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 21:36 30/11/2026
+- **Output received:** 21:37 30/11/2026
+- **Feature / step:** TODO
+- **Purpose:** TODO
+- **Prompt (verbatim):**
+
+```text
+kiểm tra các chỗ agent đã phân tích trong folder kết quả và dán các prompt vào log prompt cho bài tập này (gồm 2 prompt)
+```
+
+- **AI output (verbatim):**
+
+```text
+Bash Check the analysis folder and session transcripts for new activity
+Bash List new prompts of the analysis session and read its own prompt log
+Bash Extract all prompts of the analysis session into a scratch log and read prompts 2 and 3
+Bash Check the analysis session's own prompt log against the saved files
+Bash Log the two new prompts of the analysis session and commit at once
+Bash Fill log fields, record follow-ups in ai_analysis.md, copy the session's log, commit
+Bash Update AI-02 row 31 with the follow-up prompts, commit and push
+Mình đã kiểm những gì agent phân tích làm thêm trong thư mục kết quả và ghi 2 prompt mới của nó vào log bài tập. Bản phân tích không bị thay đổi.
+
+### Agent phân tích đã làm gì thêm trong `~/hw05-ai-analysis/output/`
+
+Sau lần phân tích (Prompt090, 21:03–21:18), bạn gửi thêm 2 prompt:
+
+| Prompt | Giờ | Agent đã làm |
+| --- | --- | --- |
+| "lưu kết quả này vào 1 file md" | 21:34 | Không tạo file mới; trả lời rằng `output/ai_analysis.md` đã có sẵn |
+| "lưu 2 prompt đầu tiên, nguyên văn cả message và output vào 1 file md riêng" | 21:35 | Ghi file `output/prompt_log.md` (442 dòng) |
+
+**Kết quả kiểm tra:**
+- **`ai_analysis.md` không đổi:** sha256 vẫn như lúc mình chép vào repo, nên bản trong `analysis/ai_analysis.md` vẫn đúng nguyên văn.
+- **`output/prompt_log.md` của agent khớp với bản gốc:**
+  - Prompt 1 chứa đúng nguyên văn prompt bạn đã dán;
+  - Output 1 chứa đúng toàn bộ `ai_analysis.md`, kèm dòng "Written for…";
+  - Prompt 2 và Output 2 khớp transcript.
+- **Hai điểm khác bản log của bài tập:**
+  - File của agent bỏ các lệnh tool. Log của bài tập trích bằng script nên có đủ.
+  - Phần Output 1 không đặt trong khối code, nên các tiêu đề của bản phân tích hiện ra như tiêu đề của chính file log. Chỉ ảnh hưởng hiển thị, không ảnh hưởng nội dung.
+- Agent có ghi file nháp vào thư mục scratchpad riêng của phiên nó trong `/tmp`, nằm ngoài thư mục phân tích. Mình không thấy nó đọc file nào của repo.
+
+### Đã ghi vào bài tập (đều đã push)
+
+| Commit | Nội dung |
+| --- | --- |
+| `125db3a`, `3bbac66` | `prompt_log.md`: thêm **Prompt091** và **Prompt092** bằng script trên transcript, điền các trường bước / mục đích / nơi dùng |
+| `8bb52cc` | `analysis/ai_analysis.md` §1: ghi 2 prompt sau và việc output không đổi. Chép file log của agent thành `analysis/ai_session/session_prompt_log.md`. §2 vẫn nguyên văn |
+| `e794cc0` | AI-02 dòng #31: thêm 2 prompt này và kết quả kiểm |
+
+Vậy phiên phân tích có tổng cộng 3 mục trong log bài tập: Prompt090 (bản phân tích), Prompt091 và Prompt092 (lưu file).
+
+**Còn treo từ lần trước:**
+- Có dịch §2 sang tiếng Việt không.
+- Chuyển `scripts/make-task2-stats.sh` vào `scratch/`.
+
+Bạn chốt hai việc này thì mình làm tiếp bước săn chỗ AI đọc sai.
+```
+
+- **Used in:** TODO
+
+---
+
+## Prompt108 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 21:49 30/11/2026
+- **Output received:** 21:50 30/11/2026
+- **Feature / step:** TODO
+- **Purpose:** TODO
+- **Prompt (verbatim):**
+
+```text
+ko cần địch sang tiếng việt
+tại sao lại cần chuyển scripts/make-task2-stats.sh vào scratch/
+```
+
+- **AI output (verbatim):**
+
+```text
+Edit /home/hg/source/software-testing/week05/analysis/ai_analysis.vi.md
+Ok, không dịch. Mình đã ghi lựa chọn này vào bản đọc `ai_analysis.vi.md`. File đó không commit, nên không có commit nào.
+
+### Vì sao nên chuyển `scripts/make-task2-stats.sh` vào `scratch/`
+
+Không bắt buộc phải chuyển. Nhưng để nguyên trong `scripts/` có 3 rủi ro:
+
+1. **Script sinh ra số liệu khác bản đã commit.** Nó tự nhận là cách "tạo lại" `analysis/stats/*.md`, nhưng thực tế cho ra nội dung khác:
+   - Load tính theo cửa sổ 30 s, trong khi bản đã commit dùng 60 s;
+   - Soak dùng các mốc thời gian riêng của nó.
+   Ai chạy nó, dù là bạn hay một phiên khác, sẽ ghi đè lên số liệu mà bước săn lỗi đọc sai sắp trích dẫn. Khi đó con số trong file review không còn khớp với `analysis/stats/`.
+2. **Dễ bị commit nhầm.** Nó là file chưa track nằm ngay trong thư mục của bài. Chỉ cần một phiên nào đó chạy `git add scripts/` hoặc `git add -A` là nó vào repo, và người chấm sẽ thấy một script không ai dùng, lại cho kết quả khác.
+3. **Dễ lọt vào file zip nộp bài.** Nếu nén cả thư mục bài, file chưa commit vẫn bị nén theo.
+
+**Vì sao chuyển chứ không xóa:** file chưa từng commit, xóa là mất hẳn. Nó có thể là việc dở của một phiên khác. `scratch/` đã nằm trong `.gitignore`, nên để ở đó thì vẫn còn file mà không ảnh hưởng gì tới bài.
+
+**Các lựa chọn:**
+- (a) **Chuyển vào `scratch/`**: an toàn nhất. Mình khuyên cách này.
+- (b) Xóa hẳn: cũng được, vì bản số liệu đã commit đã ghi kèm lệnh cho từng phần, muốn tạo lại thì chạy lại lệnh đó.
+- (c) Giữ và commit để làm công cụ tạo lại số liệu: chỉ hợp lý nếu sửa script cho ra **đúng** bản đã commit. Việc này tốn công mà không thêm gì cho bài.
+- (d) Để nguyên: không sao, miễn là không ai chạy hay commit nó, và bạn nhớ bỏ nó ra trước khi nén bài.
+
+Bạn chọn cách nào thì mình làm. Sau đó mình bắt đầu bước săn chỗ AI đọc sai.
+```
+
+- **Used in:** TODO
+
+---
+
+## Prompt109 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 21:50 30/11/2026
+- **Output received:** 21:58 30/11/2026
+- **Feature / step:** TODO
+- **Purpose:** TODO
+- **Prompt (verbatim):**
+
+```text
+chọn (a), chuyển vào scratch rồi làm tiếp
+```
+
+- **AI output (verbatim):**
+
+```text
+Bash Move the unknown script to scratch and read the review template
+The script is now in `scratch/task2-unknown/` and git status is clean. Next I'll read the AI's whole output to compare it with the statistics.
+Read /home/hg/source/software-testing/week05/analysis/ai_analysis.md
+Read /home/hg/source/software-testing/week05/analysis/ai_analysis.md
+Read /home/hg/source/software-testing/week05/analysis/ai_analysis.md
+The AI's analysis is very detailed. I'll compare its numbers with the statistics automatically, starting with the per-label tables of the 4 runs in §1.
+Bash Read the structure of the statistics files
+Bash Compare the AI's per-label tables with the script statistics
+Bash Check the code lines the AI cited
+Every line reference the AI cited points at the right code. Next I'll check the timing claims with `jtl_stats.py`: the state change at 76 s, the steady state, and the Spike phases.
+Bash Check Load steady state, work before 76 s and the drop in Stress and Soak
+The state-change claims hold up: drop at second 76 in both Stress and Soak, 18,287 / 18,268 requests before it, and a brief return at 85–87 s. Next are Spike and the Soak resources.
+Bash Check the Spike phases and the Soak windows and resources
+Bash Check the Soak CPU and memory claims by period
+Bash Read RSS around the soak start and after the run
+Bash Read Stress hold-window rows for labels 04, 06 and Total
+Bash Recompute the 06 p99 of Stress step 5 with the nearest-rank method
+Bash Count write requests in the control run and before the probe's drop
+Bash Independently check Latency/Connect, the 01 clusters and reads waiting behind writes
+Bash Read the AI's overlap script to see how it defined writes in flight
+The AI's script groups writes in flight into buckets of 10, so bucket "0" means 0–9 writes in flight, not none. Next I'll check this with the AI's own grouping.
+Bash Count Stress step 5 searches with zero vs fewer than 10 writes in flight
+Bash Check the Soak CPU drop and the number of seeded products
+Bash Count seeded products and read the student's Soak verdicts
+Bash Check the RSS dip during the soak run
+Bash Compare base-only and all-thread latency during the Spike burst
+I've checked nearly every number in the AI's analysis. Next I'll save the checks that `jtl_stats.py` cannot do into a script, so the results can be reproduced, then write the review table.
+Write /home/hg/source/software-testing/week05/analysis/review_checks.py
+Bash Run the review checks script
+Bash Find when RSS returned to 100 MB and read the step 5 row for 06
+Now I'll write `analysis/ai_analysis_review.md` §1 (thresholds) and §2 (misreadings). §3 (optimizations) is left for the next step.
+Write /home/hg/source/software-testing/week05/analysis/ai_analysis_review.md
+The review file is written. Next I'll update its Vietnamese reading copy, `ai_analysis_review.vi.md`. `CLAUDE.md` requires keeping it in sync, and this is the copy you'll use to decide the verdicts.
+Write /home/hg/source/software-testing/week05/analysis/ai_analysis_review.vi.md
+Bash Commit and push the misreading review and its check script
+Bash Check the current AI-02 totals and last rows
+Bash Add AI-02 row 32, recount, commit and push
+Bash Read the misreading-hunt rubric
+The rubric asks that each kind of misreading be marked as found or not found. I'll add that line to the review file, plus one sentence on the bottleneck the AI named.
+Bash Add the misreading-kind summary, commit and push
+**Bước: Săn chỗ AI đọc sai** (cùng verdict cho các ngưỡng AI đề xuất)
+
+Mình đã chuyển script lạ vào `scratch/task2-unknown/` và làm xong bước này. Số liệu thô AI tính khá chuẩn. Mình tìm được 9 chỗ cần sửa, chủ yếu nằm ở cách AI diễn giải, chỉ có một con số tính lệch đáng kể. Cả 9 dòng và 8 verdict ngưỡng đều là đề xuất, chờ bạn chốt.
+
+**Kiểm những gì:**
+- Mọi con số trong bảng §1 của AI (4 lần chạy × 8 dòng) so với `analysis/stats/`: số mẫu, lỗi, trung bình, max **khớp hết**.
+- Mọi nhận định còn lại kiểm bằng `jtl_stats.py` (`--from/--to`, `--window 1/5/60`, `--resources`).
+- Những gì script đó không tính được thì kiểm bằng script mới [review_checks.py](analysis/review_checks.py). Script này dùng thêm 2 log nháp `scratch/…`, chỉ có trên máy, không nộp.
+- Mọi chỗ AI dẫn code đều đúng dòng.
+
+### 9 chỗ AI đọc sai (`ai_analysis_review.md` §2, đề xuất)
+
+| # | AI nói | Thực tế | Vì sao (đề xuất) |
+| ---: | --- | --- | --- |
+| 1 | Cách tính percentile của nó lệch report "khoảng 1 ms" | Lệch tới **72 ms** ở p99 (`06` bậc 5: 401 so với 473,24 ms) | model limitation |
+| 2 | Tiêu đề "Stress: saturation at the first step" | Theo định nghĩa, bão hòa ở **bậc 2**; cú tụt trong bậc 1 là chậm dần theo thời gian | model limitation |
+| 3 | Hệ thống chậm hẳn sau **~10k commit**; Load chạy ~21 phút cũng sẽ chậm | Lần đối chứng có **10 582** request ghi mà không đổi trạng thái; lần đo thử đổi sau **14 694** | data characteristic |
+| 4 | "halves capacity" (742 → 150 req/s) | Thực ra giảm **≈ 80 %**, không phải một nửa | model limitation |
+| 5 | "throughput falls 42 %" | Số "trước" có tính cả ramp-up; đúng là giảm **≈ 51 %** (275,2 → 134,0) | model limitation |
+| 6 | 1 147 lần search bắt đầu khi "không có request ghi nào đang chạy" | 1 147 là nhóm có 0–9 request ghi đang chạy; thực tế không có cái nào là **807** | model limitation |
+| 7 | RSS "phẳng 101–103 MB" | Bỏ sót cú tụt **102,6 → 64,6 MB** lúc 20:00:38 (swap gần đầy), nên con số "+3,4 MB giữ lại" không đọc được từ RSS | model limitation |
+| 8 | "Maximum stable 133,8 req/s" | Con số đúng nhưng p95 là 249 ms; theo dự án thì không có cửa sổ nào ổn định | prompt quality |
+| 9 | Throughput theo pha / theo label | Chia theo cửa sổ nên không so được với report; AI có ghi rõ cách tính | prompt quality |
+
+Đáng chú ý nhất là **dòng 3**: đây là giả thuyết chính của AI về nguyên nhân, và nó cũng là lý do AI nới ngưỡng T1.
+
+### Verdict ngưỡng (§1, đề xuất)
+
+- **T1** (p95 ở tải dự kiến): quá lỏng, gấp 4–10 lần p95 của Load, và lý do dựa trên giả thuyết sai ở dòng 3.
+- **T2** (p95 ở 20 thread): chỉ dùng làm mốc phát hiện chậm đi, vì nó lấy từ chính lần chạy nó chấm.
+- **T3** (tỉ lệ lỗi), **T5** (năng lực duy trì): chấp nhận.
+- **T4** (throughput ở 50 user): chấp nhận, nhưng ít ý nghĩa vì tải quá xa năng lực.
+- **T6** (p95 ≤ 2 s ở 100 thread): chỉ dùng làm mốc "không gãy".
+- **T7** (Spike): bác phần hồi phục, vì AI so với mức *sau* đợt tăng vọt, trong khi tiêu chí của bạn so với mức *trước* đợt.
+- **T8** (tài nguyên): chấp nhận RSS và CPU; phần "tăng giữ lại" không đo được vì swap.
+
+**Commit** (đã push):
+- `d7be9bb`: §1–§2 và `review_checks.py`;
+- `a214f33`: thêm danh sách các kiểu đọc sai đã tìm;
+- `d073911`: AI-02 dòng #32.
+
+Bản đọc tiếng Việt `ai_analysis_review.vi.md` đã cập nhật (không commit).
+
+### Tự đánh giá
+
+| Criterion | Score | Evidence | Action |
+| --- | --- | --- | --- |
+| Every number and every claim in the AI output was checked | 2 | bảng §1 so tự động; nhận định khác: 9 dòng + danh sách "Checked and correct" | – |
+| Each correct value cites the raw file | 2 | mỗi dòng có lệnh `jtl_stats.py` hoặc mục của `review_checks.py` | – |
+| The AI's thresholds have a verdict | 2 | T1–T8, so với số đo và tiêu chí trong `load.md`, `spike.md`, `soak.md` | – |
+| "Why the AI was wrong" is left to the tester | 2 | mọi "Why" ghi `(proposed)` | bạn chốt |
+| Every kind of misreading was looked for | 2 | dòng "Kinds of misreading looked for" | – |
+| Human-only content is left to the human | 2 | verdict và "Why" đều là đề xuất | – |
+| Commit and log follow the project rules | 2 | `[T2][review]` và `[forms]` tách riêng | – |
+
+**Gate: passed**
+
+### Bạn cần quyết định
+
+1. **Verdict và "Why" của 9 dòng §2 và T1–T8.** Đây là phần chấm điểm của bạn, nên bạn phải chốt.
+   - Nếu đồng ý hết, trả lời "đồng ý". Mình sẽ đổi "(proposed)" thành "Student" trong cả hai bảng, mỗi lần sửa của bạn là một commit riêng.
+   - Hai chỗ đáng cân nhắc:
+     - **Dòng 3**: mình đề xuất "data characteristic", vì AI không có các lần chạy tách được hai yếu tố. Nếu bạn cho rằng AI vội vàng kết luận từ chỉ 2 lần chạy cùng tốc độ thì chọn "model limitation".
+     - **Dòng 9**: không phải lỗi. Mình giữ nó trong bảng để giải thích vì sao số throughput khác report. Nếu muốn bảng gọn, có thể chuyển nó sang danh sách "đã kiểm".
+2. **Dùng log nháp làm bằng chứng.** Dòng 3 dựa vào 2 file `.jtl` trong `scratch/`, không nộp; số liệu của chúng đã ghi ở `spike.md` §4.1 và `soak.md` §4.1.
+   - (a) Giữ như vậy.
+   - (b) Commit 2 file đó vào `results/checks/` để người chấm tự chạy lại được.
+   - **Khuyên (b):** hai file nhỏ (2,6 MB và 8 MB) mà làm dòng quan trọng nhất kiểm chứng được.
+
+**Bước tiếp theo:** kiểm 7 đề xuất tối ưu hóa O1–O7, xếp mỗi cái vào khả thi / không áp dụng / ảo, kèm bằng chứng trong code và trong kết quả, ghi vào `ai_analysis_review.md` §3.
+```
+
+- **Used in:** TODO
+
+---
+
+## Prompt110 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 22:01 30/11/2026
+- **Output received:** 22:02 30/11/2026
+- **Feature / step:** TODO
+- **Purpose:** TODO
+- **Prompt (verbatim):**
+
+```text
+tôi đồng ý với các đề xuất của bạn
+```
+
+- **AI output (verbatim):**
+
+```text
+Bash Find every reference to the two scratch logs
+Bash Copy the two check-run logs into results/checks and update the references
+Bash Commit the check-run logs and updated references
+Next I'll write your decision into the review tables, as a separate commit: "(proposed)" becomes your verdict.
+Bash Record the student's verdicts in the review, commit and push
+Bash Update AI-02 row 32 with the decisions, commit and push
+Mình đã ghi quyết định của bạn và commit 2 log nháp vào repo. Bước săn chỗ AI đọc sai đã xong, mọi thứ đã push.
+
+**Đã làm** (mỗi phần một commit):
+
+| Commit | Nội dung |
+| --- | --- |
+| `48a4afa` | Commit 2 log nháp vào **`results/checks/`**, giống hệt bản trong `scratch/` (đã so bằng `cmp`):<br>• `spike_base_only_control.jtl` (2,6 MB): chạy đối chứng chỉ tải nền, 10 582 request ghi mà không đổi trạng thái;<br>• `soak_load_level_probe.jtl` (8,1 MB): đo thử 20 thread, đổi trạng thái sau 14 694 request ghi.<br>Mình sửa đường dẫn tới hai file này trong `review_checks.py`, `ai_analysis_review.md`, `spike.md` §4.1 và `soak.md` §4.1. Chạy lại `review_checks.py` ra đúng các con số cũ |
+| `d698b37` | Ghi quyết định của bạn vào review: bỏ "(proposed)" khỏi 8 verdict ngưỡng (T1–T8) và 9 dòng "Why" ở §2. Dòng 3 giữ "data characteristic", dòng 9 vẫn nằm trong bảng |
+| `f32f09a` | AI-02 dòng #32: thêm quyết định của bạn và việc commit 2 log |
+
+Bản đọc tiếng Việt `ai_analysis_review.vi.md` cũng đã cập nhật (không commit). Dòng #31 của AI-02 (bản phân tích của AI) vẫn để "chờ review". Mình sẽ đề xuất verdict cho dòng đó sau bước kiểm tối ưu hóa.
+
+**Bước tiếp theo: kiểm 7 đề xuất tối ưu hóa O1–O7** → `ai_analysis_review.md` §3.
+- Mỗi đề xuất được xếp vào một loại: khả thi, không áp dụng, hoặc ảo.
+- Mỗi cái kèm bằng chứng trong code (`server.js`, `database.js`) và trong kết quả đo.
+
+Bạn nói "làm tiếp" là mình bắt đầu.
+```
+
+- **Used in:** TODO
+
+---
+
+## Prompt111 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 22:04 30/11/2026
+- **Output received:** 22:17 30/11/2026
+- **Feature / step:** TODO
+- **Purpose:** TODO
+- **Prompt (verbatim):**
+
+```text
+ok tiếp đi
+```
+
+- **AI output (verbatim):**
+
+```text
+Bash Read the optimisation rubric and the SQLite defaults of the bundled driver
+Bash Check port 3000 and prepare a scratch backend copy for the WAL test
+Bash Apply the AI's O1 change to the scratch backend copy only
+Bash Run the soak plan for 180 s against the WAL copy of the backend
+Bash Prepare plain and WAL backend copies on the real disk
+Bash Run the plain and WAL backends back to back on the real disk, 180 s each
+Bash Compare throughput, p95, CPU and disk of the plain and WAL runs
+Bash Check the test log sizes and the login code before the UPDATE
+Bash Write the optimisation check into the review file
+Next I'll update §3 of the Vietnamese copy.
+Bash Update the Vietnamese copy and commit the optimisation check
+Bash Add AI-02 row 33, recount, commit and push
+**Bước: Kiểm các đề xuất tối ưu hóa** (`ai_analysis_review.md` §3)
+
+Không đề xuất nào là ảo. O1 (bật WAL) đã được kiểm bằng một lần chạy thật và cho hiệu quả rõ. Mọi phân loại dưới đây là đề xuất, chờ bạn chốt.
+
+### Đã kiểm những gì
+
+**1. Thiết lập SQLite thực tế.** AI không kiểm được phần này nên mình đọc trực tiếp từ driver đi kèm (`sqlite3` 6.0.1, SQLite 3.46.1):
+- `journal_mode` = `delete`, `synchronous` = FULL, cache ≈ 2 MB: đúng như AI giả định;
+- `busy_timeout` mặc định **1000 ms**: AI cho là không có.
+
+**2. Lần chạy kiểm O1.**
+- Hai bản chép backend: một bản giữ nguyên, một bản chỉ thêm 3 dòng `PRAGMA` của O1.
+- Mỗi bản chạy plan Soak trong 180 s, lần lượt, trên cùng ổ đĩa thật.
+- Lần chạy đầu mình đặt nhầm trên `/tmp`, mà `/tmp` là RAM nên fsync gần như không tốn gì; kết quả đó bị bỏ và chạy lại trên `/home`.
+
+| | Bản giữ nguyên | Bản có WAL |
+| --- | --- | --- |
+| Tụt sang trạng thái chậm | **giây 121**, còn ≈ 124–130 req/s, p95 ≈ 261–266 ms | **không tụt**, giữ 258–266 req/s |
+| p95 các label ghi (`01` / `02` / `07`) | 317 / 197 / 213 ms | 19 / 14 / 16 ms |
+| Ghi đĩa | ≈ 7,0 MB/s | ≈ 1,1 MB/s |
+
+Bản WAL đã nhận gần đủ tải mà 20 thread gửi, nên mức trần mới chưa chạm tới và chưa đo được.
+
+### Phân loại (đề xuất)
+
+| # | Đề xuất của AI | Phân loại | Điểm chính |
+| --- | --- | --- | --- |
+| O1 | WAL + `synchronous=NORMAL` | **Khả thi, đã xác nhận** | Nhắm đúng các label chậm; con số "700–1000 req/s" của AI vẫn chỉ là ước lượng |
+| O2 | Bỏ `UPDATE` thừa khi login | **Khả thi**, mức lợi chưa đo | Hành vi giữ nguyên (khóa hết hạn vẫn được xóa) |
+| O3 | Gộp forgot-password thành một lệnh | **Khả thi, có thay đổi hành vi** | `email` không unique, nên mã sẽ được gán cho mọi dòng trùng e-mail |
+| O4 | Thêm connection chỉ đọc, chỉ khi đã có WAL | **Khả thi khi đi cùng O1**; một lý do sai | AI nói không có `busy_timeout`, thực ra mặc định 1000 ms; kết luận vẫn đúng |
+| O5 | Xóa giỏ sau checkout | **Khả thi**, nhưng không sửa label nào chậm | Lỗi giống HW04 BUG-13 |
+| O6 | Index `users(email)` | **Không áp dụng** cho vấn đề đã đo | Bảng chỉ có 102 dòng |
+| O7 | Tham số hóa câu search | **Không áp dụng** như một tối ưu hiệu năng | Đây là sửa lỗ hổng SQL injection |
+| R1–R3 | Các thay đổi AI tự bác (thread pool, cache, cluster) | **Bác đúng** | R3 thêm một lý do: giỏ nằm trong bộ nhớ của từng process |
+
+**Commit** (đã push):
+- `8582dbe`: `[T2][optimize]` §3;
+- `d0792c4`: AI-02 dòng #33.
+
+Bản tiếng Việt `ai_analysis_review.vi.md` đã cập nhật (không commit).
+
+### Tự đánh giá
+
+| Criterion | Score | Evidence | Action |
+| --- | --- | --- | --- |
+| Every proposal is classified | 2 | O1–O7 và R1–R3 đều có phân loại, ghi `(proposed)` | bạn chốt |
+| Each classification has evidence | 2 | `file:line` cho mỗi dòng; p95 theo label; lần chạy kiểm O1 | – |
+| The expected effect is tied to the slow endpoint | 2 | đoạn đầu §3 nêu các label chậm; O5–O7 ghi rõ không nhắm label chậm | – |
+| Human-only content is left to the human | 2 | mọi phân loại là đề xuất | – |
+| Commit and log follow the project rules | 2 | `[T2][optimize]` và `[forms]` tách riêng | – |
+
+**Gate: passed**
+
+### Bạn cần quyết định
+
+1. **Phân loại O1–O7 và R1–R3.** Đây là phần chấm điểm của bạn. **Khuyên giữ như trên.**
+2. **Có commit 2 log của lần chạy kiểm O1 không.** Hai log (4,7 MB và 6,2 MB) hiện ở `scratch/o1-wal-test/`, không nộp.
+   - (a) Giữ trong `scratch/`.
+   - (b) Commit vào `results/checks/`, kèm đoạn diff 3 dòng `PRAGMA`.
+   - **Khuyên (b)**, giống cách đã làm với 2 log ở bước trước, để người chấm tự kiểm được phân loại O1.
+3. **Verdict cho AI-02 dòng #31** (bản phân tích của AI).
+   - Các phương án: VALID / **INCOMPLETE** / INVALID.
+   - **Khuyên INCOMPLETE** (chấp nhận sau khi sửa): số liệu thô đúng và các đề xuất tối ưu tốt, nhưng có 9 chỗ đọc sai, trong đó có giả thuyết nguyên nhân chính ("~10k commit") và hai ngưỡng (T1, phần hồi phục của T7).
+
+**Bước tiếp theo:** sau khi bạn chốt, mình ghi quyết định vào review và AI-02. Khi đó Task 2 xong và có thể sang Task 3 (đề xuất kiểm thử hiệu năng liên tục).
+```
+
+- **Used in:** TODO
+
+---
+
+## Prompt112 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 22:18 30/11/2026
+- **Output received:** 22:20 30/11/2026
+- **Feature / step:** TODO
+- **Purpose:** TODO
+- **Prompt (verbatim):**
+
+```text
+tôi đồng ý với các đề xuất của bạn
+```
+
+- **AI output (verbatim):**
+
+```text
+Bash Copy the O1 check-run logs and the 3-line diff into results/checks
+Bash Point the review to the committed O1 logs, commit and push
+Next I'll record your decision: the classifications in §3, then AI-02.
+Bash Record the classifications, set the AI analysis verdict in AI-02, commit and push
+Bash Fix the AI-02 totals and the commit reference, commit and push
+Bash Verify the AI-02 totals match the rows
+Task 2 đã xong cả ba bước: lưu bản phân tích của AI, săn chỗ AI đọc sai, kiểm các đề xuất tối ưu hóa. Mọi quyết định của bạn đã được ghi lại và push.
+
+| Commit | Nội dung |
+| --- | --- |
+| `3661f8c` | Commit 2 log của lần chạy kiểm O1 vào `results/checks/` (`o1_plain_backend.jtl`, `o1_wal_backend.jtl`), giống hệt bản trong `scratch/` (đã so bằng `cmp`). Kèm `o1_wal_database.diff`, ghi đúng 3 dòng `PRAGMA` đã thêm. §3 của review giờ trỏ tới các file này |
+| `8d1b4ab` | §3: ghi rằng bạn giữ nguyên các phân loại O1–O7 và R1–R3 |
+| `a666ed6` | AI-02: dòng #31 (bản phân tích của AI) chốt **INCOMPLETE**, kèm lý do; dòng #33 ghi quyết định của bạn |
+| `7b425d2` | AI-02: sửa bảng tổng cho khớp số dòng thực tế |
+
+**Về bảng tổng AI-02:** trong lúc mình làm, một phiên khác đã thêm dòng #34 (chỉnh video Task 1), nên bảng tổng lệch một dòng. Mình đã đếm lại từ các dòng: **46 artifact, VALID 37, INVALID 1, INCOMPLETE 8**, đúng với số đếm thực tế.
+
+Bản tiếng Việt `ai_analysis_review.vi.md` cũng đã cập nhật (không commit). Working tree sạch.
+
+**Bước tiếp theo: Task 3**, đề xuất mô hình kiểm thử hiệu năng liên tục:
+- theo dõi các commit của SUT;
+- quyết định khi nào cần chạy test hiệu năng;
+- báo khi p95 chậm đi;
+- kèm sơ đồ luồng và phần bàn về đánh đổi (chi phí, báo động nhầm).
+
+Bạn nói "làm tiếp" thì mình bắt đầu.
+```
+
+- **Used in:** TODO
+
+---
+
+## Prompt113 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 22:24 30/11/2026
+- **Output received:** 22:28 30/11/2026
+- **Feature / step:** TODO
+- **Purpose:** TODO
+- **Prompt (verbatim):**
+
+```text
+ok tiếp đi
+```
+
+- **AI output (verbatim):**
+
+```text
+Bash Find the Task 3 plan, file location and conventions
+Bash Read the report structure and its §8 placeholder
+Bash Read the report header, criteria, results sections and the SUT layout
+Bash Look at the SUT's commit history and which folders change
+Read /home/hg/source/software-testing/week05/HW05_Report.md
+Edit /home/hg/source/software-testing/week05/HW05_Report.md
+Bash Replace references to empty report sections with the source files
+Bash Commit and push the Task 3 proposal
+Next comes the Mermaid flowchart, as its own commit. I'll put it right at the top of §8.
+Edit /home/hg/source/software-testing/week05/HW05_Report.md
+Bash Check whether a Mermaid renderer is available to validate the chart
+There is no Mermaid renderer on this machine to test the chart. To be safe, I'll wrap every node label in quotes, so characters like `:`, `>`, `×`, `+` and `/` cannot break the syntax.
+Bash Quote every Mermaid node and edge label
+Bash Commit the flowchart and mark the Task 3 step done in PLAN.md
+Bash Check the latest AI-02 rows and totals before adding Task 3
+Bash Add AI-02 row 35 for Task 3, recount, commit and push
+Mình đã viết xong đề xuất Task 3 vào [HW05_Report.md](HW05_Report.md) §8, kèm sơ đồ luồng, và đã push.
+
+**Nội dung §8**
+
+| Mục | Nội dung chính |
+| --- | --- |
+| 8.1 Theo dõi gì, khi nào chạy | Theo dõi repo SUT: PR, merge vào main, và một lần mỗi đêm. Đổi `backend/server.js`, `database.js`, file package của backend, plan hay dữ liệu test thì chạy; chỉ đổi frontend hay tài liệu thì bỏ qua. Có thêm nhãn `perf: full` / `perf: skip` để người ép chạy hoặc bỏ. Luôn chạy **cả workflow**, vì 7 request dùng chung một connection SQLite nên đổi một handler có thể làm chậm mọi label |
+| 8.2 Ba tầng chạy | **PR:** plan Load (350 s) cộng một lần chạy ngắn dồn lệnh ghi, gọi là probe ghi: plan Soak trong 180 s, vì trạng thái chậm luôn bắt đầu ở giây 75–121.<br>**Main:** đủ 4 plan.<br>**Nightly:** chạy tầng PR hai lần trên cùng một commit (A/A) để đo độ ồn của máy |
+| 8.3 So với baseline | Mỗi commit chạy theo cặp với commit baseline, trên một máy riêng, backend khởi động mới trước mỗi lần. Lý do: cùng một plan trên cùng máy cho p95 7 ms lúc 19:57 nhưng 39–52 ms lúc 22:08. Số liệu lấy từ `jtl_stats.py`, không lấy từ AI. Báo hồi quy khi có lỗi, khi p95 vượt ngưỡng, hoặc khi probe tụt sớm hơn. Chạy lại một lần để xác nhận trước khi báo fail. Commit nhanh hẳn lên cũng được báo, để người chốt baseline mới |
+| 8.4 Báo kết quả | Bình luận trên PR kèm bảng so sánh; hồi quy trên main thì mở issue `kind: performance`. AI chỉ viết phần giải thích, việc đạt hay không do số liệu quyết định, vì Task 2 cho thấy AI đọc sai 9 chỗ |
+| 8.5 Đánh đổi | Chi phí máy chạy: khoảng 20 phút mỗi PR backend, 66 phút mỗi lần merge, 20 phút mỗi đêm. Ngoài ra: báo động nhầm, bỏ sót hồi quy, kích hoạt sai, điểm mù của mô hình đóng, bảo mật máy chạy |
+| Sơ đồ | Sơ đồ Mermaid ở đầu §8 |
+
+**Commit:** `5999fc0` (đề xuất), `49de5fa` (sơ đồ, kèm đánh dấu xong bước này trong `PLAN.md`), `c288fa5` (AI-02 dòng #35).
+
+**Tự đánh giá**
+
+| Criterion | Score | Evidence | Action |
+| --- | --- | --- | --- |
+| Only the current step was done | 2 | chỉ §8, `PLAN.md` và AI-02 thay đổi | – |
+| Human-only content is left to the human | 2 | các ngưỡng không có nguồn đều ghi **(assumption)** | bạn chốt |
+| Commit and log follow the project rules | 2 | `[T3][proposal]`, `[T3][flowchart]`, `[forms]` tách riêng | – |
+| Open points are questions | 2 | xem phần dưới | – |
+
+Bảng trên chỉ chấm theo rubric chung, vì skill không có rubric riêng cho Task 3. **Gate: passed**
+
+**Bạn cần quyết định / kiểm tra**
+
+1. **Các ngưỡng đánh dấu giả định.** Không có nguồn nào cho các con số này, nên bạn là người quyết định:
+   - p95 vượt max(1,5 × baseline, baseline + 5 ms);
+   - probe tụt sớm hơn 30 s, hoặc mức duy trì thấp hơn 10 %;
+   - xu hướng RSS gấp đôi baseline.
+
+   Mức +5 ms có lý do: p95 của Load chỉ 2–6 ms và mẫu làm tròn tới 1 ms, nên chỉ dùng tỉ lệ thì 2 → 3 ms đã bị báo. **Khuyên giữ** các con số này và ghi vào phần giới hạn của report. Bản thân đề xuất đã nói sẽ thay hệ số 1,5 bằng độ ồn đo được sau một tháng chạy nightly.
+2. **Kiểm sơ đồ hiển thị.** Máy không có công cụ render Mermaid nên mình chưa xem được kết quả. Mình đã đặt mọi nhãn trong ngoặc kép để tránh lỗi cú pháp. Bạn mở `HW05_Report.md` trên GitHub, hoặc dùng chế độ preview Mermaid của VS Code, để xem sơ đồ hiện đúng chưa.
+3. **Có thêm một file workflow CI mẫu (GitHub Actions YAML) không?** Đề không bắt buộc, chỉ cần mô hình, sơ đồ và phần đánh đổi. **Khuyên không thêm**, trừ khi bạn muốn phần "Disrupt" cụ thể hơn.
+
+**Bước tiếp theo** (theo `PLAN.md`): ghép các mục còn trống của report (§2–§7: tiêu chí, kết quả, ngưỡng chịu tải, tóm tắt Task 2) từ các file design và analysis. Sau đó là Giai đoạn 6: hoàn thiện 2 skill và quay video skill.
+```
+
+- **Used in:** TODO
+
+---
+
+## Prompt114 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 22:41 30/11/2026
+- **Output received:** 22:42 30/11/2026
+- **Feature / step:** TODO
+- **Purpose:** TODO
+- **Prompt (verbatim):**
+
+```text
+tôi đồng ý với các đề xuất của bạn
+```
+
+- **AI output (verbatim):**
+
+```text
+Bash Find a limitations section in the report
+Report chưa có mục giới hạn riêng. Mình thêm mục §8.6 liệt kê các giả định của đề xuất và quyết định của bạn.
+Bash Add §8.6, update AI-02 row 35, commit and push both
+Mình đã ghi quyết định của bạn vào report. Task 3 xong, mọi thay đổi đã push.
+
+- **`HW05_Report.md` §8.6 – Assumptions and limitations of the proposal** (`af1e03d`):
+  - Một bảng 4 giả định, mỗi dòng ghi giá trị, lý do chọn, và cách thay bằng số đo sau này:
+    - ngưỡng p95: max(1,5 × base, base + 5 ms);
+    - probe: tụt sớm hơn 30 s hoặc mức duy trì thấp hơn 10 %;
+    - xu hướng RSS gấp đôi baseline;
+    - chạy lại xác nhận một lần.
+  - Thêm 3 giới hạn: đây chỉ là đề xuất, không nộp file workflow CI; các tầng được tính từ máy laptop mà JMeter và backend dùng chung; sơ đồ chưa render thử trên máy.
+- **AI-02 dòng #35** (`cd6103f`): ghi các quyết định trên.
+
+**Bạn cần làm:** mở `HW05_Report.md` trên GitHub để xem sơ đồ Mermaid ở đầu §8 có hiện đúng không. Nếu lỗi, báo mình để sửa.
+
+**Bước tiếp theo** (theo `PLAN.md`): điền các mục còn trống của report từ các file design và analysis đã chốt:
+- §2 tiêu chí;
+- §3 plan và bảng "AI sai gì";
+- §5 kết quả;
+- §6 ngưỡng chịu tải;
+- §7 tóm tắt Task 2.
+
+Sau đó là Giai đoạn 6: hoàn thiện 2 skill và quay video skill. Bạn nói "làm tiếp" thì mình bắt đầu với report.
+```
+
+- **Used in:** TODO
+
+---
+
+## Prompt115 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 22:43 30/11/2026
+- **Output received:** 22:48 30/11/2026
+- **Feature / step:** TODO
+- **Purpose:** TODO
+- **Prompt (verbatim):**
+
+```text
+ok tiếp đi
+```
+
+- **AI output (verbatim):**
+
+```text
+Skill
+Bash Read the report up to §8
+Bash Read the report tail and the workflow design file
+Bash Read the Load criteria and baseline sections
+Bash Read the Load profile, review table and official run sections
+Bash Read the Spike official run and verdicts
+Bash Read the Soak official run and verdicts
+Bash Check the bug report, video links, evidence files and Stress criteria
+Bash List the review-table rows of the four design files
+Bash Build the §5 per-label results table from the statistics and the raw logs
+Bash Fix the thousands separators in the results table
+Bash Read the fix column of the review tables
+Bash Fill report §2 and §3 from the design files
+Bash Check which CSV columns feed the cart and checkout requests
+Bash Fix the data column and commit §2–§3
+§2–§3 đã commit (`5c99f91`). Giờ mình điền §4 (thực thi và bằng chứng), §5 (kết quả theo label) và §6 (ngưỡng chịu tải).
+Bash Fill report §4–§6 from the run records and statistics
+Bash Check whether the student confirmed the Load verdict
+Bash Mark the Load verdict as proposed and commit §4–§6
+Mình viết tiếp §7 (tóm tắt Task 2), §9, §10 và §12. Trước đó cần xem `AI_Critique.md`, `skills/README.md` và phần video trong README.
+Bash Read the AI critique file, the skills list and the README video part
+Bash List tracked top-level files and folders for the submission table
+Mình đã đủ dữ liệu. Giờ mình viết §7, §9, §10, §12.
+Bash Fill report §7 and §9–§12, commit and push
+Bash Read the rest of the AI critique template
+Bash Add the AI critique evidence sheet, commit and push
+Bash Read the report-writing rubric criteria
+Bash Add the AI-02 row for the report assembly, recount, commit and push
+Report đã được ghép xong: §2–§7 và §9–§12 điền từ các file design, statistics và review đã chốt. §1 và §8 có từ trước. Mọi thay đổi đã push.
+
+| Commit | Mục |
+| --- | --- |
+| `5c99f91` | **§2:** bảng 7 bước W6 (nhãn, endpoint, nhóm, dữ liệu CSV) và tiêu chí của 4 kịch bản.<br>**§3:** bảng 4 plan, tóm tắt bảng "AI sai gì" của từng plan (Load 8, Stress 1, Spike 4, Soak 2 dòng), §3.5 khóa tài khoản (403 = 0 ở cả 4 lần chạy) |
+| `50e1a60` | **§4:** lệnh, giờ chạy, số dòng `.jtl`, report, ảnh của từng lần chạy.<br>**§5:** bảng 32 dòng theo label lấy từ `analysis/stats/`, cột Latency trung bình tính từ `.jtl`, bảng theo bậc của Stress và cách đọc từng kịch bản.<br>**§6:** ngưỡng chịu tải gồm 3 kết quả (tụt ở giây 75; 275,2 req/s trước đó; duy trì 134,0 req/s, p95 249 ms), bộ nhớ 108,6 MB tăng +0,55 MB/phút, CPU, và các giới hạn |
+| `c98448e` | **§7:** tóm tắt Task 2 (T1–T8, 9 chỗ đọc sai, O1–O7 và R1–R3).<br>**§9:** 3 ứng viên bug.<br>**§10:** video và 4 skill.<br>**§12:** bảng nội dung nộp bài |
+| `575c377` | `AI_Critique.md`: mục **Critique** để trống cho bạn viết; mục **Evidence** (xóa trước khi nộp) gom bằng chứng cho 3 câu hỏi |
+| `e3da6f4` | AI-02 dòng #36; bảng tổng khớp **48 dòng: VALID 39, INVALID 1, INCOMPLETE 8** |
+
+**Tự đánh giá** (chỉ các tiêu chí dùng được cho HW05; các tiêu chí đếm test case của HW02 là N/A)
+
+| ID | Score | Evidence | Action |
+| --- | --- | --- | --- |
+| REP-5 Report tóm tắt, có link mọi file nộp | 2 | §2–§7 dẫn link các file design và analysis; §12 có bảng nội dung nộp | – |
+| REP-4 README đủ mục | 0 | README §2–§3 còn trống, mình chưa sửa ở bước này | bước tiếp theo |
+| AUD-1/2/3/6 AI-02 | 2 | dòng #36 có đủ cột; tổng 48 khớp số dòng | – |
+| AUD-7 Phần chỉ SV làm | 2 | AI-02 §5–§6 không đụng tới | – |
+| CRI-1 Đoạn critique không do AI viết | 2 | mục Critique để trống | bạn viết |
+| CRI-2 Bằng chứng đủ 3 câu hỏi | 1 | câu 1–2 có ID và nguyên nhân; câu 3 để bạn tự điền | bạn điền |
+| CRI-3 Điểm tự chấm | 2 | không đụng tới | – |
+
+**Gate: blocked by REP-4** (README chưa cập nhật)
+
+**Bạn cần quyết định hoặc tự làm**
+1. **Verdict của Load**: `load.md` §5 vẫn ghi là đề xuất ("Load passes"), nên report cũng ghi đề xuất. **Khuyên xác nhận "passes"**: 0 lỗi, mọi p95 đều trong 2 × `p95_base`.
+2. **Bug (§9)**: có 3 ứng viên.
+   - Đường ghi SQLite chậm hẳn: issue `kind: performance` mới.
+   - Giỏ hàng không bao giờ được xóa: bình luận vào issue cũ #14 / BUG-13 kèm bằng chứng HW05.
+   - Search nối chuỗi SQL: đây là lỗi bảo mật, không phải hiệu năng; kiểm xem nhóm đã có issue chưa.
+
+   **Khuyên báo 2 cái đầu.** Việc này thuộc bước "Bug" của `PLAN.md`; phải được bạn đồng ý mới đăng lên repo nhóm.
+3. **Link video và độ dài (§10)**: bạn dán khi đã upload.
+4. **Đoạn AI Critique** (200–300 chữ): bạn tự viết vào `AI_Critique.md`, dùng mục Evidence, rồi xóa mục đó trước khi nộp.
+
+**Bước tiếp theo:** cập nhật `README.md`: bảng 4 plan, ngưỡng chịu tải, skill, và đổi các dòng "to be written" thành link tới skill. Sau đó là bước Bug, nếu bạn chốt mục 2.
+```
+
+- **Used in:** TODO
+
+---
+
+## Prompt116 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 23:14 30/11/2026
+- **Output received:** 23:15 30/11/2026
+- **Feature / step:** TODO
+- **Purpose:** TODO
+- **Prompt (verbatim):**
+
+```text
+tôi đồng ý với các đề xuất của bạn
+```
+
+- **AI output (verbatim):**
+
+```text
+Bash Read the current README
+Mình làm 3 việc theo thứ tự: chốt verdict Load, ghi quyết định về bug vào report, rồi cập nhật README.
+Bash Record the Load verdict and the bug decision, commit and push
+Bash Fill the README summary, threshold and skill links, commit and push
+Bash Update AI-02 row 36, commit and push
+Mình đã ghi các quyết định của bạn và cập nhật README; mọi thứ đã push.
+
+| Commit | Nội dung |
+| --- | --- |
+| `b8ddfd3` | `load.md` §5: ghi verdict **Load đạt** là của bạn (trước đó ghi "đề xuất") |
+| `b2fb4d0` | Report: §5 đổi verdict Load cho khớp. §9 ghi quyết định báo **2 bug**: một issue hiệu năng mới về đường ghi SQLite, và một bình luận bằng chứng HW05 vào issue giỏ hàng có sẵn #14. Lỗi search không báo trong HW05, trừ khi nhóm chưa có issue nào cho nó |
+| `202808b` | `README.md`:<br>• bảng 4 plan (plan, report view, cấu hình tải, tổng số mẫu, lỗi, avg, p95, throughput), số lấy từ `jtl_stats.py` và khớp HTML report;<br>• verdict từng kịch bản;<br>• ngưỡng chịu tải;<br>• link 2 skill thay cho dòng "to be written";<br>• cập nhật bảng nội dung nộp (`results/checks/`, `analysis/ai_session/`) |
+| `b0157e0` | AI-02 dòng #36: thêm các quyết định trên |
+
+Working tree sạch.
+
+**Chỗ còn để trống, chờ bạn:**
+- link và độ dài 2 video (report §10, README);
+- link GitHub Issues: điền sau khi báo bug;
+- đoạn AI Critique trong `AI_Critique.md`;
+- cột điểm tự chấm ở README §4.
+
+**Bước tiếp theo: bước Bug.** Mình soạn nội dung theo đúng template và nhãn của README nhóm (mục 7.4):
+- một issue mới `[23120046][FR-xx][API][Stress] …` có nhãn `kind: performance`, kèm bằng chứng từ Stress, Spike, Soak và lần chạy kiểm WAL;
+- một bình luận cho issue #14, kèm bằng chứng bộ nhớ từ Soak.
+
+Mình cũng ghi 2 mục này vào `bugs/BUG_REPORT.md`. Đăng lên repo nhóm là thao tác ra bên ngoài, nên mình sẽ gửi bản nháp cho bạn duyệt trước rồi mới đăng bằng tài khoản `thhuon`.
+```
+
+- **Used in:** TODO
+
+---
+
+## Prompt117 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 23:16 30/11/2026
+- **Output received:** 23:20 30/11/2026
+- **Feature / step:** TODO
+- **Purpose:** TODO
+- **Prompt (verbatim):**
+
+```text
+ok tiếp đi
+```
+
+- **AI output (verbatim):**
+
+```text
+Skill
+Bash Read the bug report template, the project bug rules and the gh account
+Bash Fetch the group repo README and list its sections
+Bash Read the group README issue rules and the HW05 section
+Bash Read the feature/workflow allocation and list existing HW05 issues
+Bash Search for duplicate performance issues and read issue 14 with its comments
+Bash Look for performance requirements and the FR-03 / FR-08 text in the SRS
+Bash Read the group's Bug report template fields and existing labels
+Bash Find the .jtl line numbers around the drop in Stress and Soak
+Bash Write the draft issue body and the issue 14 comment
+Giờ mình ghi 2 mục này vào `bugs/BUG_REPORT.md`.
+Bash Add the two entries to BUG_REPORT.md and commit with the drafts
+Bash Change the draft issue title to the Soak values, commit and push
+Bash Add the AI-02 row for the bug drafts, recount, commit and push
+**Bước: Bug** — bản nháp đã xong, **chưa đăng gì lên repo nhóm**. Bạn duyệt xong thì mình đăng.
+
+Mình đã đọc README nhóm (mục 4, 7.4), template "Bug report" và danh sách nhãn của repo nhóm:
+- **Chưa có issue HW05 nào**, nên issue hiệu năng sẽ là issue mới.
+- **#14** (giỏ hàng) là issue của bạn, đang mở, đã có một bình luận HW04.
+
+### 1. Issue mới PERF-01 ([bugs/issues/PERF-01.md](bugs/issues/PERF-01.md))
+
+**Tiêu đề:** `[23120046][FR-03][API][Soak] Throughput halves (275 → 134 req/s) and p95 rises from 7 to 249 ms after 75 s at 20 threads, with no error (SQLite write path)`
+
+**Nhãn:** `severity: low`, `pool: A`, `platform: api`, `scenario: stress`, `scenario: spike`, `scenario: soak`, `hw: HW05`, `kind: performance` (nhãn `bug` do template tự gắn). Mọi nhãn đều đã có sẵn trên repo.
+
+**Nội dung**, theo đúng các ô của template:
+- **Feature:** FR-03 (pool A của bạn), vì forgot/reset password là hai endpoint chậm nhất; ghi chú rằng mọi endpoint của W6 đều bị ảnh hưởng.
+- **Tái hiện:** khởi động backend mới, chạy plan Soak 180 s, rồi chạy `jtl_stats.py --window 5`.
+- **Mong đợi:** SRS không có yêu cầu hiệu năng, nên ghi ngưỡng đã đặt trong thiết kế test: p95 ≤ 100 ms và 0 lỗi ở tải ổn định tối đa.
+- **Thực tế:** số liệu của Stress, Spike, Soak, kèm dòng `.jtl` (từ khoảng dòng 18 118 và 18 107); lần chạy kiểm WAL; nguyên nhân trong code (`database.js:5`, không có `PRAGMA`).
+- **Link:** tới plan, data, log và report trong repo công khai của bạn.
+
+### 2. Bình luận cho #14 ([bugs/issues/14-comment.md](bugs/issues/14-comment.md))
+
+"HW05 – Soak": plan, số thread, giờ chạy; 18 359 lần add-to-cart, giỏ không bao giờ được xóa (`server.js:292–293`); RSS lên tối đa 108,6 MB, tăng +0,55 MB/phút; không ảnh hưởng độ trễ.
+
+`BUG_REPORT.md` có thêm 2 dòng tổng quan và 2 mục chi tiết; dòng Count ghi 1 bug (#14 đã có) và 1 issue hiệu năng.
+
+**Commit** (đã push): `a1b8174`, `cfaf514` (đổi tiêu đề sang số liệu của Soak), `fc4dd66` (AI-02 dòng #37; tổng 49 dòng, khớp số dòng thực tế).
+
+### Bạn cần quyết định
+
+1. **Mức độ của PERF-01.**
+   - **Khuyên giữ Low**: không có response lỗi, không mất dữ liệu, Load vẫn đạt; chỉ chậm khi tải gấp khoảng 19 lần mức dự kiến.
+   - Nếu bạn xem việc năng lực thực chỉ còn một nửa là sai chức năng ở tải cao thì chọn Medium.
+   - Priority mình đề xuất Medium.
+2. **Có đăng không.** Nếu đồng ý, mình sẽ:
+   - kiểm tra trùng lần nữa;
+   - chạy `gh issue create` với tài khoản `thhuon`, nhãn như trên, tự gán cho bạn;
+   - chạy `gh issue comment 14`;
+   - ghi số issue vào `BUG_REPORT.md`, rồi xóa thư mục `bugs/issues/` trong một commit riêng.
+3. **Phần bạn làm sau khi đăng** (`gh` không tải ảnh lên được):
+   - kéo ảnh vào issue: `evidence/soak/official_run_drop_jmeter_htop.png`, `evidence/stress/official_run_step5_jmeter_htop.png`, `evidence/stress/html_report_dashboard.png`;
+   - kéo ảnh vào bình luận #14: `evidence/soak/official_run_after_drop_jmeter_htop.png`;
+   - chụp trang Issues lọc theo `label:"hw: HW05"` và chụp issue #14, lưu vào `bugs/screenshots/` làm bằng chứng nộp bài.
+
+Bạn trả lời "đăng" (kèm mức độ nếu muốn đổi) thì mình làm.
+```
+
+- **Used in:** TODO
+
+---
+
+## Prompt118 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 23:30 30/11/2026
+- **Output received:** 23:32 30/11/2026
+- **Feature / step:** TODO
+- **Purpose:** TODO
+- **Prompt (verbatim):**
+
+```text
+đăng đi
+```
+
+- **AI output (verbatim):**
+
+```text
+Bash Confirm the gh account and check for duplicate issues
+Không có issue trùng: #57 khớp chữ "SQLite" nhưng là lỗi giao diện Admin, không liên quan. Mình đăng issue với tài khoản `thhuon`.
+Bash Create the PERF-01 issue on the group repo
+Bash Post the HW05 comment on issue 14 and verify issue 119
+Issue **#119** đã đăng, đủ 9 nhãn, đã tự gán cho bạn; bình luận #14 cũng đã đăng. Giờ mình ghi số issue vào `BUG_REPORT.md`, report và README.
+Bash Record the issue numbers, then delete the drafts in a separate commit
+Bash Update AI-02 row 37 with the filing, commit and push
+Có một việc còn sót: bản đọc tiếng Việt `bugs/BUG_REPORT.vi.md` phải cập nhật cùng lúc với bản tiếng Anh (quy tắc của `CLAUDE.md`). Mình xem file đó trước.
+Bash Read the Vietnamese copy of the bug report
+Bash Sync the Vietnamese bug report copy
+Mình đã đăng cả hai lên repo nhóm bằng tài khoản `thhuon`, sau khi kiểm tra lại không có issue trùng.
+
+- **Issue mới [#119](https://github.com/angquoc/software-testing-2026-HW02-group/issues/119):** `[23120046][FR-03][API][Soak] Throughput halves (275 → 134 req/s) and p95 rises from 7 to 249 ms after 75 s at 20 threads, with no error (SQLite write path)`. Gắn đủ 9 nhãn (`bug`, `severity: low`, `pool: A`, `platform: api`, `scenario: stress/spike/soak`, `hw: HW05`, `kind: performance`) và đã tự gán cho bạn.
+- **[Bình luận HW05 trên #14](https://github.com/angquoc/software-testing-2026-HW02-group/issues/14#issuecomment-7284794199):** bằng chứng bộ nhớ từ lần chạy Soak.
+
+**Đã cập nhật trong repo** (đều đã push):
+- `fe24a96`: ghi số issue và link vào `BUG_REPORT.md` (severity Low và priority Medium chuyển thành "SV xác nhận"), report §9 và dòng bug trong README (có link lọc `hw: HW05`).
+- `a567a66`: xóa thư mục `bugs/issues/` (các bản nháp nội dung issue) trong một commit riêng.
+- `ca63227`: AI-02 dòng #37.
+- Bản tiếng Việt `BUG_REPORT.vi.md` cũng đã cập nhật (không commit).
+
+**Bạn cần làm trên trình duyệt**, vì `gh` không tải ảnh lên được:
+1. Mở #119, sửa nội dung và kéo vào ô "Ảnh chụp" 3 ảnh:
+   - `evidence/soak/official_run_drop_jmeter_htop.png`
+   - `evidence/stress/official_run_step5_jmeter_htop.png`
+   - `evidence/stress/html_report_dashboard.png`
+2. Sửa bình luận ở #14 và kéo vào ảnh `evidence/soak/official_run_after_drop_jmeter_htop.png`.
+3. Chụp trang Issues lọc theo `label:"hw: HW05"` và chụp issue #14 có bình luận mới. Lưu vào `bugs/screenshots/` (thư mục đang trống), rồi báo mình để gắn link vào `BUG_REPORT.md` và commit.
+
+**Bước tiếp theo** (theo `PLAN.md`): Giai đoạn 6, hoàn thiện 2 skill và quay video skill. Song song đó, bạn còn mấy việc tự làm:
+- dán link 2 video;
+- viết đoạn AI Critique;
+- tự chấm điểm ở README §4;
+- xuất PDF khi bạn yêu cầu.
+```
+
+- **Used in:** TODO
+
+---
