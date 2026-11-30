@@ -58,7 +58,7 @@ Read from it, per scenario:
 | --- | --- |
 | Load | errors; p95 per label against the pass criterion (e.g. ≤ k × `p95_base`) |
 | Stress | the first window or step where the errors start (breaking point), where the request rate stops rising with the threads (saturation), and the last step that still behaves like the Load run (maximum stable load) |
-| Spike | errors and p95 during the burst; the time until p95 returns to its pre-burst level |
+| Spike | errors and p95 during the burst; the recovery time: from the end of the burst until the errors stop and the per-window p95 is back within the tolerance of its pre-burst level. The tolerance is set by the tester before the analysis (an **assumption** unless a source gives it) and written with the result |
 | Soak | errors; maximum stable request rate; memory ceiling (RSS maximum) and trend; CPU against one core for a Node.js backend [NODE] |
 
 Write the values with their unit, the label filter and the command. The `--exclude` / `--include` filter keeps the same labels as the report's `jmeter.reportgenerator.sample_filter`; if the two keep different labels, the Total rows differ, so name the difference instead of comparing them. A pass / fail line is only `(proposed)`.
