@@ -116,21 +116,21 @@ Run by the student (not recorded, PLAN.md). The backend and `scripts/monitor-bac
 | (2) Level before the drop (20–75 s) | **275.2 req/s**, p95 Total **7 ms** (per label 2–11 ms), 0 errors | `--from 20 --to 75` |
 | (3) Sustained level (75–900 s) | **134.0 req/s**, p95 Total **249 ms**, max 415 ms, **0 errors** / 110 549 samples; flat to the end (60 s windows 131–138 req/s, p95 234–260 ms). Per label p95: `01` 306 · `02` 201 · `03` 191 · `04` 161 · `05` 134 · `06` 48 · `07` 227 ms | `--from 75 --to 900` |
 
-**Memory and CPU** (§2, recorded, not judged). The script's `--resources` summarises every row of the CSV, here 37 min including ≈ 21 min after the run, so its output (CPU average 5.61 %, RSS trend −1.254 MB/min over 2 220 rows) is **not** the run's. The values below use the script's method (mean, maximum, least-squares slope × 60) on the CSV rows inside the run only (19:57:14–20:12:14; one-off Python on `evidence/soak/resources.csv`, not committed):
+**Memory and CPU** (§2, recorded, not judged). `python3 skills/analyzing-performance-results/scripts/jtl_stats.py results/soak/23120046_Soak_20261130.jtl --exclude '^00 ' [--from <s> --to <s>] --resources evidence/soak/resources.csv`. The script uses only the CSV rows inside the kept samples' time span (commit `da47663`, decision Run 2); before that fix it summarised all 2 220 rows, ≈ 21 min of them after the run (CPU average 5.61 %, RSS trend −1.254 MB/min: not the run's).
 
-| Period | CPU average / max (% of one core) | RSS first → last, max (MB) | RSS trend (MB / min) |
-| --- | --- | --- | --- |
-| Whole run (899 rows) | 13.8 / 38.0 | 63.8 → 108.0, **max 108.6** | +0.69 |
-| Windows 2–15 (60–900 s, 839 rows) | 12.9 / 30.0 | 101.4 → 108.0, max 108.6 | **+0.55** |
-| Before the drop (20–75 s) | 28.4 / 37.0 | 98.1 → 100.9 | – |
-| After the drop (120–900 s) | 12.6 / 20.0 | 103.0 → 108.0 | +0.63 |
+| Period (`--from` / `--to`) | Rows used (left out) | CPU average / max (% of one core) | RSS first → last, max (MB) | RSS trend (MB / min) |
+| --- | --- | --- | --- | --- |
+| Whole run (none) | 899 (1 321) | 13.8 / 38.0 | 63.8 → 108.0, **max 108.6** | +0.689 |
+| Windows 2–15 (`--from 60 --to 900`) | 839 (1 381) | 12.89 / 30.0 | 101.4 → 108.0, max 108.6 | **+0.552** |
+| Before the drop (`--from 20 --to 75`) | 55 (2 165) | 28.4 / 37.0 | 98.1 → 100.9, max 101.5 | (55 s, not read) |
+| After the drop (`--from 75 --to 900`) | 824 (1 396) | 12.63 / 22.0 | 100.9 → 108.0, max 108.6 | +0.562 |
 
-Per 60 s window the RSS stays at 101–103 MB until ≈ 9 min, then rises to 108 MB (+5 MB in 6 min), the order of the cart kept in memory (`server.js:292–293`, ≈ 18 400 cart entries over the run, one per `06 Add to cart`); at 20:00:37 it fell to 64.6 MB and came back within seconds while the swap was nearly full (3.94 / 4.00 GiB in the screenshots), so the kernel may have paged part of the process out (**hypothesis**: RSS counts resident pages only, so it is a lower bound of the memory used). The CPU halves at the drop (28 → 13 %): the backend waits instead of computing, as in Stress and Spike.
+Per 60 s window (read from the CSV rows of each window; the script gives no per-window RSS) the RSS stays at 101–103 MB until ≈ 9 min, then rises to 108 MB (+5 MB in 6 min), the order of the cart kept in memory (`server.js:292–293`, ≈ 18 400 cart entries over the run, one per `06 Add to cart`); at 20:00:37 it fell to 64.6 MB and came back within seconds while the swap was nearly full (3.94 / 4.00 GiB in the screenshots), so the kernel may have paged part of the process out (**hypothesis**: RSS counts resident pages only, so it is a lower bound of the memory used). The CPU halves at the drop (28 → 13 %): the backend waits instead of computing, as in Stress and Spike.
 
-Reading (proposed; the verdicts are the student's):
+Reading (agent's proposal, accepted by the student on 30/11/2026, decision Run 1):
 
 - **Soak fails** (§2): 0 errors and 0 refused logins over 15 min, but no 60 s window after the ramp-up is stable (p95 ≤ 100 ms).
-- **Endurance threshold on this hardware:** the maximum stable load of Stress (20 threads, 275 req/s, p95 7 ms) lasts **75 s**; after that the backend **sustains 134 req/s with 0 errors for the remaining 13.75 min**, at p95 249 ms. Memory ceiling **108.6 MB** RSS, growing **+0.55 MB/min**; CPU **13 % of one core** after the drop (max 38 %). The drop comes at the same 75 s as in Stress step 1 (stress.md §5) and the sustained level is close to the ≈ 146 req/s that Stress kept from 40 threads on.
+- **Endurance threshold on this hardware:** the maximum stable load of Stress (20 threads, 275 req/s, p95 7 ms) lasts **75 s**; after that the backend **sustains 134 req/s with 0 errors for the remaining 13.75 min**, at p95 249 ms. Memory ceiling **108.6 MB** RSS, growing **+0.55 MB/min**; CPU **13 % of one core** after the drop (max 38 % in the whole run). The drop comes at the same 75 s as in Stress step 1 (stress.md §5) and the sustained level is close to the ≈ 146 req/s that Stress kept from 40 threads on.
 - A stable level below 20 threads is not measured (limitation, §2).
 
 ## 6. Decisions
@@ -150,10 +150,10 @@ Plan review (student 30/11/2026: "tôi đồng ý với các đề xuất của 
 | Review 3 | Assertion failure check | (a) covered by the Load check runs (the subtree is byte-identical); (b) re-run the wrong-data cases | (a) |
 | Review 4 | Report view (Aggregate Graph) | checked by the student in the GUI on `scratch/soak-review/probe.jtl` before the official run | done 19:52 (§4.1) |
 
-Official run (student 30/11/2026, after the run):
+Official run (student 30/11/2026, after the run: "đồng ý với đề xuất của bạn"):
 
 | # | Decision | Options | Chosen |
 | --- | --- | --- | --- |
-| Run 1 | Verdict and endurance threshold | Soak fails (no stable window); threshold = 275 req/s for 75 s, then 134 req/s sustained with 0 errors (p95 249 ms), RSS max 108.6 MB, +0.55 MB/min, CPU 13 % | |
-| Run 2 | Resource figures of the script | (a) add `--from` / `--to` clipping of the resource CSV to `jtl_stats.py` (skill change, then recompute with the script); (b) keep the run-only figures above, computed with the script's method outside the script | |
-| Run 3 | Report-view screenshots | the student loads the official `.jtl` into Aggregate Graph (scratch copy, filter `^0[1-7] .*`) and takes the HTML report screenshot | |
+| Run 1 | Verdict and endurance threshold | Soak fails (no stable window); threshold = 275 req/s for 75 s, then 134 req/s sustained with 0 errors (p95 249 ms), RSS max 108.6 MB, +0.55 MB/min, CPU 13 % | as proposed |
+| Run 2 | Resource figures of the script | (a) add `--from` / `--to` clipping of the resource CSV to `jtl_stats.py` (skill change, then recompute with the script); (b) keep the run-only figures above, computed with the script's method outside the script | (a), done (`da47663`) |
+| Run 3 | Report-view screenshots | the student loads the official `.jtl` into Aggregate Graph (scratch copy, filter `^0[1-7] .*`) and takes the HTML report screenshot | to do: no such screenshot found after the run (`~/Pictures/Screenshots`, newest 20:00:30) |
