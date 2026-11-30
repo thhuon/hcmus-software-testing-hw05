@@ -2004,3 +2004,512 @@ Dòng AI-02 #1 đã ghi thêm thay đổi này.
 - **Used in:** `PLAN.md` §1 (commit 8b0a1e9) (AI-02 Artifact #1 note)
 
 ---
+
+## Prompt029 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 01:37 30/11/2026
+- **Output received:** no output – interrupted by the student (next prompt 01:45)
+- **Feature / step:** Baseline Load – ghi p95_base
+- **Purpose:** Ghi p95 từng bước của baseline (HTML report, cột 95th pct) vào load.md §3 kèm giờ chạy
+- **Prompt (verbatim):**
+
+```text
+ghi các thông số do được ở scratch/baseline_load_report/index.html, bảng Statistics, cột 95th pct: ghi p95_base của từng bước vào load.md mục 3 (kèm giờ chạy);  số vòng theo load.md
+```
+
+- **AI output (verbatim):**
+
+```text
+
+```
+
+- **Used in:** Không dùng: SV ngắt lượt này trước khi agent trả lời (prompt kế tiếp 01:45); p95_base được ghi vào `test-plans/design/load.md` §3 ở phiên khác
+
+---
+
+## Prompt030 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 01:49 30/11/2026
+- **Output received:** 01:49 30/11/2026
+- **Feature / step:** Chạy chính thức Load – khởi động backend
+- **Purpose:** Tìm PID của backend khi `$BPID` rỗng và `ps` hiện 2 tiến trình
+- **Prompt (verbatim):**
+
+```text
+tôi dùng lệnh BPID=$!
+echo "backend PID = $BPID" để in ra pid của backend nhưng ko có kết quả nhưng khi tôi run ps thì lại có 2 pid, làm sao để tôi biết pid nào là của backend
+```
+
+- **AI output (verbatim):**
+
+```text
+Bash Find the backend node processes and who listens on port 3000
+Bash Add the port-based PID lookup to the run guide, commit and push
+Mình đã thêm cách này vào PLAN.md §1.1, thành bước 4 "Nếu `$BPID` rỗng", và đã push (845041b).
+
+Backend đang chạy bây giờ là **PID 650566**. Nếu đây là backend bạn vừa khởi động cho lần chạy chính thức Load thì cứ giữ nguyên và chạy tiếp theo §1.3. Nếu nó là backend còn sót lại sau baseline thì dừng nó (`kill 650566`) rồi khởi động backend mới.
+```
+
+- **Used in:** `PLAN.md` §1.1 bước 4 "Nếu `$BPID` rỗng" (tra PID theo cổng 3000), commit 845041b
+
+---
+
+## Prompt031 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 02:22 30/11/2026
+- **Output received:** 02:28 30/11/2026
+- **Feature / step:** Chạy chính thức Load – video demo
+- **Purpose:** Rà video và ảnh chụp lần chạy Load, dựng video demo Load có phụ đề tiếng Việt (cắt VS Code và đoạn thừa)
+- **Prompt (verbatim):**
+
+```text
+check các video gần nhất trong folder home và các ảnh chụp màn hình xem tôi cần bổ sung gì nữa ko
+cắt luôn và ghép các video demo thành 1 video cho demo load luôn, cắt các phần chuyển sang vs code và các phần ko liên quan, thêm sub tiếng việt
+```
+
+- **AI output (verbatim):**
+
+```text
+Skill
+Bash Find recent videos and screenshots in the home folder
+Bash List recent media files and probe the videos
+Bash Check the official Load results and the audio level of the new recordings
+Bash Read the contact sheet script usage and check evidence folders
+Read /home/hg/Pictures/Screenshots/Screenshot From 2026-11-30 02-09-16.png
+Bash Build contact sheets of the two Load recordings
+Read /tmp/claude-1000/-home-hg-source-software-testing/8982dd25-0f73-4560-8a02-5fe64d160dd7/scratchpad/vid/v2.png
+Bash Extract full-size frames from the Load recording at key times
+Read /tmp/claude-1000/-home-hg-source-software-testing/8982dd25-0f73-4560-8a02-5fe64d160dd7/scratchpad/vid/f2_grid.png
+Read /tmp/claude-1000/-home-hg-source-software-testing/8982dd25-0f73-4560-8a02-5fe64d160dd7/scratchpad/vid/v3.png
+Bash Extract frames for the 403 count, report, listener and run end
+Mình đang xem kỹ từng khung hình: số 403, HTML report, listener và đoạn cuối lần chạy, để quyết định cắt chỗ nào.
+Read /tmp/claude-1000/-home-hg-source-software-testing/8982dd25-0f73-4560-8a02-5fe64d160dd7/scratchpad/vid/g2.png
+Mình đã thấy một vấn đề quan trọng (giải thích ở cuối). Giờ mình xác định chính xác các mốc cần cắt.
+Bash Contact sheet of the first three minutes of the Load recording
+Read /tmp/claude-1000/-home-hg-source-software-testing/8982dd25-0f73-4560-8a02-5fe64d160dd7/scratchpad/vid/v2a.png
+Bash Fine contact sheets around backend start, VS Code switches and run end
+Read /tmp/claude-1000/-home-hg-source-software-testing/8982dd25-0f73-4560-8a02-5fe64d160dd7/scratchpad/vid/s2.png
+Bash Combine fine contact sheets for review
+Read /tmp/claude-1000/-home-hg-source-software-testing/8982dd25-0f73-4560-8a02-5fe64d160dd7/scratchpad/vid/s13.png
+Mình đã xác định được các đoạn VS Code và trình quản lý file cần cắt. Còn kiểm 2 mốc: lúc quay lại cửa sổ JMeter và đoạn cuối lần chạy.
+Read /tmp/claude-1000/-home-hg-source-software-testing/8982dd25-0f73-4560-8a02-5fe64d160dd7/scratchpad/vid/s54.png
+Bash Fine contact sheets of the report and listener recording
+Read /tmp/claude-1000/-home-hg-source-software-testing/8982dd25-0f73-4560-8a02-5fe64d160dd7/scratchpad/vid/t1.png
+Read /tmp/claude-1000/-home-hg-source-software-testing/8982dd25-0f73-4560-8a02-5fe64d160dd7/scratchpad/vid/t2.png
+Bash Extract frames of the identity check and backend start
+Read /tmp/claude-1000/-home-hg-source-software-testing/8982dd25-0f73-4560-8a02-5fe64d160dd7/scratchpad/vid/h.png
+Bash Read the segment format of the video build script
+Mình đang dựng bản nháp video Load. Trước đó cần lấy tọa độ để phóng to bảng Statistics và bảng listener.
+Bash Extract report and listener frames with a grid for crop coordinates
+Read /tmp/claude-1000/-home-hg-source-software-testing/8982dd25-0f73-4560-8a02-5fe64d160dd7/scratchpad/vid/rl.png
+Bash Build the Load demo draft video with Vietnamese subtitles
+Bash Contact sheet of the built draft video
+Read /tmp/claude-1000/-home-hg-source-software-testing/8982dd25-0f73-4560-8a02-5fe64d160dd7/scratchpad/vid/out.png
+Bash Add the audit row for the video draft, commit and push
+Mình đã rà 3 video, 1 ảnh chụp màn hình và file kết quả, rồi dựng **bản nháp** video demo Load. Có **một vấn đề cần quyết định** trước khi coi lần chạy này là bản chính thức.
+
+## Đã có
+
+| File | Nội dung | Dùng |
+| --- | --- | --- |
+| `~/2026-11-29 22-37-23.mp4` (47 phút) | Lúc AI sinh plan, review, baseline | Không dùng (đã chốt chỉ quay lần chạy chính thức) |
+| `~/2026-11-30 02-03-30.mp4` (12:15) | Kiểm `whoami` / `hostname` / `date`, khởi động backend, **lần chạy chính thức 02:06:18 → 02:12:09** | Có |
+| `~/2026-11-30 02-17-02.mp4` (3:06) | Đếm 403 (= 0), HTML report, nạp `.jtl` vào Summary Report | Có |
+| Ảnh `~/Pictures/Screenshots/Screenshot From 2026-11-30 02-09-16.png` | JMeter + `htop` lúc đang chạy | Xem vấn đề bên dưới |
+
+Lần chạy chính thức **hợp lệ về số liệu**:
+- chạy đủ 5:51, 4 659 request đo, **0 lỗi**, **0 login bị 403**;
+- p95 từng bước từ 3 đến 8 ms, **đều ≤ 2 × baseline**;
+- HTML report đã tạo.
+
+## Vấn đề: `htop` không hiện tiến trình backend
+
+Trong cả video lẫn ảnh 02:09, **danh sách tiến trình của `htop` trống**, chỉ có thanh CPU / RAM của cả máy.
+
+- Nguyên nhân: `htop -p` được chạy với PID của backend cũ (664698). Backend đó đã bị thay bằng backend mới (697422) trước lần chạy.
+- Đề §6 yêu cầu ảnh có *"the backend process's resource usage"*. Ảnh hiện tại không cho thấy CPU / RAM của **chính backend**.
+- Riêng video thì vẫn có "công cụ + trình theo dõi tài nguyên cùng khung hình", nên yêu cầu này đạt, nhưng yếu.
+
+**Bạn cần chọn:**
+- **(a) Chạy lại lần chính thức Load (khoảng 10 phút)** — đề xuất. Trước khi chạy JMeter, kiểm `htop` đã hiện dòng `node server.js`. Lấy PID bằng `ss -ltnp | grep ':3000 '` ngay trước khi mở `htop` (PLAN.md §1.1 bước 4). Chạy lại thì phải xóa kết quả hiện tại, và mình dựng lại video từ bản mới, cùng cách cắt.
+- (b) Giữ lần chạy này, ghi vào phần giới hạn của report là ảnh chỉ có tài nguyên toàn máy. Nhanh hơn nhưng có rủi ro bị trừ điểm.
+
+## Ảnh còn thiếu
+
+`evidence/load/` vẫn **trống**. Sau khi chốt lần chạy cuối cùng, cần có:
+1. **Bắt buộc:** ảnh JMeter + `htop` **có dòng backend**, chụp trong lúc chạy.
+2. **Nên có:**
+   - Summary Report sau khi nạp `.jtl`;
+   - HTML report: bảng Statistics, Response Times Over Time, Active Threads Over Time;
+   - dòng `summary =` cuối cùng.
+
+Nếu chọn (b) thì chép ảnh 02:09 vào `evidence/load/run_0209.png` và chụp thêm các ảnh nên có.
+
+**Lưu ý thêm:** video đang quay ở **1280×720**, chữ nhỏ. Mình đã phóng to các bảng khi dựng; lần sau nên quay 1920×1080.
+
+## Bản nháp video demo Load
+
+**File:** `~/Videos/hw05/load/load_demo_draft.mp4`, **2:29**, 1920×1080, 8,8 MB, không có tiếng. Phụ đề tiếng Việt in vào dải trắng dưới hình, có kèm file `load_demo_draft.vi.srt`. Danh sách đoạn cắt ở `segments.tsv` cùng thư mục, để dựng lại nhanh nếu chạy lại.
+
+| Thời điểm | Cảnh |
+| --- | --- |
+| 0:00 | `whoami` / `hostname` = hg, `date` 30/11/2026 02:03 (×2) |
+| 0:06 | Khởi động backend: Server is running on :3000 |
+| 0:11 | `ss -ltnp`: backend nghe cổng 3000, PID 697422 |
+| 0:17 | Lệnh chạy chính thức JMeter CLI |
+| 0:29 | Đang tăng tải lên 50 người dùng, `htop` bên phải (×4) |
+| 0:41 | Tải ổn định 13–14 request/s, Err 0 (×4) |
+| 1:13 | Tiếp tục đến hết 350 giây (×4) |
+| 1:35 | Kết thúc: 4 760 mẫu trong 00:05:51, Err 0, end of run |
+| 1:43 | Đếm login 403 → 0 |
+| 1:47 | Mở HTML report, PASS 100 % |
+| 1:55 | Bảng Statistics (phóng to): p95 3–8 ms, 13.31 request/s |
+| 2:02 | Mở plan trong JMeter GUI, nạp `.jtl` vào Summary Report (×2, ×6) |
+| 2:17 | Summary Report (phóng to): 4 760 mẫu, Error 0.00 %, 13.6/sec |
+
+**Đã cắt:**
+- phần đầu còn output của lần chạy bị dừng lúc 01:54;
+- các lần gõ nhầm và Ctrl+C với `htop`;
+- **VS Code** (2:03–2:40, 3:41–4:19, và mấy lần trong video report);
+- đoạn chuyển tab (4:23–4:47), trình quản lý file (6:55–7:12);
+- màn hình đen, cửa sổ OBS;
+- 3,5 phút chờ ở cuối video.
+
+Đoạn chạy dài được tua ×4, và phụ đề có ghi (×N). Mọi con số trong phụ đề đều đọc từ khung hình. Không thấy thông tin riêng tư (email, token) trong các đoạn được giữ.
+
+**Còn lại:**
+- Lồng tiếng của bạn: khi có file ghi âm, mình chỉnh tốc độ từng đoạn cho khớp lời.
+- Bản nháp sẽ được thay bằng bản dựng từ lần chạy mới nếu bạn chọn (a).
+
+AI-02 có thêm dòng #16 cho việc này. Video không commit.
+```
+
+- **Used in:** Bản nháp video (không commit, đã xóa 30/11 vì thay bằng lần chạy lại); phát hiện `htop` không có dòng backend → lần chạy lại; AI-02 Artifact #16
+
+---
+
+## Prompt032 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 02:29 30/11/2026
+- **Output received:** 02:31 30/11/2026
+- **Feature / step:** Chạy chính thức Load – video demo
+- **Purpose:** Dựng lại video, giữ tốc độ thật cho phần chạy
+- **Prompt (verbatim):**
+
+```text
+ko cần tua nhanh phần chạy
+```
+
+- **AI output (verbatim):**
+
+```text
+Bash Set the run segments to normal speed and rebuild the draft
+Bash Check a frame of the rebuilt draft and the speed tags
+Read /tmp/claude-1000/-home-hg-source-software-testing/8982dd25-0f73-4560-8a02-5fe64d160dd7/scratchpad/vid/chk.png
+Bash Note the real-speed rebuild in the video audit row, commit and push
+Mình đã dựng lại bản nháp, **phần chạy giữ tốc độ thật**: `~/Videos/hw05/load/load_demo_draft.mp4` (và `load_demo_draft.vi.srt`), giờ dài **5:45**.
+
+- Ba đoạn chạy (tăng tải, tải ổn định, chạy đến hết 350 giây) để ×1, phụ đề không còn ghi (×4).
+- Bên trong lần chạy vẫn có **3 chỗ cắt**, vì lúc đó màn hình đang chuyển sang VS Code, sang tab khác, hoặc trình quản lý file. Tổng cộng khoảng 1 phút 20 giây bị cắt, nên phần chạy trong video khoảng 4:30 thay vì đủ 5:51. JMeter vẫn chạy liên tục suốt thời gian đó; các dòng `summary =` hiện ngay sau mỗi chỗ cắt cho thấy thời gian chạy cộng dồn.
+- Hai đoạn thao tác trong JMeter GUI (mở plan, nạp `.jtl`) vẫn đang tua ×2 và ×6. Muốn để tốc độ thật luôn thì bạn nói mình.
+
+Việc chọn **(a)** chạy lại Load để `htop` hiện đúng tiến trình backend, hay **(b)** giữ lần chạy này, vẫn đang chờ bạn quyết định. Nếu chạy lại, mình dựng lại video theo cùng cách cắt, phần chạy giữ tốc độ thật. Dòng AI-02 #16 đã ghi thêm lần sửa này.
+```
+
+- **Used in:** Bản nháp video 5:45 (không commit, đã xóa 30/11); AI-02 Artifact #16
+
+---
+
+## Prompt033 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 02:35 30/11/2026
+- **Output received:** 02:35 30/11/2026
+- **Feature / step:** Chạy chính thức Load – chạy lại
+- **Purpose:** Chọn chạy lại lần chạy chính thức Load: dừng backend, xóa kết quả lần chạy 02:06
+- **Prompt (verbatim):**
+
+```text
+chọn (a), chạy lại load kill hết tiền trình backend
+```
+
+- **AI output (verbatim):**
+
+````text
+Bash List backend processes of the homework and any running JMeter
+Bash Stop the backend and remove the results of the run being replaced
+Mình đã dừng **backend duy nhất** của bài (PID 697422, `node server.js` trong `week05/eshop-sut/backend`); cổng 3000 giờ trống. Các ứng dụng Node khác trên máy (`/app/...`) không bị đụng tới.
+
+Mình cũng đã **xóa kết quả của lần chạy 02:06** (`results/load/23120046_Load_20261129.jtl` và `reports/load/`), để lần chạy mới không bị ghi chồng lên file cũ. Baseline lúc 01:35 vẫn giữ.
+
+## Các bước chạy lại (PLAN.md §1.3)
+
+**1. Terminal 1 – khởi động backend mới:**
+
+```bash
+cd ~/source/software-testing/week05/eshop-sut/backend
+node server.js > /dev/null 2>&1 &
+```
+
+**2. Terminal 2 – lấy đúng PID rồi mở htop** (làm **sau** bước 1, trong cùng terminal sẽ chạy `htop`):
+
+```bash
+BPID=$(ss -ltnp | grep ':3000 ' | grep -o 'pid=[0-9]*' | cut -d= -f2)
+echo "backend PID = $BPID"
+htop -p $BPID
+```
+
+**Kiểm trước khi chạy JMeter:** trong `htop` phải thấy **một dòng `node server.js`** với cột CPU% và RES. Nếu danh sách vẫn trống thì PID sai: thoát `htop` (F10) rồi làm lại bước 2. Sau bước này **không khởi động lại backend nữa**, vì PID sẽ đổi.
+
+**3. Terminal 3 – chạy chính thức:**
+
+```bash
+cd ~/source/software-testing/week05
+ls results/load/23120046_Load_20261129.jtl reports/load 2>/dev/null   # phải không in gì
+jmeter -n -t test-plans/23120046_Load_20261129.jmx \
+  -l results/load/23120046_Load_20261129.jtl -e -o reports/load \
+  -Jsummariser.interval=5 \
+  -Jjmeter.reportgenerator.overall_granularity=5000 \
+  -Jjmeter.reportgenerator.sample_filter="^0[1-7] .*"
+```
+
+- Để nó tự chạy hết **khoảng 6 phút**, cho đến khi hiện `Tidying up … end of run` và dấu nhắc lệnh. Không bấm Ctrl+C.
+- **Trong lúc chạy:** chụp ảnh có cả JMeter và `htop` (thấy dòng `node server.js`), lưu `evidence/load/run_<giờ phút>.png`.
+
+**4. Sau khi chạy xong:**
+
+```bash
+awk -F, '$3=="03 Login" && $4=="403"' results/load/23120046_Load_20261129.jtl | wc -l
+xdg-open reports/load/index.html
+jmeter -t test-plans/23120046_Load_20261129.jmx
+```
+
+Trong JMeter GUI: chọn Summary Report → **Browse…** → chọn file `.jtl`. Đóng GUI **không lưu**. Sau đó chụp các ảnh nên có (Summary Report, bảng Statistics, các biểu đồ).
+
+Chạy xong bạn báo mình. Mình sẽ kiểm `.jtl`, dựng lại video theo cùng cách cắt (phần chạy giữ tốc độ thật), và điền `load.md` §5.
+````
+
+- **Used in:** Kết quả lần chạy 02:06 bị xóa; lần chạy lại 02:49 (`results/load/`, `test-plans/design/load.md` §5); AI-02 Artifact #16
+
+---
+
+## Prompt034 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 02:38 30/11/2026
+- **Output received:** 02:39 30/11/2026
+- **Feature / step:** Chạy chính thức Load – chạy lại
+- **Purpose:** Kiểm tra và dừng backend còn chạy trước khi chạy lại
+- **Prompt (verbatim):**
+
+```text
+hiện tại có backend nào đang chạy ko kill đi
+```
+
+- **AI output (verbatim):**
+
+```text
+Bash Check for running homework backend processes
+Hiện **không có backend nào của bài đang chạy**: không có tiến trình `node server.js` nào trong `week05/eshop-sut/backend`, và cổng 3000 đang trống. Vì vậy không cần dừng gì thêm.
+
+Các tiến trình Node còn lại trên máy là của ứng dụng khác (`/app/...`), không liên quan tới bài, mình để nguyên.
+
+Bạn có thể bắt đầu từ bước 1 (khởi động backend mới) như hướng dẫn ở trên.
+```
+
+- **Used in:** Không sửa file: không còn backend nào của bài đang chạy
+
+---
+
+## Prompt035 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 02:59 30/11/2026
+- **Output received:** 03:15 30/11/2026
+- **Feature / step:** Chạy chính thức Load – kết quả và video demo
+- **Purpose:** Kiểm tra kết quả lần chạy lại, dựng lại video (làm chậm đoạn gõ lệnh), đưa ảnh chụp mới nhất vào evidence
+- **Prompt (verbatim):**
+
+```text
+chạy xong rồi, kiểm tra kết quả và dựng lại video
+làm chậm các bước goõ prompt và check ảnh chụp màn hình mới nhất sau đó bỏ vào folder evidence giúp tui
+```
+
+- **AI output (verbatim):**
+
+````text
+Bash Check the new Load results and find the newest recordings and screenshots
+Read /home/hg/Pictures/Screenshots/Screenshot From 2026-11-30 02-49-46.png
+Bash Check speed handling in the build script and sheet the new recording
+Read /tmp/claude-1000/-home-hg-source-software-testing/8982dd25-0f73-4560-8a02-5fe64d160dd7/scratchpad/vid/n.png
+Bash Fine contact sheets of the start of the new recording
+Kết quả lần chạy mới đạt hết tiêu chí. Ảnh chụp lần này đã thấy dòng `node server.js` trong `htop`. Giờ mình xem kỹ video mới để chọn đoạn cắt.
+Read /tmp/claude-1000/-home-hg-source-software-testing/8982dd25-0f73-4560-8a02-5fe64d160dd7/scratchpad/vid/n1.png
+Read /tmp/claude-1000/-home-hg-source-software-testing/8982dd25-0f73-4560-8a02-5fe64d160dd7/scratchpad/vid/n2.png
+Bash Contact sheets of the run end, the report part and the 5:10 overlay
+Read /tmp/claude-1000/-home-hg-source-software-testing/8982dd25-0f73-4560-8a02-5fe64d160dd7/scratchpad/vid/n3.png
+Bash Crop the terminal areas around the 403 count and run end
+Read /tmp/claude-1000/-home-hg-source-software-testing/8982dd25-0f73-4560-8a02-5fe64d160dd7/scratchpad/vid/q.png
+Read /tmp/claude-1000/-home-hg-source-software-testing/8982dd25-0f73-4560-8a02-5fe64d160dd7/scratchpad/vid/qe.png
+Mình phát hiện lần `awk` đầu tiên (7:25) chạy sai thư mục, nên in ra lỗi "No such file". Đoạn đó sẽ không dùng. Mình đang tìm lần chạy lại đúng.
+Bash Crop the terminal around the second 403 count
+Read /tmp/claude-1000/-home-hg-source-software-testing/8982dd25-0f73-4560-8a02-5fe64d160dd7/scratchpad/vid/w.png
+Read /tmp/claude-1000/-home-hg-source-software-testing/8982dd25-0f73-4560-8a02-5fe64d160dd7/scratchpad/vid/n4.png
+Bash Extract report, listener and terminal frames with a grid
+Read /tmp/claude-1000/-home-hg-source-software-testing/8982dd25-0f73-4560-8a02-5fe64d160dd7/scratchpad/vid/r.png
+Bash Crop the command lines at the key typing moments
+Mình đang đọc các dòng lệnh trong video (giờ chạy, PID backend…) để phụ đề ghi đúng số trên màn hình.
+Read /tmp/claude-1000/-home-hg-source-software-testing/8982dd25-0f73-4560-8a02-5fe64d160dd7/scratchpad/vid/z.png
+Bash Crop the date line and the JMeter GUI launch command
+Read /tmp/claude-1000/-home-hg-source-software-testing/8982dd25-0f73-4560-8a02-5fe64d160dd7/scratchpad/vid/y.png
+Read /tmp/claude-1000/-home-hg-source-software-testing/8982dd25-0f73-4560-8a02-5fe64d160dd7/scratchpad/vid/n5.png
+Bash Sheet the top-right corner where a system menu appears
+Read /tmp/claude-1000/-home-hg-source-software-testing/8982dd25-0f73-4560-8a02-5fe64d160dd7/scratchpad/vid/qs.png
+Lúc 5:15 có menu hệ thống hiện tên Wi-Fi và tai nghe Bluetooth. Mình sẽ che vùng đó bằng ô đặc. Giờ mình dựng video.
+Bash Build the Load demo video from the new official run
+Bash Check the build folder, memory and any leftover build process
+Bash Check whether the interrupted build produced a complete video
+The lần dựng trước bị ngắt giữa chừng nên file chưa hoàn chỉnh. Mình chạy dựng lại ở chế độ nền.
+Bash Rebuild the Load demo video in the background
+Bash Copy the run screenshot into the Load evidence folder
+Bash Check what changed in the Load plan and when
+Bash Show the full set of changes saved from the JMeter GUI
+Bash Restore the reviewed Load plan over the GUI-saved copy
+Mình đang chờ bản dựng video chạy xong.
+Bash Show the build result and make a contact sheet of the new video
+Read /tmp/claude-1000/-home-hg-source-software-testing/8982dd25-0f73-4560-8a02-5fe64d160dd7/scratchpad/vid/final.png
+Bash Fine sheet of source 60–68 s to find the end of the VS Code switch
+Read /tmp/claude-1000/-home-hg-source-software-testing/8982dd25-0f73-4560-8a02-5fe64d160dd7/scratchpad/vid/v61.png
+Bash Check single frames at each planned cut edge
+Bản dựng vừa rồi còn sót khoảng 1 giây cửa sổ VS Code. Mình đang kiểm từng mép cắt để sửa cho sạch rồi dựng lại.
+Read /tmp/claude-1000/-home-hg-source-software-testing/8982dd25-0f73-4560-8a02-5fe64d160dd7/scratchpad/vid/edges.png
+Bash Classify each quarter-second as terminal, white page or other window
+Bash Look at the frame at 173 s flagged as another window
+Read /tmp/claude-1000/-home-hg-source-software-testing/8982dd25-0f73-4560-8a02-5fe64d160dd7/scratchpad/vid/f173.png
+Bash Rebuild the Load demo with corrected cut edges in the background
+Mình đang dựng lại video với các mép cắt đã sửa, chờ chạy xong rồi kiểm lại.
+Bash Check the build result and scan the output for non-terminal windows
+Bash Check the masked system-menu area in the output
+Read /tmp/claude-1000/-home-hg-source-software-testing/8982dd25-0f73-4560-8a02-5fe64d160dd7/scratchpad/vid/m.png
+Bash Record the re-run and video rebuild in the audit row, commit and push
+Mình đã kiểm tra kết quả, dựng lại video và chép ảnh vào evidence.
+
+## Kết quả lần chạy chính thức Load (02:49:09 → 02:55:00)
+
+| Bước | Số request | Lỗi | p95 (ms) | Ngưỡng 2 × p95_base | Đạt |
+| --- | ---: | ---: | ---: | ---: | --- |
+| 01 Forgot password | 689 | 0 | 5 | 10.0 | ✓ |
+| 02 Reset password | 679 | 0 | 5 | 9.9 | ✓ |
+| 03 Login | 672 | 0 | 2 | 4.0 | ✓ |
+| 04 Search products | 665 | 0 | 2 | 4.0 | ✓ |
+| 05 Product detail | 659 | 0 | 2 | 4.0 | ✓ |
+| 06 Add to cart | 652 | 0 | 2 | 4.0 | ✓ |
+| 07 Checkout | 639 | 0 | 6 | 11.9 | ✓ |
+| **Tổng** | **4 655** | **0** | 5 | | |
+
+- **Load đạt.** Chạy đủ 5:51, tối đa 50 người dùng, throughput 13.30 request/s, **0 login bị 403**, HTML report đã tạo.
+- **Ảnh chụp lúc 02:49:46 đạt yêu cầu:** `htop` có các dòng `node server.js` (PID 836074) cùng khung với JMeter. Mình đã chép vào `evidence/load/run_0249.png` (chưa commit).
+
+## Video demo Load
+
+**File:** `~/Videos/hw05/load/load_demo.mp4`, **7:57**, 1920×1080, 21 MB, kèm `load_demo.vi.srt`.
+- Các đoạn **gõ lệnh được làm chậm ×0,75**: kiểm máy, lấy PID, mở `htop`, kiểm thư mục, chạy JMeter, đếm 403, mở GUI. Phần chạy giữ tốc độ thật.
+- Mép cắt được xác định tự động theo màu cửa sổ, để đảm bảo không sót khung VS Code nào. Mình kiểm lại toàn bộ video: chỉ còn terminal, HTML report và JMeter GUI.
+- Lúc 5:14–5:18 trong bản gốc có menu hệ thống hiện **tên Wi-Fi và tai nghe Bluetooth**. Mình đã che bằng ô đen.
+
+| Thời điểm | Cảnh |
+| --- | --- |
+| 0:00 | `whoami` / `hostname` = hg, `date` 30/11/2026 02:48, khởi động backend |
+| 0:16 | Lấy PID theo cổng 3000 → **836074** |
+| 0:35 | `htop` hiện các dòng `node server.js` |
+| 0:46 | Lệnh chạy chính thức JMeter CLI |
+| 0:58 | Tăng tải tới 50 người dùng, `htop` bên trái |
+| 1:16 | Tải ổn định 13–14 request/s, Err 0 |
+| 6:24 | Kết thúc: 4 756 mẫu trong 00:05:51, Err 0 |
+| 6:34 | Đếm login 403 → 0 |
+| 6:38 | HTML report, PASS 100 %; bảng Statistics phóng to: p95 2–6 ms, 13.30 request/s |
+| 7:12 | Mở JMeter GUI, nạp `.jtl` vào Summary Report |
+| 7:40 | Summary Report phóng to: 4 756 mẫu, Error 0.00 %, 13.6/sec |
+
+Bản dựng từ lần chạy cũ (02:06) mình chuyển sang `~/Videos/hw05/load/old_run_0206/`, không dùng nữa.
+
+## Cần bạn xử lý
+
+1. **File plan bị lưu từ JMeter GUI lúc 02:58.** Ô Filename của listener giờ chứa đường dẫn tuyệt đối tới file `.jtl`; nếu chạy plan lần nữa, listener sẽ ghi thêm vào file đó, và đường dẫn còn lộ thư mục home. Ngoài ô Filename, file chỉ khác về định dạng do GUI lưu lại. Mình định khôi phục bản đã review nhưng lệnh bị chặn, nên bạn chạy giúp:
+
+   ```bash
+   cd ~/source/software-testing/week05
+   git restore test-plans/23120046_Load_20261129.jmx
+   ```
+
+   Lần sau khi nạp `.jtl` trong GUI, đóng cửa sổ và chọn **không lưu**.
+2. **Ảnh nên có còn thiếu:** Summary Report sau khi nạp `.jtl`, và các trang HTML report (Statistics, Response Times Over Time, Active Threads Over Time). Report và `.jtl` vẫn còn, nên bạn chụp lúc nào cũng được rồi lưu vào `evidence/load/`.
+3. **Chưa commit lần chạy:** `results/load/`, `reports/load/` và `evidence/load/` vẫn chưa commit, `load.md` §5 chưa điền. Bạn muốn thì mình điền §5 (giờ chạy, lệnh, số 403 = 0, ghi chú lần chạy 02:06 bị thay vì `htop` sai PID) rồi commit `[Load][run]`.
+
+Dòng AI-02 #16 đã ghi thêm lần chạy lại và bản dựng mới.
+````
+
+- **Used in:** `~/Videos/hw05/load/load_demo.mp4` (7:57, không commit); `evidence/load/official_run_jmeter_htop.png`; AI-02 Artifact #16
+
+---
+
+## Prompt036 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 08:49 30/11/2026
+- **Output received:** 08:50 30/11/2026
+- **Feature / step:** Chạy chính thức Load – ghi kết quả
+- **Purpose:** Điền load.md §5, commit `[Load][run]`, xóa lần chạy cũ 02:06, thêm 2 ảnh chụp mới nhất làm evidence
+- **Prompt (verbatim):**
+
+```text
+điền load.md §5 và commit [Load][run] luôn
+xóa đi bản chạy cũ
+hãy bổ sung 2 ảnh chụp màn hìinh mới nhất làm evidenece
+```
+
+- **AI output (verbatim):**
+
+```text
+Bash Check repo state, screenshots and old run files
+Bash List newest screenshots and load.md headings
+Read /home/hg/Pictures/Screenshots/Screenshot From 2026-11-30 08-46-02.png
+Read /home/hg/Pictures/Screenshots/Screenshot From 2026-11-30 08-47-47.png
+Bash Read load.md criteria to §5 and soak csv
+Bash List raw recordings, old resource log, gitignore
+Bash Check which raw recordings the old draft used
+Đang xóa bản chạy cũ (lúc 02:06), chép 2 ảnh mới vào evidence, rồi điền §5.
+Bash Delete old-run files, copy two new screenshots, read run times
+Bash Get run times and per-label stats from the report
+Read /home/hg/source/software-testing/week05/evidence/load/official_run_jmeter_htop.png
+Bash Fill load.md §5 with the official run results
+Bash Find the official Load step in PLAN.md
+Bash Tick PLAN step, commit and push the Load run
+Đã commit và push lần chạy Load. Giờ cập nhật dòng AI-02 #16.
+Bash Update AI-02 row 16, commit and push
+Mình đã điền `load.md` §5, commit `[Load][run]` và xóa lần chạy cũ. Cả 2 commit đã push, không còn file nào chưa commit.
+
+**Commit `[Load][run]` a74e168** gồm file `.jtl`, `reports/load/`, 3 ảnh trong `evidence/load/` và `load.md` §5:
+- **§5 đã điền:**
+  - Giờ chạy 02:49:10 – 02:55:00, backend PID 836074, câu lệnh đã chạy.
+  - File `.jtl` có 4 756 dòng, trong đó 4 655 request được đo; tối đa 50 thread.
+  - Số login bị 403 là **0**, nên không cần bước reset khóa tài khoản.
+  - Bảng p95 từng bước so với ngưỡng 2 × `p95_base`: cả 7 bước đều đạt. Phần kết luận "Load đạt" mình ghi là (đề xuất), vì quyết định là của bạn.
+- **Ảnh evidence:**
+  - `official_run_jmeter_htop.png`: ảnh 02:49 trước đó tên `run_0249.png`, mình đổi tên cho rõ.
+  - `summary_report.png`: ảnh 08:47, `.jtl` đã nạp vào Summary Report (4 756 mẫu, Error 0.00 %).
+  - `baseline_report_statistics.png`: ảnh 08:46. Ảnh này là **HTML report của baseline** (nguồn `baseline_load.jtl`, 700 mẫu), **không phải** report của lần chạy chính thức. Mình vẫn giữ vì nó là bằng chứng cho các số `p95_base` ở §3; thư mục `scratch/` không được commit nên ngoài ảnh này không còn bằng chứng nào khác.
+- Bước "Chạy chính thức Load" trong `PLAN.md` đã được đánh dấu xong.
+
+**Đã xóa lần chạy 02:06:**
+- 2 file quay gốc `~/2026-11-30 02-03-30.mp4` và `02-17-02.mp4`.
+- Thư mục bản nháp `~/Videos/hw05/load/old_run_0206/`.
+- Ảnh `Screenshot From 2026-11-30 02-09-16.png`.
+- `evidence/soak/resources.csv`: file theo dõi tài nguyên của PID 697422 lúc 02:06–02:16, bị lưu nhầm vào thư mục soak.
+
+Mình không xóa file quay `~/2026-11-29 22-37-23.mp4` (47 phút) vì đó không phải lần chạy cũ. Theo `PLAN.md`, file baseline chỉ quay để giữ cùng điều kiện tài nguyên rồi xóa, nên bạn có thể tự xóa khi không cần nữa.
+
+**Cần lưu ý:**
+- File `.jmx` hiện không còn thay đổi, nên mình hiểu là bạn đã khôi phục bản đã review.
+- Ảnh HTML report của **lần chạy chính thức** vẫn chưa có (Statistics, Response Times Over Time, Active Threads Over Time). Bạn mở `reports/load/index.html`, chụp rồi gửi, mình sẽ thêm vào `evidence/load/`.
+
+Dòng AI-02 #16 đã ghi thêm phần này (commit ce9425a).
+```
+
+- **Used in:** `test-plans/design/load.md` §5; `evidence/load/summary_report.png`, `evidence/load/baseline_report_statistics.png`; commit a74e168; AI-02 Artifact #16
