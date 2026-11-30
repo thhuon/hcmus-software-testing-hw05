@@ -2518,8 +2518,8 @@ Dòng AI-02 #16 đã ghi thêm phần này (commit ce9425a).
 
 - **Prompt sent:** 09:08 30/11/2026
 - **Output received:** 09:10 30/11/2026
-- **Feature / step:** TODO
-- **Purpose:** TODO
+- **Feature / step:** Skill – review 2 skill hiệu năng
+- **Purpose:** Review skill performance-testing và analyzing-performance-results (chỉ review, không chạy thử)
 - **Prompt (verbatim):**
 
 ```text
@@ -2579,7 +2579,7 @@ Có chạy một kiểm tra nhanh: `jtl_stats.py` trên file `.jtl` của lần 
 Bạn muốn mình sửa hết hay chỉ một số điểm? Mình đề xuất sửa 1–4 trước Stress (điểm 1 và 3 ảnh hưởng trực tiếp tới các lần chạy sắp tới), còn 5–14 gom lại sửa sau. Mỗi nhóm sẽ là một commit `[skill]` riêng, kèm cập nhật dòng AI-02.
 ```
 
-- **Used in:** TODO
+- **Used in:** bảng review trong câu trả lời; các điểm được sửa ở các prompt sau
 
 ---
 
@@ -2587,8 +2587,8 @@ Bạn muốn mình sửa hết hay chỉ một số điểm? Mình đề xuất 
 
 - **Prompt sent:** 09:16 30/11/2026
 - **Output received:** 09:21 30/11/2026
-- **Feature / step:** TODO
-- **Purpose:** TODO
+- **Feature / step:** Skill – sửa review điểm 1–4
+- **Purpose:** Sửa 4 điểm đầu của review 2 skill (cửa sổ percentile, bảng theo cửa sổ, kịch bản nhiều Thread Group, assertion chung)
 - **Prompt (verbatim):**
 
 ```text
@@ -2674,7 +2674,7 @@ Phần đã kiểm tra:
 Các điểm 5–14 vẫn chờ, bạn muốn sửa lúc nào thì báo mình.
 ```
 
-- **Used in:** TODO
+- **Used in:** `skills/performance-testing/`, `skills/analyzing-performance-results/` (SKILL.md, `jtl_stats.py`); AI-02 #S5
 
 ---
 
@@ -2682,8 +2682,8 @@ Các điểm 5–14 vẫn chờ, bạn muốn sửa lúc nào thì báo mình.
 
 - **Prompt sent:** 09:21 30/11/2026
 - **Output received:** 09:23 30/11/2026
-- **Feature / step:** TODO
-- **Purpose:** TODO
+- **Feature / step:** Skill – bản đọc tiếng Việt
+- **Purpose:** Tạo bản tạm tiếng Việt của skill performance-testing để SV đọc
 - **Prompt (verbatim):**
 
 ```text
@@ -2715,7 +2715,7 @@ Bản đọc tiếng Việt đã có ở [SKILL.vi.md](week05/skills/performance
 Bạn có muốn mình tạo thêm bản tiếng Việt cho `analyzing-performance-results` không?
 ```
 
-- **Used in:** TODO
+- **Used in:** `skills/performance-testing/SKILL.vi.md` (git-ignored, SV đã xóa sau khi đọc); `CLAUDE.md` danh sách bản tiếng Việt
 
 ---
 
@@ -2723,8 +2723,8 @@ Bạn có muốn mình tạo thêm bản tiếng Việt cho `analyzing-performan
 
 - **Prompt sent:** 09:26 30/11/2026
 - **Output received:** 09:27 30/11/2026
-- **Feature / step:** TODO
-- **Purpose:** TODO
+- **Feature / step:** Skill – review rubric
+- **Purpose:** Review rubric của 2 skill và rubric chung
 - **Prompt (verbatim):**
 
 ```text
@@ -2782,7 +2782,7 @@ Mình đã review cả ba file rubric: hai `review-rubric.md` của hai skill, v
 Bạn muốn sửa những điểm nào? Mình đề xuất sửa 1–4 và 9–11 trước khi dùng skill cho Stress, vì đó là các tiêu chí sẽ chấm sai ngay trong bước Stress sắp tới. Các điểm 5–8, 12–14 gom vào cùng đợt với điểm 5–14 còn lại của lần review skill. Mỗi điểm sẽ là một commit `[skill]` riêng, và dòng AI-02 #S5 sẽ được cập nhật.
 ```
 
-- **Used in:** TODO
+- **Used in:** bảng review trong câu trả lời; AI-02 #S6
 
 ---
 
@@ -2790,8 +2790,8 @@ Bạn muốn sửa những điểm nào? Mình đề xuất sửa 1–4 và 9–
 
 - **Prompt sent:** 09:28 30/11/2026
 - **Output received:** 09:30 30/11/2026
-- **Feature / step:** TODO
-- **Purpose:** TODO
+- **Feature / step:** Skill – sửa rubric điểm 1–4, 9–11
+- **Purpose:** Sửa 7 tiêu chí rubric đầu tiên
 - **Prompt (verbatim):**
 
 ```text
@@ -2852,7 +2852,7 @@ Về AI-02 (`c8cd459`): mình thêm dòng **#S6** cho lượt sửa rubric này.
 Còn chờ bạn chọn: các điểm 5–8 và 12–14 của lần review rubric, và các điểm 5–14 của lần review skill (điểm 6 coi như đã xong ở trên).
 ```
 
-- **Used in:** TODO
+- **Used in:** `skills/*/review-rubric.md`, `skills/review-rubric-shared.md`; AI-02 #S6
 
 ---
 
@@ -2860,8 +2860,8 @@ Còn chờ bạn chọn: các điểm 5–8 và 12–14 của lần review rubri
 
 - **Prompt sent:** 09:33 30/11/2026
 - **Output received:** 09:37 30/11/2026
-- **Feature / step:** TODO
-- **Purpose:** TODO
+- **Feature / step:** Skill – sửa nốt điểm review
+- **Purpose:** Sửa các điểm review còn lại của 2 skill và rubric
 - **Prompt (verbatim):**
 
 ```text
@@ -2958,7 +2958,7 @@ Mình đã sửa xong mọi điểm còn lại của hai lần review. Có 17 co
 **Bạn cần quyết định:** lệnh chạy chính thức trong `stress.md` và lệnh `jmeter -g` trong `CLAUDE.md` vẫn chưa có `-Jjmeter.reportgenerator.statistic_window=-1`. Mình đề xuất thêm vào khi bạn chốt các tham số Stress.
 ```
 
-- **Used in:** TODO
+- **Used in:** 2 skill, rubric, template `scenario-design.md`, `skills/SOURCES.md`; AI-02 #S7
 
 ---
 
@@ -2966,8 +2966,8 @@ Mình đã sửa xong mọi điểm còn lại của hai lần review. Có 17 co
 
 - **Prompt sent:** 09:37 30/11/2026
 - **Output received:** 09:40 30/11/2026
-- **Feature / step:** TODO
-- **Purpose:** TODO
+- **Feature / step:** Stress – review thông số
+- **Purpose:** Review các thông số Stress trong `stress.md`, giải thích dễ hiểu
 - **Prompt (verbatim):**
 
 ```text
@@ -3070,7 +3070,7 @@ Gate: blocked by "Pass criteria are set before the official run" (chờ SV quy�
 **Bước tiếp theo:** khi bạn trả lời các quyết định trên, mình điền cột Final value trong `stress.md` (cộng các chỗ sửa ở quyết định 2–4). Sau đó mới sang bước sinh plan Stress.
 ```
 
-- **Used in:** TODO
+- **Used in:** bảng review trong câu trả lời; AI-02 #17
 
 ---
 
@@ -3078,8 +3078,8 @@ Gate: blocked by "Pass criteria are set before the official run" (chờ SV quy�
 
 - **Prompt sent:** 09:47 30/11/2026
 - **Output received:** 09:52 30/11/2026
-- **Feature / step:** TODO
-- **Purpose:** TODO
+- **Feature / step:** Stress – chốt thông số
+- **Purpose:** SV đồng ý các đề xuất: tiêu chí tải ổn định tối đa, `statistic_window=-1`, `--from/--to`, đo lại năng lực có CPU, giữ think_scale 0,02
 - **Prompt (verbatim):**
 
 ```text
@@ -3147,7 +3147,7 @@ Bash Update AI-02 rows 17 and S8, commit and push
 **Bước tiếp theo:** sinh `test-plans/23120046_Stress_<ngày>.jmx` từ plan Load đã review: 5 Thread Group, listener Aggregate Report. Plan được commit đúng như lúc sinh ra, rồi mới review bằng 8 check của skill.
 ```
 
-- **Used in:** TODO
+- **Used in:** `stress.md` §1.0, §2, §6; `jtl_stats.py` `--from/--to`; `CLAUDE.md`; AI-02 #17, #S8
 
 ---
 
@@ -3155,8 +3155,8 @@ Bash Update AI-02 rows 17 and S8, commit and push
 
 - **Prompt sent:** 14:58 30/11/2026
 - **Output received:** 14:59 30/11/2026
-- **Feature / step:** TODO
-- **Purpose:** TODO
+- **Feature / step:** Stress – review plan, quyết định
+- **Purpose:** Đề xuất câu trả lời cho 3 quyết định của review plan Stress kèm lý do dễ hiểu
 - **Prompt (verbatim):**
 
 ```text
@@ -3211,7 +3211,7 @@ Dưới đây là câu trả lời mình đề xuất cho từng quyết định
 Mình chưa sửa file nào. Khi bạn chốt, mình sẽ ghi các lựa chọn vào `stress.md`, gồm cột "Decided by" ở §4.2 và phần Decisions, rồi cập nhật dòng tương ứng trong AI-02.
 ```
 
-- **Used in:** TODO
+- **Used in:** câu trả lời (SV chốt ở `stress.md` §6 Review 1–3)
 
 ---
 
@@ -3219,8 +3219,8 @@ Mình chưa sửa file nào. Khi bạn chốt, mình sẽ ghi các lựa chọn 
 
 - **Prompt sent:** 18:27 30/11/2026
 - **Output received:** 18:30 30/11/2026
-- **Feature / step:** TODO
-- **Purpose:** TODO
+- **Feature / step:** Spike – review plan lần 2
+- **Purpose:** Review lại plan Spike và phần review đã có
 - **Prompt (verbatim):**
 
 ```text
@@ -3316,7 +3316,7 @@ Có 3 điểm mà các phép kiểm đó không thể bắt được. Cả ba n�
 - cập nhật dòng AI-02, mỗi phần một commit.
 ```
 
-- **Used in:** TODO
+- **Used in:** bảng phát hiện trong câu trả lời; `spike.md` §4.2 (sau Prompt047)
 
 ---
 
@@ -3324,8 +3324,8 @@ Có 3 điểm mà các phép kiểm đó không thể bắt được. Cả ba n�
 
 - **Prompt sent:** 18:31 30/11/2026
 - **Output received:** 18:39 30/11/2026
-- **Feature / step:** TODO
-- **Purpose:** TODO
+- **Feature / step:** Spike – chốt review plan
+- **Purpose:** SV đồng ý: chạy đối chứng chỉ tải nền, ngưỡng hồi phục mới, kiểm listener trong GUI, ghi giới hạn video
 - **Prompt (verbatim):**
 
 ```text
@@ -3411,7 +3411,7 @@ That `.jtl` is in the scratchpad, which a reboot can clear. Do the check before 
 **Next step:** once the listener check passes, restart the backend and do the official Spike run.
 ```
 
-- **Used in:** TODO
+- **Used in:** `spike.md` §2, §4.1, §4.2, §6; skill (check report view, base alone); AI-02 #23, #S10
 
 ---
 
@@ -3419,8 +3419,8 @@ That `.jtl` is in the scratchpad, which a reboot can clear. Do the check before 
 
 - **Prompt sent:** 18:40 30/11/2026
 - **Output received:** 18:41 30/11/2026
-- **Feature / step:** TODO
-- **Purpose:** TODO
+- **Feature / step:** Spike – trả lời tiếng Việt
+- **Purpose:** Viết lại câu trả lời trước bằng tiếng Việt
 - **Prompt (verbatim):**
 
 ```text
@@ -3474,7 +3474,7 @@ File `.jtl` này nằm trong thư mục nháp, khởi động lại máy có th�
 **Bước tiếp theo:** kiểm listener xong thì khởi động lại backend và chạy chính thức Spike.
 ```
 
-- **Used in:** TODO
+- **Used in:** câu trả lời
 
 ---
 
@@ -3482,8 +3482,8 @@ File `.jtl` này nằm trong thư mục nháp, khởi động lại máy có th�
 
 - **Prompt sent:** 18:42 30/11/2026
 - **Output received:** 18:43 30/11/2026
-- **Feature / step:** TODO
-- **Purpose:** TODO
+- **Feature / step:** Spike – file đối chứng
+- **Purpose:** Chép `.jtl` của lần đối chứng vào thư mục bài tập để dễ tìm
 - **Prompt (verbatim):**
 
 ```text
@@ -3506,7 +3506,7 @@ Thư mục `scratch/` nằm trong `.gitignore`, nên file này chỉ có trên m
 Lúc kiểm listener, ở bước *Browse…* bạn chọn `week05/scratch/spike-control/control.jtl`.
 ```
 
-- **Used in:** TODO
+- **Used in:** `scratch/spike-control/control.jtl` (git-ignored); `spike.md` §4.1
 
 ---
 
@@ -3514,8 +3514,8 @@ Lúc kiểm listener, ở bước *Browse…* bạn chọn `week05/scratch/spike
 
 - **Prompt sent:** 18:44 30/11/2026
 - **Output received:** 18:44 30/11/2026
-- **Feature / step:** TODO
-- **Purpose:** TODO
+- **Feature / step:** Spike – kiểm listener
+- **Purpose:** SV báo đã kiểm Response Time Graph trong GUI, đủ 7 đường
 - **Prompt (verbatim):**
 
 ```text
@@ -3553,7 +3553,7 @@ Cả hai commit đã push, working tree sạch.
 Chạy xong bạn báo mình. Mình sẽ ghi kết quả vào §5, tính `p95_pre` và ngưỡng hồi phục, đọc thời gian hồi phục, đếm số login 403, rồi commit.
 ````
 
-- **Used in:** TODO
+- **Used in:** `spike.md` §4.1; AI-02 #23
 
 ---
 
@@ -3561,8 +3561,8 @@ Chạy xong bạn báo mình. Mình sẽ ghi kết quả vào §5, tính `p95_pr
 
 - **Prompt sent:** 19:35 30/11/2026
 - **Output received:** 19:46 30/11/2026
-- **Feature / step:** TODO
-- **Purpose:** TODO
+- **Feature / step:** Soak – review plan
+- **Purpose:** Review plan Soak bằng các check của skill + đo thử mức tải 5 phút
 - **Prompt (verbatim):**
 
 ```text
@@ -3674,7 +3674,7 @@ RSS đứng yên khoảng 119 MB, file database chỉ 1 MB. Vậy chỗ nghẽn 
 **Bước tiếp theo:** khi bạn chốt 1–3 và kiểm xong report view, mình sẽ sửa §1.1 và §2 theo lựa chọn, ghi §6 cùng AI-02, rồi tới lần chạy chính thức Soak.
 ```
 
-- **Used in:** TODO
+- **Used in:** `soak.md` §4.1, §4.2; `scratch/soak-review/` (git-ignored); AI-02 #27
 
 ---
 
@@ -3682,8 +3682,8 @@ RSS đứng yên khoảng 119 MB, file database chỉ 1 MB. Vậy chỗ nghẽn 
 
 - **Prompt sent:** 19:47 30/11/2026
 - **Output received:** 19:48 30/11/2026
-- **Feature / step:** TODO
-- **Purpose:** TODO
+- **Feature / step:** Soak – chốt review plan
+- **Purpose:** SV đồng ý: giữ 20 thread, sửa cách đọc RPS ổn định tối đa, không chạy lại assertion
 - **Prompt (verbatim):**
 
 ```text
@@ -3737,6 +3737,6 @@ Tất cả đã push, working tree sạch.
 Bạn kiểm GUI xong thì báo mình. Nếu muốn, mình chạy luôn lần soak chính thức trên máy này; khi đó bạn chỉ cần chụp ảnh JMeter và `htop` lúc đầu và lúc cuối.
 ```
 
-- **Used in:** TODO
+- **Used in:** `soak.md` §1.1, §2, §6; skill (check mức tải soak, cách đọc soak bị tụt); AI-02 #25, #27, #S11
 
 ---
