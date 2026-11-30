@@ -60,7 +60,7 @@ One iteration of one virtual user, in order. Each step uses what the previous on
 ## Test data
 
 - **Accounts ≥ the highest thread count of all plans.** Two threads on one account overwrite each other's state (reset code, cart, session). Check this in the code.
-- **One fixed account per thread:** `${__CSVRead(<file>,<col>)}` gives each thread its own row the first time it reads the file, and keeps that row ([JM] Functions). A CSV Data Set Config would give a new row in every iteration.
+- **One fixed account per thread:** `${__CSVRead(<file>,<col>)}` gives each thread its own row the first time it reads the file, and keeps that row ([JM] Functions). The file has no header row: the function has no header option, so the first thread would get the header as its account. A CSV Data Set Config would give a new row in every iteration.
 - **Accounts are created by a setUp Thread Group** (CSV Data Set Config, *Stop thread on EOF*). It is not part of the measured workflow, and its sampler labels get a prefix (e.g. `00 `) so that they can be filtered out of the report.
 - **The data lets the assertions check the content:** each search keyword returns a known id, each product id exists, each order payload gives a computable total.
 - Only invented data (reserved domains such as `.test`). Paths are relative to the `.jmx` folder.

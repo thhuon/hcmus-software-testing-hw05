@@ -16,8 +16,8 @@ Scoring, gate and output as in [../review-rubric-shared.md](../review-rubric-sha
 
 | # | M/S | Criterion | How to check |
 | ---: | --- | --- | --- |
-| 1 | M | One fixed account per thread | `__CSVRead` per thread (or an equivalent), checked with an N-thread run |
-| 2 | M | Accounts ≥ the highest thread count of all plans | Row count vs the planned threads |
+| 1 | M | One fixed account per thread is designed | The accounts file is read with `__CSVRead` (one row per thread, kept) or an equivalent, and has no header row; the N-thread check itself runs in "Review the plan" |
+| 2 | M | The account count is stated | Row count in the data description, marked to be confirmed against the threads in each scenario's parameters |
 | 3 | M | The data lets every assertion check the content | Each keyword / id / payload has a known expected answer |
 | 4 | S | No real person's data | Reserved domains, invented names and addresses |
 
@@ -31,6 +31,7 @@ Scoring, gate and output as in [../review-rubric-shared.md](../review-rubric-sha
 | 4 | M | Duration includes the ramp-up | duration = ramp-up + steady state |
 | 5 | M | Pass criteria are set before the official run | Each criterion has a value or is recorded-only, as the tester decided |
 | 6 | S | The offered load is computed | Users × requests / (processing + think time), in req/s |
+| 7 | M | Accounts ≥ the threads of the plan | Row count of the accounts file ≥ the threads of all main thread groups together (a staircase: all steps added up); with an Open Model Thread Group, shown by the "One account per thread" check |
 
 ## Generate the plan
 
