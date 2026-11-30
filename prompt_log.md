@@ -3745,8 +3745,8 @@ Bạn kiểm GUI xong thì báo mình. Nếu muốn, mình chạy luôn lần so
 
 - **Prompt sent:** 22:38 29/11/2026
 - **Output received:** 22:43 29/11/2026
-- **Feature / step:** TODO
-- **Purpose:** TODO
+- **Feature / step:** Load – sinh plan
+- **Purpose:** Sinh plan Load theo workflow, mỗi thông số có lý do và nguồn
 - **Prompt (verbatim):**
 
 ```text
@@ -3811,7 +3811,7 @@ Cột **Final value** để trống cho bạn chốt ở bước **Review & sử
 ⚠️ **Cần bạn quyết định: `test-plans/design/workflow.md` đang bị sửa lùi về bản cũ.** Lúc 22:33 file bị ghi lại (chưa commit) thành bản có mã P1–P3 và bộ tiêu chí cũ lấy ngưỡng 3,9 s / 8 s từ slide, tức bản bạn đã bỏ. Có thể do một tab VS Code còn mở bản cũ rồi lưu đè. Mình không commit thay đổi này, và bảng tham số ở trên dựa trên bản đã commit. Nếu đúng là lưu nhầm, bạn khôi phục bằng `git restore test-plans/design/workflow.md`.
 ```
 
-- **Used in:** TODO
+- **Used in:** `test-plans/23120046_Load_20261129.jmx`, `test-plans/design/load.md` §1; AI-02 #11
 
 ---
 
@@ -3819,8 +3819,8 @@ Cột **Final value** để trống cho bạn chốt ở bước **Review & sử
 
 - **Prompt sent:** 22:51 29/11/2026
 - **Output received:** 22:51 29/11/2026
-- **Feature / step:** TODO
-- **Purpose:** TODO
+- **Feature / step:** Load – workflow
+- **Purpose:** Khôi phục `workflow.md`
 - **Prompt (verbatim):**
 
 ```text
@@ -3840,7 +3840,7 @@ Mình đã kiểm tra lại file:
 Nếu file này còn mở trong một tab VS Code, bạn nên đóng tab đó hoặc chọn "Revert File", rồi đừng bấm lưu. Nếu tab cũ được lưu lại, nó sẽ ghi đè bản cũ lên lần nữa.
 ```
 
-- **Used in:** TODO
+- **Used in:** `test-plans/design/workflow.md`
 
 ---
 
@@ -3848,8 +3848,8 @@ Nếu file này còn mở trong một tab VS Code, bạn nên đóng tab đó ho
 
 - **Prompt sent:** 22:52 29/11/2026
 - **Output received:** 22:52 29/11/2026
-- **Feature / step:** TODO
-- **Purpose:** TODO
+- **Feature / step:** Load – review plan
+- **Purpose:** Giải thích file `.jmx` và các chỗ cần chú ý khi review
 - **Prompt (verbatim):**
 
 ```text
@@ -3922,7 +3922,7 @@ Thứ tự dưới đây là từ quan trọng nhất trở xuống. Bốn chỗ
 Cách soát nhanh nhất là mở plan trong JMeter GUI, chạy 1 thread với `think_scale=0`, xem View Results Tree. Sau đó cố ý làm sai một dữ liệu (id sản phẩm, mật khẩu) để chắc assertion thật sự bắt lỗi. Mỗi chỗ AI sai hoặc thiếu mà bạn tìm ra thì ghi vào [load.md](week05/test-plans/design/load.md) §2 ngay lúc sửa.
 ````
 
-- **Used in:** TODO
+- **Used in:** not used (giải thích trong chat)
 
 ---
 
@@ -3930,8 +3930,8 @@ Cách soát nhanh nhất là mở plan trong JMeter GUI, chạy 1 thread với `
 
 - **Prompt sent:** 22:56 29/11/2026
 - **Output received:** 23:00 29/11/2026
-- **Feature / step:** TODO
-- **Purpose:** TODO
+- **Feature / step:** Load – review plan
+- **Purpose:** Bắt đầu phiên review plan Load; sửa lỗi Markdown của `workflow.md`
 - **Prompt (verbatim):**
 
 ```text
@@ -4022,7 +4022,7 @@ Mỗi lần kiểm tra chạy trên backend vừa khởi động lại, bằng b
 Bạn trả lời ngắn được, ví dụ "1 giữ, 2b, 3a, 4a", mình sẽ sửa plan, ghi bảng review rồi chạy baseline.
 ```
 
-- **Used in:** TODO
+- **Used in:** `test-plans/design/workflow.md`, `test-plans/design/load.md` §4
 
 ---
 
@@ -4030,8 +4030,8 @@ Bạn trả lời ngắn được, ví dụ "1 giữ, 2b, 3a, 4a", mình sẽ s�
 
 - **Prompt sent:** 23:45 29/11/2026
 - **Output received:** 23:47 29/11/2026
-- **Feature / step:** TODO
-- **Purpose:** TODO
+- **Feature / step:** Load – thông số
+- **Purpose:** Sửa `load.md` sau khi viết lại `workflow.md`: nguồn của từng con số, thêm think-time / timeout
 - **Prompt (verbatim):**
 
 ```text
@@ -4096,7 +4096,7 @@ Bốn chỗ sửa plan đã ghi ở bảng §4.2, vẫn chờ bạn chốt:
 Bạn trả lời ngắn được, ví dụ: "1: 50, 2: giữ, 3: không, 4: 5/30, 5: 100, 6: ×2, 7: 95 %; sửa 1–4". Mình sẽ sửa `.jmx`, chạy baseline, rồi điền `p95_base`.
 ```
 
-- **Used in:** TODO
+- **Used in:** `test-plans/design/load.md` §1–§3; AI-02 #15
 
 ---
 
@@ -4104,8 +4104,8 @@ Bạn trả lời ngắn được, ví dụ: "1: 50, 2: giữ, 3: không, 4: 5/3
 
 - **Prompt sent:** 00:14 30/11/2026
 - **Output received:** 00:17 30/11/2026
-- **Feature / step:** TODO
-- **Purpose:** TODO
+- **Feature / step:** Load – chốt thông số
+- **Purpose:** SV chốt thread, timeout, ramp-up, nghỉ giữa vòng, tiêu chí p95, think-time
 - **Prompt (verbatim):**
 
 ```text
@@ -4171,7 +4171,7 @@ Commit: `858e851 [Load][review]`, `8c2f51c [forms]` (cập nhật dòng AI-02 #1
 - Mình đề xuất **100 vòng**. Bạn chốt thì mình chạy baseline luôn và điền `p95_base` vào `load.md` §3.
 ```
 
-- **Used in:** TODO
+- **Used in:** `test-plans/design/load.md` §1, §2, §4.2
 
 ---
 
@@ -4179,8 +4179,8 @@ Commit: `858e851 [Load][review]`, `8c2f51c [forms]` (cập nhật dòng AI-02 #1
 
 - **Prompt sent:** 00:30 30/11/2026
 - **Output received:** 00:33 30/11/2026
-- **Feature / step:** TODO
-- **Purpose:** TODO
+- **Feature / step:** Load – review plan
+- **Purpose:** Thêm 4 dòng vào bảng "AI sai gì"; baseline 100 vòng
 - **Prompt (verbatim):**
 
 ```text
@@ -4245,7 +4245,7 @@ File `.jtl` và report của baseline đang nằm trong thư mục scratch của
 - Đề xuất: **(a)**. Mình sẽ bỏ `-f` khỏi các lệnh và ghi dòng 7 là "thêm `-f` rồi bỏ, vì xung đột với listener".
 ```
 
-- **Used in:** TODO
+- **Used in:** `test-plans/design/load.md` §3, §4.2
 
 ---
 
@@ -4253,8 +4253,8 @@ File `.jtl` và report của baseline đang nằm trong thư mục scratch của
 
 - **Prompt sent:** 00:55 30/11/2026
 - **Output received:** 00:57 30/11/2026
-- **Feature / step:** TODO
-- **Purpose:** TODO
+- **Feature / step:** Load – review plan
+- **Purpose:** SV chọn (a), bỏ `-f` khỏi lệnh chạy
 - **Prompt (verbatim):**
 
 ```text
@@ -4287,7 +4287,7 @@ Commit: `c55d0c9 [Load][review]` và `d2728d9 [forms]` (cập nhật dòng AI-02
 Bước review Load đã xong. Bước tiếp theo là **chạy chính thức Load**.
 ```
 
-- **Used in:** TODO
+- **Used in:** `test-plans/design/load.md` §1.3, §4.2; plan Load
 
 ---
 
@@ -4295,8 +4295,8 @@ Bước review Load đã xong. Bước tiếp theo là **chạy chính thức Lo
 
 - **Prompt sent:** 01:37 30/11/2026
 - **Output received:** 01:38 30/11/2026
-- **Feature / step:** TODO
-- **Purpose:** TODO
+- **Feature / step:** Load – baseline
+- **Purpose:** Ghi `p95_base` từng bước từ HTML report baseline
 - **Prompt (verbatim):**
 
 ```text
@@ -4335,7 +4335,7 @@ Theo tiêu chí p95 ≤ 2 × baseline, ngưỡng của lần chạy chính thứ
 Đã commit: `9dca9e4 [Load][review]` và `d88c464 [forms]` (cập nhật dòng AI-02 #11).
 ```
 
-- **Used in:** TODO
+- **Used in:** `test-plans/design/load.md` §3
 
 ---
 
@@ -4343,8 +4343,8 @@ Theo tiêu chí p95 ≤ 2 × baseline, ngưỡng của lần chạy chính thứ
 
 - **Prompt sent:** 03:12 30/11/2026
 - **Output received:** 03:19 30/11/2026
-- **Feature / step:** TODO
-- **Purpose:** TODO
+- **Feature / step:** Skill – viết 2 skill
+- **Purpose:** Viết skill `performance-testing` và `analyzing-performance-results`
 - **Prompt (verbatim):**
 
 ```text
@@ -4420,7 +4420,7 @@ Commit: `2880943`, `9dbd866` (`[skill]`), `e30911d` (`[setup]`), `ff17e72` (`[fo
 Kết quả lần chạy chính thức Load (`results/load/`, `reports/load/`, `evidence/load/`) và `evidence/soak/` vẫn chưa commit. Mình không đụng vào vì đó là phần của bạn.
 ```
 
-- **Used in:** TODO
+- **Used in:** `skills/performance-testing/`, `skills/analyzing-performance-results/`; AI-02 #S3, #S4
 
 ---
 
@@ -4428,8 +4428,8 @@ Kết quả lần chạy chính thức Load (`results/load/`, `reports/load/`, `
 
 - **Prompt sent:** 08:52 30/11/2026
 - **Output received:** 08:58 30/11/2026
-- **Feature / step:** TODO
-- **Purpose:** TODO
+- **Feature / step:** Stress – thông số
+- **Purpose:** Thông số Stress bằng skill, có lần đo năng lực backend
 - **Prompt (verbatim):**
 
 ```text
@@ -4529,7 +4529,7 @@ Gate: passed (mấy tiêu chí 1 điểm chỉ đang chờ bạn quyết).
 **Bước tiếp theo:** khi bạn chốt, mình ghi các giá trị vào cột Final value. Sau đó sinh `test-plans/23120046_Stress_<ngày chốt>.jmx` từ plan Load đã review, commit plan đúng như lúc sinh ra, rồi mới review.
 ```
 
-- **Used in:** TODO
+- **Used in:** `test-plans/design/stress.md` §1–§3, §6; AI-02 #17
 
 ---
 
@@ -4537,8 +4537,8 @@ Gate: passed (mấy tiêu chí 1 điểm chỉ đang chờ bạn quyết).
 
 - **Prompt sent:** 09:54 30/11/2026
 - **Output received:** 09:58 30/11/2026
-- **Feature / step:** TODO
-- **Purpose:** TODO
+- **Feature / step:** Stress – sinh plan
+- **Purpose:** Rà lại skill / rubric SV đã sửa, rồi sinh plan Stress
 - **Prompt (verbatim):**
 
 ```text
@@ -4630,7 +4630,7 @@ Gate: passed.
   - `__groovy` trong ô delay / duration của thread group được tính đúng.
 ```
 
-- **Used in:** TODO
+- **Used in:** `test-plans/23120046_Stress_20261130.jmx`, `stress.md`, `sources.md`; AI-02 #18
 
 ---
 
@@ -4638,8 +4638,8 @@ Gate: passed.
 
 - **Prompt sent:** 10:00 30/11/2026
 - **Output received:** 10:07 30/11/2026
-- **Feature / step:** TODO
-- **Purpose:** TODO
+- **Feature / step:** Stress – review plan
+- **Purpose:** Sửa 3 điểm skill rồi review plan Stress bằng các lần chạy kiểm tra
 - **Prompt (verbatim):**
 
 ```text
@@ -4734,7 +4734,7 @@ Gate: passed (tiêu chí 1 điểm chỉ đang chờ bạn quyết).
 Lệnh chạy nằm ở `stress.md` §1.3. Lần chạy kéo dài khoảng 6 phút 40 giây.
 ```
 
-- **Used in:** TODO
+- **Used in:** skill `performance-testing` (8742f0d, 0f1ea16, ff66869); `stress.md` §4; AI-02 #19, #S9
 
 ---
 
@@ -4742,8 +4742,8 @@ Lệnh chạy nằm ở `stress.md` §1.3. Lần chạy kéo dài khoảng 6 ph�
 
 - **Prompt sent:** 17:22 30/11/2026
 - **Output received:** 17:24 30/11/2026
-- **Feature / step:** TODO
-- **Purpose:** TODO
+- **Feature / step:** Stress – chốt review
+- **Purpose:** SV chốt lý do dòng 1 bảng "AI sai gì", assertion coi như đã kiểm, think-time vượt cận ghi vào giới hạn
 - **Prompt (verbatim):**
 
 ```text
@@ -4802,7 +4802,7 @@ Bạn chạy chính thức Stress. Không cần chạy baseline, vì dùng lại
 Lệnh chạy nằm ở `stress.md` §1.3. Lần chạy kéo dài khoảng 6 phút 40 giây.
 ```
 
-- **Used in:** TODO
+- **Used in:** `stress.md` §4.1, §4.2, §6 (Review 1–3); AI-02 #19
 
 ---
 
@@ -4810,8 +4810,8 @@ Lệnh chạy nằm ở `stress.md` §1.3. Lần chạy kéo dài khoảng 6 ph�
 
 - **Prompt sent:** 17:28 30/11/2026
 - **Output received:** 17:28 30/11/2026
-- **Feature / step:** TODO
-- **Purpose:** TODO
+- **Feature / step:** Stress – lệnh chạy
+- **Purpose:** In lệnh chạy chính thức Stress từng bước kèm giải thích
 - **Prompt (verbatim):**
 
 ```text
@@ -4892,7 +4892,7 @@ Nếu lần chạy bị ngắt hoặc sai: xóa `results/stress/` và `reports/s
 Chạy xong, bạn báo mình để ghi vào `stress.md` §5 và commit `.jtl`, report và ảnh chụp chung một commit.
 ````
 
-- **Used in:** TODO
+- **Used in:** not used (hướng dẫn trong chat)
 
 ---
 
@@ -4900,8 +4900,8 @@ Chạy xong, bạn báo mình để ghi vào `stress.md` §5 và commit `.jtl`, 
 
 - **Prompt sent:** 17:42 30/11/2026
 - **Output received:** 17:50 30/11/2026
-- **Feature / step:** TODO
-- **Purpose:** TODO
+- **Feature / step:** Stress – chạy chính thức
+- **Purpose:** Ghi kết quả lần chạy Stress, chạy kiểm tra nguyên nhân sụt throughput, commit
 - **Prompt (verbatim):**
 
 ```text
@@ -5016,7 +5016,7 @@ Gate: passed (tiêu chí 1 điểm chỉ chờ bạn bổ sung ảnh).
 - **Sau đó:** chuyển sang Spike, bắt đầu bằng bước thông số của skill `performance-testing`.
 ```
 
-- **Used in:** TODO
+- **Used in:** `stress.md` §5; `results/stress/`, `reports/stress/`, `evidence/stress/`; AI-02 #20
 
 ---
 
@@ -5024,8 +5024,8 @@ Gate: passed (tiêu chí 1 điểm chỉ chờ bạn bổ sung ảnh).
 
 - **Prompt sent:** 17:51 30/11/2026
 - **Output received:** 17:52 30/11/2026
-- **Feature / step:** TODO
-- **Purpose:** TODO
+- **Feature / step:** Stress – bằng chứng
+- **Purpose:** Thêm ảnh chụp màn hình của SV, hỏi về việc quay, lệnh mở JMeter GUI
 - **Prompt (verbatim):**
 
 ```text
@@ -5073,7 +5073,7 @@ xdg-open reports/stress/index.html
 Chụp xong, bạn báo mình để commit ảnh Aggregate Report.
 ````
 
-- **Used in:** TODO
+- **Used in:** `evidence/stress/official_run_step1_jmeter_htop.png`, `stress.md` §5; AI-02 #20
 
 ---
 
@@ -5081,8 +5081,8 @@ Chụp xong, bạn báo mình để commit ảnh Aggregate Report.
 
 - **Prompt sent:** 17:56 30/11/2026
 - **Output received:** 17:56 30/11/2026
-- **Feature / step:** TODO
-- **Purpose:** TODO
+- **Feature / step:** Stress – bằng chứng
+- **Purpose:** Thêm ảnh Aggregate Report và HTML report; khôi phục plan bị GUI lưu đè
 - **Prompt (verbatim):**
 
 ```text
@@ -5123,7 +5123,7 @@ Mình đã thêm 2 ảnh vào `evidence/stress/` (chép nguyên, ảnh gốc v�
 **Bước tiếp theo:** chốt 4 điểm trên, rồi sang bước thông số của Spike.
 ```
 
-- **Used in:** TODO
+- **Used in:** `evidence/stress/aggregate_report.png`, `html_report_dashboard.png`, `stress.md` §5; AI-02 #20
 
 ---
 
@@ -5131,8 +5131,8 @@ Mình đã thêm 2 ảnh vào `evidence/stress/` (chép nguyên, ảnh gốc v�
 
 - **Prompt sent:** 17:57 30/11/2026
 - **Output received:** 17:57 30/11/2026
-- **Feature / step:** TODO
-- **Purpose:** TODO
+- **Feature / step:** Stress – kết luận
+- **Purpose:** SV chốt 4 quyết định sau lần chạy (giữ lần chạy, kết luận, tải Soak, issue SQLite)
 - **Prompt (verbatim):**
 
 ```text
@@ -5163,7 +5163,7 @@ Mình đã ghi 4 quyết định vào [stress.md](test-plans/design/stress.md) �
 **Bước tiếp theo:** chạy bước thông số của Spike bằng skill `performance-testing`. Mình sẽ đề xuất tải nền, cường độ và độ dài đợt tăng vọt, cách đo thời gian hồi phục, và listener thứ ba. Mức tải sẽ dựa trên năng lực đo được ở Stress (≈ 146 req/s) chứ không theo lần đo năng lực 20 s ở §1.0.
 ```
 
-- **Used in:** TODO
+- **Used in:** `stress.md` §5, §6 (Run 1–4); PLAN.md; AI-02 #20
 
 ---
 
@@ -5171,8 +5171,8 @@ Mình đã ghi 4 quyết định vào [stress.md](test-plans/design/stress.md) �
 
 - **Prompt sent:** 18:00 30/11/2026
 - **Output received:** 18:04 30/11/2026
-- **Feature / step:** TODO
-- **Purpose:** TODO
+- **Feature / step:** Spike – thông số
+- **Purpose:** Thông số Spike bằng skill, dựa trên số đo của Stress
 - **Prompt (verbatim):**
 
 ```text
@@ -5260,7 +5260,7 @@ Gate: passed (các tiêu chí 1 điểm chỉ chờ bạn quyết định).
 **Bước tiếp theo:** bạn chốt 4 quyết định trên. Mình sẽ điền cột Final value, rồi sinh plan Spike từ plan Load đã review: chỉ đổi thread group, `think_scale`, thời lượng và listener, đặt `serialize_threadgroups = false`.
 ```
 
-- **Used in:** TODO
+- **Used in:** `test-plans/design/spike.md` §1–§3, §6; AI-02 #21
 
 ---
 
@@ -5268,8 +5268,8 @@ Gate: passed (các tiêu chí 1 điểm chỉ chờ bạn quyết định).
 
 - **Prompt sent:** 18:13 30/11/2026
 - **Output received:** 18:14 30/11/2026
-- **Feature / step:** TODO
-- **Purpose:** TODO
+- **Feature / step:** Spike – chốt thông số
+- **Purpose:** SV đồng ý 4 quyết định thông số Spike
 - **Prompt (verbatim):**
 
 ```text
@@ -5308,7 +5308,7 @@ Mình đã ghi 4 quyết định vào [spike.md](test-plans/design/spike.md), th
 **Bước tiếp theo:** sinh plan Spike từ plan Load đã review. Mình chỉ thay thread group (nền + tăng vọt), `think_scale`, thời lượng và listener, đặt `serialize_threadgroups = false`, giữ nguyên toàn bộ workflow. Bạn nhắn "sinh plan Spike" khi muốn làm tiếp.
 ```
 
-- **Used in:** TODO
+- **Used in:** `spike.md` §1–§3, §6; `sources.md`; AI-02 #21
 
 ---
 
@@ -5316,8 +5316,8 @@ Mình đã ghi 4 quyết định vào [spike.md](test-plans/design/spike.md), th
 
 - **Prompt sent:** 18:17 30/11/2026
 - **Output received:** 18:18 30/11/2026
-- **Feature / step:** TODO
-- **Purpose:** TODO
+- **Feature / step:** Spike – sinh plan
+- **Purpose:** Sinh plan Spike (nền + tăng vọt) từ plan Load đã review
 - **Prompt (verbatim):**
 
 ```text
@@ -5394,7 +5394,7 @@ Review plan Spike: chạy các phép kiểm của skill trên bản sao nháp, m
 Bạn nhắn "review plan Spike" khi muốn làm tiếp.
 ```
 
-- **Used in:** TODO
+- **Used in:** `test-plans/23120046_Spike_20261130.jmx`, `spike.md`, `sources.md`; AI-02 #22
 
 ---
 
@@ -5402,8 +5402,8 @@ Bạn nhắn "review plan Spike" khi muốn làm tiếp.
 
 - **Prompt sent:** 18:23 30/11/2026
 - **Output received:** 18:27 30/11/2026
-- **Feature / step:** TODO
-- **Purpose:** TODO
+- **Feature / step:** Spike – review plan
+- **Purpose:** Review plan Spike bằng các lần chạy kiểm tra
 - **Prompt (verbatim):**
 
 ```text
@@ -5479,7 +5479,7 @@ Bạn chạy chính thức Spike, khoảng 4 phút 30 giây. Lệnh nằm ở `s
 Lúc chạy, trên console số thread active (`Active`) phải đi 5 → 100 (ở giây 60) → 5 (sau giây 90). Khi đóng JMeter GUI, nhớ chọn **No** để không lưu plan.
 ```
 
-- **Used in:** TODO
+- **Used in:** `spike.md` §4; AI-02 #23
 
 ---
 
@@ -5487,8 +5487,8 @@ Lúc chạy, trên console số thread active (`Active`) phải đi 5 → 100 (�
 
 - **Prompt sent:** 18:47 30/11/2026
 - **Output received:** 18:47 30/11/2026
-- **Feature / step:** TODO
-- **Purpose:** TODO
+- **Feature / step:** Spike – lệnh chạy
+- **Purpose:** In lệnh chạy chính thức Spike từng bước
 - **Prompt (verbatim):**
 
 ```text
@@ -5574,7 +5574,7 @@ Chạy xong, bạn báo mình để ghi vào `spike.md` §5 và commit.
 Quyết định về phép kiểm assertion (mình khuyên (a): coi như đã kiểm ở plan Load) vẫn đang chờ bạn. Bạn trả lời cùng lúc báo chạy xong cũng được.
 ````
 
-- **Used in:** TODO
+- **Used in:** not used (hướng dẫn trong chat)
 
 ---
 
@@ -5582,8 +5582,8 @@ Quyết định về phép kiểm assertion (mình khuyên (a): coi như đã ki
 
 - **Prompt sent:** 19:18 30/11/2026
 - **Output received:** 19:23 30/11/2026
-- **Feature / step:** TODO
-- **Purpose:** TODO
+- **Feature / step:** Spike – chạy chính thức
+- **Purpose:** Ghi kết quả lần chạy Spike, chạy kiểm tra sau khi khởi động lại, commit
 - **Prompt (verbatim):**
 
 ```text
@@ -5696,7 +5696,7 @@ Gate: passed (tiêu chí 1 điểm chỉ chờ bạn quyết định).
 Bạn trả lời 4 quyết định trên, và nếu chọn (a) ở quyết định 3 thì gửi ảnh biểu đồ mới. Sau đó sang Soak, bắt đầu bằng bước thông số.
 ````
 
-- **Used in:** TODO
+- **Used in:** `spike.md` §4.2, §5, §6; `results/spike/`, `reports/spike/`, `evidence/spike/`; AI-02 #24
 
 ---
 
@@ -5704,8 +5704,8 @@ Bạn trả lời 4 quyết định trên, và nếu chọn (a) ở quyết đ�
 
 - **Prompt sent:** 19:24 30/11/2026
 - **Output received:** 19:24 30/11/2026
-- **Feature / step:** TODO
-- **Purpose:** TODO
+- **Feature / step:** Spike – bằng chứng
+- **Purpose:** Thay khung hình report bằng ảnh chụp của SV
 - **Prompt (verbatim):**
 
 ```text
@@ -5740,7 +5740,7 @@ Hai ảnh lúc đang chạy (trong đỉnh và sau đỉnh) vẫn là khung hìn
 4. Mức chậm kéo dài sau đỉnh: gộp vào issue về nút thắt ghi SQLite ở bước Bug (mình khuyên gộp).
 ````
 
-- **Used in:** TODO
+- **Used in:** `evidence/spike/response_time_graph.png`, `html_report_dashboard.png`, `spike.md` §5; AI-02 #24
 
 ---
 
@@ -5748,8 +5748,8 @@ Hai ảnh lúc đang chạy (trong đỉnh và sau đỉnh) vẫn là khung hìn
 
 - **Prompt sent:** 19:26 30/11/2026
 - **Output received:** 19:26 30/11/2026
-- **Feature / step:** TODO
-- **Purpose:** TODO
+- **Feature / step:** Spike – kết luận
+- **Purpose:** SV chốt 4 quyết định sau lần chạy; kiểm ảnh Response Time Graph
 - **Prompt (verbatim):**
 
 ```text
@@ -5799,7 +5799,7 @@ Dòng 4 của bảng §4.2 (lỗi của mình trong hướng dẫn mở biểu �
 **Bước tiếp theo:** bạn gửi ảnh biểu đồ mới để mình thay vào `evidence/spike/response_time_graph.png`. Sau đó sang Soak, bắt đầu bằng bước thông số.
 ```
 
-- **Used in:** TODO
+- **Used in:** `spike.md` §5, §6 (Run 1–4); PLAN.md; AI-02 #24
 
 ---
 
@@ -5807,8 +5807,8 @@ Dòng 4 của bảng §4.2 (lỗi của mình trong hướng dẫn mở biểu �
 
 - **Prompt sent:** 19:30 30/11/2026
 - **Output received:** 19:31 30/11/2026
-- **Feature / step:** TODO
-- **Purpose:** TODO
+- **Feature / step:** Spike – bằng chứng
+- **Purpose:** Kiểm ảnh Response Time Graph mới (điểm 1 s, 7 đường) và thay vào bằng chứng
 - **Prompt (verbatim):**
 
 ```text
@@ -5839,7 +5839,7 @@ Bash Replace the graph screenshot, update records, commit and push
 **Bước tiếp theo:** Soak, bắt đầu bằng bước thông số. Mức tải đã chốt ở Stress là 20 thread với `think_scale` 0,02. Thời lượng theo đề là 10–15 phút. Soak cần thêm file CSV tài nguyên ghi bằng `scripts/monitor-backend.sh`.
 ```
 
-- **Used in:** TODO
+- **Used in:** `evidence/spike/response_time_graph.png`, `spike.md` §4.2, §5; AI-02 #24
 
 ---
 
@@ -5847,8 +5847,8 @@ Bash Replace the graph screenshot, update records, commit and push
 
 - **Prompt sent:** 19:31 30/11/2026
 - **Output received:** 19:33 30/11/2026
-- **Feature / step:** TODO
-- **Purpose:** TODO
+- **Feature / step:** Soak – thông số
+- **Purpose:** Thông số Soak bằng skill, dựa trên số đo của Stress và Spike
 - **Prompt (verbatim):**
 
 ```text
@@ -5927,7 +5927,7 @@ Gate: passed (các tiêu chí 1 điểm chỉ chờ bạn quyết định).
 **Bước tiếp theo:** bạn chốt 3 quyết định. Mình sẽ điền cột Final value, rồi ở lượt sau sinh plan Soak từ plan Load đã review.
 ```
 
-- **Used in:** TODO
+- **Used in:** `test-plans/design/soak.md` §1–§3, §6; AI-02 #25
 
 ---
 
@@ -5935,8 +5935,8 @@ Gate: passed (các tiêu chí 1 điểm chỉ chờ bạn quyết định).
 
 - **Prompt sent:** 19:33 30/11/2026
 - **Output received:** 19:34 30/11/2026
-- **Feature / step:** TODO
-- **Purpose:** TODO
+- **Feature / step:** Soak – chốt thông số
+- **Purpose:** SV đồng ý 3 quyết định thông số Soak
 - **Prompt (verbatim):**
 
 ```text
@@ -5969,7 +5969,7 @@ Mình đã ghi 3 quyết định vào [soak.md](test-plans/design/soak.md), thô
 **Bước tiếp theo:** sinh plan Soak từ plan Load đã review. Mình chỉ đổi Thread Group (20 thread, 900 s), `think_scale` và listener (Aggregate Graph), giữ nguyên toàn bộ workflow. Bạn nhắn "sinh plan Soak" khi muốn làm tiếp.
 ```
 
-- **Used in:** TODO
+- **Used in:** `soak.md` §1–§3, §6; AI-02 #25
 
 ---
 
@@ -5977,8 +5977,8 @@ Mình đã ghi 3 quyết định vào [soak.md](test-plans/design/soak.md), thô
 
 - **Prompt sent:** 19:34 30/11/2026
 - **Output received:** 19:35 30/11/2026
-- **Feature / step:** TODO
-- **Purpose:** TODO
+- **Feature / step:** Soak – sinh plan
+- **Purpose:** Sinh plan Soak từ plan Load đã review
 - **Prompt (verbatim):**
 
 ```text
@@ -6048,7 +6048,7 @@ Review plan Soak: chạy các phép kiểm của skill trên bản sao nháp, m�
 Bạn nhắn "review plan Soak" khi muốn làm tiếp.
 ```
 
-- **Used in:** TODO
+- **Used in:** `test-plans/23120046_Soak_20261130.jmx`, `soak.md`, `sources.md`; AI-02 #26
 
 ---
 
@@ -6056,8 +6056,8 @@ Bạn nhắn "review plan Soak" khi muốn làm tiếp.
 
 - **Prompt sent:** 19:48 30/11/2026
 - **Output received:** 19:49 30/11/2026
-- **Feature / step:** TODO
-- **Purpose:** TODO
+- **Feature / step:** Soak – review plan
+- **Purpose:** Review plan Soak (đã được phiên khác làm, chỉ đọc trạng thái)
 - **Prompt (verbatim):**
 
 ```text
@@ -6122,7 +6122,7 @@ jmeter -t /tmp/soak_view.jmx
 - chạy xong JMeter thì dừng log bằng Ctrl+C.
 ````
 
-- **Used in:** TODO
+- **Used in:** not used (review ở prompt 19:35 30/11/2026 của phiên khác)
 
 ---
 
@@ -6130,8 +6130,8 @@ jmeter -t /tmp/soak_view.jmx
 
 - **Prompt sent:** 19:51 30/11/2026
 - **Output received:** 19:51 30/11/2026
-- **Feature / step:** TODO
-- **Purpose:** TODO
+- **Feature / step:** Soak – report view
+- **Purpose:** Hỏi file cần mở để kiểm Aggregate Graph
 - **Prompt (verbatim):**
 
 ```text
@@ -6164,7 +6164,7 @@ jmeter -t /tmp/soak_view.jmx
 Đóng JMeter thì bấm **No**. Vì đang mở bản sao trong `/tmp` nên lỡ bấm Yes cũng không ảnh hưởng plan thật.
 ````
 
-- **Used in:** TODO
+- **Used in:** not used (hướng dẫn trong chat)
 
 ---
 
@@ -6172,8 +6172,8 @@ jmeter -t /tmp/soak_view.jmx
 
 - **Prompt sent:** 19:53 30/11/2026
 - **Output received:** 19:53 30/11/2026
-- **Feature / step:** TODO
-- **Purpose:** TODO
+- **Feature / step:** Soak – report view
+- **Purpose:** Kiểm ảnh Aggregate Graph trên `probe.jtl`; sửa số mẫu của lần đo thử
 - **Prompt (verbatim):**
 
 ```text
@@ -6234,7 +6234,7 @@ jmeter -n -t test-plans/23120046_Soak_20261130.jmx -l results/soak/23120046_Soak
 Nên chụp vài ảnh JMeter cạnh `htop`: một ảnh trước giây ≈ 100, khi tải còn ổn định, và một ảnh sau đó. Chạy xong, bạn báo mình để ghi kết quả.
 ````
 
-- **Used in:** TODO
+- **Used in:** `soak.md` §4.1, §6 (Review 4); AI-02 #27
 
 ---
 
@@ -6242,8 +6242,8 @@ Nên chụp vài ảnh JMeter cạnh `htop`: một ảnh trước giây ≈ 100,
 
 - **Prompt sent:** 20:33 30/11/2026
 - **Output received:** 20:36 30/11/2026
-- **Feature / step:** TODO
-- **Purpose:** TODO
+- **Feature / step:** Soak – chạy chính thức
+- **Purpose:** Ghi kết quả lần chạy Soak và ngưỡng chịu tải, dừng logger / backend còn chạy, commit
 - **Prompt (verbatim):**
 
 ```text
@@ -6322,7 +6322,7 @@ Gate: passed (tiêu chí 1 điểm chỉ chờ bạn).
 **Bước tiếp theo:** sau quyết định 2(a) và 2 ảnh, phần Task 1 (Load, Stress, Spike, Soak) coi như xong. Tiếp theo là Task 2: phân tích bằng AI với skill `analyzing-performance-results`.
 ````
 
-- **Used in:** TODO
+- **Used in:** `soak.md` §5, §6; `results/soak/`, `reports/soak/`, `evidence/soak/`; PLAN.md; AI-02 #28
 
 ---
 
@@ -6330,8 +6330,8 @@ Gate: passed (tiêu chí 1 điểm chỉ chờ bạn).
 
 - **Prompt sent:** 20:38 30/11/2026
 - **Output received:** 20:40 30/11/2026
-- **Feature / step:** TODO
-- **Purpose:** TODO
+- **Feature / step:** Soak – kết luận
+- **Purpose:** SV chốt kết luận; sửa `jtl_stats.py` để `--resources` chỉ tính trong thời gian chạy
 - **Prompt (verbatim):**
 
 ```text
@@ -6383,7 +6383,7 @@ Chụp xong, bạn báo mình để thêm vào `evidence/soak/`.
 **Bước tiếp theo:** thêm 2 ảnh report khi bạn chụp xong. Sau đó Task 1 hoàn tất và chuyển sang Task 2 với skill `analyzing-performance-results`.
 ```
 
-- **Used in:** TODO
+- **Used in:** `skills/analyzing-performance-results/scripts/jtl_stats.py`, `SKILL.md`; `soak.md` §5, §6; AI-02 #28, #S12
 
 ---
 
@@ -6391,8 +6391,8 @@ Chụp xong, bạn báo mình để thêm vào `evidence/soak/`.
 
 - **Prompt sent:** 20:46 30/11/2026
 - **Output received:** 20:46 30/11/2026
-- **Feature / step:** TODO
-- **Purpose:** TODO
+- **Feature / step:** Soak – bằng chứng
+- **Purpose:** Thêm ảnh Aggregate Graph và HTML report của lần chạy Soak
 - **Prompt (verbatim):**
 
 ```text
@@ -6429,6 +6429,6 @@ Vài percentile trong bảng GUI lệch tối đa 1 ms so với report, ví dụ
 **Bước tiếp theo:** Task 2, phân tích bằng AI với skill `analyzing-performance-results`. Bắt đầu bằng bước tính số liệu: lưu bảng thống kê của từng file `.jtl` vào `analysis/stats/`.
 ```
 
-- **Used in:** TODO
+- **Used in:** `evidence/soak/aggregate_graph.png`, `html_report_dashboard.png`, `soak.md` §5; AI-02 #28
 
 ---
