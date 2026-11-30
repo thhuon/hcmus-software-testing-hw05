@@ -69,7 +69,7 @@
 | CLI run, CSV `.jtl`, listener loaded afterwards | – | JMeter best practices §16.7 | **Supported** |
 | Assertion and timer placement | per sampler | JMeter manual §3.9, §3.10 | **Supported** (and checked by dry runs) |
 | Granularity 5 s; empty report folder | – | JMeter dashboard §14.2.2 (> 1 s) / §14.3 (folder "must be empty"). `-f` (JMeter CLI help) is not used: it fails when a listener of the plan has an empty file name (load.md §4.1) | **Supported** (> 1 s; the value 5 s is a choice) |
-| Tolerances × 2 (p95 vs baseline), × 1.2 (spike recovery) | – | none | **Assumption** – reviewed against the AI's proposed thresholds in Task 2 |
+| Tolerances × 2 (p95 vs baseline; spike recovery: p95 per 5 s window vs the pre-burst p95, spike.md decision 3, replacing the earlier × 1.2) | – | none | **Assumption** – reviewed against the AI's proposed thresholds in Task 2 |
 | Test accounts | ≥ threads (one account per thread) | SUT code: `POST /api/forgot-password` keeps one reset code per account (`server.js` l. 74), so two threads on one account overwrite each other's code; measured: 50 threads → 50 different accounts (load.md §4.1) | **Supported** (code + measurement) |
 | `think_scale` (Load) | 1 (full think-time) | ISTQB CT-PT §4.2.2 (think time reflects a real user); k6 load (average load) | **Supported** |
 | Pause between iterations (Load) | none | none | **Assumption** |
