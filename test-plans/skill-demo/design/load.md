@@ -126,7 +126,7 @@ Review of the plan as generated (commit fa91d3e), 01/12/2026. Every check ran on
 | Command | The command of §3, unchanged (exit 0, "end of run" 04:11:46). Backend stopped by its PID at 04:12:05 after the monitor |
 | `.jtl` | `results/skill-demo/load/23120046_ReadHeavy_Load_20261201.jtl` – 3 669 samples + header, as JMeter wrote it |
 | HTML report | `reports/skill-demo/load/index.html` (`statistics.json` equal to `jtl_stats.py` for samples, errors, p90, p95, p99, max, throughput of both labels and Total) |
-| Screenshots | None (student, 01/12/2026). Resource evidence: `evidence/skill-demo/resources.csv` (CPU % and RSS of PID 3394733 every second, 347 rows inside the run) |
+| Screenshots | None (student, 01/12/2026; stated as a limitation in `HW05_Report.md` §10). Resource evidence: `evidence/skill-demo/resources.csv` (CPU % and RSS of PID 3394733 every second, 347 rows inside the run) |
 | Refused logins (403) | N/A – no login (workflow.md §4); the `.jtl` holds only response code 200 |
 
 ### 5.1 Results against the pass criteria (§2)

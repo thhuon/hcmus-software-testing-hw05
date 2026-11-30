@@ -412,6 +412,7 @@ Details: [bugs/BUG_REPORT.md](bugs/BUG_REPORT.md); tracker: the group repository
 **Agent Skill demo – limitations.** The demo's runs are not part of Task 1 and their numbers are not Task 1 results.
 
 - **Mix of products (assumption).** The keyword file `data/skill-demo/search.csv` gives each of the 5 seeded products the same share of the searches (3 rows of 15), and the keyword `Pro` (3 products in the answer) is a fifth of them. EShop has no usage data that would give the real mix (ISTQB CT-PT §4.2.3), so the results hold for this equal mix only (`test-plans/skill-demo/design/data.md` §3; student, 01/12/2026).
+- **No screenshot of the official demo Load run (student, 01/12/2026).** The skill asks for the tool and the resource monitor in one screenshot; instead, the backend's CPU and RSS were logged every second (`evidence/skill-demo/resources.csv`, 347 rows inside the run, `test-plans/skill-demo/design/load.md` §5).
 
 **Task 1 demo – how it was edited.** Cut from the student's screen recordings of the three official runs (30/11/2026 02:48, 17:32, 19:10): switches to the editor, the file manager, the screenshot tool, idle terminal time and mistyped or repeated commands were removed; the runs play at normal speed; typing is slowed to 0.75×; the Wi-Fi name in the quick-settings panel is masked (Load, ≈ 6:06). Where the narration is longer than its scene, the last frame of that scene is held (title cards and identity checks mostly, 4:07 in total). Every number in the subtitles is read from the screen.
 
