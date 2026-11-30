@@ -2,8 +2,9 @@
 """Checks of the AI analysis that jtl_stats.py cannot compute (misreading hunt, analysis/ai_analysis_review.md §2).
 
 Run from the week05 folder: python3 analysis/review_checks.py
-The two scratch logs (scratch/, git-ignored) are the base-only control run of the Spike review (spike.md §4.1)
-and the load-level probe of the Soak review (soak.md §4.1); they are skipped if absent.
+Two check-run logs are used besides the official ones: results/checks/spike_base_only_control.jtl (base-only control
+run of the Spike plan review, spike.md §4.1) and results/checks/soak_load_level_probe.jtl (load-level probe of the
+Soak plan review, soak.md §4.1); they are skipped if absent.
 """
 import bisect
 import csv
@@ -64,8 +65,8 @@ print(f'   n = {len(s4)}; exactly 0 in flight: {len(zero)} (p50 {st.median(zero)
 print('3. Write requests (01/02/03/07) before the fast-to-slow change, and in runs without it:')
 for name, path, cut in [('Stress official', 'results/stress/23120046_Stress_20261130.jtl', 76),
                         ('Soak official', 'results/soak/23120046_Soak_20261130.jtl', 76),
-                        ('Soak review probe, 20 threads 300 s', 'scratch/soak-review/probe.jtl', 103),
-                        ('Spike review control, 5 threads 270 s, no change', 'scratch/spike-control/control.jtl', None)]:
+                        ('Soak review probe, 20 threads 300 s', 'results/checks/soak_load_level_probe.jtl', 103),
+                        ('Spike review control, 5 threads 270 s, no change', 'results/checks/spike_base_only_control.jtl', None)]:
     if not os.path.exists(path):
         print(f'   {name}: {path} absent, skipped')
         continue
