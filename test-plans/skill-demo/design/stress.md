@@ -98,13 +98,14 @@ Skill demo scope: the "Same workflow" check and one smoke run only (CLAUDE.md "S
 
 | Check | Result |
 | --- | --- |
-| Same workflow (element names and samplers against the reviewed Load plan) | |
-| Smoke | |
+| Same workflow (element names and samplers against the reviewed Load plan) | 01/12/2026, plan as generated (commit ebbdb43). `diff <(grep -o 'testname="[^"]*"' …Load….jmx \| sort -u) <(grep -o 'testname="[^"]*"' …Stress….jmx \| sort -u)`: the names differ only in the Test Plan name, the main thread groups (`Load – read-heavy virtual users` → `Stress step 1…5 – read-heavy virtual users`) and the listener (`Summary Report (Load report view)` → `Aggregate Report (Stress report view)`). `grep -o '<HTTPSamplerProxy [^>]*testname="[^"]*"' … \| sort \| uniq -c`: `01 Search products` 5, `02 Product detail` 5 = once per main thread group (no setUp). Content check beyond the names (Python, agent): each of the 5 step subtrees is character-for-character the subtree of the reviewed Load thread group (samplers, timers, extractor, assertions), and the plan-level elements (HTTP Request Defaults, header, CSV Data Set, variables) are identical apart from the name, the comment and the `think_scale` default (0.005) |
+| Smoke | Scratch copy (data path absolute), staircase scaled down with properties only: `-Jstep_threads=2 -Jstep_rampup=1 -Jstep_hold=4` (step length 5 s, total 25 s), `think_scale` default 0.005, fresh backend (04:22:13–04:22:43): 6 265 samples, **0 errors**, p95 2 ms on both labels. Steps started at 0.0 · 4.9 · 9.9 · 15.0 · 20.0 s and all ran until 24.9 s (they overlap, `serialize_threadgroups` = false works); threads per 5 s window 3 · 5 · 7 · 9 · 10; throughput 77 · 162 · 251 · 346 · 422 req/s ≈ 42 req/s per thread, close to the computed 43.7 req/s (§1.1) |
 
 ### 4.2 What the AI got wrong or missed
 
 | # | What the AI got wrong or missed | Why (prompt quality / model limitation / endpoint characteristic) | Fix | Decided by |
 | ---: | --- | --- | --- | --- |
+| – | Nothing found by the two checks of the skill demo scope (Same workflow, smoke). Not checked here (scope, CLAUDE.md "Skill demo"): a full-length run, the report view in the GUI, the run command run twice | – | – | Student, 01/12/2026 (scope) |
 
 ## 5. Official run
 
