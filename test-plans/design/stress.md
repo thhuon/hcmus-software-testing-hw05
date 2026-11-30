@@ -93,15 +93,28 @@ Method: workflow.md §6 (Stress row). Errors are counted over the **whole step**
 
 ## 4. Review of the AI-generated plan
 
-### 4.1 Check runs
+### 4.1 Check runs (30/11/2026, agent, scratch copies of the plan, fresh backend before each run unless stated, not committed)
+
+Each run used a scratch copy with absolute data paths (`sed "s#\.\./data/#$PWD/data/#g"`), except "Run command", which ran the plan file itself in a scratch work folder (`test-plans/`, `data/`, `results/stress/`, `reports/`). Short step settings are overrides on the command line; the plan defaults were not changed.
 
 | Check | Result |
 | --- | --- |
+| Smoke (10:02:11–10:02:35): `-Jstep_threads=1 -Jstep_rampup=0 -Jstep_hold=5 -Jthink_scale=0 -Jloops=2` | 101 setUp samples (fresh-database check + 100 registrations) and 70 measured samples (5 threads × 2 iterations × 7), **0 errors** |
+| Steps overlap and the `__groovy` delays / durations are evaluated | Smoke: the first sample of steps 1–5 at 0.0 · 5.0 · 10.0 · 15.0 · 20.1 s (= (i − 1) × 5 s). Shortened staircase (10:02:49–10:03:39, `-Jstep_rampup=2 -Jstep_hold=6`, default `think_scale` 0.02): steps start at 0.0 · 8.0 · 16.1 · 24.1 · 32.1 s, all end at 40.6 s; active threads (`na`) in the hold windows 20 · 40 · 60 · 80 · 100. `serialize_threadgroups` = false works: the steps run at the same time |
+| One account per thread | Same shortened staircase, XML output with `-Jjmeter.save.saveservice.output_format=xml -Jjmeter.save.saveservice.samplerData=true`: **100 threads of 5 thread groups → 100 different e-mails**, one e-mail per thread in every step; 22 751 measured samples, 0 errors |
+| Think-time | Multiplier 0 (smoke): no pause. Multiplier 0.02 (shortened staircase), gap between a sample's end and the next sample's start, per label (ms, min / median / max, ≈ 3 200 gaps each): 02 60 / 90 / 149 (range 60–120) · 03 20 / 40 / 61 (20–60) · 04 40 / 60 / 105 (40–80) · 05 60 / 90 / 120 (60–120) · 06 60 / 90 / 125 (60–120) · 07 80 / 119 / 160 (80–160). Timers are before their sampler; the minimum always equals the lower bound. The maximum is up to 29 ms above the upper bound: the gap also holds JMeter's own work between two samples (extractors, assertions, thread scheduling at ≈ 570 req/s on the machine it shares with the backend) |
+| Assertions fail on wrong answers | **Not re-run (proposed: covered).** The five step subtrees are byte-identical to the reviewed Load plan's (same assertions, extractors, timers); the Load check runs (load.md §4.1) showed each content assertion failing on its wrong answer: a keyword with `'` (SQL error 500), a keyword that returns another product, an unknown product id (`200 {}`), the 4-digit regex as a full match |
+| Lockout (10:05:04): fresh-database check disabled in the scratch copy; `w6.user001@perf.test` registered and locked with 2 wrong logins (`curl`) before the run; `-Jstep_threads=1 -Jthink_scale=0 -Jloops=1` | `03 Login` of thread `Stress step 1 … 1-1` (account 1): **403, failure message `LOCKED (403): account locked by the FR-02 lockout`** in the CSV `.jtl`; the iteration ended there (no `04`–`07` for that thread); steps 2–5 logged in with 200 |
+| Stale state (10:02:35–10:02:39): smoke run again on the same backend | the test stopped after 1 sample: `00 setUp check fresh database` → `DATABASE NOT FRESH: the first test account already exists – restart the backend before the run`; no measured sample |
+| Run command (10:04:12–10:04:41): the official command text taken from the plan comment, run as is twice in the work folder with `-Jstep_threads=2 -Jstep_rampup=1 -Jstep_hold=3` appended | Run 1: 1 711 measured samples, 0 errors, `.jtl` and HTML report written; the report's p90 / p95 / p99 and sample counts equal `jtl_stats.py --exclude '^00 '` (8 labels, 0 differences; `statistic_window=-1` accepted). Run 2: `Cannot write to '…/reports/stress' as folder is not empty`, nothing run, the `.jtl` unchanged (1 712 lines) — **and JMeter still exits with code 0**, so only the message shows it. As planned: the folders are checked empty before the official run (no `-f`) |
+| Numbers | Every row of §1–§3 has a source of sources.md, the code, a measurement (§1.0) or **(assumption)** in the Final value; the Stress rows are in sources.md §3. The official command is written twice (plan comment, §1.3): identical text (compared character by character) |
+| Same workflow (new scenario only) | `diff` of the sorted element names against `23120046_Load_20261129.jmx`: only the test-plan name, the 5 step thread groups (instead of `Load – W6 virtual users`) and the listener (`Aggregate Report (Stress report view)` instead of `Summary Report (Load report view)`) differ. `01`–`07` appear 5 times each (once per step), `00 setUp …` once. Byte comparison: the 5 step subtrees, the variables, HTTP Request Defaults, header manager and setUp group equal the Load plan's (with `think_scale` default 0.02) |
 
 ### 4.2 What the AI got wrong or missed
 
 | # | What the AI got wrong or missed | Why (prompt quality / model limitation / endpoint characteristic) | Fix | Decided by |
 | ---: | --- | --- | --- | --- |
+| 1 | The reviewed Load plan has *Run Thread Groups consecutively* on (`TestPlan.serialize_threadgroups` = true). Copied as is, the 5 steps would run one after another, so the load would never rise above 20 threads and the run would look like a stable system | (proposed) Prompt quality: the skill's staircase rule did not mention the setting, and the copied plan carried it silently. Found by the agent while generating, before the plan was committed | Set to false in the generated plan (`140b452`); verified above ("Steps overlap"). Skill: rule in "Steps (a staircase)" and a rubric criterion (`8742f0d`) | Agent while generating; student to confirm |
 
 ## 5. Official run
 
