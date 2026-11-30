@@ -2,7 +2,7 @@
 
 Scoring, gate and output as in [../review-rubric-shared.md](../review-rubric-shared.md); the process criteria there apply to every step.
 
-**An endpoint group with no login and no writes** (SKILL.md, section of that name): the criteria about accounts, lockout and fresh state score **N/A** when the design file gives the reason and the code check behind it: Workflow 3 and the account principle of Workflow 6; Test data 1–2; Parameters 7; Generate the plan 5 and 12; Review the plan 3; Official run 4. A missing reason scores 0.
+**An endpoint group with no login and no writes** (SKILL.md, section of that name): the criteria about accounts, lockout and fresh state score **N/A** when the design file gives the reason and the code check behind it: "The lockout rule is taken from the code and the requirements" and the account principle of "The shared design principles are stated" (Workflow); "One fixed account per thread is designed" and "The account count is stated" (Test data); "Accounts ≥ the threads of the plan" (Parameters); "Fresh-state check in setUp" and "setUp samples can be filtered out" (Generate the plan); "Lockout and stale state were tested" (Review the plan); "Refused logins counted" (Official run). A missing reason scores 0.
 
 ## Workflow
 
