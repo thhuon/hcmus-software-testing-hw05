@@ -50,7 +50,7 @@ Reading (proposed):
 | Pause before | AI proposal | Final value | Justification |
 | --- | --- | --- | --- |
 | 01 Search products | the Load range 2–8 s × 0.005 → 10–40 ms | the Load range 2–8 s × 0.005 → 10–40 ms **(assumption)** | The Load range is an **assumption** (load.md §1.2); the plan keeps the same timers (same workflow), only the multiplier changes |
-| 02 Product detail | 1.5–6 s × 0.005 → 8–31 ms (offset 7.5 → 8 ms and range 22.5 → 23 ms, rounded half up by the plan's `round()`) | 1.5–6 s × 0.005 → 8–31 ms (offset 7.5 → 8 ms and range 22.5 → 23 ms, rounded half up by the plan's `round()`) | Same as above |
+| 02 Product detail | 1.5–6 s × 0.005 → 8–31 ms (offset 7.5 → 8 ms and range 22.5 → 23 ms, rounded half up by the plan's `round()`) | 1.5–6 s × 0.005 → 8–31 ms (offset 7.5 → 8 ms and range 22.5 → 23 ms, rounded half up by the plan's `round()`) **(assumption)** | Same as above |
 | Sum per iteration | 18–71 ms, mean ≈ 44.5 ms | – | Computed |
 | Distribution | uniform | uniform | MS p&p ch. 13 (as Load) |
 | Pause between iterations (pacing) | none | none **(assumption)** | As Load (**assumption**) |
@@ -70,7 +70,7 @@ Method: workflow.md §5 (Stress row). Per step = one 80 s window (`jtl_stats.py 
 
 | Criterion | AI proposal | Final value | Justification |
 | --- | --- | --- | --- |
-| Saturation point | the first step whose throughput is < 90 % of its offered load | the first step whose throughput is < 90 % of its offered load | Definition: throughput stops following the offered load (workflow.md §5). **90 % is an assumption** (no source) |
+| Saturation point | the first step whose throughput is < 90 % of its offered load | the first step whose throughput is < 90 % of its offered load **(assumption)** | Definition: throughput stops following the offered load (workflow.md §5). **90 % is an assumption** (no source) |
 | Breaking point | the first step with errors (any failed assertion or timeout) | the first step with errors (any failed assertion or timeout) | workflow.md §5 ("the first errors") |
 | Maximum stable load | the highest step with 0 errors and p95 per label ≤ max(2 × `p95_base`, 100 ms) | the highest step with 0 errors and p95 per label ≤ max(2 × `p95_base`, 100 ms) **(assumption)** | 100 ms: NN/g response times, 0.1 s is "about the limit for having the user feel that the system is reacting instantaneously". `p95_base` = 3.00 / 2.95 ms (Load baseline `.jtl`, 01/12/2026 03:59), so the 100 ms floor applies. The factor 2 is an **assumption** |
 
