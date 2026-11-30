@@ -91,6 +91,19 @@
 | Maximum stable load floor | p95 ≤ max(2 × `p95_base`, 100 ms) | NN/g response times (0.1 s feels instantaneous); the factor 2 has no source | 100 ms **supported**; factor 2 **assumption** |
 | Dashboard percentile window | `statistic_window=-1` | JMeter properties reference (default 20 000); Commons Math `DescriptiveStatistics` (-1 = all values) | **Supported** |
 
+### Spike plan parameters checked against the sources
+
+| Parameter (Spike) | Value | External check | Verdict |
+| --- | --- | --- | --- |
+| Load profile | two core Thread Groups in parallel: base for the whole test, burst with a startup delay (`serialize_threadgroups` = false) | k6 spike ("a very short or non-existent ramp-up time"; "no plateau period or is very brief"); ISTQB CT-PT §1.2 ("return afterwards to a steady state") | **Supported** (shape) |
+| Base threads | 5 | none; chosen against the maximum stable load measured in the official Stress run (266 req/s at 20 threads, `results/stress/23120046_Stress_20261130.jtl`) | **Assumption** |
+| Burst threads | 95 (peak 100) | the 100 test accounts (SUT code `server.js` l. 74; JMeter Functions, `__CSVRead`) | **Supported** (code + data) |
+| Ramp-up of the base / of the burst | 5 s / 0 s | JMeter manual §3.1 (ramp-up = threads); k6 spike ("non-existent ramp-up time") | **Supported** |
+| Pre-burst / burst / recovery | 60 s / 30 s / 180 s | k6 spike gives "very brief" for the burst, no number; none for the others | **Assumption** (all three values) |
+| `think_scale` | 0.02 | as Stress: ISTQB CT-PT §4.2.5 with the measured capacity | **Computed from a measurement**; the value itself an assumption |
+| Recovery tolerance | 3 consecutive 5 s windows with 0 errors and p95 ≤ 2 × the pre-burst p95 | none (× 2 as the Load criterion) | **Assumption** |
+| Report view | Response Time Graph, mean per interval of 1 000 ms, labels `^0[1-7] .*` | JMeter component reference §18.3.13 (line chart of the response time during the test, per label; mean when several samples share a timestamp; label filter by regular expression) | **Supported** (listener); the interval an assumption |
+
 ## 4. How to use this file
 
 - In `load.md`, `stress.md`, `spike.md` the "Justification" column cites the short name of a source here (for example "JMeter manual §3.1; k6 load") or "assumption"; a design file is never cited as the source of a number.
