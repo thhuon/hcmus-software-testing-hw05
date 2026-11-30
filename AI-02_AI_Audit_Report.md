@@ -119,11 +119,11 @@ Tổng hợp verdict từ Mục 3 và điền vào bảng dưới.
 
 Viết 80–150 chữ mô tả pattern quan sát được. AI mạnh ở đâu? AI sai ở đâu? Khuyến nghị của bạn cho việc dùng AI trong loại công việc này?
 
-[SV điền ở bước "Biểu mẫu AI"]
+AI làm tốt phần có cấu trúc và kiểm được bằng máy: sinh test plan JMeter đúng workflow, script thống kê, và tính đúng số mẫu, số lỗi, trung bình của 4 lần chạy. AI sai ở phần diễn giải và phán đoán: assertion chung che mất lỗi khóa tài khoản trong `.jtl`, chép nguyên cài đặt chạy tuần tự sang plan Stress, đặt tiêu chí hồi phục và mức tải Soak chưa kiểm, và ở Task 2 dựng kết luận nguyên nhân ("chậm sau ≈ 10k lần ghi") từ những lần chạy mà số lần ghi và thời gian tăng cùng nhau. Khuyến nghị: mỗi thông số phải có nguồn hoặc số đo; chốt tiêu chí đạt trước khi chạy; review plan bằng lần chạy kiểm tra; tự tính lại mọi con số từ `.jtl` thô và chỉ nhận một nguyên nhân sau lần chạy đối chứng.
 
 ## 6. Mandatory Disclosure (dán nguyên văn)
 
-[SV điền ở bước "Biểu mẫu AI" – theo mẫu: *"[Test case / script / dataset / báo cáo] này được sinh phiên bản đầu bởi [tên công cụ AI]; tôi đã rà soát và chỉnh sửa [phần X], bổ sung [edge case Y, Z]; [phần W] do tôi tự viết. AI Audit Report chi tiết đính kèm ở Phụ lục A. Tôi cam đoan không dùng AI để sinh bất kỳ artifact nào thuộc danh mục bị cấm."*]
+*"Test plan JMeter (Load, Stress, Spike, Soak), file dữ liệu CSV, các script theo dõi tài nguyên và tính số liệu, bảng tham số kèm nguồn, kết luận đề xuất của từng lần chạy, phần săn chỗ AI đọc sai và kiểm đề xuất tối ưu (Task 2), đề xuất kiểm thử hiệu năng liên tục và sơ đồ (Task 3), issue #119 và bình luận trên #14, 2 Agent Skill mới, các mục tóm tắt của báo cáo và bản nháp AI Critique được sinh phiên bản đầu bởi Claude Code (claude-opus-5-5); phần phân tích `.jtl` của Task 2 do một phiên Claude Code riêng sinh và được giữ nguyên văn. Tôi đã rà soát và chốt mọi thông số, tiêu chí, verdict, ngưỡng chịu tải, mức độ bug và nguyên nhân các lỗi của AI; bổ sung các lỗi plan Load mà AI bỏ sót; tự chạy baseline và 4 lần chạy chính thức, kiểm listener trong GUI, quay các lần chạy và thu giọng thuyết minh video demo. File `.jtl` và HTML report do JMeter sinh từ lần chạy thật trên máy tôi, không sửa tay. AI Audit Report chi tiết đính kèm ở Phụ lục A. Tôi cam đoan không dùng AI để sinh bất kỳ artifact nào thuộc danh mục bị cấm."*
 
 Chữ ký
 
