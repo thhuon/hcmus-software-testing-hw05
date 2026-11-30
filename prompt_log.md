@@ -2513,3 +2513,1230 @@ Dòng AI-02 #16 đã ghi thêm phần này (commit ce9425a).
 ```
 
 - **Used in:** `test-plans/design/load.md` §5; `evidence/load/summary_report.png`, `evidence/load/baseline_report_statistics.png`; commit a74e168; AI-02 Artifact #16
+
+## Prompt037 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 09:08 30/11/2026
+- **Output received:** 09:10 30/11/2026
+- **Feature / step:** TODO
+- **Purpose:** TODO
+- **Prompt (verbatim):**
+
+```text
+review lại hai skill vừa dược viết
+```
+
+- **AI output (verbatim):**
+
+```text
+Bash List most recently modified skill files
+Skill
+Bash List files in both skills and week05 context
+Bash Read performance-testing skill files
+Bash Read analyzing-performance-results skill and shared files
+Bash Check sources, data, monitor script, results and git log
+Bash Compare script output with the dashboard statistics.json
+The script matches the Load dashboard exactly (8 labels, 0 differences). Now I'm checking JMeter's percentile window setting, which affects longer runs.
+Bash Check JMeter percentile window and stress plan approach
+Mình đã đọc hết hai skill vừa viết, **performance-testing** và **analyzing-performance-results**, kể cả rubric, template và script. Chưa sửa file nào.
+
+Có chạy một kiểm tra nhanh: `jtl_stats.py` trên file `.jtl` của lần chạy Load chính thức cho kết quả **khớp hoàn toàn** với `reports/load/statistics.json` (8 label, 0 khác biệt). Câu "0 differences" trong skill là đúng, nhưng mới đúng với lần chạy Load. Hai skill nhìn chung tốt: quy tắc rõ, red flags sát lỗi thật, đúng format trả lời, không dùng mã bước. Dưới đây là các điểm nên sửa.
+
+## Nên sửa (ảnh hưởng tới Stress, Spike, Soak sắp chạy)
+
+**1. Script chỉ khớp dashboard khi mỗi label có ≤ 20 000 sample** ([jtl_stats.py:17](week05/skills/analyzing-performance-results/scripts/jtl_stats.py#L17), [SKILL.md:20](week05/skills/analyzing-performance-results/SKILL.md#L20))
+- Dashboard của JMeter chỉ tính p90/p95/p99 trên 20 000 sample cuối của mỗi label (tham số `jmeter.reportgenerator.statistic_window`, mặc định 20000, thấy trong `bin/user.properties`). Script thì tính trên toàn bộ sample.
+- Lần chạy Load có 4 757 dòng nên không lộ ra. Riêng dòng Total của Stress hoặc Soak dễ vượt 20 000, khi đó percentile của script và của report sẽ lệch nhau.
+- Cách sửa: ghi giới hạn này vào script và skill, và thêm `-Jjmeter.reportgenerator.statistic_window=-1` vào lệnh chạy chính thức. Giá trị `-1` nghĩa là "không giới hạn" thì mình chưa đối chiếu với tài liệu, cần kiểm tra trước khi đưa vào skill.
+
+**2. Bảng theo cửa sổ thời gian có thể che mất lúc hệ thống ngừng trả lời** ([jtl_stats.py:113-131](week05/skills/analyzing-performance-results/scripts/jtl_stats.py#L113-L131))
+- Một cửa sổ không có sample nào bắt đầu (backend bị treo trong lúc spike) thì không xuất hiện trong bảng, thay vì hiện 0 req/s. Spike và Stress cần đúng chỗ này để tìm breaking point và tính thời gian phục hồi.
+- Cửa sổ cuối thường chỉ có một phần nhưng vẫn chia cho đủ `seconds`, nên req/s ở đó trông như bị tụt.
+- Cách sửa: thêm các cửa sổ rỗng với giá trị 0, và với cửa sổ cuối thì chia theo khoảng thời gian thực tế hoặc đánh dấu là chưa đủ.
+
+**3. Phần "New scenario" chỉ tính trường hợp một thread group** ([SKILL.md:103-107](week05/skills/performance-testing/SKILL.md#L103-L107), rubric [review-rubric.md:40](week05/skills/performance-testing/review-rubric.md#L40))
+- `stress.md` đang đề xuất 5 thread group chạy theo bậc thang, nên mỗi sampler lặp lại 5 lần. Khi đó `diff` theo `testname` không thể rỗng, và tiêu chí M "diff empty except the thread group" không đạt được theo đúng chữ.
+- Cách sửa: so sánh bằng `sort -u`, hoặc so từng thread group với plan đã review. Ghi rõ trong skill rằng có thể dùng nhiều thread group.
+- Có thể thêm một lựa chọn: Open Model Thread Group. Mình nhớ đây là thành phần có sẵn từ JMeter 5.5, không cần plugin, nhưng chưa kiểm tra trên bản 5.6.3. Phải xác minh trước khi đưa vào skill.
+
+**4. Một tiêu chí rubric bị gắn với EShop** ([review-rubric.md:54](week05/skills/performance-testing/review-rubric.md#L54))
+- "At least: unknown id, wrong result for a keyword, a query-breaking character" là các trường hợp của EShop. Một hệ thống không có chức năng search sẽ không bao giờ đạt tiêu chí M này, trái với nguyên tắc skill dùng chung theo chủ đề.
+- Cách sửa: viết lại thành "mỗi content assertion được chứng minh fail trên ít nhất một câu trả lời sai". Giữ ba trường hợp trên làm ví dụ.
+
+## Nhỏ hơn
+
+5. **Hai chỗ mâu thuẫn nhau.** Overview của skill phân tích coi "trộn sample fail và pass trong latency" là một kiểu đọc sai ([SKILL.md:15](week05/skills/analyzing-performance-results/SKILL.md#L15)), trong khi chính script (và dashboard) đều tính chung. Nên viết lại thành "AI không nói rõ có tính sample fail hay không", hoặc thêm tùy chọn `--ok-only` cho script.
+6. **`__CSVRead` và dòng header.** Phần Test data không nói file CSV không được có dòng header, nếu có thì thread đầu tiên sẽ nhận header làm tài khoản. `users.csv` của bài đang đúng (không có header), chỉ là skill chưa nhắc.
+7. **Template chưa liệt kê sẵn các check.** Mục 4.1 Check runs trong [scenario-design.md](week05/skills/performance-testing/templates/scenario-design.md#L64-L67) đang để trống. Nên điền sẵn tên 8 check trong bảng của skill để không bỏ sót check nào, vì rubric yêu cầu mỗi check phải chạy hoặc ghi N/A.
+8. **Nguồn của p95_base chưa thống nhất.** performance-testing lấy `p95_base` từ bảng Statistics của report, còn analyzing-performance-results quy định số phải lấy từ script. Nên chọn script làm nguồn chính, report chỉ để đối chiếu.
+9. **Hai bộ lọc label phải giống nhau.** Dashboard dùng `sample_filter`, script dùng `--exclude`. Nên ghi trong skill rằng hai bộ lọc phải chọn cùng một tập label.
+10. **Cột "Why" chưa thống nhất giữa hai skill.** Trong skill phân tích, cột "Why the AI was wrong" không có ba nhóm (prompt quality / model limitation / endpoint characteristic) như performance-testing. Nên dùng chung để AI Critique tổng hợp được.
+11. **Ngưỡng phục hồi của Spike chưa có dung sai.** "p95 returns to its pre-burst level" chưa nói thế nào là "trở về". Nên thêm một dung sai do bạn quyết định, ghi rõ là assumption.
+12. **Bước AI analysis chưa nói ai gửi prompt.** Chưa rõ bạn tự gửi prompt cho một tool khác hay agent gọi một subagent không thấy output của script. Cũng chưa có hướng dẫn khi `.jtl` của Soak quá lớn để upload.
+13. **Lỗi nhỏ trong script.** Nếu `failureMessage` chỉ có khoảng trắng, script crash với IndexError ([jtl_stats.py:64](week05/skills/analyzing-performance-results/scripts/jtl_stats.py#L64)).
+14. **Description có cài một quy tắc vào trong.** Description của performance-testing có câu "with a citable source or an explicit assumption for every number". Đó là quy tắc chứ không phải điều kiện kích hoạt skill, nên bỏ khỏi description. Độ dài hai description vẫn dưới giới hạn 1024 ký tự.
+
+Bạn muốn mình sửa hết hay chỉ một số điểm? Mình đề xuất sửa 1–4 trước Stress (điểm 1 và 3 ảnh hưởng trực tiếp tới các lần chạy sắp tới), còn 5–14 gom lại sửa sau. Mỗi nhóm sẽ là một commit `[skill]` riêng, kèm cập nhật dòng AI-02.
+```
+
+- **Used in:** TODO
+
+---
+
+## Prompt038 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 09:16 30/11/2026
+- **Output received:** 09:21 30/11/2026
+- **Feature / step:** TODO
+- **Purpose:** TODO
+- **Prompt (verbatim):**
+
+```text
+sửa điểm 1–4 trước đi
+```
+
+- **AI output (verbatim):**
+
+```text
+Bash Check git status and local JMeter docs and classes
+Bash Read JMeter docs on statistic_window and Open Model Thread Group
+Bash Inspect JMeter percentile aggregator bytecode
+Bash Inspect how JMeter builds DescriptiveStatistics
+Bash Confirm Commons Math infinite window constant
+Bash Read Open Model Thread Group documentation
+Bash Read the rest of Open Model Thread Group documentation
+Read /home/hg/source/software-testing/week05/skills/performance-testing/SKILL.md
+Read /home/hg/source/software-testing/week05/skills/performance-testing/review-rubric.md
+Read /home/hg/source/software-testing/week05/skills/analyzing-performance-results/scripts/jtl_stats.py
+Read /home/hg/source/software-testing/week05/skills/analyzing-performance-results/SKILL.md
+Read /home/hg/source/software-testing/week05/skills/SOURCES.md
+Đang sửa điểm 1: ghi giới hạn 20 000 sample vào script và hai skill.
+Edit /home/hg/source/software-testing/week05/skills/analyzing-performance-results/scripts/jtl_stats.py
+Edit /home/hg/source/software-testing/week05/skills/analyzing-performance-results/scripts/jtl_stats.py
+Edit /home/hg/source/software-testing/week05/skills/analyzing-performance-results/scripts/jtl_stats.py
+Edit /home/hg/source/software-testing/week05/skills/analyzing-performance-results/scripts/jtl_stats.py
+Edit /home/hg/source/software-testing/week05/skills/analyzing-performance-results/SKILL.md
+Edit /home/hg/source/software-testing/week05/skills/performance-testing/SKILL.md
+Edit /home/hg/source/software-testing/week05/skills/SOURCES.md
+Edit /home/hg/source/software-testing/week05/skills/SOURCES.md
+Edit /home/hg/source/software-testing/week05/skills/performance-testing/review-rubric.md
+Bash Run the script and test the warning with a lowered limit
+Phần cảnh báo chạy đúng (đã thử bằng cách tạm hạ giới hạn xuống 600). Giờ commit điểm 1.
+Bash Commit and push the percentile window fix
+Đang sửa điểm 2: bảng theo cửa sổ thời gian.
+Edit /home/hg/source/software-testing/week05/skills/analyzing-performance-results/scripts/jtl_stats.py
+Edit /home/hg/source/software-testing/week05/skills/analyzing-performance-results/scripts/jtl_stats.py
+Edit /home/hg/source/software-testing/week05/skills/analyzing-performance-results/scripts/jtl_stats.py
+Edit /home/hg/source/software-testing/week05/skills/analyzing-performance-results/scripts/jtl_stats.py
+Edit /home/hg/source/software-testing/week05/skills/analyzing-performance-results/SKILL.md
+Bash Test the window table on real and synthetic data
+Sửa lại một câu bị lặp trong đoạn vừa thêm, rồi commit điểm 2.
+Edit /home/hg/source/software-testing/week05/skills/analyzing-performance-results/SKILL.md
+Bash Commit and push the window table fix
+Đang sửa điểm 3. Trước hết kiểm tra trong tài liệu xem `__CSVRead` có chia dòng trong CSV cho thread của mọi thread group hay không.
+Bash Read the __CSVRead documentation
+Edit /home/hg/source/software-testing/week05/skills/performance-testing/SKILL.md
+Edit /home/hg/source/software-testing/week05/skills/performance-testing/review-rubric.md
+Bash Check the grep commands work on the Load plan
+Lệnh kiểm tra chạy đúng trên plan Load. Commit điểm 3.
+Bash Commit and push the new-scenario fix
+Đang sửa điểm 4: viết lại tiêu chí rubric bị gắn với EShop cho dùng chung được.
+Edit /home/hg/source/software-testing/week05/skills/performance-testing/review-rubric.md
+Edit /home/hg/source/software-testing/week05/skills/performance-testing/SKILL.md
+Bash Commit point 4 and find the AI-02 skill rows
+Đã commit và push xong cả 4 điểm. Giờ thêm dòng AI-02 cho lượt sửa skill này.
+Bash Show AI-02 table end and commit times
+Bash Get the send times of this session's prompts
+Bash Add the AI-02 row, update totals, commit and push
+Mình đã sửa xong điểm 1–4. Mỗi điểm là một commit `[skill]` riêng, đã push, kèm thêm dòng AI-02 **Artifact #S5**.
+
+1. **Giới hạn 20 000 sample của dashboard** (`5529aef`). Trong JMeter 5.6.3, dashboard chỉ tính percentile trên 20 000 sample cuối của mỗi label. Mình kiểm tra trong code của JMeter và xác nhận `-1` nghĩa là tính trên toàn bộ sample.
+   - Lệnh chạy chính thức trong skill có thêm `-Jjmeter.reportgenerator.statistic_window=-1`, rubric cũng kiểm tra tham số này.
+   - `jtl_stats.py` in cảnh báo khi một label có hơn 20 000 sample, và skill hướng dẫn tạo lại report bằng `jmeter -g` với tham số đó.
+   - Đã ghi nguồn vào `SOURCES.md`.
+2. **Bảng theo cửa sổ thời gian** (`9b05c49`).
+   - Cửa sổ không có sample nào bắt đầu giờ vẫn hiện trong bảng, với 0 req/s và ghi chú `no sample started`, nên lúc backend ngừng trả lời không bị ẩn đi.
+   - Cửa sổ cuối được chia theo độ dài thực tế và ghi chú `partial window`.
+3. **Kịch bản mới dùng nhiều thread group** (`b260d3c`).
+   - Skill giờ có ba cách tạo tải không cần plugin: một thread group, bậc thang nhiều thread group (dùng *Startup delay*), và Open Model Thread Group (thành phần experimental, chỉ dùng khi check "mỗi thread một tài khoản" đạt).
+   - Có thêm lưu ý: `__CSVRead` chia dòng cho mọi thread của mọi thread group, nên số tài khoản phải ≥ tổng số thread của tất cả các bậc.
+   - Lệnh kiểm tra cũ được thay bằng `diff … | sort -u` cộng với một lệnh đếm mỗi HTTP sampler theo từng thread group.
+4. **Tiêu chí assertion dùng chung được** (`86c5766`). Tiêu chí giờ là "mỗi content assertion fail trên ít nhất một câu trả lời sai". Các trường hợp của EShop chỉ còn là ví dụ.
+
+Phần đã kiểm tra:
+- Script vẫn khớp `statistics.json` của Load (0 khác biệt).
+- Cảnh báo hiện đúng khi tạm hạ giới hạn xuống 600.
+- Bảng cửa sổ đúng trên file `.jtl` của Load và trên một file `.jtl` giả có khoảng trống 5 s.
+- Hai lệnh `grep` của phần kịch bản mới chạy đúng trên plan Load.
+
+**Bạn cần quyết định:** hai lệnh trong project chưa có `-Jjmeter.reportgenerator.statistic_window=-1`. Đó là lệnh chạy chính thức trong `test-plans/design/stress.md` (dòng 66) và lệnh `jmeter -g` trong `CLAUDE.md`. Mình chưa sửa vì các tham số Stress đang chờ bạn review. Mình đề xuất thêm vào cả hai khi bạn chốt các tham số đó, vì lần chạy Stress có thể vượt 20 000 sample ở dòng Total.
+
+Các điểm 5–14 vẫn chờ, bạn muốn sửa lúc nào thì báo mình.
+```
+
+- **Used in:** TODO
+
+---
+
+## Prompt039 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 09:21 30/11/2026
+- **Output received:** 09:23 30/11/2026
+- **Feature / step:** TODO
+- **Purpose:** TODO
+- **Prompt (verbatim):**
+
+```text
+tạo thêm 1 bản tạm thời bằng tiếng việt để tôi đọc lai skill
+```
+
+- **AI output (verbatim):**
+
+```text
+Bash Check that Vietnamese copies are git-ignored
+Read /home/hg/source/software-testing/week05/skills/performance-testing/SKILL.md
+Bash Check uncommitted changes in the skill file
+Bash Find the commit that added the stray text in the title
+Edit /home/hg/source/software-testing/week05/skills/performance-testing/SKILL.md
+Bash Commit and push the restored title
+Đã khôi phục tiêu đề. Giờ mình viết bản tiếng Việt.
+Write /home/hg/source/software-testing/week05/skills/performance-testing/SKILL.vi.md
+Edit /home/hg/source/software-testing/week05/skills/performance-testing/SKILL.vi.md
+Edit /home/hg/source/software-testing/week05/CLAUDE.md
+Bash Commit the CLAUDE.md list update and confirm the copy is ignored
+Bản đọc tiếng Việt đã có ở [SKILL.vi.md](week05/skills/performance-testing/SKILL.vi.md), nằm cạnh bản tiếng Anh, dịch từ bản mới nhất có cả 4 chỗ vừa sửa.
+
+- Thuật ngữ kỹ thuật (thread, ramp-up, assertion, listener…), lệnh và tên tiêu chí vẫn để tiếng Anh như bản gốc.
+- File chỉ nằm trên máy, git đã bỏ qua (`*.vi.md`). Mình đã thêm nó vào danh sách bản tiếng Việt tạm trong `CLAUDE.md` (commit `76e555c`). Khi bạn đọc xong và duyệt thì mình xóa file và gỡ khỏi danh sách.
+- IDE cảnh báo MD038 ở `` `00 ` ``. Dấu cách trong đó là cố ý (đó là tiền tố của label setUp), bản tiếng Anh cũng vậy.
+
+**Có một lỗi của mình cần báo:** commit `5529aef` (điểm 1) đã gom luôn một đoạn tiếng Việt nằm giữa tiêu đề `SKILL.md`: "review lại plan vừa được sinh ra cho mục Stress, nếu bạn có góp ý về các thông số thì bên cạnh mục comment cũng kèm theo giải thích…". Có lẽ đoạn này được gõ vào IDE trong lúc mình đang sửa file. Mình đã khôi phục tiêu đề bằng commit `ee5f675`, đã push. Nếu đó là một prompt bạn định gửi cho phần review plan Stress, bạn gửi lại cho mình nhé.
+
+Bạn có muốn mình tạo thêm bản tiếng Việt cho `analyzing-performance-results` không?
+```
+
+- **Used in:** TODO
+
+---
+
+## Prompt040 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 09:26 30/11/2026
+- **Output received:** 09:27 30/11/2026
+- **Feature / step:** TODO
+- **Purpose:** TODO
+- **Prompt (verbatim):**
+
+```text
+review lại rubic luôn
+```
+
+- **AI output (verbatim):**
+
+```text
+Mình đã review cả ba file rubric: hai `review-rubric.md` của hai skill, và `review-rubric-shared.md` mà cả hai cùng dùng. Mỗi tiêu chí được so với nội dung skill hiện tại (đã có 4 chỗ sửa). Chưa sửa file nào.
+
+## performance-testing/review-rubric.md
+
+**Nên sửa (tiêu chí không chấm được, hoặc sai bước):**
+
+1. **Bước Test data có hai tiêu chí M chưa chấm được ở bước đó** ([review-rubric.md:19-20](week05/skills/performance-testing/review-rubric.md#L19-L20)).
+   - "One fixed account per thread… checked with an N-thread run": lúc làm Test data chưa có plan để chạy. Lần chạy N thread thuộc check "One account per thread" của bước Review.
+   - "Accounts ≥ the highest thread count of all plans": số thread chỉ được chốt ở bước Parameters, sau Test data. Chính skill cũng ghi "the row counts are confirmed in each scenario's parameters".
+   - Cách sửa: ở Test data chỉ chấm thiết kế CSV (đọc bằng `__CSVRead` hoặc cách tương đương, không có dòng header, ghi rõ số dòng). Chuyển "số tài khoản ≥ tổng số thread của mọi thread group" sang Parameters.
+2. **"Duration includes the ramp-up" chỉ đúng với một thread group** ([review-rubric.md:31](week05/skills/performance-testing/review-rubric.md#L31)). Với bậc thang thì mỗi bậc có duration = thời điểm kết thúc test − startup delay của bậc đó. Open Model Thread Group không dùng duration theo nghĩa này. Cần thêm hai trường hợp đó, giống phần đã sửa trong skill.
+3. **"Type not used by another scenario of the project" bị gắn với đề HW05** ([review-rubric.md:45](week05/skills/performance-testing/review-rubric.md#L45)). Skill viết "distinct types if required", tức là có điều kiện. Rubric nên viết: "khác loại nếu dự án yêu cầu".
+4. **Bước Generate the plan thiếu ba yêu cầu mà skill có:**
+   - mọi request có connect timeout và response timeout (HTTP Request Defaults);
+   - mỗi timer là con của sampler đứng sau nó;
+   - label của setUp có tiền tố để lọc khỏi report.
+
+   Vị trí timer chỉ được kiểm gián tiếp qua check Think-time ở bước Review. Timeout và tiền tố setUp thì hiện không có tiêu chí nào kiểm.
+
+**Nhỏ hơn:**
+
+5. Bước Workflow thiếu tiêu chí "các nguyên tắc thiết kế chung được nêu", gồm: mỗi user một tài khoản, think-time thay đổi, kiểm nội dung, bước fail thì kết thúc iteration, có timeout, backend sạch, chỉ chạy CLI. Skill yêu cầu phần này nhưng rubric không chấm.
+6. "No real person's data" đang là S ([review-rubric.md:22](week05/skills/performance-testing/review-rubric.md#L22)), trong khi skill viết như một quy tắc ("Only invented data"), và bài này còn có biểu mẫu quyền riêng tư AI-05. Nên đổi thành M.
+7. Bước Parameters không có tiêu chí "đủ mọi dòng của template". Danh sách giá trị cần có trong skill (timeout, hành động khi sampler lỗi, report view, granularity…) vì vậy không được chấm.
+8. Bước Baseline, tiêu chí 2 "p95 from the report's Statistics table (or the analysis script)": chưa thống nhất với skill phân tích về nguồn của số. Đây là điểm 8 của lần review trước, đang chờ.
+
+## analyzing-performance-results/review-rubric.md
+
+**Nên sửa:**
+
+9. **Hai quy tắc vừa thêm ở điểm 1–2 chưa có tiêu chí kiểm.**
+   - Nếu script in cảnh báo vượt 20 000 sample, report phải được tạo với `statistic_window=-1`. Nếu không thì không được trích số từ report.
+   - Các cửa sổ `no sample started` và `partial window` phải được đọc đúng, không bị bỏ qua và không bị coi là throughput tụt.
+10. **"Every number in the AI output was checked" chỉ nói về con số** ([review-rubric.md:27](week05/skills/analyzing-performance-results/review-rubric.md#L27)). Skill yêu cầu "every number **and every claim**": các nhận định về xu hướng và bottleneck cũng phải có bằng chứng. Nên mở rộng tiêu chí.
+11. **Tiêu chí "AI got the raw files" thiếu yêu cầu session mới** ([review-rubric.md:19](week05/skills/analyzing-performance-results/review-rubric.md#L19)). Skill yêu cầu session đó chưa thấy output của script. Thiếu điều kiện này thì kết quả "AI đọc sai ở đâu" mất giá trị.
+
+**Nhỏ hơn:**
+
+12. "The scenario-specific reading is given" đang là S ([review-rubric.md:12](week05/skills/analyzing-performance-results/review-rubric.md#L12)). Đây lại là kết quả chính của bước Statistics: điểm gãy, thời gian phục hồi, ngưỡng chịu đựng của Soak. Nên đổi thành M.
+13. Bước Misreading hunt có thể thêm một tiêu chí S: đã đi hết 7 kiểu đọc sai trong bảng của skill (trung bình thay p95, label vs Total, tính cả setUp, khoảng thời gian, đơn vị / trường, user vs sample, xu hướng).
+
+## review-rubric-shared.md (dùng chung cho mọi skill)
+
+14. **Còn sót chữ từ các skill khác.** Dòng 9 ghi "control code, requirement #, item #, **P0x**". Trong đó "P0x" mâu thuẫn trực tiếp với quy tắc "Names, not codes" ngay trong file này, còn "control code" và "item #" là của skill GUI. Dòng 32 có "count lines", cũng không dùng cho hiệu năng. Nên viết lại phần bằng chứng cho chung: tên file và dòng, lệnh, commit hash, số đo.
+
+Bạn muốn sửa những điểm nào? Mình đề xuất sửa 1–4 và 9–11 trước khi dùng skill cho Stress, vì đó là các tiêu chí sẽ chấm sai ngay trong bước Stress sắp tới. Các điểm 5–8, 12–14 gom vào cùng đợt với điểm 5–14 còn lại của lần review skill. Mỗi điểm sẽ là một commit `[skill]` riêng, và dòng AI-02 #S5 sẽ được cập nhật.
+```
+
+- **Used in:** TODO
+
+---
+
+## Prompt041 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 09:28 30/11/2026
+- **Output received:** 09:30 30/11/2026
+- **Feature / step:** TODO
+- **Purpose:** TODO
+- **Prompt (verbatim):**
+
+```text
+sửa điểm 1–4 và 9–11 trước đi
+```
+
+- **AI output (verbatim):**
+
+```text
+Read /home/hg/source/software-testing/week05/skills/performance-testing/review-rubric.md
+Read /home/hg/source/software-testing/week05/skills/analyzing-performance-results/review-rubric.md
+Đang sửa điểm 1: chuyển các tiêu chí của bước Test data sang đúng bước có thể chấm.
+Edit /home/hg/source/software-testing/week05/skills/performance-testing/review-rubric.md
+Edit /home/hg/source/software-testing/week05/skills/performance-testing/review-rubric.md
+Edit /home/hg/source/software-testing/week05/skills/performance-testing/SKILL.md
+Edit /home/hg/source/software-testing/week05/skills/performance-testing/SKILL.vi.md
+Bash Commit and push rubric point 1
+Đang làm điểm 2 và 3: tiêu chí duration và tiêu chí listener.
+Edit /home/hg/source/software-testing/week05/skills/performance-testing/review-rubric.md
+Bash Commit and push rubric point 2
+Edit /home/hg/source/software-testing/week05/skills/performance-testing/review-rubric.md
+Bash Commit and push rubric point 3
+Đang làm điểm 4: thêm các tiêu chí còn thiếu ở bước Generate the plan.
+Edit /home/hg/source/software-testing/week05/skills/performance-testing/review-rubric.md
+Bash Commit and push rubric point 4
+Xong 1–4. Giờ làm điểm 9–11 trong rubric của skill phân tích.
+Edit /home/hg/source/software-testing/week05/skills/analyzing-performance-results/review-rubric.md
+Bash Commit and push rubric point 9
+Edit /home/hg/source/software-testing/week05/skills/analyzing-performance-results/review-rubric.md
+Bash Commit and push rubric point 10
+Edit /home/hg/source/software-testing/week05/skills/analyzing-performance-results/review-rubric.md
+Bash Commit and push rubric point 11
+Đã commit và push cả 7 điểm. Giờ cập nhật AI-02.
+Bash Get prompt send times for the AI-02 row
+Bash Add AI-02 row S6, update S5 and totals, commit and push
+Mình đã sửa xong điểm 1–4 và 9–11. Mỗi điểm là một commit `[skill]` riêng, đã push hết.
+
+**performance-testing/review-rubric.md**
+1. **Test data** (`d84a8c7`): bước này giờ chỉ chấm thiết kế file CSV, tức là đọc bằng `__CSVRead`, không có dòng header và có ghi số dòng. Lần chạy N thread được để lại cho bước Review. Tiêu chí "số tài khoản ≥ tổng số thread của mọi thread group" được chuyển sang Parameters.
+   - Ở điểm này mình có sửa thêm một câu trong `SKILL.md` (và `SKILL.vi.md`): file tài khoản không được có dòng header, vì `__CSVRead` không có tùy chọn header nên thread đầu tiên sẽ nhận dòng header làm tài khoản. Câu này trùng với điểm 6 của lần review skill.
+2. **Duration** (`49a35fa`): tiêu chí giờ chấm theo ba load profile. Một thread group: duration = ramp-up + steady state. Bậc thang: duration mỗi bậc = thời điểm kết thúc test − startup delay, và mọi bậc kết thúc cùng lúc. Open Model: các đoạn của lịch cộng lại bằng thời lượng test đã định.
+3. **Listener** (`2178725`): chỉ bắt buộc khác loại giữa các kịch bản khi dự án yêu cầu.
+4. **Generate the plan** (`4ddf088`): thêm 3 tiêu chí M:
+   - mọi request có timeout;
+   - mỗi timer là con của sampler đứng sau nó;
+   - mọi label của setUp có tiền tố để lọc khỏi report.
+
+**analyzing-performance-results/review-rubric.md**
+
+9. **Statistics** (`09fd640`): thêm 2 tiêu chí M:
+   - percentile trong report phải so được với của script: script không in cảnh báo, hoặc report được tạo với `statistic_window=-1`;
+   - cửa sổ `no sample started` và `partial window` được đọc đúng.
+10. **Misreading hunt** (`5e6c8fc`): kiểm mọi con số **và mọi nhận định** của AI (xu hướng, bottleneck, nguyên nhân).
+11. **AI analysis** (`d192bed`): AI phải phân tích trong một session chưa thấy output của script.
+
+Về AI-02 (`c8cd459`): mình thêm dòng **#S6** cho lượt sửa rubric này. Việc khôi phục tiêu đề `SKILL.md` và bản đọc tiếng Việt được ghi bổ sung vào dòng #S5, vì đó là phần sửa tiếp của cùng bước.
+
+Còn chờ bạn chọn: các điểm 5–8 và 12–14 của lần review rubric, và các điểm 5–14 của lần review skill (điểm 6 coi như đã xong ở trên).
+```
+
+- **Used in:** TODO
+
+---
+
+## Prompt042 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 09:33 30/11/2026
+- **Output received:** 09:37 30/11/2026
+- **Feature / step:** TODO
+- **Purpose:** TODO
+- **Prompt (verbatim):**
+
+```text
+sửa nốt các điểm còn lại đi
+```
+
+- **AI output (verbatim):**
+
+```text
+Mình sẽ sửa hết các điểm còn lại, mỗi điểm một commit:
+- review skill: điểm 5, 7–14;
+- review rubric: điểm 5–8 và 12–14.
+
+Điểm 8 của hai lần review là cùng một vấn đề (nguồn của p95_base), nên gộp vào một commit. Trước hết mình đọc các file chưa mở bằng Read.
+Read /home/hg/source/software-testing/week05/skills/performance-testing/templates/scenario-design.md
+Read /home/hg/source/software-testing/week05/skills/review-rubric-shared.md
+Read /home/hg/source/software-testing/week05/skills/analyzing-performance-results/SKILL.md
+Bắt đầu với phần review skill. Điểm 5: chỗ mâu thuẫn về sample fail.
+Edit /home/hg/source/software-testing/week05/skills/analyzing-performance-results/SKILL.md
+Bash Commit and push skill point 5
+Edit /home/hg/source/software-testing/week05/skills/performance-testing/templates/scenario-design.md
+Bash Commit and push skill point 7
+Điểm 8: lấy script làm nguồn chính cho `p95_base`, report chỉ để đối chiếu. Sửa cả skill, rubric, template và bản tiếng Việt.
+Edit /home/hg/source/software-testing/week05/skills/performance-testing/SKILL.md
+Edit /home/hg/source/software-testing/week05/skills/performance-testing/SKILL.vi.md
+Edit /home/hg/source/software-testing/week05/skills/performance-testing/review-rubric.md
+Bash Find the baseline source line in the template
+Bash Update template baseline line, commit and push point 8
+Điểm 9: hai bộ lọc label (`sample_filter` và `--exclude`) phải giữ cùng một tập label.
+Edit /home/hg/source/software-testing/week05/skills/performance-testing/SKILL.md
+Edit /home/hg/source/software-testing/week05/skills/performance-testing/SKILL.vi.md
+Edit /home/hg/source/software-testing/week05/skills/analyzing-performance-results/SKILL.md
+Bash Commit and push skill point 9
+Điểm 10 (các nhóm "Why"), điểm 11 (dung sai phục hồi của Spike) và điểm 12 (ai gửi prompt phân tích).
+Edit /home/hg/source/software-testing/week05/skills/analyzing-performance-results/SKILL.md
+Bash Commit and push skill point 10
+Edit /home/hg/source/software-testing/week05/skills/analyzing-performance-results/SKILL.md
+Edit /home/hg/source/software-testing/week05/skills/analyzing-performance-results/review-rubric.md
+Bash Commit and push skill point 11
+Edit /home/hg/source/software-testing/week05/skills/analyzing-performance-results/SKILL.md
+Bash Commit and push skill point 12
+Điểm 13 (script bị crash khi thông báo lỗi chỉ có khoảng trắng) và điểm 14 (bỏ quy tắc khỏi description).
+Edit /home/hg/source/software-testing/week05/skills/analyzing-performance-results/scripts/jtl_stats.py
+Edit /home/hg/source/software-testing/week05/skills/analyzing-performance-results/scripts/jtl_stats.py
+Bash Test the blank-message fix, then commit and push
+Edit /home/hg/source/software-testing/week05/skills/performance-testing/SKILL.md
+Edit /home/hg/source/software-testing/week05/skills/performance-testing/SKILL.vi.md
+Bash Commit and push skill point 14
+Edit /home/hg/source/software-testing/week05/skills/performance-testing/review-rubric.md
+Bash Commit and push rubric point 5
+Edit /home/hg/source/software-testing/week05/skills/performance-testing/review-rubric.md
+Bash Commit and push rubric point 6
+Edit /home/hg/source/software-testing/week05/skills/performance-testing/review-rubric.md
+Dòng 8 vừa bị chèn lên trước dòng 7, mình đổi lại thứ tự rồi mới commit.
+Bash Fix row order, commit and push rubric point 7
+Sửa lỗi bảng do dấu `|` trong code span (IDE báo MD056 ở tiêu chí "Every finding is in the review table").
+Bash Find table cells with pipes inside code spans
+Bash Fix the pipe-broken table row, commit and push
+Điểm 12–13 (rubric của skill phân tích) và điểm 14 (rubric dùng chung).
+Read /home/hg/source/software-testing/week05/skills/analyzing-performance-results/review-rubric.md
+Edit /home/hg/source/software-testing/week05/skills/analyzing-performance-results/review-rubric.md
+Bash Commit and push rubric point 12
+Edit /home/hg/source/software-testing/week05/skills/analyzing-performance-results/review-rubric.md
+Bash Commit and push rubric point 13
+Edit /home/hg/source/software-testing/week05/skills/review-rubric-shared.md
+Edit /home/hg/source/software-testing/week05/skills/review-rubric-shared.md
+Bash Check leftover references, commit and push rubric point 14
+Đã sửa hết các điểm. Còn cập nhật ghi chú phiên bản trong bản tiếng Việt và thêm dòng AI-02.
+Bash Update the Vietnamese copy note and get prompt time
+Bash Add AI-02 row S7, commit and push
+Mình đã sửa xong mọi điểm còn lại của hai lần review. Có 17 commit `[skill]`, đều đã push, cộng thêm dòng AI-02 **#S7** (`2e0d1a7`).
+
+**Từ lần review skill**
+- **Sample fail:** skill phân tích nói rõ dashboard và script đều tính cả sample fail vào độ trễ. Con số chỉ tính sample thành công thì phải ghi rõ như vậy.
+- **Template:** mục 4.1 Check runs đã có sẵn 8 dòng check.
+- **`p95_base`:** lấy từ `jtl_stats.py`, rồi đối chiếu với cột *95th pct* của report. Đã sửa ở skill, rubric và template.
+- **Hai bộ lọc label:** `sample_filter` của report và `--exclude` của script phải giữ cùng một tập label.
+- **Cột "Why":** chia ba nhóm prompt quality / model limitation / data characteristic. Phần review plan dùng "endpoint characteristic" làm nhóm thứ ba; mình đổi thành "data characteristic" cho việc đọc file kết quả. Đây là đánh giá của mình, bạn xác nhận giúp.
+- **Phục hồi của Spike:** tính theo một dung sai do bạn đặt trước khi phân tích, ghi là assumption.
+- **Bước AI analysis:** ghi rõ ai gửi prompt (bạn gửi trong tool của dự án, hoặc một subagent chỉ nhận prompt và đường dẫn file) và cách xử lý khi `.jtl` quá lớn.
+- **Script:** không còn crash khi thông báo lỗi chỉ có khoảng trắng. Thống kê của Load vẫn ra giống hệt trước khi sửa.
+- **Description** của performance-testing giờ chỉ còn các điều kiện kích hoạt.
+
+**Từ lần review rubric**
+- Workflow có thêm tiêu chí M về các nguyên tắc thiết kế chung.
+- "No real person's data" đổi từ S thành M.
+- Parameters có thêm tiêu chí M: mọi dòng của template phải được điền.
+- Skill phân tích: "scenario-specific reading" đổi từ S thành M, và có thêm tiêu chí S "đã tìm đủ 7 kiểu đọc sai".
+- `review-rubric-shared.md`: bỏ "control code, item #, P0x, count lines" còn sót từ skill khác, thay bằng mô tả bằng chứng dùng chung.
+- Thêm một chỗ ngoài danh sách: IDE báo dòng "Every finding is in the review table" bị vỡ cột, do dấu `|` nằm trong code span. Đã sửa ở commit `0817592`.
+
+`SKILL.vi.md` đã được cập nhật theo các thay đổi của `SKILL.md`. File này vẫn chỉ nằm trên máy, không commit.
+
+**Bạn cần quyết định:** lệnh chạy chính thức trong `stress.md` và lệnh `jmeter -g` trong `CLAUDE.md` vẫn chưa có `-Jjmeter.reportgenerator.statistic_window=-1`. Mình đề xuất thêm vào khi bạn chốt các tham số Stress.
+```
+
+- **Used in:** TODO
+
+---
+
+## Prompt043 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 09:37 30/11/2026
+- **Output received:** 09:40 30/11/2026
+- **Feature / step:** TODO
+- **Purpose:** TODO
+- **Prompt (verbatim):**
+
+```text
+review các thông số được đưa ra trong file plan
+```
+
+- **AI output (verbatim):**
+
+```text
+Skill
+Bash Locate the Stress plan, design files and glossary
+Bash Read the Stress design file
+Bash Look at the glossary format and file sizes
+Bash Check cart code, jtl size and brief Stress requirements
+Bash Check whether the cart response grows each iteration
+Mình đang đối chiếu các con số trong `stress.md` với code của EShop, đề bài và kết quả Load. Còn vài chỗ cần kiểm tra trước khi viết nhận xét.
+Bash Check brief wording on breaking point and the think_scale definition
+Bash Read the Load baseline p95 values and pass criteria
+**Bước: Review các thông số Stress (`test-plans/design/stress.md`)**
+
+Mình đã kiểm lại từng con số trong file (cộng lại tổng think-time, offered load, số sample, thời gian các bậc) và đối chiếu với code EShop, đề bài và kết quả Load. Plan `.jmx` cho Stress chưa được sinh, nên lần review này chỉ xét các thông số. Chưa sửa file nào.
+
+Các phép tính đều đúng:
+- think-time 0,32–0,66 s;
+- offered load 279 · 559 · 838 · 1 118 · 1 397 req/s;
+- ≈ 2 400 sample/label ở bậc 1;
+- các bậc bắt đầu ở 0 / 80 / … / 320 s và cùng kết thúc ở 400 s;
+- dòng code `server.js:73-74` được dẫn đúng.
+
+Vấn đề nằm ở **cách đánh giá kết quả** nhiều hơn là ở các con số.
+
+## Nhận xét từng thông số
+
+| # | Thông số | Nhận xét | Giải thích |
+| ---: | --- | --- | --- |
+| 1 | **Tải ổn định tối đa** (§2): 0 lỗi và p95 ≤ 2 × `p95_base` | **Cần sửa.** `p95_base` của 5/7 label chỉ là 2 ms, nên giới hạn là 4 ms. Lúc đo năng lực, ngay cả 1 thread đã có p95 = 3 ms. Rất có thể **không bậc nào đạt**, kể cả bậc 1 (33 % năng lực). Khi đó không có "tải ổn định tối đa", và Soak cũng không có mức tải để chạy. Ngoài ra ô này dẫn `load.md §2` như nguồn, trái quy tắc không lấy file thiết kế làm nguồn. | p95 tính theo ms nguyên. Ở mức 2 ms, chênh 1–2 ms do nhiễu hay do JMeter chạy chung máy đã đủ làm "gấp đôi". Một ngưỡng tương đối trên số quá nhỏ đo nhiễu chứ không đo việc server bắt đầu đuối. |
+| 2 | **Điểm gãy** (§2): bậc đầu tiên có lỗi | **Nên xem.** Thông số không sai, nhưng gần như chắc chắn kết quả sẽ là "không đạt tới", và nên nói trước điều đó trong report. Ngoài ra, nếu chỉ đọc 60 s giữ tải thì lỗi xảy ra lúc thread của bậc sau đang khởi động sẽ bị bỏ sót. Nên đếm lỗi trên cả 80 s của mỗi bậc. | Đây là **mô hình đóng** (closed model): mỗi thread chờ trả lời xong mới gửi tiếp. Ở bậc 5, 100 thread với năng lực ~850 req/s chỉ làm mỗi request chậm thêm khoảng 47 ms (Little's law: 100 × 7 / 850 = 0,49 s + 7 × R → R ≈ 0,047 s). Để chạm timeout 30 s phải cần khoảng **25 000 thread**. Tức là server chỉ chậm dần chứ không báo lỗi. |
+| 3 | **Lệnh chạy chính thức** (§1.3) | **Cần sửa.** Thiếu `-Jjmeter.reportgenerator.statistic_window=-1`. Ước tính ~260 000 sample, tức khoảng 37 000/label, vượt mức 20 000. | Không có tham số này thì dashboard chỉ tính p95 trên 20 000 sample cuối, tức gần như chỉ bậc 4–5. p95 trong report sẽ khác p95 của script, và không còn đại diện cho cả lần chạy. |
+| 4 | **Cách đọc từng bậc** (§2): p95 của từng label trong cửa sổ giữ tải | **Thiếu công cụ.** `jtl_stats.py --window` chỉ cho p95 chung của mọi label trong mỗi cửa sổ, không tách theo label và không lọc được theo khoảng thời gian. | Cần một tùy chọn kiểu `--from 20 --to 80` để tính bảng theo label cho riêng một bậc. Nếu không, tiêu chí "p95 theo label" của §2 không tính được từ script. |
+| 5 | **Lần đo năng lực** (§1.0): ≈ 850 req/s | **Nên đo thêm.** Lần đo không ghi CPU của backend, nên không biết 850 req/s là giới hạn của EShop hay của máy (JMeter chạy chung). Mỗi lần đo chỉ 20 s, không có ramp-up. | Nếu CPU của `node` gần 100 % (một lõi, [NODE]) thì backend là nút thắt. Nếu CPU thấp mà throughput vẫn không tăng thì JMeter hoặc máy bị nghẽn, và "điểm bão hòa" đo được là của máy test. Report phải nói được đó là điểm nào. |
+| 6 | **`think_scale` 0,02** (§1.1) | **Ổn, nhưng phải giải thích trong report.** Công thức đúng, nhưng thời gian nghỉ 20–160 ms không còn giống người dùng thật, trong khi đề §6 yêu cầu "realistic parameters". | Có hai cách tăng tải: thêm user, hoặc rút ngắn thời gian nghỉ. Ở đây chỉ có 100 tài khoản nên phải rút thời gian nghỉ. 1 397 req/s tương đương khoảng 4 900 người dùng thật. Report cần nêu lý do này để người chấm không coi là chọn tùy tiện. |
+| 7 | **Điểm bão hòa** (§2): throughput < 90 % offered load | Ổn (assumption). | Offered load là mức plan "muốn" gửi. Khi server không kịp, request phải xếp hàng, mỗi vòng lặp dài ra và throughput đo được tụt dưới mức đó. 90 % là ngưỡng tự chọn, nên ghi là assumption như file đã làm. |
+| 8 | Giữ tải 60 s, ramp-up 20 s, duration, timeout 5 s / 30 s, Aggregate Report, dùng lại baseline Load | Ổn. | 2 400 sample/label đủ cho p95 (dựa trên ~120 giá trị cao nhất). Quy tắc "giữ tải ≥ 5 × ramp-up" của k6 là cho load test, file đã nêu ở quyết định 3. |
+| 9 | Tham chiếu "decision 1 … 5" (§1.1, §1.3, §3) | **Cần sửa.** File nhắc 5 quyết định nhưng không có mục nào liệt kê chúng; nội dung chỉ nằm trong câu trả lời trước đó trong chat. | Người đọc file (kể cả người chấm) không biết các quyết định đó là gì. Nên thêm mục "Decisions" khi điền các giá trị cuối cùng. |
+| 10 | Dung lượng `.jtl` | Chỉ để biết. | Load: 139 byte/dòng. Stress khoảng 36 MB, GitHub vẫn nhận (giới hạn 100 MB). Riêng **Soak** chạy 10–15 phút ở mức tải này có thể ra 80–100 MB, sát giới hạn của GitHub. Cần tính trước khi đặt thông số Soak. |
+
+## AI tự review
+
+| Criterion | Score | Evidence | Action |
+| --- | --- | --- | --- |
+| Only the current step was done | 2 | Chỉ review, `git status` sạch, không sửa file | – |
+| The previous step is committed before this one starts | 2 | `a64b607 [Stress][plan]` | – |
+| The human's corrections from the last reply are applied | N/A | Chưa có chỉnh sửa nào của SV cho `stress.md` | – |
+| Human-only content is left to the human | 2 | Mọi kết luận ở trên đều là đề xuất; giá trị cuối cùng để trống | – |
+| Open points are questions | 2 | Mục quyết định bên dưới | – |
+| Commit and log follow the project rules | N/A | Không có file thay đổi; prompt log ghi cuối phiên | – |
+| Every number has a source or is marked assumption | 2 | Mỗi ô Justification có nguồn, phép tính hoặc ghi assumption | – |
+| No design file is cited as a source | 1 | §2 "Maximum stable load" dẫn `load.md §2` | Sửa cùng quyết định 1 |
+| The reasons do not contradict the design | 2 | Tải tăng bằng số thread khi `think_scale` cố định, khớp §1.1 | – |
+| Durations match the load profile | 2 | Duration của bậc i = 400 − (i − 1) × 80 s, mọi bậc kết thúc ở 400 s | – |
+| Pass criteria are set before the official run | 1 | Mới có đề xuất, chờ SV quyết | Quyết định 1–3 |
+| The offered load is computed | 2 | §1.1, tính lại khớp | – |
+| Accounts ≥ the threads of the plan | 2 | 100 dòng = 100 thread | – |
+| Every row of the design template is filled | 1 | Lệnh chạy thiếu `statistic_window=-1`; không có mục Decisions | Quyết định 2 |
+
+Gate: blocked by "Pass criteria are set before the official run" (chờ SV quyết định).
+
+## Bạn cần quyết định
+
+**1. Ngưỡng "tải ổn định tối đa"**
+- Vấn đề: với 2 × `p95_base` (4 ms), có thể không bậc nào đạt, và Soak mất mức tải để chạy.
+- Vì sao bạn quyết: đây là tiêu chí đạt / không đạt.
+- Lựa chọn:
+  - (a) giữ 2 ×;
+  - (b) 2 × `p95_base` nhưng không dưới **100 ms**, theo giới hạn 0,1 s "cảm giác tức thì" của NN/g, đã có trong `sources.md`;
+  - (c) lấy p95 đo được ở bậc 1 làm mốc.
+- Đề xuất: **(b)**. Ngưỡng có nguồn dẫn được, không bị nhiễu cỡ ms chi phối, và vẫn bắt được lúc server bắt đầu chậm hẳn.
+
+**2. Hai chỗ sửa nhỏ trong file**
+- Vấn đề: lệnh chạy thiếu `statistic_window=-1`, và file thiếu mục Decisions.
+- Vì sao bạn quyết: lệnh chạy và nội dung file thiết kế do bạn chốt.
+- Đề xuất: thêm cả hai khi điền các giá trị cuối cùng, đồng thời thêm `statistic_window=-1` vào lệnh `jmeter -g` trong `CLAUDE.md`.
+
+**3. Tính p95 theo label cho từng bậc**
+- Vấn đề: script hiện chưa tính được.
+- Vì sao bạn quyết: phải sửa skill (một commit `[skill]` thêm `--from` / `--to` vào `jtl_stats.py`).
+- Lựa chọn: (a) thêm tùy chọn; (b) chỉ đánh giá p95 chung theo cửa sổ.
+- Đề xuất: **(a)**, vì tiêu chí §2 được viết theo label.
+
+**4. Đo lại năng lực kèm CPU**
+- Vấn đề: chưa biết 850 req/s là giới hạn của backend hay của máy.
+- Vì sao bạn quyết: đây là một lần chạy thử thêm (khoảng 1 phút, không commit, không quay).
+- Đề xuất: chạy lại mức 16 thread trong 20 s với `scripts/monitor-backend.sh`, rồi ghi CPU vào §1.0.
+
+**5. `think_scale` 0,02 so với "realistic parameters"**
+- Vì sao bạn quyết: đây là lựa chọn thiết kế, người chấm sẽ xét.
+- Lựa chọn: (a) giữ và giải thích trong report; (b) tăng số tài khoản (ví dụ 500) để dùng thời gian nghỉ dài hơn. Phương án này tốn RAM hơn trên máy vốn đã yếu.
+- Đề xuất: **(a)**, kèm ghi chú "≈ 4 900 người dùng thật".
+
+**Bước tiếp theo:** khi bạn trả lời các quyết định trên, mình điền cột Final value trong `stress.md` (cộng các chỗ sửa ở quyết định 2–4). Sau đó mới sang bước sinh plan Stress.
+```
+
+- **Used in:** TODO
+
+---
+
+## Prompt044 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 09:47 30/11/2026
+- **Output received:** 09:52 30/11/2026
+- **Feature / step:** TODO
+- **Purpose:** TODO
+- **Prompt (verbatim):**
+
+```text
+tôi đồng ý với các đề xuất của bạn
+```
+
+- **AI output (verbatim):**
+
+```text
+Mình làm theo thứ tự sau, mỗi phần một commit:
+1. Thêm `--from` / `--to` vào `jtl_stats.py`. Đây là thay đổi skill, cần làm trước để dùng ngay cho lần đo lại.
+2. Đo lại năng lực ở 16 thread, kèm CPU của backend.
+3. Điền các giá trị cuối cùng vào `stress.md` theo quyết định của bạn.
+4. Thêm `statistic_window=-1` vào `CLAUDE.md`.
+5. Cập nhật AI-02.
+Read /home/hg/source/software-testing/week05/skills/analyzing-performance-results/scripts/jtl_stats.py
+Bash Locate code points to change and the NN/g quote
+Read /home/hg/source/software-testing/week05/skills/analyzing-performance-results/scripts/jtl_stats.py
+Bash Add --from/--to to the script and test it
+Theo khoảng thời gian, cửa sổ cuối đang bị coi là "partial" vì nó kết thúc ở sample cuối thay vì ở mốc `--to`. Mình sửa cho nó kết thúc đúng tại `--to`.
+Bash End range windows at --to and retest
+Edit /home/hg/source/software-testing/week05/skills/analyzing-performance-results/SKILL.md
+Edit /home/hg/source/software-testing/week05/skills/analyzing-performance-results/SKILL.md
+Bash Commit and push the script time-range option
+Bash Check the port, cores and prepare a scratch plan copy
+Bash Run the 16-thread capacity probe with CPU monitoring
+Bash Read probe CPU logs and statistics
+Bash Find the earlier Stress decisions in past session logs
+Bash Fill the student's final values and decisions in stress.md
+Ô trống trong bảng có dạng `| |` (một dấu cách) nên cách tách ô bị sai. Sửa hàm tách rồi chạy lại. Lần chạy trước chưa ghi gì vào file.
+Bash Confirm stress.md was not modified by the failed run
+Write /tmp/claude-1000/-home-hg-source-software-testing/68827a70-9046-4a36-a9a0-534eba80a22b/scratchpad/fill_stress.py
+Bash Fill stress.md and list rows still without a final value
+Dòng "Refused logins (403)" xuất hiện ở hai bảng. Mình giới hạn hàm chỉ sửa bảng có 4 cột.
+Bash Restrict row matching to 4-column tables and rerun
+Bash Spot-check filled rows in stress.md
+Bash Commit the Stress decisions and find the report command in CLAUDE.md
+Bash Add statistic_window to the CLAUDE.md report commands and commit
+Bash Get prompt times and locate the Stress AI-02 row cells
+Bash Update AI-02 rows 17 and S8, commit and push
+**Bước: Chốt các thông số Stress**
+
+Đã làm xong theo đúng các đề xuất bạn đồng ý. Mỗi phần một commit, đều đã push.
+
+**Thay đổi**
+- **Script** (`c090269`): `jtl_stats.py` có thêm `--from` / `--to`, nên tính được bảng p95 theo label cho riêng từng bậc Stress. Thống kê của toàn bộ lần chạy Load vẫn ra giống hệt trước khi sửa.
+- **Đo lại năng lực** (16 thread, 20 s, có ghi CPU), kết quả đã ghi vào `stress.md` §1.0:
+  - 813,5 req/s, p95 34 ms, 0 lỗi;
+  - CPU của backend 76–104 %, gần hết một lõi; JMeter chỉ còn 22–32 % sau khi khởi động xong (máy có 12 lõi). **Giới hạn nằm ở backend**, không phải ở máy sinh tải;
+  - throughput vẫn tăng qua từng cửa sổ (669 → 921 req/s), nên năng lực được ghi là một khoảng, **≈ 810–920 req/s**.
+- **`stress.md`** (`343cfe0`):
+  - mọi ô Final value đã được điền;
+  - tải ổn định tối đa: 0 lỗi và p95 ≤ **max(2 × `p95_base`, 100 ms)**, mốc 100 ms theo giới hạn 0,1 s của NN/g;
+  - lỗi được đếm trên cả 80 s của mỗi bậc; p95 theo label đọc trên 60 s giữ tải bằng `--from` / `--to`;
+  - điểm gãy ghi rõ là dự kiến "không đạt tới", kèm phép tính theo Little's law (cần khoảng 25 000 thread mới chạm timeout 30 s);
+  - lệnh chạy có thêm `statistic_window=-1`; `think_scale` có ghi chú "≈ 4 900 người dùng thật";
+  - thêm **§6 Decisions** liệt kê cả 5 quyết định ban đầu và 5 quyết định của lần review.
+- **`CLAUDE.md`** (`8d17005`): lệnh `jmeter -g` và lệnh chạy CLI đều có thêm `statistic_window=-1`.
+- **AI-02** (`098014b`):
+  - dòng #17 ghi các lỗi tìm được khi review thông số và các lựa chọn bạn đã chốt; verdict đề xuất đổi thành INCOMPLETE vì các thông số được chấp nhận sau khi sửa;
+  - thêm dòng #S8 cho thay đổi script.
+
+**Bạn cần quyết định / kiểm tra:** mình hiểu câu "đồng ý với các đề xuất" là đồng ý cả với phương án được khuyên ở 5 quyết định của phiên trước: 5 Thread Group bậc thang, giữ 100 thread, giữ tải 60 s, ngưỡng bão hòa 90 %, dùng lại baseline Load. Nếu bạn muốn khác ở điểm nào thì báo mình trước khi sinh plan.
+
+**Bước tiếp theo:** sinh `test-plans/23120046_Stress_<ngày>.jmx` từ plan Load đã review: 5 Thread Group, listener Aggregate Report. Plan được commit đúng như lúc sinh ra, rồi mới review bằng 8 check của skill.
+```
+
+- **Used in:** TODO
+
+---
+
+## Prompt045 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 14:58 30/11/2026
+- **Output received:** 14:59 30/11/2026
+- **Feature / step:** TODO
+- **Purpose:** TODO
+- **Prompt (verbatim):**
+
+```text
+đề xuất câu trả lời cần đưa ra quyết định kèm với lý do dễ hiểu
+1. **Lý do ở dòng 1 của §4.2**
+   - Mình đề xuất "prompt quality": skill chưa nhắc tới thiết lập này, và plan chép sang mang theo nó.
+   - Phương án khác: "model limitation".
+   - **Khuyên giữ "prompt quality".**
+2. **Có chạy lại phép kiểm assertion trên plan Stress không**
+   - Phần assertion giống hệt plan Load đến từng byte, nên kết quả kiểm cũ vẫn đúng.
+   - Rubric lại yêu cầu mỗi assertion có một lần chạy cho thấy nó fail.
+   - Phương án: (a) coi như đã kiểm ở `load.md` §4.1; (b) chạy lại 4 trường hợp dữ liệu sai, khoảng 2 phút.
+   - **Khuyên (a).**
+3. **Khoảng nghỉ vượt cận trên tối đa 29 ms**
+   - Nguyên nhân là JMeter dùng chung máy với backend.
+   - Phương án: ghi vào phần giới hạn của report, hoặc bỏ qua vì không ảnh hưởng tới số đo của backend.
+   - **Khuyên ghi** một câu trong phần giới hạn.
+```
+
+- **AI output (verbatim):**
+
+```text
+Bash Show recent commits and Stress design sections
+Bash Read the Stress plan review section
+Dưới đây là câu trả lời mình đề xuất cho từng quyết định, kèm lý do bằng lời thường. Mình đã đọc lại `stress.md` §4.1–§4.2 để lấy số liệu.
+
+### 1. Lý do của dòng 1 ở §4.2: chọn **"prompt quality"**
+
+- **Chuyện gì đã xảy ra:** plan Load bật sẵn tùy chọn "chạy các Thread Group lần lượt". Khi chép sang Stress, 5 bậc sẽ chạy nối đuôi nhau thay vì chồng lên nhau. Lúc nào cũng chỉ có 20 thread, nên tải không bao giờ tăng và hệ thống trông như rất ổn định.
+- **Vì sao là prompt quality:** skill bảo AI "chép plan đã review, chỉ đổi profile tải". AI làm đúng lời dặn đó nên chép luôn tùy chọn này. Lỗi nằm ở chỗ lời dặn thiếu một câu "nhớ tắt tùy chọn chạy lần lượt", chứ AI vẫn hiểu được. Bằng chứng là chính agent tự phát hiện ra khi đang sinh plan.
+- **Khi nào mới là model limitation:** khi lời dặn đã đủ rõ mà AI vẫn làm sai. Ở đây không phải trường hợp đó. Cách sửa là bổ sung skill, tức là sửa lời dặn, và cách sửa này cũng xác nhận nguyên nhân.
+
+### 2. Không chạy lại phép kiểm assertion trên plan Stress: chọn **(a), coi như đã kiểm**
+
+- **Phép kiểm này chứng minh gì:** một assertion bắt được câu trả lời sai. Đây là tính chất của riêng assertion đó. Cùng một assertion, cùng backend, cùng dữ liệu sai thì sẽ fail giống hệt lần trước.
+- **Vì sao chắc là "cùng một assertion":** phép so sánh từng byte đã cho thấy 5 nhánh của plan Stress giống hệt nhánh của plan Load, gồm assertion, extractor và timer. Stress chỉ khác ở số Thread Group và thời gian chạy, mà những thứ đó không dính gì tới việc kiểm nội dung câu trả lời.
+- **Rubric vẫn thỏa:** rubric cần một lần chạy cho thấy assertion fail. Lần chạy đó có thật, nằm ở `load.md` §4.1, và §4.1 của Stress đã trỏ tới nó.
+- **Khi nào nên chọn (b):** nếu bạn lo người chấm chỉ đọc riêng phần review Stress mà không mở `load.md`. Chạy lại chỉ mất khoảng 2 phút, nhưng sẽ không cho thêm thông tin gì mới.
+
+### 3. Khoảng nghỉ dài hơn cận trên tối đa 29 ms: chọn **ghi một câu vào phần giới hạn của report**
+
+- **Vì sao bị dài hơn:** timer chỉ quyết định thời gian chờ. Sau khi chờ xong, JMeter còn phải tự làm vài việc: đọc câu trả lời, chạy assertion, lấy lượt CPU cho thread. Backend chạy chung máy và chiếm gần hết một lõi, nên thỉnh thoảng JMeter phải đợi thêm vài ms.
+- **Có làm sai số đo không:** gần như không.
+  - Thời gian phản hồi được đo từ lúc gửi tới lúc nhận, không tính khoảng nghỉ.
+  - Trung vị của khoảng nghỉ vẫn nằm đúng giữa khoảng (ví dụ 90 ms cho khoảng 60–120 ms). Chỉ vài khoảng nghỉ ở đuôi bị dài ra, nên tải thực tế chỉ thấp hơn tải tính toán một chút.
+- **Vì sao vẫn nên ghi:** ghi chỉ tốn một câu. Câu đó cũng nối vào một giới hạn lớn hơn mà report phải nêu: JMeter và backend dùng chung một máy, nên hai bên tranh CPU của nhau. Bỏ qua thì người đọc bảng think-time thấy "max 149 trong khoảng 60–120" sẽ tưởng timer cài sai.
+
+---
+
+**Câu trả lời ngắn, nếu bạn đồng ý cả 3:** "1 giữ prompt quality, 2 chọn (a), 3 ghi vào phần giới hạn."
+
+Mình chưa sửa file nào. Khi bạn chốt, mình sẽ ghi các lựa chọn vào `stress.md`, gồm cột "Decided by" ở §4.2 và phần Decisions, rồi cập nhật dòng tương ứng trong AI-02.
+```
+
+- **Used in:** TODO
+
+---
+
+## Prompt046 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 18:27 30/11/2026
+- **Output received:** 18:30 30/11/2026
+- **Feature / step:** TODO
+- **Purpose:** TODO
+- **Prompt (verbatim):**
+
+```text
+review plan cho spike
+```
+
+- **AI output (verbatim):**
+
+```text
+Bash Check repo state and find Spike plan material
+Bash Read the Spike design file
+Bash Show the Spike plan and review commits
+Bash List thread group, listener and property settings of the Spike plan
+Bash Read the Stress official run section
+Bash Check disk layout and SQLite journal settings
+Bash Read the plan-review rubric criteria
+**Bước: Review plan Spike** (đọc lại `23120046_Spike_20261130.jmx` và `spike.md` §1–§4, chỉ review, chưa sửa file nào)
+
+### Kết luận
+
+Bản thân file `.jmx` không có lỗi. Mình đã đọc các phần mới so với plan Load:
+
+- Hai Thread Group chạy song song (`serialize_threadgroups` = false).
+- Nhóm burst có delay 60 s, ramp-up 0, chạy 30 s. Nhóm base chạy đủ 60 + 30 + 180 s.
+- Listener có tên file rỗng. Lời chú thích trong plan có lệnh chạy chính thức kèm `statistic_window=-1`.
+
+Mười phép kiểm ở §4.1 đều cho kết quả đúng: tải tăng đúng giây, 100 thread dùng 100 tài khoản khác nhau, có `LOCKED`, có `NOT FRESH`, lệnh chạy chạy được hai lần.
+
+Có 3 điểm mà các phép kiểm đó không thể bắt được. Cả ba nằm ở cách **đọc kết quả hồi phục**, và đều liên quan tới việc ghi đĩa của SQLite bị chậm, điều đã thấy ở Stress.
+
+### Các điểm tìm thấy
+
+**1. Nếu sau đợt tăng vọt hệ thống không hồi phục, ta chưa biết lỗi do đợt tăng vọt hay do hệ thống tự chậm dần theo thời gian**
+
+- **Ở Stress:** bậc 1 (266 req/s) chạy ổn 75 s rồi tự chậm hẳn. Lần chạy kiểm tra thì bắt đầu chậm ở giây 120. Mình vẫn chưa biết nó chậm vì tải cao hay vì đã ghi đủ nhiều.
+- **Ở Spike:** riêng nhóm base đã chạy 270 s, khoảng 19 000 mẫu. Con số này cùng cỡ với số mẫu của bậc 1 Stress lúc bắt đầu chậm.
+- **Nói dễ hiểu:** giống như kiểm tra xe có "hồi lại" sau một cú tăng tốc mạnh không. Nếu xe chạy bình thường 4 phút cũng tự nóng máy, thì ta sẽ đổ oan cho cú tăng tốc.
+- **Cách sửa:** một lần chạy đối chứng chỉ có base (`-Jburst_threads=0`, 4,5 phút, bản nháp, không quay, không commit). Nếu p95 của base vẫn phẳng suốt 270 s, mọi chỗ chậm sau đợt tăng vọt mới đúng là do đợt tăng vọt.
+
+**2. Ngưỡng hồi phục có thể fail vì nhiễu, chứ không phải vì hệ thống chưa hồi**
+
+- `p95_pre` dự kiến khoảng 6 ms, nên ngưỡng là 2 × 6 = 12 ms cho mỗi cửa sổ 5 s (khoảng 350 mẫu).
+- Chỉ cần một lần ghi đĩa bị khựng là một cửa sổ đã vượt 12 ms, kể cả **trước** đợt tăng vọt. Mình chưa đo độ dao động giữa các cửa sổ của base.
+- **Nói dễ hiểu:** nếu ngưỡng "đã về bình thường" chặt hơn cả lúc bình thường, thì sẽ không bao giờ thấy hồi phục.
+- **Cách sửa:** lần chạy đối chứng ở điểm 1 cho luôn độ dao động này. Ngoài ra nên chốt một quy tắc **trước khi chạy**: ngưỡng = max(2 × `p95_pre`, p95 cao nhất của các cửa sổ trước đợt tăng vọt), tức là "về lại mức tệ nhất đã thấy lúc bình thường".
+
+**3. Listener Response Time Graph chưa được mở trong GUI lần nào**
+
+- Tên các thuộc tính của nó lấy từ file jar, chưa ai nhìn thấy đồ thị.
+- Ảnh chụp report view là bài nộp (mỗi plan một listener khác). Nếu sai mà sửa sau lần chạy chính thức, plan được nộp sẽ khác plan đã chạy.
+- **Cách sửa:** trước lần chạy chính thức, mở `.jtl` của lần đối chứng bằng listener này trong GUI và kiểm tra có đủ 7 đường `01`–`07`. Mất khoảng 1 phút.
+
+**Ghi chú thêm:** lần chạy chính thức có quay video, mà video ghi lên cùng ổ NVMe với `database.sqlite` (`/dev/nvme0n1p4`, ổ duy nhất của máy). Ở Stress, đây mới là giả thuyết. Ở Spike, nó có thể ảnh hưởng đúng tới chỉ số hồi phục.
+
+### Tự đánh giá phần review §4 hiện có
+
+| Criterion | Score | Evidence | Action |
+| --- | --- | --- | --- |
+| Every check of the skill's table was run or marked N/A with a reason | 2 | §4.1: 10 phép kiểm, có lệnh và giờ chạy | – |
+| Assertions were shown to fail on wrong answers | 1 | Chỉ dẫn sang `load.md` §4.1. §4.1 của Spike vẫn ghi "proposed" | Chờ bạn xác nhận cho Spike |
+| Lockout and stale state were tested | 2 | `LOCKED (403)` lúc 18:25:24; `NOT FRESH` lúc 18:23:57 | – |
+| Every finding is in the review table | 0 | §4.2 ghi "No finding"; điểm 3 ở trên chưa có trong bảng | Thêm vào §4.2 sau khi bạn quyết định |
+| Only agreed fixes were applied, then re-checked | N/A | Chưa có sửa | – |
+
+**Gate: blocked by "Every finding is in the review table"**
+
+### Bạn cần quyết định
+
+1. **Có chạy đối chứng chỉ có base không** (điểm 1 và 2)
+   - Không có nó thì kết quả "không hồi phục" không quy được về đợt tăng vọt. Đây là lựa chọn giữa thời gian và độ chắc của kết luận, nên bạn quyết.
+   - Phương án:
+     - (a) chạy trước lần chạy chính thức, khoảng 5 phút;
+     - (b) chỉ chạy sau, nếu lần chạy chính thức không hồi phục;
+     - (c) không chạy.
+   - **Khuyên (a):** nếu base tự chậm, phải đổi thiết kế (ít thread hơn, hoặc hồi phục ngắn hơn) **trước** khi quay. Chạy sau thì đã muộn.
+2. **Ngưỡng hồi phục** (điểm 2)
+   - Phương án:
+     - (a) giữ 2 × `p95_pre`;
+     - (b) max(2 × `p95_pre`, p95 cao nhất của các cửa sổ trước đợt tăng vọt).
+   - **Khuyên (b):** ngưỡng không bao giờ chặt hơn chính lúc hệ thống bình thường. Quy tắc vẫn được chốt trước khi chạy, nên không phải chỉnh theo kết quả.
+3. **Kiểm tra listener trong GUI** (điểm 3)
+   - **Khuyên làm**, trên `.jtl` của lần đối chứng. Mất 1 phút và tránh phải sửa plan sau khi đã chạy.
+4. **Video ghi chung ổ đĩa**
+   - Phương án:
+     - (a) ghi vào phần giới hạn của report;
+     - (b) cho OBS ghi vào `/tmp` (RAM, còn 7,2 GB trống) rồi chuyển file sau.
+   - **Khuyên (a):** lúc chạy Stress máy đã dùng 2,6 GB swap. Ghi video vào RAM có thể đẩy thêm swap ra đĩa, nên không chắc đỡ hơn.
+5. **Xác nhận "không chạy lại kiểm assertion" cho Spike**, giống lựa chọn (a) bạn đã chốt cho Stress. **Khuyên xác nhận**, cùng lý do: hai nhánh giống plan Load đến từng byte.
+
+**Bước tiếp theo:** sau khi bạn chốt, mình sẽ:
+- ghi các điểm tìm thấy vào §4.2 và các quyết định vào §6 của `spike.md`;
+- nếu chọn chạy đối chứng thì chạy nó và ghi kết quả vào §4.1;
+- cập nhật dòng AI-02, mỗi phần một commit.
+```
+
+- **Used in:** TODO
+
+---
+
+## Prompt047 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 18:31 30/11/2026
+- **Output received:** 18:39 30/11/2026
+- **Feature / step:** TODO
+- **Purpose:** TODO
+- **Prompt (verbatim):**
+
+```text
+tôi đồng ý với các đề xuất của bạn
+```
+
+- **AI output (verbatim):**
+
+```text
+Bash Find how to start the backend and the monitor
+Thanks. First, the base-only control run on a fresh backend with a scratch copy of the plan.
+Bash Check that port 3000 is free and machine load
+Bash Prepare scratch plan copy and start a fresh backend
+Bash Run the base-only control (burst 0 threads, 270 s) with CPU and I/O logs
+Bash Compute statistics and per-window table of the control run
+The base load stays flat for the whole 270 s. Next, the CPU and I/O logs.
+Bash Summarise backend CPU, RSS and iowait of the control run
+Bash Parse backend CPU, RSS and iowait correctly
+Bash Stop the backend and check nothing is left running
+The control run finished and the backend is stopped. Now I'll write the results and decisions into `spike.md`. I'll also add the general lessons to the skills, as the rule about student notes asks.
+Bash Locate Spike-related text in skills and AI-02
+Edit /home/hg/source/software-testing/week05/test-plans/design/spike.md
+Edit /home/hg/source/software-testing/week05/test-plans/design/spike.md
+Edit /home/hg/source/software-testing/week05/test-plans/design/spike.md
+Edit /home/hg/source/software-testing/week05/test-plans/design/spike.md
+Edit /home/hg/source/software-testing/week05/test-plans/design/spike.md
+Edit /home/hg/source/software-testing/week05/test-plans/design/spike.md
+Bash Commit and push the Spike review update
+Next, the general lessons go into the two skills. I'll read the review table as it is now.
+Bash Read the current review section of the skill and the generate rubric
+Bash Add the listener and base-alone checks and the recovery-limit rule to the skills
+The rubric's first criterion ("every check of the skill's table was run") already covers the two new checks. Next I'll update the Vietnamese reading copy to match.
+Bash Find the review table row in the Vietnamese copy
+Bash Commit and push the skill changes
+Now AI-02: I'll update row #23 and add a row for the skill change.
+Bash List skill rows and totals in AI-02
+Bash Read the S9 row and the rest of AI-02
+Bash Get current time
+Bash Update AI-02 row 23, add row S10 and recount totals
+I wrote the prompt send times in that row from memory. I'll replace them with the times shown by the commands.
+Bash Fix prompt times, commit and push AI-02
+I ran the base-only control run: running alone, the base load did not slow down at all over the full 270 s. So if the system is slow after the burst in the official run, the burst caused it. I recorded all 5 decisions; the only thing left before the official run is checking the listener in the GUI (step 3 below).
+
+**1. Base-only control run** (18:31:42–18:36:16, burst at 0 threads, not recorded, not committed)
+
+| Measure | Result |
+| --- | --- |
+| Samples, errors, refused logins | 18 615 · **0** · 0 |
+| Throughput | 68.8 req/s, holding at 67–71 req/s in every 5 s window |
+| p95 per 5 s window | **4–5 ms** throughout (6 ms only in the first 5 s, while the 5 threads start) |
+| `p95_pre` (window 10–60 s) | 5 ms; also 5 ms for 60–90 s and 4 ms for 90–270 s |
+| Backend CPU / RSS / disk wait | median 11 %, max 23 % of one core · 73 → 122 MB · iowait 0–1 % |
+
+**2. Recovery threshold:** it is now max(2 × `p95_pre`, the highest p95 among the pre-burst windows). With the control run's numbers that works out to about 10 ms. The rule is fixed before the official run, so it is not tuned to the result.
+
+**3. Listener check, which you need to do** (about 1 minute, before the official run):
+1. Open the plan in the GUI: `jmeter -t test-plans/23120046_Spike_20261130.jmx`
+2. Click *Response Time Graph (Spike report view)* → *Browse…* → choose `/tmp/claude-1000/-home-hg-source-software-testing/68827a70-9046-4a36-a9a0-534eba80a22b/scratchpad/spike-control/control.jtl`
+3. The graph should show 7 lines, `01`–`07`, and no `00 setUp` line. **Close it without saving the plan.** If it looks wrong, tell me and we fix the plan before the run.
+
+That `.jtl` is in the scratchpad, which a reboot can clear. Do the check before restarting the machine.
+
+**4. Video recording on the same disk:** recorded in `spike.md` §6 as a limitation for the report.
+
+**5. Assertion check:** not re-run, as decided for Stress.
+
+**Files changed** (one commit each, all pushed):
+- `ac6cdec`, `spike.md`:
+  - §2: new recovery threshold;
+  - §4.1: the control run, and the listener check you do before the official run;
+  - §4.2: the 3 points the first review missed, with "Why" still marked proposed (2 × prompt quality, 1 × model limitation);
+  - §6: Review 1–5.
+- `ece4abf`, skills:
+  - `performance-testing` has 2 new checks in its review table: open the listener in the GUI before the official run, and run the base alone for the full duration;
+  - `analyzing-performance-results`: the recovery threshold is never stricter than the pre-burst windows.
+- `cf15bf0`, AI-02:
+  - row #23 changed to INCOMPLETE and now lists your decisions;
+  - new row #S10 for the skill change;
+  - totals: 33 rows, VALID 26, INVALID 1, INCOMPLETE 6.
+
+**Something to check:** `skills/performance-testing/SKILL.vi.md` no longer exists, so I could not update the Vietnamese copy. If you deleted it after reading, I'll remove it from the copies list in `CLAUDE.md`.
+
+**Next step:** once the listener check passes, restart the backend and do the official Spike run.
+```
+
+- **Used in:** TODO
+
+---
+
+## Prompt048 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 18:40 30/11/2026
+- **Output received:** 18:41 30/11/2026
+- **Feature / step:** TODO
+- **Purpose:** TODO
+- **Prompt (verbatim):**
+
+```text
+nói bằng tiếng việt
+```
+
+- **AI output (verbatim):**
+
+```text
+Mình đã chạy đối chứng chỉ có tải nền: chạy một mình, tải nền giữ nguyên mức trong suốt 270 s, không hề tự chậm. Vậy nếu ở lần chạy chính thức hệ thống chậm sau đợt tăng vọt, nguyên nhân là đợt tăng vọt. Cả 5 quyết định đã được ghi lại. Trước lần chạy chính thức chỉ còn một việc: bạn kiểm listener trong GUI (mục 3 bên dưới).
+
+**1. Chạy đối chứng chỉ có tải nền** (18:31:42–18:36:16, nhóm tăng vọt 0 thread, không quay, không commit)
+
+| Chỉ số | Kết quả |
+| --- | --- |
+| Số mẫu · lỗi · login bị từ chối | 18 615 · **0** · 0 |
+| Throughput | 68,8 req/s, giữ ở 67–71 req/s trong mọi cửa sổ 5 s |
+| p95 mỗi cửa sổ 5 s | **4–5 ms** suốt lần chạy (6 ms chỉ ở 5 s đầu, lúc 5 thread đang khởi động) |
+| `p95_pre` (cửa sổ 10–60 s) | 5 ms; đoạn 60–90 s cũng 5 ms, đoạn 90–270 s là 4 ms |
+| CPU · RSS · chờ đĩa của backend | trung vị 11 %, cao nhất 23 % một lõi · 73 → 122 MB · iowait 0–1 % |
+
+**2. Ngưỡng hồi phục:** giờ là max(2 × `p95_pre`, p95 cao nhất trong các cửa sổ trước đợt tăng vọt). Với số liệu của lần đối chứng, ngưỡng này khoảng 10 ms. Quy tắc được chốt trước lần chạy chính thức, nên không bị chỉnh theo kết quả.
+
+**3. Kiểm listener, phần bạn cần làm** (khoảng 1 phút, trước lần chạy chính thức):
+1. Mở plan trong GUI: `jmeter -t test-plans/23120046_Spike_20261130.jmx`
+2. Bấm *Response Time Graph (Spike report view)* → *Browse…* → chọn `/tmp/claude-1000/-home-hg-source-software-testing/68827a70-9046-4a36-a9a0-534eba80a22b/scratchpad/spike-control/control.jtl`
+3. Đồ thị phải có đủ 7 đường `01`–`07` và không có đường `00 setUp`. **Đóng mà không lưu plan.** Nếu thấy sai thì báo mình để sửa plan trước khi chạy.
+
+File `.jtl` này nằm trong thư mục nháp, khởi động lại máy có thể bị xóa. Bạn kiểm trước khi tắt hoặc khởi động lại máy nhé.
+
+**4. Video ghi cùng ổ đĩa:** đã ghi vào `spike.md` §6 như một giới hạn cần nêu trong report.
+
+**5. Kiểm assertion:** không chạy lại, giống quyết định ở Stress.
+
+**Các file đã sửa** (mỗi phần một commit, đều đã push):
+- `ac6cdec`, `spike.md`:
+  - §2: ngưỡng hồi phục mới;
+  - §4.1: lần chạy đối chứng, và bước kiểm listener bạn làm trước lần chạy chính thức;
+  - §4.2: 3 điểm lần review đầu bỏ sót. Cột "Why" vẫn ghi là đề xuất (2 điểm prompt quality, 1 điểm model limitation);
+  - §6: Review 1–5.
+- `ece4abf`, skill:
+  - `performance-testing` thêm 2 check vào bảng review: mở listener trong GUI trước lần chạy chính thức, và chạy riêng tải nền đủ thời lượng;
+  - `analyzing-performance-results`: ngưỡng hồi phục không bao giờ chặt hơn chính các cửa sổ trước đợt tăng vọt.
+- `cf15bf0`, AI-02:
+  - dòng #23 đổi thành INCOMPLETE, ghi kèm các quyết định của bạn;
+  - thêm dòng #S10 cho phần sửa skill;
+  - tổng: 33 dòng, VALID 26, INVALID 1, INCOMPLETE 6.
+
+**Cần bạn xác nhận:** file `skills/performance-testing/SKILL.vi.md` không còn nữa, nên mình chưa cập nhật bản tiếng Việt. Nếu bạn đã đọc xong và tự xóa, mình sẽ bỏ nó khỏi danh sách bản sao tiếng Việt trong `CLAUDE.md`.
+
+**Bước tiếp theo:** kiểm listener xong thì khởi động lại backend và chạy chính thức Spike.
+```
+
+- **Used in:** TODO
+
+---
+
+## Prompt049 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 18:42 30/11/2026
+- **Output received:** 18:43 30/11/2026
+- **Feature / step:** TODO
+- **Purpose:** TODO
+- **Prompt (verbatim):**
+
+```text
+bò file đó vào folder bài tập này cho tôi dễ tìm
+```
+
+- **AI output (verbatim):**
+
+```text
+Bash Check whether a git-ignored scratch folder exists
+Bash Copy the control .jtl into the git-ignored scratch folder
+I'll also update the path in `spike.md` so the file matches where it now lives.
+Bash Update the path in spike.md, commit and push
+Mình đã chép file vào thư mục bài tập:
+
+**`scratch/spike-control/control.jtl`** (2,6 MB)
+
+Thư mục `scratch/` nằm trong `.gitignore`, nên file này chỉ có trên máy, không bị commit và không nằm trong bài nộp. Mình cũng sửa đường dẫn ghi trong `spike.md` §4.1 cho khớp (commit `efb4b2d`, đã push).
+
+Lúc kiểm listener, ở bước *Browse…* bạn chọn `week05/scratch/spike-control/control.jtl`.
+```
+
+- **Used in:** TODO
+
+---
+
+## Prompt050 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 18:44 30/11/2026
+- **Output received:** 18:44 30/11/2026
+- **Feature / step:** TODO
+- **Purpose:** TODO
+- **Prompt (verbatim):**
+
+```text
+đã kiểm listener, đủ 7 đường
+```
+
+- **AI output (verbatim):**
+
+````text
+Bash Locate the listener check row in spike.md
+Bash Record the listener check in spike.md and AI-02, commit and push
+Đã ghi kết quả kiểm listener. Bước review plan Spike xong, plan không phải sửa gì.
+
+- **`spike.md` §4.1** (`1a54e9a`): ghi rằng bạn đã mở `control.jtl` trong listener lúc 18:44, đồ thị đủ 7 đường `01`–`07`, và không lưu plan nên file `.jmx` giữ nguyên.
+- **AI-02, dòng #23** (`ef849f8`): thêm kết quả này vào phần quyết định Review 3.
+
+Cả hai commit đã push, working tree sạch.
+
+**Bước tiếp theo: chạy chính thức Spike** (khoảng 5 phút)
+
+1. Khởi động backend mới:
+   ```bash
+   cd eshop-sut/backend
+   node server.js > /dev/null 2>&1 &
+   BPID=$!
+   ```
+2. Kiểm tra `results/spike/` và `reports/spike/` đang trống hoặc chưa có.
+3. Mở `htop -p $BPID` bên cạnh terminal.
+4. Từ thư mục `week05`, chạy:
+   ```bash
+   jmeter -n -t test-plans/23120046_Spike_20261130.jmx -l results/spike/23120046_Spike_20261130.jtl -e -o reports/spike -Jsummariser.interval=5 -Jjmeter.reportgenerator.overall_granularity=5000 -Jjmeter.reportgenerator.statistic_window=-1 -Jjmeter.reportgenerator.sample_filter="^0[1-7] .*"
+   ```
+5. Chụp ảnh JMeter và `htop` trong cùng một khung, nhất là **trong đợt tăng vọt** (khoảng giây 60–90 sau khi bắt đầu đo). Đợi JMeter tự sinh report xong rồi `kill $BPID`.
+
+Chạy xong bạn báo mình. Mình sẽ ghi kết quả vào §5, tính `p95_pre` và ngưỡng hồi phục, đọc thời gian hồi phục, đếm số login 403, rồi commit.
+````
+
+- **Used in:** TODO
+
+---
+
+## Prompt051 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 19:35 30/11/2026
+- **Output received:** 19:46 30/11/2026
+- **Feature / step:** TODO
+- **Purpose:** TODO
+- **Prompt (verbatim):**
+
+```text
+review lại plan cho soak
+```
+
+- **AI output (verbatim):**
+
+```text
+Bash Check repo state and Soak plan material
+Skill
+Bash Read the Soak design file
+Bash Inspect Soak plan settings and the resource monitor script
+Bash Read the setUp group registration details
+Bash Prepare scratch plan copies and backend helper
+Bash Run the smoke check, then rerun without restart for the stale-state check
+Smoke and stale-state both behave as expected. Next: one account per thread, with 20 threads and XML output.
+Bash Check one account per thread with 20 threads and XML output
+Next is the lockout check: lock user001 with curl, then run the copy that has the fresh-database check disabled.
+Bash Lock account 001, then run the plan with 2 threads
+The lockout check works. Next is the run command: the text taken from the plan comment, run twice in a scratch work folder.
+Bash Run the official command text from the plan comment twice
+Bash Rerun the command check with the repo folder layout
+Run 1 passed, and run 2 refused to write into the non-empty report folder. Now I'll compare the report with the script.
+Bash Compare the HTML report statistics with jtl_stats.py
+Bash Run a 5-minute 20-thread probe with the resource monitor
+Bash Per-window statistics and resources of the probe
+Bash Show disk writes, iowait and backend CPU over the probe
+Bash Think-time gaps, same-workflow diff and command text comparison
+Bash Diff the Soak plan against the reviewed Load plan
+Everything checks out except the load level. Next I'll copy the probe's `.jtl` into the assignment folder for the GUI check, then write §4 of `soak.md`.
+Bash Copy probe results to the local scratch folder and locate §4 lines
+Bash Write the Soak check runs and the review table into soak.md §4
+Bash Commit the Soak review and find AI-02 numbering
+Bash Show the last numbered AI-02 rows
+Bash Add AI-02 row 27, recount totals, commit and push
+**Bước: Review plan Soak**
+
+Bản thân plan Soak không có lỗi. Mình đã chạy các check của skill, mỗi lần với backend mới, trên bản sao nháp, không commit kết quả. Cả 11 check đều ra đúng như mong đợi, trừ check report view cần bạn mở GUI, và check assertion mình đề xuất không chạy lại. Nhưng lần đo thử 5 phút cho thấy **20 thread không giữ được ổn định quá khoảng 100 s**. Soak 15 phút ở mức này chắc chắn sẽ fail theo tiêu chí §2.
+
+### Kết quả các check (`soak.md` §4.1)
+
+| Check | Kết quả |
+| --- | --- |
+| Smoke | 101 mẫu setUp + 42 mẫu đo, 0 lỗi |
+| Mỗi thread một tài khoản | 20 thread → 20 e-mail khác nhau (001–020) |
+| Think-time | trung vị nằm đúng giữa mỗi khoảng; chỉ 9 trên ≈ 49 700 khoảng nghỉ vượt cận trên |
+| Khóa tài khoản | `LOCKED (403)` là lỗi đầu tiên trong `.jtl`, vòng đó dừng lại |
+| Chạy lại không khởi động lại backend | dừng ngay ở `DATABASE NOT FRESH` |
+| Lệnh chạy chính thức (lấy nguyên văn từ plan, chạy 2 lần) | lần 1 đạt, report khớp `jtl_stats.py` (8 dòng, 0 sai lệch); lần 2 báo thư mục chưa trống |
+| Cùng workflow | `diff` với plan Load: chỉ khác tên, `think_scale`, thông số thread group và listener |
+| Số liệu, lệnh ghi 2 nơi | có nguồn hoặc ghi giả định; lệnh trong plan và trong `soak.md` giống hệt |
+| Assertion | không chạy lại: nhánh thread group giống plan Load đến từng byte (đề xuất, như Stress và Spike) |
+| Report view | **bạn kiểm trong GUI** (xem phía dưới) |
+
+**Đo thử mức tải** (20 thread, 5 phút, không quay video, có ghi tài nguyên):
+
+| | Trước giây ≈ 100 | Sau giây ≈ 100, đến hết |
+| --- | --- | --- |
+| Throughput | ≈ 276 req/s | ≈ 163 req/s |
+| p95 | 5–7 ms | ≈ 170 ms |
+| Lỗi | 0 | 0 |
+| CPU backend | 35–39 % | 20–24 % |
+| Ghi đĩa · iowait | 9,5 MB/s · 1 % | 6 MB/s · 5 % |
+
+RSS đứng yên khoảng 119 MB, file database chỉ 1 MB. Vậy chỗ nghẽn là **đĩa ghi chậm lại**: backend ngồi chờ đĩa nên dùng ít CPU hơn. Nguyên nhân không phải do quay video (lần này không quay), cũng không phải do dữ liệu phình ra. Đây là cùng hiện tượng đã thấy ở Stress.
+
+### Các điểm tìm thấy (`soak.md` §4.2)
+
+1. **Mức tải Soak lấy từ một cửa sổ quá ngắn.** Bậc 1 của Stress chỉ giữ tải 60 s, kết thúc ở giây 80. Hiện tượng tụt xảy ra khoảng giây 100, nên cửa sổ đó không thể cho thấy. "Why" đề xuất: endpoint characteristic.
+2. **Cách đọc "RPS ổn định tối đa" ở §2 sẽ ra con số gây hiểu nhầm.** Khi lần chạy mất ổn định, §2 lấy "mức trước khi mất ổn định", tức 276 req/s. Nhưng mức đó chỉ giữ được 100 s, không phải ngưỡng chịu tải lâu dài. Mức hệ thống giữ được sau khi tụt (≈ 163 req/s) thì lại không được ghi. "Why" đề xuất: model limitation.
+
+### Tự đánh giá
+
+| Criterion | Score | Evidence | Action |
+| --- | --- | --- | --- |
+| Every check of the skill's table was run or marked N/A with a reason | 1 | 10/11 check có kết quả; report view chờ bạn mở GUI | bạn kiểm trước lần chạy chính thức |
+| Assertions were shown to fail on wrong answers | 1 | dẫn sang `load.md` §4.1, nhánh giống từng byte | chờ bạn xác nhận |
+| Lockout and stale state were tested | 2 | `LOCKED (403)` lúc 19:37:29; `NOT FRESH` lúc 19:36:34 | – |
+| Every finding is in the review table | 2 | §4.2 có 2 dòng, "Why" ghi là đề xuất | – |
+| Only agreed fixes were applied, then re-checked | N/A | chưa sửa gì | – |
+
+**Gate: blocked by "Every check of the skill's table was run or marked N/A with a reason"** (còn chờ report view)
+
+### Bạn cần quyết định
+
+1. **Mức tải Soak**
+   - (a) **Giữ 20 thread** như đã chốt ở Stress. Soak sẽ cho thấy "tải ổn định tối đa" của Stress chỉ giữ được khoảng 100 s, sau đó hệ thống chạy đều ở mức thấp hơn. Ngưỡng chịu tải khi đó là hai con số có thật.
+   - (b) **Hạ xuống khoảng 10 thread** (≈ 140 req/s, thấp hơn mức 163 req/s mà đĩa chịu được). Soak sẽ kiểm xem mức này có giữ được p95 ≤ 100 ms trong 15 phút không. Con số 10 thread chưa đo, là phán đoán của mình.
+   - (c) Chạy cả hai, tốn thêm 15 phút.
+   - **Khuyên (a):** giữ đúng quyết định cũ và trả lời được yêu cầu "con số cụ thể" của đề. Kết quả "fail" ở đây chính là phát hiện đáng giá, khớp với bug về đường ghi SQLite. Còn (b) là đoán một mức tải không có nguồn.
+2. **Sửa cách đọc kết quả ở §2**
+   - Ghi đủ 3 thứ:
+     - thời điểm tụt, đọc từ bảng cửa sổ 5 s;
+     - req/s và p95 trước khi tụt;
+     - mức giữ được sau khi tụt (req/s, p95 Total và theo label, số lỗi), gọi là "RPS duy trì được".
+   - **Khuyên sửa.** Như vậy người đọc không lấy nhầm 276 req/s làm ngưỡng chịu tải lâu dài.
+3. **Không chạy lại kiểm assertion.** **Khuyên xác nhận**, cùng lý do như Stress và Spike.
+4. **Kiểm report view (bạn làm, khoảng 1 phút):**
+   1. Mở plan trong GUI.
+   2. Bấm *Aggregate Graph (Soak report view)* → *Browse…* → chọn `scratch/soak-review/probe.jtl`.
+   3. Gõ `^0[1-7] .*` vào *Column label selection* → *Apply filter* → *Display Graph*.
+   4. Bảng và đồ thị chỉ được có `01`–`07`. Không lưu plan.
+
+**Các commit** (đã push): `a83c788` (§4 của `soak.md`), `09554aa` (dòng #27 trong AI-02: tổng 37 dòng, VALID 30, INVALID 1, INCOMPLETE 6).
+
+**Cần bạn xem:** dòng #26 của AI-02, do phiên khác ghi, có giờ "gửi 19:36, nhận 19:35", tức nhận trước khi gửi. Có thể ghi nhầm giờ, bạn kiểm giúp.
+
+**Bước tiếp theo:** khi bạn chốt 1–3 và kiểm xong report view, mình sẽ sửa §1.1 và §2 theo lựa chọn, ghi §6 cùng AI-02, rồi tới lần chạy chính thức Soak.
+```
+
+- **Used in:** TODO
+
+---
+
+## Prompt052 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 19:47 30/11/2026
+- **Output received:** 19:48 30/11/2026
+- **Feature / step:** TODO
+- **Purpose:** TODO
+- **Prompt (verbatim):**
+
+```text
+tôi đồng ý với các đề xuất của bạn
+```
+
+- **AI output (verbatim):**
+
+```text
+Bash Locate the rows to update in soak.md
+Bash Read the exact rows to edit
+Bash Apply the student's decisions to soak.md, commit and push
+Next, the general lessons go into the two skills.
+Bash Add the soak lessons to both skills, commit and push
+Bash Read the verdict and last column of AI-02 row 25
+Bash Update AI-02 rows 25 and 27, add S11, recount, commit and push
+Mình đã áp dụng cả 3 đề xuất và thêm hai bài học chung vào skill. Plan Soak không phải sửa gì, đã sẵn sàng chạy. Chỉ còn một việc bạn cần làm trước: kiểm report view trong GUI.
+
+**Đã sửa trong `soak.md`** (`436fb0e`):
+- **Mức tải, §1.1:** giữ 20 thread. Ô Final value ghi rõ: lần đo thử cho thấy mức này chỉ giữ được khoảng 100 s, và soak sẽ đo xem nó giữ được bao lâu, sau đó hệ thống còn chạy ở mức nào.
+- **Cách đọc RPS ổn định tối đa, §2:** nếu lần chạy mất ổn định, ghi 3 kết quả, mỗi kết quả kèm lệnh:
+  1. **thời điểm tụt**, đọc từ cửa sổ 5 s, vì cửa sổ 60 s chỉ cho biết tụt ở phút nào;
+  2. **mức trước khi tụt**, từ giây 20 đến lúc tụt;
+  3. **mức duy trì sau khi tụt** (req/s, p95 Total và theo label, số lỗi). Đây là con số "RPS hệ thống chịu được lâu dài" trên máy này.
+- **Assertion, §4.1:** ghi là đã được bao phủ, theo quyết định của bạn.
+- **§4.2:** điền cột Fix và Decided by cho 2 phát hiện. **§6:** thêm Review 1–4.
+
+**Skill** (`01c76a5`):
+- `performance-testing`: thêm check "Load level (soak only)". Trước lần soak chính thức, chạy thử mức tải lâu hơn hẳn cửa sổ đã đo ra nó.
+- `analyzing-performance-results`: thêm cách đọc một lần soak bị tụt, gồm 3 kết quả, không chỉ một con số.
+
+**AI-02** (`68855ea`):
+- dòng #25 (thông số Soak) đổi thành INCOMPLETE, vì thông số chỉ được chấp nhận sau khi sửa §2;
+- dòng #27 ghi các quyết định của bạn;
+- thêm dòng #S11 cho phần sửa skill;
+- tổng: 38 dòng, VALID 30, INVALID 1, INCOMPLETE 7.
+
+Tất cả đã push, working tree sạch.
+
+**Còn lại trước lần chạy chính thức: kiểm Aggregate Graph** (Review 4, khoảng 1 phút)
+1. Mở plan trong GUI, bấm *Aggregate Graph (Soak report view)* → *Browse…* → chọn `scratch/soak-review/probe.jtl`.
+2. Gõ `^0[1-7] .*` vào *Column label selection* → *Apply filter* → *Display Graph*.
+3. Chỉ được có `01`–`07`. Không lưu plan.
+
+**Bước tiếp theo: chạy chính thức Soak** (15 phút, không quay video)
+1. Khởi động backend mới (`cd eshop-sut/backend`, rồi `node server.js > /dev/null 2>&1 &`, `BPID=$!`).
+2. Ở terminal thứ hai: `scripts/monitor-backend.sh evidence/soak/resources.csv`.
+3. Chạy lệnh trong `soak.md` §1.3. Chụp JMeter và `htop -p $BPID` trong cùng một khung, một ảnh lúc đầu, một ảnh lúc cuối.
+4. JMeter chạy xong thì Ctrl+C monitor, rồi `kill $BPID`.
+
+Bạn kiểm GUI xong thì báo mình. Nếu muốn, mình chạy luôn lần soak chính thức trên máy này; khi đó bạn chỉ cần chụp ảnh JMeter và `htop` lúc đầu và lúc cuối.
+```
+
+- **Used in:** TODO
+
+---
