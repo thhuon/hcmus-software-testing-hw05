@@ -28,7 +28,7 @@ Scoring, gate and output as in [../review-rubric-shared.md](../review-rubric-sha
 | 1 | M | Every number has a source or is marked assumption | Each Justification cell: a short name of the sources file, `file:line` or a measurement; otherwise **(assumption)** in the Final value |
 | 2 | M | No design file is cited as a source | No "workflow.md §… (approved)" or similar as the reason for a number |
 | 3 | M | The reasons do not contradict the design | E.g. the reason for the user count matches how the load is raised |
-| 4 | M | Duration includes the ramp-up | duration = ramp-up + steady state |
+| 4 | M | Durations match the load profile | One thread group: duration = ramp-up + steady state; a staircase: each step's duration = test end − its startup delay, and every step ends at the same time; an Open Model Thread Group: the schedule's segments add up to the planned test length |
 | 5 | M | Pass criteria are set before the official run | Each criterion has a value or is recorded-only, as the tester decided |
 | 6 | S | The offered load is computed | Users × requests / (processing + think time), in req/s |
 | 7 | M | Accounts ≥ the threads of the plan | Row count of the accounts file ≥ the threads of all main thread groups together (a staircase: all steps added up); with an Open Model Thread Group, shown by the "One account per thread" check |
