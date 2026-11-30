@@ -394,7 +394,7 @@ Other limitations: the model is a proposal, not an implemented pipeline (no CI w
 
 <!-- Summary of bugs/BUG_REPORT.md. -->
 
-No issue has been filed for HW05 yet ([bugs/BUG_REPORT.md](bugs/BUG_REPORT.md) is empty; step "Bug" of PLAN.md, rules in CLAUDE.md "Bug reports": the HW02 group repository, labels `hw: HW05`, `kind: performance`). Candidates found by the runs; the student decided on 30/11/2026 to report the first two (a new performance issue, and a comment with the HW05 evidence on the existing cart issue) in the step "Bug":
+Details: [bugs/BUG_REPORT.md](bugs/BUG_REPORT.md); tracker: the group repository (rules in CLAUDE.md "Bug reports", group README §7.4). Filed on 30/11/2026 (student's decision): the first row as a new performance issue **[#119](https://github.com/angquoc/software-testing-2026-HW02-group/issues/119)** (`severity: low`, `kind: performance`, `hw: HW05`, scenarios stress / spike / soak), the second as a [HW05 comment](https://github.com/angquoc/software-testing-2026-HW02-group/issues/14#issuecomment-7284794199) on the existing issue #14. Candidates found by the runs:
 
 | Candidate | Evidence | Note |
 | --- | --- | --- |
