@@ -129,6 +129,59 @@ Workflow W6 "Quên mật khẩu rồi mua" (group allocation sheet; check agains
 
 <!-- Watch the SUT's commits → decide whether to run → run → compare p95 with the baseline → flag regressions. Flow chart (Mermaid) + trade-offs (cost, false alarms). -->
 
+The model reuses what this homework built: the four reviewed plans (one workflow, different load profiles), the statistics script `jtl_stats.py` (same percentiles and throughput as the JMeter dashboard) and the two Agent Skills. Every number below that no measurement or source gives is marked **(assumption)**; the measurements quoted come from the design files (`test-plans/design/*.md` §5) and the Task 2 review (`analysis/ai_analysis_review.md`).
+
+### 8.1 What it watches and when it runs
+
+The pipeline watches the SUT repository (upstream `ttbhanh/eshop-sut`): every pull request, every merge to the main branch, and a nightly schedule. A pull request is classified by the paths it changes:
+
+| Change | Decision | Why |
+| --- | --- | --- |
+| `backend/server.js`, `backend/database.js` (handlers, SQL, schema, `PRAGMA`) | **Run the PR tier** | All seven requests of the workflow share one SQLite connection (`database.js:5`): a change in one handler can slow every label (reads wait behind writes: `ai_analysis_review.md` §2 row 6), so the whole workflow runs, not only the touched endpoint |
+| `backend/package.json`, `backend/package-lock.json` | **Run the PR tier** | The driver sets SQLite defaults (`sqlite3` 6.0.1: rollback journal, `synchronous` FULL, `busy_timeout` 1 000 ms, `ai_analysis_review.md` §3), so a version bump can change the write path without touching the code |
+| The test assets: `test-plans/**`, `data/**` | **Run the PR tier** on the old and the new plan | A changed plan must not hide a regression; the plan review checks of the skill performance-testing run first |
+| `frontend-web/**`, `frontend-admin/**`, `frontend-mobile/**`, `*.md`, images | **Skip** | The load test calls the backend API only |
+| Label `perf: full` / `perf: skip` on the PR | Force the full tier / skip (skip needs a reviewer's approval) | A human can override the path rules both ways |
+
+### 8.2 Test tiers
+
+| Tier | When | Runs | Time | Catches |
+| --- | --- | --- | --- | --- |
+| PR | a PR that changes the backend or the test assets | Load plan as reviewed (50 threads, `think_scale` 1, 350 s) + a **write-path probe**: the Soak plan for 180 s (20 threads, `think_scale` 0.02) | ≈ 10 min per commit, ×2 for the paired baseline (§8.3) | Slower requests at the expected load (Load p95 2–6 ms per label); a change on the commit path (the probe reproduced the slowdown at 121 s and showed the effect of WAL, `ai_analysis_review.md` §3) |
+| Main | every merge to the main branch | the four plans (Load, Stress, Spike, Soak 15 min) | ≈ 33 min, ×2 | Saturation point, breaking point, recovery, endurance (time to the drop, sustained level, RSS trend +0.56 MB/min after the drop, `soak.md` §5) |
+| Nightly | once a day on the main branch | the PR tier twice on the **same** commit (A/A) | ≈ 20 min | The run-to-run noise of the runner, which sets the tolerance of §8.3 |
+
+The probe lasts 180 s because the slow state began 75–121 s after the start in every high-rate run (Stress 76 s, Soak 75–76 s, the Soak load-level probe 103 s, the unchanged copy of the WAL check 121 s); a 60 s run would not see it (the Stress step 1 hold window passed for that reason, `stress.md` §5).
+
+### 8.3 Baseline and regression rule
+
+- **Paired runs on one dedicated runner.** For each candidate commit the runner also runs the baseline commit (the PR's merge base) right before it, each on a freshly started backend (the backend re-seeds its database at start, so both start from the same data). Absolute values are not comparable across time on one machine: the same plan gave p95 7 ms at 19:57 and 39–52 ms at 22:08 on the same laptop before its drop (`ai_analysis_review.md` §3). JMeter and the backend should run on two machines; on one, the paired order cancels most of the shared-machine effect.
+- **Numbers from the script, not from an AI.** `jtl_stats.py --exclude '^00 '` on each `.jtl`: per-label p95, errors, and for the probe the 5 s windows (time to the drop) and the sustained level after it (`--from` / `--to`).
+- **Flag a regression** when, on the candidate:
+  1. any sample fails (the AI's threshold T3, accepted in `ai_analysis_review.md` §1: 0 % errors at Load and Soak), or the fresh-database check stops the run (then it is an environment fault, not a regression);
+  2. a label's p95 is above **max(1.5 × baseline p95, baseline p95 + 5 ms)** **(assumption)**; the absolute term is needed because the Load p95 is 2–6 ms and the samples have 1 ms resolution, so a pure ratio would flag 2 → 3 ms; the factor is replaced by the A/A noise of §8.2 once a month of nightly runs exists;
+  3. in the probe, the drop appears on the candidate but not on the baseline, or starts more than 30 s earlier, or the sustained level is more than 10 % lower **(assumption)**;
+  4. in the main tier, the Soak RSS trend is more than double the baseline's, or the Stress saturation step moves down **(assumption)**.
+- **Confirm before failing.** A flagged label is rerun once (paired again); only a flag that repeats fails the check. A one-off result is reported as "not confirmed".
+- **Improvements are flagged too.** A p95 far below the baseline (for example WAL: write labels 197–317 → 14–19 ms, `ai_analysis_review.md` §3) asks a human to accept the new baseline; the baseline never moves by itself.
+
+### 8.4 Report and follow-up
+
+- The check posts on the PR: the per-label table of baseline and candidate with the difference, the probe's time to the drop and sustained level, and the HTML reports and `.jtl` files as build artifacts.
+- A confirmed regression on the main branch opens an issue in the project's tracker (here: the template and labels of the group README §7.4, `kind: performance`) with the plan, the commit pair and the `.jtl` rows.
+- **AI in the loop, behind the numbers.** The skill analyzing-performance-results can draft the explanation of a flagged run from the raw `.jtl` and the diff, but the pass / fail decision comes from the script; the AI's text is a comment that a human reviews. Task 2 is the reason: the AI computed the raw statistics correctly but misread nine points, among them its main causal claim (`ai_analysis_review.md` §2).
+
+### 8.5 Trade-offs
+
+| Concern | In this model | Cost of the choice |
+| --- | --- | --- |
+| **Runner cost** | ≈ 20 min per backend PR (10 min × 2 for the pair), ≈ 66 min per merge, ≈ 20 min nightly **(computed from §8.2)**, on one dedicated machine | A queue when several PRs arrive at once; the path rules and the `perf: skip` label keep the frontend and docs PRs out of it |
+| **False alarms** | Paired runs, an absolute floor of 5 ms, an A/A run to measure noise, one confirmation rerun | Each confirmation adds ≈ 20 min; a tolerance too wide misses small regressions; the tolerance is set from data only after a month of nightly runs |
+| **Missed regressions** | The PR tier is short: memory growth (RSS +0.56 MB/min after the drop in the Soak) and the 15 min endurance show only in the main tier, after the merge | A slow leak reaches the main branch before it is seen; the main tier catches it one merge later |
+| **Wrong trigger** | Path rules can miss a change that matters outside `backend/` (an OS or Node.js update on the runner) | The nightly A/A run on an unchanged commit shows such drift: if the same commit gets slower, the cause is the environment |
+| **Closed-model blind spot** | All plans are closed models (fixed threads): when the backend slows, they send less, so a regression shows as higher latency and lower throughput, not as errors (no break point up to 100 threads, `stress.md` §5) | The rule compares p95 and the sustained rate, not only errors; an open-model probe (arrival rate) would be a later addition |
+| **Security** | A self-hosted runner executes the PR's code | Only PRs from trusted branches run automatically; PRs from forks wait for a maintainer's label |
+
 ## 9. Bugs and performance issues
 
 <!-- Summary of bugs/BUG_REPORT.md. -->
