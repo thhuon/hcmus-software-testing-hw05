@@ -104,6 +104,19 @@
 | Recovery tolerance | 3 consecutive 5 s windows with 0 errors and p95 ≤ 2 × the pre-burst p95 | none (× 2 as the Load criterion) | **Assumption** |
 | Report view | Response Time Graph, mean per interval of 1 000 ms, labels `^0[1-7] .*` | JMeter component reference §18.3.13 (line chart of the response time during the test, per label; mean when several samples share a timestamp; label filter by regular expression) | **Supported** (listener); the interval an assumption |
 
+### Soak plan parameters checked against the sources
+
+| Parameter (Soak) | Value | External check | Verdict |
+| --- | --- | --- | --- |
+| Load profile | one core Thread Group, constant threads | k6 soak (an average load held for a long time) | **Supported** (shape) |
+| Threads | 20 at `think_scale` 0.02 | none; the maximum stable load measured in the official Stress run (step 1: 266.1 req/s, p95 9 ms, 0 errors, `results/stress/23120046_Stress_20261130.jtl`) | **Measurement** |
+| Ramp-up | 20 s | JMeter manual §3.1 (ramp-up = threads) | **Supported** |
+| Duration | 900 s (15 min) | brief §6 ("around 10–15 minutes at sustained load"); k6 soak ("Some typical values are 3, 4, 8, 12, 24, and 48 to 72 hours.") | **Supported by the brief**; short against k6 → limitation |
+| Stable window | 60 s, 0 errors, p95 Total ≤ 100 ms | NN/g response times (0.1 s); the window length has no source | 100 ms **supported**; 60 s **assumption** |
+| Memory ceiling and trend | RSS maximum and MB per minute (least squares) | brief §6 ("memory ceiling"); `pidstat` (sysstat) RSS of the process | **Supported** (what is measured) |
+| Report view | Aggregate Graph | JMeter component reference §18.3.12 ("similar to the aggregate report", bar graphs; "All this parameters aren't saved in JMeter JMX script") | **Supported** (the label filter is set in the GUI) |
+| Dashboard percentile window | `statistic_window=-1` | JMeter properties reference (default 20 000); Commons Math `DescriptiveStatistics` (-1 = all values) | **Supported** (≈ 34 000 samples per label) |
+
 ## 4. How to use this file
 
 - In `load.md`, `stress.md`, `spike.md` the "Justification" column cites the short name of a source here (for example "JMeter manual §3.1; k6 load") or "assumption"; a design file is never cited as the source of a number.
