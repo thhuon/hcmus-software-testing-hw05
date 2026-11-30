@@ -102,7 +102,7 @@ The `.jmx` itself has no defect: every check gave the expected result, so the pl
 
 ## 5. Official run
 
-Run by the student, recorded for the demo video (brief §6 Task 1). No screenshot file was taken during the run; the four screenshots are frames of that recording (`/home/hg/2026-11-30 19-10-58.mp4`, local, not committed), taken by the agent with `ffmpeg` without changing them.
+Run by the student, recorded for the demo video (brief §6 Task 1). The two screenshots of the run are frames of that recording (`/home/hg/2026-11-30 19-10-58.mp4`, local, not committed), taken by the agent with `ffmpeg` without changing them; the two report screenshots were taken by the student (19:19).
 
 | Item | Value |
 | --- | --- |
@@ -111,7 +111,7 @@ Run by the student, recorded for the demo video (brief §6 Task 1). No screensho
 | Command | `jmeter -n -t test-plans/23120046_Spike_20261130.jmx -l results/spike/23120046_Spike_20261130.jtl -e -o reports/spike -Jsummariser.interval=5 -Jjmeter.reportgenerator.overall_granularity=5000 -Jjmeter.reportgenerator.statistic_window=-1 -Jjmeter.reportgenerator.sample_filter="^0[1-7] .*"` (§1.3) |
 | `.jtl` | `results/spike/23120046_Spike_20261130.jtl`: 33 137 rows (1 setUp check + 100 registrations, all passed, + 33 036 measured), at most 100 active threads |
 | HTML report | `reports/spike/` (measured labels `01`–`07`). Its p90 / p95 / p99, max, samples and errors equal `jtl_stats.py --exclude '^00 '` (8 rows incl. Total, 0 differences) |
-| Screenshots | `evidence/spike/official_run_burst_jmeter_htop.png` (19:13, `Active: 100`, ≈ 750 req/s per 6 s on the console, `node` 38 % CPU) · `evidence/spike/official_run_after_burst_jmeter_htop.png` (19:14, `Active: 5 Started: 100 Finished: 95`, ≈ 61 req/s, `node` 5 % CPU) · `evidence/spike/response_time_graph.png` (19:18, the `.jtl` in the Spike report view) · `evidence/spike/html_report_dashboard.png` (19:18, HTML report, Statistics Total 33 036 samples, p95 180 ms) |
+| Screenshots | `evidence/spike/official_run_burst_jmeter_htop.png` (19:13, `Active: 100`, ≈ 750 req/s per 6 s on the console, `node` 38 % CPU) · `evidence/spike/official_run_after_burst_jmeter_htop.png` (19:14, `Active: 5 Started: 100 Finished: 95`, ≈ 61 req/s, `node` 5 % CPU) · `evidence/spike/response_time_graph.png` (student, 19:19:29: the `.jtl` in the Spike report view; drawn before *Apply interval* / *Apply filter*, so 10 s points and the two `00 setUp` lines, §4.2 row 4) · `evidence/spike/html_report_dashboard.png` (student, 19:19:44: HTML report, filter `^0[1-7] .*`, Statistics Total 33 036 samples, 0 errors, p95 180 ms) |
 | Refused logins (403) | **0** (`grep -c ',03 Login,403,'` on the `.jtl`); no reset steps needed (workflow.md §5) |
 | Plan after the run | JMeter GUI saved the plan when it was closed (listener file name set to the official `.jtl`, GUI attribute changes); the agent restored the committed plan with `git checkout` (the saved copy is kept in the local scratch folder). The submitted plan is the plan that ran |
 
