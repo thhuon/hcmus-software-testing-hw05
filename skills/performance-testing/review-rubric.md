@@ -37,7 +37,7 @@ Scoring, gate and output as in [../review-rubric-shared.md](../review-rubric-sha
 | # | M/S | Criterion | How to check |
 | ---: | --- | --- | --- |
 | 1 | M | Parameters are properties with the final values as defaults | `${__P(name,default)}` for threads, ramp-up, duration, loops, think multiplier |
-| 2 | M | The plan follows the workflow exactly | Sampler labels and order = the workflow steps; for a new scenario, `diff` of test names against the reviewed plan is empty except the thread group and listener |
+| 2 | M | The plan follows the workflow exactly | Sampler labels and order = the workflow steps; for a new scenario, the `sort -u` diff of element names against the reviewed plan differs only in the main thread groups and the listener, and each HTTP sampler appears once per main thread group |
 | 3 | M | Content assertions on every measured sampler | No sampler checked only by its status |
 | 4 | M | Named status failures survive in the CSV `.jtl` | The plan-wide status check skips samplers that check their own status |
 | 5 | M | Fresh-state check in setUp | A request that fails on a used backend → Stop Test with a "restart" message |

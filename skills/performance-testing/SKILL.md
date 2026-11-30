@@ -100,10 +100,17 @@ Build the `.jmx` with these elements (they answer the defects of the Overview):
 
 Save the plan exactly as generated, commit it, then review.
 
-**New scenario of an existing workflow:** copy the reviewed plan and change only the thread group (or the thread-group type), the think-time multiplier, the duration and the listener. In the review, compare the samplers, extractors, assertions and timers with the reviewed plan; they must be identical:
+**New scenario of an existing workflow:** copy the reviewed plan and change only the load profile (the main thread group's settings, the number of main thread groups or their type), the think-time multiplier, the durations and the listener. The samplers, extractors, assertions and timers stay exactly those of the reviewed plan. Load profiles without plugins:
+
+- **One Thread Group** with other threads / ramp-up / duration (e.g. Soak), or a short ramp-up for a burst (Spike).
+- **Steps (a staircase):** several copies of the main Thread Group, each with the whole reviewed subtree. Each copy gets its *Startup delay* (scheduler) and runs until the end of the test, so its duration = test end − its startup delay. The copies keep the same sampler labels, so the statistics merge per label; the steps are told apart in the per-window table (column `threads`) of analyzing-performance-results. `__CSVRead` gives every thread of every thread group its own row ("each thread will access a different row from all other threads", [JM] Functions), so the accounts must be ≥ the threads of all steps together.
+- **Open Model Thread Group** (built into JMeter ≥ 5.5, marked *experimental* in [JM] Component reference): the load is a schedule of arrival rates (`rate(…/sec) random_arrivals(… sec) rate(…/sec)`), not a thread count. Use it only after the "One account per thread" check passes with it, because the threads are created by the schedule; the offered load is then the rate itself.
+
+In the review, check that the copied parts did not change. The set of element names must equal the reviewed plan's, except the names of the main thread groups and the listener; and each HTTP sampler must appear once per main thread group (setUp samplers once):
 
 ```bash
-diff <(grep -o 'testname="[^"]*"' test-plans/<reviewed>.jmx) <(grep -o 'testname="[^"]*"' test-plans/<new>.jmx)
+diff <(grep -o 'testname="[^"]*"' test-plans/<reviewed>.jmx | sort -u) <(grep -o 'testname="[^"]*"' test-plans/<new>.jmx | sort -u)
+grep -o '<HTTPSamplerProxy [^>]*testname="[^"]*"' test-plans/<new>.jmx | sort | uniq -c
 ```
 
 ## Review the plan
