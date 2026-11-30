@@ -75,6 +75,7 @@ Every check of the skill's "Review the plan" table, run or marked N/A with the r
 | Stale state | |
 | Run command | |
 | Numbers | |
+| Same workflow (new scenario only) | |
 
 ### 4.2 What the AI got wrong or missed
 

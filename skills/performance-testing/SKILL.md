@@ -127,6 +127,7 @@ Each check below runs on a scratch copy of the plan, on a freshly started backen
 | Stale state | run again without restarting | the test stops at the fresh-state check |
 | Run command | run the command exactly as written, twice | it works; on the second run, the old results must be deleted first (no `-f`) |
 | Numbers | each value against the sources file; every command that is written twice | sourced or **assumption**; identical texts |
+| Same workflow (new scenario only) | the two commands of "New scenario of an existing workflow" against the reviewed plan; a first plan of a workflow: N/A | element names differ only in the main thread groups and the listener; each HTTP sampler once per main thread group, setUp samplers once |
 
 Write each finding into `What the AI got wrong or missed | Why (prompt quality / model limitation / endpoint characteristic) | Fix | Decided by`. The "Why" is `(proposed)` until the tester decides. Apply only the fixes the tester agreed to, then repeat the checks they affect.
 
