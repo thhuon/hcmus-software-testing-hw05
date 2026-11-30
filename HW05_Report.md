@@ -131,6 +131,31 @@ Workflow W6 "Quên mật khẩu rồi mua" (group allocation sheet; check agains
 
 The model reuses what this homework built: the four reviewed plans (one workflow, different load profiles), the statistics script `jtl_stats.py` (same percentiles and throughput as the JMeter dashboard) and the two Agent Skills. Every number below that no measurement or source gives is marked **(assumption)**; the measurements quoted come from the design files (`test-plans/design/*.md` §5) and the Task 2 review (`analysis/ai_analysis_review.md`).
 
+```mermaid
+flowchart TD
+    A(["SUT commit: pull request, merge to main, or nightly schedule"]) --> B{"Which paths changed?<br/>Label perf: full / perf: skip?"}
+    B -->|"frontend, docs only, or perf: skip approved"| S(["Skip: check reported as not needed"])
+    B -->|"backend code, backend package files,<br/>test plans or data, or perf: full"| C{"Trigger"}
+    C -->|"pull request"| T1["PR tier: Load plan 350 s<br/>+ write-path probe: Soak plan 180 s"]
+    C -->|"merge to main"| T2["Main tier: Load, Stress, Spike, Soak 15 min"]
+    C -->|"nightly"| T3["A/A: PR tier twice on the same commit"]
+    T1 --> P["Paired run on the dedicated runner:<br/>baseline commit, then candidate,<br/>fresh backend before each"]
+    T2 --> P
+    T3 --> N["Record run-to-run noise<br/>to set the tolerance"]
+    P --> F{"Fresh-database check passed<br/>and plan finished?"}
+    F -->|"no"| E(["Environment fault: rerun, not a regression"])
+    F -->|"yes"| M["jtl_stats.py on both .jtl files:<br/>errors, p95 per label,<br/>time to the drop, sustained level"]
+    M --> R{"Errors > 0, or p95 above<br/>max 1.5 × base, base + 5 ms,<br/>or earlier drop / lower sustained level?"}
+    R -->|"no"| O(["Pass: post the comparison table on the PR"])
+    R -->|"yes"| Q["Rerun the pair once"]
+    Q --> R2{"Flag repeats?"}
+    R2 -->|"no"| U(["Pass, marked not confirmed"])
+    R2 -->|"yes"| X(["Fail: PR comment with tables, reports, .jtl;<br/>on main: issue kind: performance"])
+    X --> AI["Optional: skill analyzing-performance-results<br/>drafts the explanation from the raw .jtl;<br/>a human reviews it"]
+    M --> I{"Much faster than baseline?"}
+    I -->|"yes"| H(["A human accepts or rejects the new baseline"])
+```
+
 ### 8.1 What it watches and when it runs
 
 The pipeline watches the SUT repository (upstream `ttbhanh/eshop-sut`): every pull request, every merge to the main branch, and a nightly schedule. A pull request is classified by the paths it changes:

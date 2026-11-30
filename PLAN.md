@@ -91,7 +91,7 @@ Lần chạy thử (baseline, chạy thử plan) không phải lần chạy chí
 
 ### Giai đoạn 5 – Đề xuất CI hiệu năng (Task 3, ≈ 0,5 giờ)
 
-- [ ] **Mô hình continuous performance testing** – theo dõi commit của SUT, quyết định có chạy test không (đường dẫn file thay đổi, nhãn), so p95 với baseline, cảnh báo hồi quy; sơ đồ (Mermaid) + đánh đổi chi phí / báo động giả → `HW05_Report.md` §8.
+- [x] **Mô hình continuous performance testing** (30/11: `HW05_Report.md` §8 – 3 tầng PR / main / nightly, chạy theo cặp baseline–candidate, quy tắc hồi quy max(1,5 × base, base + 5 ms) là giả định, sơ đồ Mermaid, bảng đánh đổi) – theo dõi commit của SUT, quyết định có chạy test không (đường dẫn file thay đổi, nhãn), so p95 với baseline, cảnh báo hồi quy; sơ đồ (Mermaid) + đánh đổi chi phí / báo động giả → `HW05_Report.md` §8.
 
 ### Giai đoạn 6 – Agent Skill: hoàn thiện và quay video (≈ 1 giờ; quay video skill sau cùng)
 
