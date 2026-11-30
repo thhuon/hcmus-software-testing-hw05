@@ -61,7 +61,7 @@ Read from it, per scenario:
 | Spike | errors and p95 during the burst; the time until p95 returns to its pre-burst level |
 | Soak | errors; maximum stable request rate; memory ceiling (RSS maximum) and trend; CPU against one core for a Node.js backend [NODE] |
 
-Write the values with their unit, the label filter and the command. A pass / fail line is only `(proposed)`.
+Write the values with their unit, the label filter and the command. The `--exclude` / `--include` filter keeps the same labels as the report's `jmeter.reportgenerator.sample_filter`; if the two keep different labels, the Total rows differ, so name the difference instead of comparing them. A pass / fail line is only `(proposed)`.
 
 ## AI analysis
 

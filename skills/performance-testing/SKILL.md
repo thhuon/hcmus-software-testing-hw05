@@ -148,7 +148,7 @@ Restart the backend. Run the plan with 1 thread, no think-time and the decided n
      -Jjmeter.reportgenerator.sample_filter="<labels of the measured samplers>"
    ```
 
-   `statistic_window=-1` makes the dashboard compute percentiles from all samples of a label instead of the last 20 000 (the default, [JM] properties reference; `-1` = all, [CMATH]), so the report and the analysis script give the same p90 / p95 / p99 in long runs. Let JMeter finish: the report is generated after the test. Take the screenshot of the tool and the monitor in one frame.
+   `statistic_window=-1` makes the dashboard compute percentiles from all samples of a label instead of the last 20 000 (the default, [JM] properties reference; `-1` = all, [CMATH]), so the report and the analysis script give the same p90 / p95 / p99 in long runs. `sample_filter` must keep exactly the labels that the analysis keeps (all labels except the setUp prefix that `jtl_stats.py --exclude` drops); otherwise the report's Total row and the script's differ. Let JMeter finish: the report is generated after the test. Take the screenshot of the tool and the monitor in one frame.
 5. Count the refused logins (403) with the analysis script. Document the lockout reset when the count is above 0 (or as the project says).
 6. If the run is aborted or invalid: delete its `.jtl` and report, restart the backend, run again.
 7. Stop the backend. Commit the `.jtl`, the report and the screenshots together.
