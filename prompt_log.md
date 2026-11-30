@@ -7399,7 +7399,7 @@ Việc mở listener và HTML report trong video (yêu cầu số 9 trong `demo/
 ## Prompt099 – Claude Code (claude-opus-5-5)
 
 - **Prompt sent:** 22:41 30/11/2026
-- **Output received:** 22:42 30/11/2026 (UNFINISHED – run the skill again after this turn to complete)
+- **Output received:** 22:43 30/11/2026
 - **Feature / step:** Prompt log
 - **Purpose:** Ghi log các prompt của phiên này bằng skill logging-ai-prompts
 - **Prompt (verbatim):**
@@ -7410,7 +7410,7 @@ Việc mở listener và HTML report trong video (yêu cầu số 9 trong `demo/
 
 - **AI output (verbatim):**
 
-```text
+````text
 Bash Find newest session transcripts
 My session is `c1c8d611…` (it matches the scratchpad path). The newest transcript belongs to the parallel Task 2 session, so I'll log only my own. Previewing:
 Bash Preview prompts to log from this session
@@ -7419,7 +7419,54 @@ Bash Read extract_prompts options
 Bash Read how unfinished turns are detected
 Bash Preview with unfinished turns included
 Bash Append entries and show TODO fields
+Now I'll fill the TODO fields of the 7 new entries:
+Bash Fill TODO fields for new entries
+The remaining "TODO" is just text quoted inside an output, so it stays. Next I'll add the prompt numbers to my two AI-02 rows (#29, #34), using the times from the log:
+Bash Read sent/received times of entries
+Row #34 has wrong times (it says 21:20 → 22:25; the log shows 22:01 → 22:20), so I'm correcting that while adding the prompt numbers:
+Bash Link prompts in AI-02, commit and push
+Committed and pushed. Last step is the self-review against the skill's rubric:
+Bash Read logging skill rubric
+Tôi đã ghi log 7 prompt của phiên này (Prompt093–Prompt099) vào `prompt_log.md`, rồi commit và push (`d838091`).
+
+| Entry | Gửi | Bước | Ghi vào |
+| --- | --- | --- | --- |
+| Prompt093 | 20:47 | Task 2: tính số liệu (lượt này bị dừng giữa chừng, ghi `UNFINISHED`) | `analysis/stats/` |
+| Prompt094 | 20:47 | Task 2: "tiếp tục" tính số liệu | `analysis/stats/`, AI-02 #29 |
+| Prompt095 | 21:55 | Task 1: video đã edit chưa | Trả lời trong chat |
+| Prompt096 | 21:58 | Task 1: gom 1 video hay 3 clip | PLAN.md |
+| Prompt097 | 22:01 | Task 1: dựng video | `~/Videos/hw05/task1/`, PLAN.md, AI-02 #34 |
+| Prompt098 | 22:41 | Task 1: có cần chèn ảnh report Stress | Trả lời trong chat |
+| Prompt099 | 22:41 | Lệnh ghi log này | `prompt_log.md` |
+
+- **Chỉ log phiên này:** transcript mới nhất là của phiên Claude đang làm Task 2 song song, nên tôi không đụng vào.
+- **Nối số prompt vào AI-02:** dòng #29 giờ ghi Prompt093–Prompt094. Dòng #34 ghi Prompt097, và tôi đã sửa lại giờ cho đúng log (22:01 → 22:20; trước đó ghi nhầm 21:20 → 22:25).
+- **Cần làm sau:** Prompt099 đang ghi dở vì lượt này chưa xong. Lần sau chạy `/logging-ai-prompts`, mục này sẽ tự được cập nhật tại chỗ, giữ nguyên số.
+
+| ID | Score | Evidence | Action |
+| --- | --- | --- | --- |
+| LOG-1 | 2 | Liệt kê 7 prompt, ghi đúng 7 (Prompt093–Prompt099), không trùng | – |
+| LOG-2 | 2 | Transcript `c1c8d611…` khớp thư mục scratchpad của phiên này, đều là HW05 ngày 30/11 | – |
+| LOG-3 | 2 | Prompt và output do script chèn nguyên văn | – |
+| LOG-4 | 2 | Giờ UTC+7 dạng `HH:MM dd/mm/yyyy`; lúc nhận không sớm hơn lúc gửi (Prompt093 gửi và nhận cùng 20:47) | – |
+| LOG-5 | 2 | Tiếp sau Prompt092 của phiên kia, không đánh số lại; cột "Used in" không nhắc số chưa ghi | – |
+| LOG-6 | 2 | Prompt093 và Prompt099 ghi bằng `--include-incomplete`, có dấu `UNFINISHED` | Chạy lại skill sau lượt này |
+| LOG-12 | N/A | Không có prompt nào bạn bảo không ghi log | – |
+| LOG-7 | 2 | Đã điền Feature / step, Purpose, Used in cho cả 7 mục | – |
+| LOG-8 | 2 | Không yêu cầu ảnh chụp phiên làm việc | – |
+| LOG-9 | N/A | Không dùng tool ngoài Claude Code trong phiên này | – |
+| LOG-10 | 2 | Chỉ đọc transcript qua `extract_prompts.py` | – |
+| LOG-11 | 2 | Tôi tự commit `d838091` và push theo quy tắc của HW05 (scope `[forms]`, thay cho format `docs (ai):` của skill) | – |
+
+**Gate: passed**
+
+**Commit gợi ý:** chỉ cần nếu bạn sửa gì trong log:
+```bash
+git -C /home/hg/source/software-testing/week05 add prompt_log.md
+git -C /home/hg/source/software-testing/week05 commit -m "[forms] <what you changed in the prompt log>"
+git -C /home/hg/source/software-testing/week05 push
 ```
+````
 
 - **Used in:** `prompt_log.md` Prompt093–Prompt099
 
@@ -8704,5 +8751,362 @@ Mình đã đăng cả hai lên repo nhóm bằng tài khoản `thhuon`, sau khi
 ```
 
 - **Used in:** issue nhóm #119, bình luận #14; `bugs/BUG_REPORT.md`, report §9, README; AI-02 #37
+
+---
+
+## Prompt119 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 22:43 30/11/2026
+- **Output received:** 22:46 30/11/2026
+- **Feature / step:** Task 1 – Video demo (skill recording-test-demo-videos)
+- **Purpose:** Viết lời thuyết minh tiếng Việt cho video Task 1 để SV thu âm, không quá kỹ thuật, đủ yêu cầu đề
+- **Prompt (verbatim):**
+
+```text
+viết narration để tôi ghi âm rồi bạn lồng tiếng vào video, chú ý lời thoại ko quá kĩ thuật, và đáp ứng đủ các yêu cầu của đề bài
+ko commit và push file lời thoại lên git, xóa file khi lồng tiếng xong
+```
+
+- **AI output (verbatim):**
+
+```text
+Skill
+Bash Read Load parameters and CSV data files
+Next, the start and end of each scene in the finished video, so I can size each paragraph to fit its scene:
+Bash List scene windows in the final video
+I have everything I need. Writing the narration into `demo/` (that folder is git-ignored, so it won't be committed):
+Write /home/hg/source/software-testing/week05/demo/narration_task1.vi.md
+Bash Confirm ignore and AI-02 numbering
+Bash Check who owns Artifact #35
+#35 belongs to the other session. Since the narration is part of the same video step, I'll add it to my own row #34 instead of taking a new number:
+Bash Update AI-02 row #34 with narration, commit
+Bash Read video skill rubric
+My own rubric flags one problem: I labelled the paragraphs with codes like L1/S2/P3, which goes against your "gọi tên, không dùng mã" rule. Renaming them to "Load – đoạn 1" etc.:
+Bash Replace paragraph codes with names
+Lời thuyết minh đã viết xong, tại [demo/narration_task1.vi.md](demo/narration_task1.vi.md). Thư mục `demo/` bị git bỏ qua nên file này không commit hay push; tôi sẽ xóa sau khi lồng tiếng xong.
+
+**Nội dung:**
+- **22 đoạn** cho 3 phần (Load 8, Stress 7, Spike 7). Mỗi đoạn ghi thời điểm bắt đầu trong video, cảnh đang chiếu và thời lượng tối đa để lời không lấn sang cảnh sau. Các đoạn rất ngắn (ví dụ "Load – đoạn 1" 16 giây, "Spike – đoạn 5" 13 giây) đã tính để đọc bình thường vẫn vừa.
+- **Lời không quá kỹ thuật:** không nói "p95" hay "throughput", mà nói "số request mỗi giây", "thời gian phản hồi trung bình", "mili giây". Các kết luận cũng nói thành lời thường, ví dụ "hệ thống chậm đi chứ không gãy", "chưa hồi phục về mức ban đầu, nhưng người dùng thật khó nhận ra".
+- **Số liệu:** con số nào cũng có trên màn hình hoặc trong report, và khớp kết luận bạn đã duyệt ở `stress.md` và `spike.md`.
+- **Đủ yêu cầu đề (§6 Task 1, §11):** cuối file có bảng đối chiếu, gồm:
+  - luồng W6 phủ đủ 3 nhóm endpoint;
+  - dữ liệu từ CSV;
+  - thông số chọn cho từng kịch bản;
+  - 3 cách xem kết quả khác nhau (Summary Report, Aggregate Report, Response Time Graph);
+  - tên plan, file `.jtl` và HTML report;
+  - khóa tài khoản: đếm được 0 nên chỉ cần khởi động lại backend;
+  - JMeter và htop cùng khung hình.
+- **Giới hạn được nói rõ:** JMeter và backend chạy chung một máy ("Load – đoạn 6").
+
+**Cách thu:**
+- Thu 3 file `load.m4a`, `stress.m4a`, `spike.m4a`, lưu vào `~/Videos/hw05/task1/voice/`.
+- Nghỉ khoảng 2 giây giữa các đoạn. Đọc sai thì dừng 3 giây rồi đọc lại cả đoạn đó; tôi sẽ lấy lần đọc cuối.
+- Có thể đổi chữ cho dễ nói, miễn giữ nguyên số liệu.
+
+**Sau khi bạn thu xong**, tôi sẽ:
+1. chép lời nói ra chữ ngay trên máy bằng faster-whisper để tìm chỗ bắt đầu từng đoạn;
+2. đặt mỗi đoạn vào đúng thời điểm của cảnh, và nếu đoạn nào dài hơn cảnh thì giữ khung hình cuối của cảnh cho đến hết lời;
+3. ghép âm thanh vào video, rồi xóa file lời thoại.
+
+Trước khi cài faster-whisper (vào scratchpad, không cài toàn máy), tôi sẽ hỏi bạn.
+
+**Đã ghi lại:** lời thoại được thêm vào dòng AI-02 #34 (cùng bước dựng video, commit `b08f11f`), vì số #35 đã được phiên Task 3 song song dùng.
+
+Ban đầu tôi đánh nhãn các đoạn bằng mã kiểu L1, S2, P3; đã đổi thành "Load – đoạn 1", "Stress – đoạn 2"… theo quy tắc gọi tên thay vì mã của bạn.
+
+**Bạn cần quyết định:** có muốn chèn 2 ảnh report Stress vào video không. Nếu không chèn, câu cuối của "Stress – đoạn 7" ("Kết quả Stress mình xem bằng Aggregate Report, ảnh chụp có trong báo cáo") đã đủ. Tôi đề xuất không chèn.
+```
+
+- **Used in:** `demo/narration_task1.vi.md` (file tạm, git-ignored, đã xóa sau khi lồng tiếng); AI-02 Artifact #34
+
+---
+
+## Prompt120 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 23:17 30/11/2026
+- **Output received:** 23:29 30/11/2026
+- **Feature / step:** Task 1 – Video demo (skill editing-demo-videos)
+- **Purpose:** Kiểm 3 file thu âm của SV và lồng tiếng vào video Task 1
+- **Prompt (verbatim):**
+
+```text
+không chèn ảnh, tôi đã up các file ghi âm trong mục Downloads, check các file đó và ghép vào video
+```
+
+- **AI output (verbatim):**
+
+```text
+Bash List recent files in Downloads
+Bash Copy recordings and probe audio levels
+Bash Read transcribe.py usage and check model cache
+Bash Locate a cached whisper model
+The `small` model is cached too. Transcribing all 3 files on the CPU, entirely on this machine:
+Bash Transcribe the three narration files locally
+While that runs, I'll map the pauses in each recording to see how the paragraphs are spaced:
+Bash Detect pauses in each recording
+Bash Per-second loudness of the Load recording
+That loudness readout is cumulative, so it doesn't help. I'll wait for the transcripts instead; they give each sentence with its timestamps.
+Bash Show Load transcript
+Bash Show Stress and Spike transcripts
+The transcripts are good enough to align by. Even with the different order, the content covers the whole script. I'll first find the pause structure inside each file, so long pauses can be shortened:
+Bash Tune silence detection threshold
+Bash Histogram of 0.1 s loudness in Load audio
+Bash Frames of Load identity scene
+Read /tmp/claude-1000/-home-hg-source-software-testing/c1c8d611-8b73-4f78-9477-879e880e61ad/scratchpad/vid/l_id.png
+Write /tmp/claude-1000/-home-hg-source-software-testing/c1c8d611-8b73-4f78-9477-879e880e61ad/scratchpad/vid/align.py
+Bash Run the narration alignment
+Bash Put part intros on title cards and re-align
+Bash Fix first-chunk guard and re-align
+Bash Fix hold label and re-align
+Bash Normalize narration and build the voiced video
+While it builds: the transcript shows a few places where you may have misspoken. The speech recognition can mishear too, so you'll need to listen to confirm. I'll list them with their times once the video is done.
+```
+
+- **Used in:** `~/Videos/hw05/task1/task1_demo_voice.mp4` (không commit); AI-02 Artifact #34
+
+---
+
+## Prompt121 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 23:38 30/11/2026
+- **Output received:** 23:40 30/11/2026
+- **Feature / step:** Task 1 – Video demo
+- **Purpose:** Hỏi tiến độ dựng video có tiếng
+- **Prompt (verbatim):**
+
+```text
+xong chưa
+```
+
+- **AI output (verbatim):**
+
+```text
+Bash Check voiced build progress
+Chưa xong hẳn. Cả 69 đoạn hình đã dựng xong; bước cuối là ghép các đoạn, thêm giọng và phụ đề, còn khoảng 2–3 phút nữa. Khi xong tôi sẽ kiểm tra hình, tiếng và độ khớp rồi báo bạn.
+Bash Check voiced video streams and audio level
+Bash Grab frames at narration anchor points
+Read /tmp/claude-1000/-home-hg-source-software-testing/c1c8d611-8b73-4f78-9477-879e880e61ad/scratchpad/vid/vcheck.png
+Bash Transcribe suspected slip snippets in the final video
+Bash Delete narration script and intermediate WAV
+Now updating the AI-02 row #34, which is the same video step:
+Bash Update AI-02 row #34 with dubbing, commit, push
+Video Task 1 đã có giọng của bạn:
+
+`/home/hg/Videos/hw05/task1/task1_demo_voice.mp4` — dài 27:36, 1920×1080, 99 MB, kèm phụ đề tiếng Việt.
+
+Tôi chỉ kiểm bằng mắt khung hình tại 31 chỗ bắt đầu đoạn lời, cảnh nào cũng đúng. Tôi không nghe được video, nên bạn cần xem lại một lượt trước khi đăng, nhất là 4 chỗ dưới đây.
+
+**Cách ghép:** tôi chép 3 file thu âm ra chữ ngay trên máy (bằng faster-whisper, không gửi ra ngoài), rồi cắt thành 36 khúc và đặt mỗi khúc vào đúng cảnh nó nói tới.
+- Lời giới thiệu mỗi phần đặt trên thẻ "1. Load", "2. Stress", "3. Spike".
+- Đoạn bạn nói về `whoami`, `hostname`, `date` được chuyển về cảnh kiểm tra danh tính ở đầu mỗi phần (trong bản thu bạn nói đoạn này sau phần chuẩn bị).
+- Chỗ nào lời dài hơn cảnh, tôi giữ khung hình cuối của cảnh cho đến hết lời, không cắt lời và không tua. Tổng thời gian hình đứng yên là 4:07, phần lớn trên thẻ tiêu đề (1:23) và màn hình danh tính (khoảng 45 s).
+- Khoảng lặng dài hơn 1,2 s được rút còn 0,6 s, và âm lượng đã chuẩn hóa.
+
+**4 chỗ có thể nói nhầm số** (máy nhận dạng giọng cũng có thể nghe sai). Phụ đề trên hình vẫn ghi đúng số:
+
+| Thời điểm | Máy nghe được | Đúng là |
+| --- | --- | --- |
+| 6:08 | "thời gian phản hồi trung bình khoảng 20 … giây" | khoảng 2 mili giây |
+| 13:48 | "giảm xuống khoảng 140 người" | 140 request mỗi giây |
+| 15:02 | "đứng ở gần khoảng 150 người dùng" | 150 request mỗi giây |
+| 25:43 | "tổng kết là 33.177 mẫu" | 33 137 mẫu |
+
+Nếu đúng là nói nhầm, bạn chỉ cần thu lại từng câu đó; tôi sẽ thay đúng chỗ, không phải dựng lại cả video.
+
+**Dọn dẹp và ghi lại:**
+- File lời thoại `demo/narration_task1.vi.md` đã xóa như bạn dặn, và không lần nào được commit.
+- Tôi giữ lại `narration.m4a`, các danh sách đoạn cắt và bản video không tiếng `task1_demo.mp4` để sửa nếu cần. Bản thu gốc trong Downloads vẫn nguyên.
+- Phần lồng tiếng đã được thêm vào dòng AI-02 #34 (commit `9877b1f`).
+
+**Còn lại phía bạn:** nghe lại 4 chỗ trên, rồi đăng video lên YouTube ở chế độ Unlisted và mở thử link trong cửa sổ ẩn danh. Khi có link, tôi sẽ điền vào README và bảng kiểm bản dựng cuối.
+```
+
+- **Used in:** Câu trả lời trong chat; không thay đổi file
+
+---
+
+## Prompt122 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 23:47 30/11/2026
+- **Output received:** 23:47 30/11/2026
+- **Feature / step:** Task 1 – Video demo
+- **Purpose:** SV giữ nguyên lời thu (phụ đề đúng số); hỏi thư mục chứa video
+- **Prompt (verbatim):**
+
+```text
+chắc ko cần thu lại đâu, sub đúng là được, video hiện tại bạn đang để ở folder nào
+```
+
+- **AI output (verbatim):**
+
+```text
+Video đang ở thư mục `/home/hg/Videos/hw05/task1/`. File để đăng là:
+
+`/home/hg/Videos/hw05/task1/task1_demo_voice.mp4` (27:36, có giọng của bạn và phụ đề)
+
+Trong cùng thư mục còn:
+- `task1_demo.mp4`: bản không tiếng, chỉ có phụ đề. Không cần đăng bản này.
+- `voice/`: bản chép 3 file thu âm của bạn và phần chữ máy chép ra.
+- `narration.m4a`, `segments_voice.tsv`, `segments.tsv`: dùng để dựng lại nếu cần.
+
+Thư mục này nằm ngoài repo nên không bị commit. Bạn đăng `task1_demo_voice.mp4` lên YouTube ở chế độ Unlisted rồi gửi tôi link, tôi sẽ điền vào README.
+```
+
+- **Used in:** Câu trả lời trong chat; AI-02 Artifact #34
+
+---
+
+## Prompt123 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 00:20 01/12/2026
+- **Output received:** 00:21 01/12/2026
+- **Feature / step:** Task 1 – Video demo
+- **Purpose:** Kiểm lại video đã ghép đủ 3 phần, timeline, điền link YouTube
+- **Prompt (verbatim):**
+
+```text
+tại sao lại còn có một folder của load riêng nữa, hãy check lại là bạn đã ghép các phần lại thành video này rồi đúng ko
+cung cấp timeline cho video 
+link video nè https://youtu.be/INXnOJJBzrs
+```
+
+- **AI output (verbatim):**
+
+````text
+Bash Compare load folder and sources of final video
+Bash List scene start times of voiced video
+Now I'll find where the video link goes in the README and the report:
+Bash Find video link placeholders
+Bash Read README and report video sections
+Bash Add video link and timeline to README and report
+The Wi-Fi mask time (≈ 6:06) matches segment 16 of the voiced video. Committing:
+Bash Commit link and update AI-02 row
+Có, video này đã ghép đủ cả 3 phần. Tôi kiểm lại nguồn của từng đoạn trong `task1_demo_voice.mp4`: 25 đoạn Load, 19 đoạn Stress và 22 đoạn Spike, đều cắt thẳng từ 3 file quay gốc của bạn, cộng 3 thẻ tiêu đề. Ở các mốc 0:00, 9:35 và 19:38 có đúng thẻ "1. Load", "2. Stress", "3. Spike".
+
+**Thư mục `~/Videos/hw05/load/`** là bản nháp cũ chỉ có phần Load, dựng lúc 03:14 ngày 30/11 trước khi quay Stress và Spike. Video cuối không dùng gì từ thư mục đó. Nếu bạn muốn, tôi xóa nó để khỏi nhầm.
+
+**Timeline** (dán được vào phần mô tả YouTube, YouTube sẽ tự tạo mốc bấm được):
+
+```
+0:00 1. Load – giới thiệu
+0:24 Kiểm tra danh tính (whoami, hostname, date), khởi động lại backend
+1:12 Tìm PID backend, mở htop, kiểm tra thư mục kết quả trống
+2:02 Chạy chính thức Load bằng JMeter CLI
+2:15 Tăng lên 50 người dùng; giải thích luồng W6, 3 nhóm endpoint, dữ liệu CSV
+3:46 Tải ổn định: 13–14 request/s, 0 lỗi
+7:44 Kết thúc: 4 756 mẫu, 0 lỗi; đếm đăng nhập bị khóa = 0
+8:14 HTML report
+8:42 Summary Report (cách xem kết quả của Load)
+9:35 2. Stress – giới thiệu
+10:12 Kiểm tra danh tính, khởi động lại backend, htop, thư mục trống
+12:09 Chạy chính thức Stress: 5 bậc, mỗi bậc thêm 20 người dùng
+12:45 Bậc 1 – 20 người dùng
+13:32 Bậc 2 – 40 người dùng (điểm bão hòa)
+14:52 Bậc 3 – 60 người dùng
+16:12 Bậc 4 – 80 người dùng
+17:32 Bậc 5 – 100 người dùng
+18:52 Kết thúc: 67 351 mẫu, 0 lỗi; đếm đăng nhập bị khóa = 0
+19:38 3. Spike – giới thiệu
+20:10 Kiểm tra danh tính, khởi động lại backend, htop, thư mục trống
+21:07 Chạy chính thức Spike: 5 người dùng nền
+22:10 Đợt tăng vọt: thêm 95 người dùng trong 30 giây
+22:46 Sau đợt tăng vọt: còn 5 người dùng, chậm hơn trước
+25:39 Kết thúc: 33 137 mẫu, 0 lỗi; đếm đăng nhập bị khóa = 0
+26:03 Response Time Graph (cách xem kết quả của Spike)
+26:42 HTML report và kết luận
+```
+
+**Đã điền link `https://youtu.be/INXnOJJBzrs`** vào hai chỗ:
+- README §2: kèm độ dài 27:36.
+- `HW05_Report.md` §10: kèm timeline bản tiếng Anh và đoạn ghi rõ video đã được cắt, làm chậm và giữ khung hình thế nào, để người chấm thấy minh bạch.
+
+Đã commit và push (`f741689`), dòng AI-02 #34 cũng đã ghi link (`84c8e35`).
+
+Bạn nhớ mở thử link trong cửa sổ ẩn danh để chắc người khác xem được (chế độ Unlisted). Ô link video skill trong README và report vẫn để trống, chờ video thứ hai.
+````
+
+- **Used in:** README §2, `HW05_Report.md` §10 (commit f741689); AI-02 Artifact #34 (commit 84c8e35)
+
+---
+
+## Prompt124 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 00:22 01/12/2026
+- **Output received:** 00:22 01/12/2026
+- **Feature / step:** Task 1 – Video demo
+- **Purpose:** Xóa thư mục bản nháp Load cũ; timeline tiếng Anh cho mô tả YouTube
+- **Prompt (verbatim):**
+
+```text
+xóa folder load đi
+timeline bằng tiếng anh
+```
+
+- **AI output (verbatim):**
+
+````text
+Bash Delete the old Load draft folder
+Đã xóa thư mục `~/Videos/hw05/load/` (bản nháp Load cũ, 4 file). Trong `~/Videos/hw05/` giờ chỉ còn `task1/`.
+
+Timeline bằng tiếng Anh để dán vào mô tả YouTube:
+
+```
+0:00 1. Load – introduction
+0:24 Identity check (whoami, hostname, date), backend restarted
+1:12 Backend PID, htop on the backend, results folders checked empty
+2:02 Official Load run with JMeter CLI
+2:15 Ramp-up to 50 users; W6 workflow, 3 endpoint groups and CSV data explained
+3:46 Steady load: 13–14 requests/s, 0 errors
+7:44 End: 4,756 samples, 0 errors; locked-out logins (403) = 0
+8:14 HTML report
+8:42 Summary Report (Load report view)
+9:35 2. Stress – introduction
+10:12 Identity check, backend restarted, htop, empty results folders
+12:09 Official Stress run: 5 steps, +20 users per step
+12:45 Step 1 – 20 users
+13:32 Step 2 – 40 users (saturation point)
+14:52 Step 3 – 60 users
+16:12 Step 4 – 80 users
+17:32 Step 5 – 100 users
+18:52 End: 67,351 samples, 0 errors; locked-out logins (403) = 0
+19:38 3. Spike – introduction
+20:10 Identity check, backend restarted, htop, empty results folders
+21:07 Official Spike run: 5 base users
+22:10 Burst: 95 more users for 30 s
+22:46 After the burst: back to 5 users, slower than before
+25:39 End: 33,137 samples, 0 errors; locked-out logins (403) = 0
+26:03 Response Time Graph (Spike report view)
+26:42 HTML report and conclusion
+```
+
+Timeline này khớp với bản tiếng Anh đã có trong `HW05_Report.md` §10.
+````
+
+- **Used in:** Câu trả lời trong chat; xóa `~/Videos/hw05/load/` (ngoài repo)
+
+---
+
+## Prompt125 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 00:51 01/12/2026
+- **Output received:** 00:51 01/12/2026 (UNFINISHED – run the skill again after this turn to complete)
+- **Feature / step:** Prompt log
+- **Purpose:** Ghi log các prompt của phiên này bằng skill logging-ai-prompts
+- **Prompt (verbatim):**
+
+```text
+ghi log prompt cho phiên này
+```
+
+- **AI output (verbatim):**
+
+```text
+Bash Preview new prompts of this session
+Ghi 7 prompt mới (Prompt119–Prompt125) và cập nhật lại Prompt099, mục đang ghi dở từ lần log trước:
+Bash Write log entries and list TODO fields
+```
+
+- **Used in:** `prompt_log.md` Prompt119–Prompt125, cập nhật Prompt099
 
 ---
