@@ -54,7 +54,7 @@ Recorded, not judged: <as the tester decides>.
 | Iterations | | | |
 | Command | | | |
 
-**Result** – run on <date, first – last sample>, <iterations>, <errors>; values from the HTML report, *Statistics*, *95th pct*:
+**Result** – run on <date, first – last sample>, <iterations>, <errors>; values from `jtl_stats.py` (command: …), checked against the HTML report, *Statistics*, *95th pct*:
 
 | Label | Samples | p95_base (ms) | Max (ms) |
 | --- | ---: | ---: | ---: |

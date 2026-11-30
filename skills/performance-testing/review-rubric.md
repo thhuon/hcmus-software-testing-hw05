@@ -65,7 +65,7 @@ Scoring, gate and output as in [../review-rubric-shared.md](../review-rubric-sha
 | # | M/S | Criterion | How to check |
 | ---: | --- | --- | --- |
 | 1 | M | Fresh backend, 1 thread, no think-time, the decided iterations | Command in the design file; samples per label = iterations |
-| 2 | M | p95 from the report's Statistics table (or the analysis script) | Values per label with the run's first / last sample time |
+| 2 | M | p95 from the analysis script, checked against the report | Values per label with the script command and the run's first / last sample time; the same as the report's *95th pct* |
 | 3 | M | Result in the scenario design file | Not in the workflow file |
 
 ## Official run

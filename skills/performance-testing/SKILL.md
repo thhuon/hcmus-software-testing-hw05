@@ -132,7 +132,7 @@ Write each finding into `What the AI got wrong or missed | Why (prompt quality /
 
 ## Baseline
 
-Restart the backend. Run the plan with 1 thread, no think-time and the decided number of iterations, into a new, empty scratch folder, with the HTML report (`-e -o`). For each label, record `p95_base` from the report's *Statistics* table, column *95th pct* (`analyzing-performance-results`' script gives the same values), plus the time of the first and the last sample. The baseline changes the state (e.g. passwords), so restart the backend before the official run.
+Restart the backend. Run the plan with 1 thread, no think-time and the decided number of iterations, into a new, empty scratch folder, with the HTML report (`-e -o`). For each label, record `p95_base` from the script of analyzing-performance-results (`jtl_stats.py` on the baseline `.jtl`, with the project's label filter; write the command), plus the time of the first and the last sample. Cross-check: the report's *Statistics* table, column *95th pct*, shows the same values; a difference means a wrong filter or file, so find it before going on. The baseline changes the state (e.g. passwords), so restart the backend before the official run.
 
 ## Official run
 
