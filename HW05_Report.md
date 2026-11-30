@@ -247,17 +247,53 @@ Soak run, 20 threads, `think_scale` 0.02 (the maximum stable load of Stress), 15
 
 <!-- From analysis/ai_analysis.md and analysis/ai_analysis_review.md. -->
 
+**How the AI got the data.** A new Claude Code session (`claude-opus-5-5`) was started in a folder outside the repository (`~/hw05-ai-analysis`), so it loaded none of the project's instructions, skills or memory. It received the four raw `.jtl` files and the Soak resource log (byte-identical to the repository files), the four plans, the CSV data, the backend code, the hardware report and a context file with facts only; **not** the HTML reports, the statistics or the testers' readings. The prompt (Vietnamese) asked for per-label statistics with their method, a reading of each run, the bottlenecks, thresholds and optimisations (Prompt090, 21:03–21:18). Its output is saved verbatim in [analysis/ai_analysis.md](analysis/ai_analysis.md) §2, its scripts in [analysis/ai_session/](analysis/ai_session/). The review is in [analysis/ai_analysis_review.md](analysis/ai_analysis_review.md); every correct value there cites a `jtl_stats.py` command on the raw logs or [analysis/review_checks.py](analysis/review_checks.py). All verdicts below were decided by the student on 30/11/2026.
+
+**Result in one line:** the AI computed the raw numbers correctly (samples, errors, mean and max equal the statistics in every row of the four runs; percentiles within 4.8 ms, except where noted), wrote its own Python to do it, but misread nine points, one of them its main causal claim.
+
 ### 7.1 Thresholds suggested by the AI
+
+| # | AI threshold | Verdict | Reason (short; full text in the review §1) |
+| --- | --- | --- | --- |
+| T1 | p95 at the expected load: `01` ≤ 50, `02`/`07` ≤ 35, `03`–`05` ≤ 20, `06` ≤ 5 ms | Too loose; reason not supported | 4–10 × the measured Load p95 (2–6 ms); loosened because of the "~10k commits" claim that §7.2 row 3 disproves |
+| T2 | Soak p95 per label ≈ 1.1 × the worst 60 s window | Only a regression baseline | Derived from the run it would judge; accepts p95 ≈ 0.25 s, while the stable window is ≤ 100 ms |
+| T3 | 0 % errors in Load / Soak, < 0.1 % in Stress / Spike | Accept | 0 failed samples in all runs |
+| T4 | ≥ 14 req/s at 50 users | Accept, says little | 14.27 of 14.28 req/s offered; far below capacity |
+| T5 | ≥ 140 req/s at 40–100 threads; plan production ≤ 120 req/s | Accept for this code and machine | Stress steps 2–5: 143.5–147.0 req/s |
+| T6 | p95 ≤ 2.0 s, max < 5 s at 100 threads | Only a "no break" guard | Step 5: p95 1 499 ms; 20 × the 100 ms limit |
+| T7 | Spike: 0 errors, burst p95 ≤ 250 ms, back to the *post*-burst plateau within 10 s | Accept the error and burst limits; reject the recovery limit | The project compares with the *pre*-burst level; by that criterion the system did not recover (5 → 30 ms) |
+| T8 | RSS ≤ 128 MB, retained growth ≤ 0.5 MB/min, CPU p95 ≤ 50 % | Accept RSS and CPU; growth not measurable | RSS max 108.6 MB, CPU max 38 %; RSS moves with swapping |
 
 ### 7.2 Misinterpretations (correct value from the `.jtl`)
 
 | # | AI statement | Correct value (from `.jtl`) | Why the AI was wrong |
 | --- | --- | --- | --- |
+| 1 | Its nearest-rank percentiles "can differ by about 1 ms" from the HTML report; Stress step 5 `06` p99 "401 ms" | 473.24 ms with the dashboard method (`--from 340 --to 400`): 72 ms apart in a sparse tail | Model limitation |
+| 2 | "Stress: saturation at the first step" | Step 2 (40 threads): 266.1 → 143.5 → 146.5 → 147.0 → 145.1 req/s; the drop inside step 1 is a change over time at constant threads | Model limitation |
+| 3 | The slow state starts "after ≈ 10.4k write requests"; a longer Load run would switch "after ≈ 21 min" | Not a count threshold: the base-only control run made 10 582 write requests without changing state; the probe changed after 14 694 ([results/checks/](results/checks/)) | Data characteristic (count and time confounded in the runs the AI had) |
+| 4 | The state change "halves capacity from ≥ 742 to ~150 req/s" | A fall of ≈ 80 % (÷ 4.9) | Model limitation |
+| 5 | Soak "throughput falls 42 %" | 275.2 → 134.0 req/s = ≈ 51 %; the 42 % includes the ramp-up | Model limitation |
+| 6 | "1,147 of 1,212 `04` samples started with no write in flight" | 807 with none; 1 147 is the AI script's bucket 0–9 | Model limitation |
+| 7 | RSS "flat at 101–103 MB until ~20:06", "+3.4 MB retained … matches the carts" | RSS fell 102.6 → 64.6 MB at 20:00:38 for 16 s (swap almost full); retained growth cannot be read from RSS here | Model limitation |
+| 8 | "Maximum stable request rate: 133.8 req/s" | Right rate, but at p95 249 ms; no stable window by the project's definition | Prompt quality (no definition of "stable" in the prompt) |
+| 9 | Throughputs per window / per label (e.g. burst 598.3 req/s) | Not comparable with the report (576.2 req/s, own span); the method was stated | Prompt quality |
+
+Kinds of misreading looked for (the skill's check table): average vs percentile, label vs total, setUp rows counted, units and fields, users vs samples – not found; time span (rows 5, 9), claimed trend (rows 2, 3, 7) and percentile method (row 1) – found.
 
 ### 7.3 Proposed optimizations: feasible or hallucinated
 
 | # | Optimization proposed by the AI | Verdict | Reasoning (backend code / SQLite / Node.js) |
 | --- | --- | --- | --- |
+| O1 | WAL + `synchronous=NORMAL` + `busy_timeout` (`database.js:14`) | **Feasible, effect confirmed** | No `PRAGMA` in the code; the driver defaults are the rollback journal with `synchronous` FULL. Paired 180 s check on copies of the backend: unchanged copy dropped at 121 s (write labels p95 197–317 ms), WAL copy no drop, p95 14–19 ms, disk writes 7.0 → 1.1 MB/s ([results/checks/](results/checks/) `o1_*`) |
+| O2 | Skip the no-op `UPDATE` on a successful login (`server.js:47–50`) | Feasible; gain not measured | The `UPDATE` runs on every login and takes a turn on the single connection; the condition keeps the behaviour |
+| O3 | `forgot-password` as one `UPDATE … WHERE email` (`server.js:70–84`) | Feasible, with a behaviour change | Saves one turn on the connection; `email` is not unique, so all duplicate rows would get the code |
+| O4 | A read-only connection for the reads, only with WAL; no pool, no clustering | Feasible with O1; one reason wrong | WAL readers do not wait for the writer; a pool adds no write capacity. Wrong detail: the driver sets `busy_timeout` 1 000 ms by default |
+| O5 | Clear the cart after checkout (`server.js:306`) | Feasible; not a fix for a slow label | `userCarts` only grows (`server.js:14`, `:293`); `06` is the fastest label |
+| O6 | Index `users(email)` | Not applicable to the measured problem | 102 rows; reads take 1–2 ms when not queued |
+| O7 | Parameterize the search (`server.js:144`) | Not applicable as a performance change (a security fix) | SQL built by concatenation; 5 products, `04` p50 1 ms |
+| R1–R3 | Rejected by the AI: larger thread pool, caching, Node clustering | Rejections correct | One connection runs one statement at a time; reads are slow only behind writes; clustering adds writers and would also split the in-memory carts |
+
+No proposal is hallucinated: the AI itself judged the two classic traps of the brief (a connection pool for a single-file database, an index as the fix) correctly.
 
 ## 8. Continuous performance-testing proposal (Task 3)
 
@@ -358,17 +394,52 @@ Other limitations: the model is a proposal, not an implemented pipeline (no CI w
 
 <!-- Summary of bugs/BUG_REPORT.md. -->
 
+No issue has been filed for HW05 yet ([bugs/BUG_REPORT.md](bugs/BUG_REPORT.md) is empty; step "Bug" of PLAN.md, rules in CLAUDE.md "Bug reports": the HW02 group repository, labels `hw: HW05`, `kind: performance`). Candidates found by the runs, for the student to decide:
+
+| Candidate | Evidence | Note |
+| --- | --- | --- |
+| The write path of SQLite slows the whole API after ≈ 75–121 s of sustained writes (throughput ≈ 275 → 134–146 req/s, p95 ≈ 7 ms → 0.25–1.5 s) | Stress, Spike and Soak runs (§5–§6); WAL check (§7.3 O1) | Performance issue (`kind: performance`); one connection, rollback journal, `synchronous` FULL |
+| The cart kept in server memory is never cleared after checkout (RSS +0.55 MB/min in the Soak) | Soak resources (§6), `server.js:292–293` | Already reported in HW04 (BUG-13) / group issue #14: comment on the existing issue with the HW05 evidence (CLAUDE.md) |
+| The search builds SQL by concatenation (a `'` returns 500) | `server.js:144`; Load plan review (load.md §4.1) | Functional / security, not performance; check whether a group issue exists first |
+
 ## 10. Demo videos and Agent Skills
 
 | Video | Link | Length | Content |
 | --- | --- | --- | --- |
-| Task 1 demo (JMeter + resource monitor, own Vietnamese narration) | | | |
-| Agent Skill demo | | | |
+| Task 1 demo (JMeter + resource monitor, own Vietnamese narration) | `<YouTube link – SV dán>` | `<SV điền>` | The three official runs (Load, Stress, Spike): JMeter CLI with the 5 s console summary beside `htop -p <backend PID>`, the workflow explained in the voice-over |
+| Agent Skill demo | `<YouTube link – SV dán>` | `<SV điền>` | The skills used end to end on the read-heavy group of W6 (search + product detail): Load, Stress and Spike plans generated, the Load plan run and its `.jtl` analysed (PLAN.md "Video skill") |
+
+Agent Skills ([skills/README.md](skills/README.md)); they hold no HW05 values (those are in [CLAUDE.md](CLAUDE.md)), so they can be reused on other endpoints:
+
+| Skill | Purpose |
+| --- | --- |
+| [performance-testing](skills/performance-testing/SKILL.md) | One workflow, CSV data, sourced parameters, a generated JMeter plan, the plan review by check runs, baseline, official CLI run; a new scenario from a reviewed plan |
+| [analyzing-performance-results](skills/analyzing-performance-results/SKILL.md) | Statistics from the raw `.jtl` with the dashboard's method (`scripts/jtl_stats.py`), the AI analysis, the misreading hunt and the optimisation check |
+| [recording-test-demo-videos](skills/recording-test-demo-videos/SKILL.md) | Shot list, recording setup and final check of the demo videos (reused) |
+| [git-commit-conventions](skills/git-commit-conventions/SKILL.md) | One commit per step, message format (reused) |
 
 ## 11. AI Critique
 
-See [AI_Critique.md](AI_Critique.md).
+See [AI_Critique.md](AI_Critique.md) (written by the student).
 
 ## 12. Appendix – AI Audit Report
 
 See [AI-02_AI_Audit_Report.md](AI-02_AI_Audit_Report.md), [AI-03_AI_Disclosure_Form.md](AI-03_AI_Disclosure_Form.md), [AI-05_AI_Privacy_Checklist.md](AI-05_AI_Privacy_Checklist.md) and [prompt_log.md](prompt_log.md).
+
+**Submission contents**
+
+| Item | Content |
+| --- | --- |
+| [README.md](README.md) | Summary, self-assessment, links |
+| [HW05_Report.md](HW05_Report.md) · [pdf/](pdf/) | This report and its PDF copy |
+| [test-plans/](test-plans/) | The four plans `23120046_{Load,Stress,Spike,Soak}_<date>.jmx`; [design/](test-plans/design/): workflow, one design and review file per scenario, sources |
+| [data/](data/) | CSV test data (invented accounts, products, orders) |
+| [results/](results/) | Raw `.jtl` of every official run; [results/checks/](results/checks/): the check-run logs the Task 2 review uses |
+| [reports/](reports/) | JMeter HTML dashboard of every official run |
+| [evidence/](evidence/) | Hardware report, JMeter + `htop` screenshots and report views of every run, the Soak resource log |
+| [analysis/](analysis/) | Task 2: statistics, the AI analysis (verbatim), its session files, the review and its check script |
+| [bugs/](bugs/) | Bug report |
+| [scripts/](scripts/) | `monitor-backend.sh` (resource log), `make-users-csv.py` (test accounts) |
+| [skills/](skills/) | The Agent Skills (§10) |
+| [AI-02](AI-02_AI_Audit_Report.md) · [AI-03](AI-03_AI_Disclosure_Form.md) · [AI-05](AI-05_AI_Privacy_Checklist.md) · [prompt_log.md](prompt_log.md) · [AI_Critique.md](AI_Critique.md) | AI-use forms, the prompt log and the AI critique |
+| git log | `git log` of this repository (one commit per step) |
