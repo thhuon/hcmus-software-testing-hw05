@@ -2,7 +2,7 @@
 
 <!-- Stress testing ([SLIDE] p. 20): extreme workloads, to find the breaking point. Test plan: test-plans/23120046_Stress_<YYYYMMDD>.jmx (not generated yet). Method: workflow.md (§4 design principles, §5 account lockout, §6 how the results are judged: saturation point, breaking point, maximum stable load). Every number here is justified with a short name from sources.md, with the SUT code, with a measurement, or is marked "assumption"; a design file is never the source of a number. -->
 
-**How to read the tables.** *AI proposal* = the value proposed in the step "Stress parameters" (agent, 30/11/2026), before the plan is generated. *Final value* = the student's decision; empty until then. A value without an external source is marked **(assumption)** and is listed in the report's limitations. The plan starts from the reviewed Load plan: the samplers, extractors, assertions and timers stay identical; only the thread groups, `think_scale`, the durations and the listener change (workflow.md §4 "One workflow, three load profiles").
+**How to read the tables.** *AI proposal* = the value proposed in the step "Stress parameters" (agent, 30/11/2026), before the plan is generated. *Final value* = the student's decision (30/11/2026: "tôi đồng ý với các đề xuất của bạn", after the parameter review; the decisions are listed in §6). A value without an external source is marked **(assumption)** and is listed in the report's limitations. The plan starts from the reviewed Load plan: the samplers, extractors, assertions and timers stay identical; only the thread groups, `think_scale`, the durations and the listener change (workflow.md §4 "One workflow, three load profiles").
 
 ## 1. Parameters
 
@@ -19,8 +19,16 @@ Run by the agent on 30/11/2026, 08:54–08:56 (+07): a scratch copy of the revie
 | 16 | 17 200 | 0 | 859.0 | 18.2 | 36 | 45 | 92 |
 | 64 | 13 349 | 0 | 646.9 | 97.6 | 243 | 618 | 951 |
 
+Second probe with the resource monitor (parameter review, decision R4), 30/11/2026 09:48:31–09:48:56 (+07): 16 threads, same settings, freshly started backend, `scripts/monitor-backend.sh` on the backend and `pidstat -u` on the JMeter `java` process (12 cores):
+
+| Threads | Samples | Errors | Throughput (req/s) | p95 (ms) | Throughput per 5 s window (req/s) | Backend CPU (%) | JMeter CPU (%) |
+| ---: | ---: | ---: | ---: | ---: | --- | --- | --- |
+| 16 | 16 290 | 0 | 813.5 | 34 | 669 · 811 · 857 · 921 | 87–104 in the first 10 s, then 76–83 (one core = 100 %) | 85–370 while JMeter warms up, then 22–32 |
+
 Reading (proposed):
 
+- **The limit is in the backend, not in the load generator:** the `node` process uses about one core (76–104 %), the JavaScript ceiling of a Node.js process ([NODE]), while JMeter falls to 22–32 % of one core of the 12 after its warm-up. Part of the waiting can also be the single SQLite connection, which runs the queries one after another (`database.js`); the probe does not separate the two.
+- **20 s is short:** the throughput still rises from window to window (669 → 921 req/s, warm-up of both processes), so the capacity is a range, **≈ 810–920 req/s**, not one value.
 - **Capacity ≈ 850 req/s** on this machine: from 4 to 16 threads the throughput stays flat while the response time grows 4× (Little's law: 16 / 0.0182 s ≈ 880 req/s, consistent).
 - **Above it the throughput falls** (647 req/s at 64 threads) and p99 reaches 618 ms. JMeter runs on the same machine, so part of the drop may be the load generator (limitation, CLAUDE.md).
 - **No errors up to 64 threads.** With one fixed account per thread the model is closed: a thread waits for its answer before it sends the next request, so an overloaded backend gives slower answers, not errors, until a request passes the 30 s response timeout. The breaking point may therefore **not be reached** with 100 threads (see decision 2).
@@ -29,59 +37,59 @@ Reading (proposed):
 
 | Parameter | AI proposal | Final value | Justification |
 | --- | --- | --- | --- |
-| How the load is raised | **5 steps of threads**, each step a core Thread Group that starts later and runs until the end of the test (a staircase) | | ISTQB CT-PT §4.2.4: "steps (add 100 virtual users every five minutes)" is a load profile; k6 stress: "Only run stress tests after running average-load tests" (Load is done). Lowering `think_scale` step by step inside one run is not possible: it is a Test Plan *User Defined Variable*, computed once at the start of the test. JMeter 5.6.3 has no stepping thread group without plugins (none installed, CLAUDE.md). Options in decision 1 |
-| Threads per step | 20 | | **Assumption.** Chosen with `think_scale` so that the steps cross the measured capacity (§1.0): see "Offered load" |
-| Number of steps | 5 | | **Assumption.** 5 steps give 2 below, 1 at and 2 above the capacity |
-| Maximum threads | 100 | | **SUT code + data:** one account per thread (`server.js` l. 74 keeps one reset code per account), `data/users.csv` has 100 rows, and `__CSVRead` starts again at the first row after the last one, so a 101st thread would share account 1 |
-| Test accounts | 100 (unchanged) | | Same as above; more threads need more rows in `users.csv` and in the setUp registration (decision 2) |
-| `think_scale` (multiplier) | **0.02** (mean think-time 0.49 s per iteration instead of 24.5 s) | | **Computed** with ISTQB CT-PT §4.2.5 ("System throughput = [number of virtual users] / ([processing time] + [think time])") so that the steps bracket the measured capacity (§1.0). k6 stress: load "higher than what the system experiences on average", "there's no fixed percentage". The value itself is an **assumption**: 0.01 or 0.05 would shift the same steps |
-| Ramp-up of each step | 20 s | | JMeter manual §3.1: "Start with Ramp-up = number of threads" → 20 threads, 20 s |
-| Hold of each step | 60 s | | **Assumption.** At step 1, 60 s give ≈ 2 400 samples per label (279 req/s × 60 s / 7), enough for p95 and p99. The k6 load rule (steady state ≥ 5 × ramp-up) would give 100 s per step and a 600 s run (decision 3) |
-| Step length | 80 s (20 s ramp-up + 60 s hold) | | Computed |
-| Start delay of step i (i = 1 … 5) | (i − 1) × 80 s: 0, 80, 160, 240, 320 s | | Computed |
-| Duration of step i (`ThreadGroup.duration`, includes its ramp-up) | 400 − (i − 1) × 80 s: 400, 320, 240, 160, 80 s | | Computed: every step ends at 400 s, the end of the test |
-| Total duration | 400 s (6 min 40 s) | | Computed: 5 × 80 s |
-| Ramp-down | none: all steps stop together at 400 s | | **Assumption.** k6 stress ends with a ramp-down; the return to normal after a burst is what the Spike scenario measures (workflow.md §6), so it is not repeated here |
-| Loops | unlimited until the duration ends | | Follows from time-based steps |
+| How the load is raised | **5 steps of threads**, each step a core Thread Group that starts later and runs until the end of the test (a staircase) | 5 staircase steps, core Thread Groups (decision 1) | ISTQB CT-PT §4.2.4: "steps (add 100 virtual users every five minutes)" is a load profile; k6 stress: "Only run stress tests after running average-load tests" (Load is done). Lowering `think_scale` step by step inside one run is not possible: it is a Test Plan *User Defined Variable*, computed once at the start of the test. JMeter 5.6.3 has no stepping thread group without plugins (none installed, CLAUDE.md). Options in decision 1 |
+| Threads per step | 20 | 20 (assumption) | **Assumption.** Chosen with `think_scale` so that the steps cross the measured capacity (§1.0): see "Offered load" |
+| Number of steps | 5 | 5 (assumption) | **Assumption.** 5 steps give 2 below, 1 at and 2 above the capacity |
+| Maximum threads | 100 | 100 (decision 2) | **SUT code + data:** one account per thread (`server.js` l. 74 keeps one reset code per account), `data/users.csv` has 100 rows, and `__CSVRead` starts again at the first row after the last one, so a 101st thread would share account 1 |
+| Test accounts | 100 (unchanged) | 100 | Same as above; more threads need more rows in `users.csv` and in the setUp registration (decision 2) |
+| `think_scale` (multiplier) | **0.02** (mean think-time 0.49 s per iteration instead of 24.5 s) | **0.02 (assumption)** (decision R5) | **Computed** with ISTQB CT-PT §4.2.5 ("System throughput = [number of virtual users] / ([processing time] + [think time])") so that the steps bracket the measured capacity (§1.0). k6 stress: load "higher than what the system experiences on average", "there's no fixed percentage". The value itself is an **assumption**: 0.01 or 0.05 would shift the same steps. Pauses of 20–160 ms are not a real user's pace: with 100 accounts the load is raised by shorter pauses instead of more users; at the Load pace (0.29 req/s per user) step 5 equals ≈ 4 900 users. The report states this (decision R5) |
+| Ramp-up of each step | 20 s | 20 s | JMeter manual §3.1: "Start with Ramp-up = number of threads" → 20 threads, 20 s |
+| Hold of each step | 60 s | 60 s (assumption) (decision 3) | **Assumption.** At step 1, 60 s give ≈ 2 400 samples per label (279 req/s × 60 s / 7), enough for p95 and p99. The k6 load rule (steady state ≥ 5 × ramp-up) would give 100 s per step and a 600 s run (decision 3) |
+| Step length | 80 s (20 s ramp-up + 60 s hold) | 80 s | Computed |
+| Start delay of step i (i = 1 … 5) | (i − 1) × 80 s: 0, 80, 160, 240, 320 s | 0, 80, 160, 240, 320 s | Computed |
+| Duration of step i (`ThreadGroup.duration`, includes its ramp-up) | 400 − (i − 1) × 80 s: 400, 320, 240, 160, 80 s | 400, 320, 240, 160, 80 s | Computed: every step ends at 400 s, the end of the test |
+| Total duration | 400 s (6 min 40 s) | 400 s | Computed: 5 × 80 s |
+| Ramp-down | none: all steps stop together at 400 s | none (assumption) | **Assumption.** k6 stress ends with a ramp-down; the return to normal after a burst is what the Spike scenario measures (workflow.md §6), so it is not repeated here |
+| Loops | unlimited until the duration ends | unlimited | Follows from time-based steps |
 | Offered load per step (computed, not chosen) | 279 · 559 · 838 · 1 118 · 1 397 req/s (= 33 · 66 · 99 · 132 · 164 % of the measured capacity) | – | ISTQB CT-PT §4.2.5; Little's law. Per thread: 7 requests / (0.49 s think + 0.011 s processing) ≈ 14.0 req/s; processing = 7 × 1.6 ms (probe, 1 thread). At the Load pace (0.29 req/s per user) step 5 equals ≈ 4 900 users |
 
 ### 1.2 Think-time and pacing
 
 | Pause before | AI proposal | Final value | Justification |
 | --- | --- | --- | --- |
-| 02–07 (all steps) | the Load ranges (3–6, 1–3, 2–4, 3–6, 3–6, 4–8 s) × `think_scale` 0.02 → 60–120, 20–60, 40–80, 60–120, 60–120, 80–160 ms | | The Load ranges are an **assumption** (load.md §1.2); the plan keeps the same timers so that the workflow is identical |
+| 02–07 (all steps) | the Load ranges (3–6, 1–3, 2–4, 3–6, 3–6, 4–8 s) × `think_scale` 0.02 → 60–120, 20–60, 40–80, 60–120, 60–120, 80–160 ms | as proposed (assumption) | The Load ranges are an **assumption** (load.md §1.2); the plan keeps the same timers so that the workflow is identical |
 | Sum per iteration | 0.32–0.66 s, mean 0.49 s | – | Computed |
-| Distribution | uniform | | MS p&p ch. 13 (as Load) |
-| Pause between iterations (pacing) | none | | As Load: each step has its own think-time |
+| Distribution | uniform | uniform | MS p&p ch. 13 (as Load) |
+| Pause between iterations (pacing) | none | none | As Load: each step has its own think-time |
 
 ### 1.3 Timeouts and other settings
 
 | Parameter | AI proposal | Final value | Justification |
 | --- | --- | --- | --- |
-| Connect timeout | 5 s | | **Assumption** (as Load) |
-| Response timeout | 30 s | | **Assumption** (as Load). In this closed model a timeout is the only way an overloaded backend can produce an error, so it sets where the breaking point would appear. Not lowered to force errors; responses > 10 s (NN/g response times) are counted separately in the analysis |
-| Action after a sampler error | Start Next Thread Loop | | Method: workflow.md §4, §5 (as Load) |
-| Report view (listener) | Aggregate Report | | Brief §6 Task 1: a different report view per plan; Summary Report is used by Load. JMeter best practices §16.7: CLI run, listener loaded afterwards |
-| Console summary, dashboard granularity, report folder | `-Jsummariser.interval=5`, `-Jjmeter.reportgenerator.overall_granularity=5000`; no `-f`, `results/stress/` and `reports/stress/` checked empty | | As Load (JMeter dashboard §14.2.2, §14.3). 5 s gives 16 points per step |
-| Commands | Official: `jmeter -n -t test-plans/23120046_Stress_<YYYYMMDD>.jmx -l results/stress/23120046_Stress_<YYYYMMDD>.jtl -e -o reports/stress -Jsummariser.interval=5 -Jjmeter.reportgenerator.overall_granularity=5000 -Jjmeter.reportgenerator.sample_filter="^0[1-7] .*"` | | Same text in the plan comment |
+| Connect timeout | 5 s | 5 s (assumption) | **Assumption** (as Load) |
+| Response timeout | 30 s | 30 s (assumption) | **Assumption** (as Load). In this closed model a timeout is the only way an overloaded backend can produce an error, so it sets where the breaking point would appear. Not lowered to force errors; responses > 10 s (NN/g response times) are counted separately in the analysis |
+| Action after a sampler error | Start Next Thread Loop | Start Next Thread Loop | Method: workflow.md §4, §5 (as Load) |
+| Report view (listener) | Aggregate Report | Aggregate Report | Brief §6 Task 1: a different report view per plan; Summary Report is used by Load. JMeter best practices §16.7: CLI run, listener loaded afterwards |
+| Console summary, dashboard granularity, report folder | `-Jsummariser.interval=5`, `-Jjmeter.reportgenerator.overall_granularity=5000`; no `-f`, `results/stress/` and `reports/stress/` checked empty | `-Jsummariser.interval=5`, `-Jjmeter.reportgenerator.overall_granularity=5000`, `-Jjmeter.reportgenerator.statistic_window=-1`; no `-f`, `results/stress/` and `reports/stress/` checked empty (decision R2) | As Load (JMeter dashboard §14.2.2, §14.3). 5 s gives 16 points per step. `statistic_window=-1` (JMeter properties reference: default window of 20 000 samples; `-1` = all, Commons Math `DescriptiveStatistics`): ≈ 260 000 samples are expected (computed from §1.1, ≈ 37 000 per label), so with the default the report's percentiles would come from steps 4–5 only and differ from `jtl_stats.py` |
+| Commands | Official: `jmeter -n -t test-plans/23120046_Stress_<YYYYMMDD>.jmx -l results/stress/23120046_Stress_<YYYYMMDD>.jtl -e -o reports/stress -Jsummariser.interval=5 -Jjmeter.reportgenerator.overall_granularity=5000 -Jjmeter.reportgenerator.sample_filter="^0[1-7] .*"` | Official: `jmeter -n -t test-plans/23120046_Stress_<YYYYMMDD>.jmx -l results/stress/23120046_Stress_<YYYYMMDD>.jtl -e -o reports/stress -Jsummariser.interval=5 -Jjmeter.reportgenerator.overall_granularity=5000 -Jjmeter.reportgenerator.statistic_window=-1 -Jjmeter.reportgenerator.sample_filter="^0[1-7] .*"` (decision R2) | Same text in the plan comment |
 
 ## 2. How the Stress run is judged
 
-Method: workflow.md §6 (Stress row). Each step is read on its **hold window** (the 60 s after its ramp-up), from the `.jtl` with `jtl_stats.py --window` (analyzing-performance-results). The values are set before the official run.
+Method: workflow.md §6 (Stress row). Errors are counted over the **whole step** (its 80 s: ramp-up + hold), so that an error while the next step's threads start is not missed. Throughput and p95 per label are read on the step's **hold window** (the 60 s after its ramp-up) with `jtl_stats.py --from <s> --to <s>` (analyzing-performance-results; seconds after the first measured sample, as in the `--window` table): step i = `--from` (i − 1) × 80 + 20 `--to` i × 80. The values are set before the official run.
 
 | Criterion | AI proposal | Final value | Justification |
 | --- | --- | --- | --- |
-| Breaking point | the first step whose hold window has errors > 0 (failed assertion, 5xx, timeout); "not reached up to step 5" is a valid result | | Definition in workflow.md §6 ("the first errors"); no number to choose |
-| Saturation point | the first step whose measured throughput is < 90 % of its offered load (§1.1) | | **Assumption** (the 90 %). The probe (§1.0) predicts it at step 3 or 4 |
-| Maximum stable load | the highest step with 0 errors **and** p95 per label ≤ 2 × `p95_base` | | The Load criteria (load.md §2; the factor 2 is an **assumption**). This step becomes the soak load (PLAN.md Soak) |
-| Refused logins (403) | counted after the run, reset documented only if > 0 | | workflow.md §5 point 2 |
-| CPU / memory of the backend | recorded, not judged | | As Load (student, 30/11/2026); CPU read against one core (Node.js event loop) |
+| Breaking point | the first step whose hold window has errors > 0 (failed assertion, 5xx, timeout); "not reached up to step 5" is a valid result | the first step with errors > 0 over its whole 80 s; "not reached up to step 5" is the expected result (decision R1) | Definition in workflow.md §6 ("the first errors"); no number to choose. **Computed** with Little's law (sources.md): at 100 threads and ≈ 850 req/s an iteration takes 700 / 850 ≈ 0.82 s, so each request waits ≈ (0.82 − 0.49) / 7 ≈ 47 ms; reaching the 30 s response timeout would need ≈ 850 × (0.49 + 7 × 30) / 7 ≈ 25 000 threads. In this closed model the backend slows down instead of failing |
+| Saturation point | the first step whose measured throughput is < 90 % of its offered load (§1.1) | < 90 % of the offered load on the hold window (assumption) (decision 4) | **Assumption** (the 90 %). The probe (§1.0) predicts it at step 3 or 4 |
+| Maximum stable load | the highest step with 0 errors **and** p95 per label ≤ 2 × `p95_base` | the highest step with 0 errors over the step **and** p95 per label on its hold window ≤ max(2 × `p95_base`, 100 ms) (decision R1) | The factor 2 is an **assumption** (the same factor as the Load criterion). The 100 ms floor: NN/g response times, 0.1 s = the limit for a response that feels instantaneous (sources.md). Without the floor the limit would be 4 ms for 5 of 7 labels (`p95_base` = 2 ms): the probe with 1 thread already gives p95 = 3 ms, so the criterion would measure the 1 ms rounding of the samples, not an overload. This step becomes the soak load (PLAN.md Soak) |
+| Refused logins (403) | counted after the run, reset documented only if > 0 | counted; reset documented only if > 0 | workflow.md §5 point 2 |
+| CPU / memory of the backend | recorded, not judged | recorded, not judged | As Load (student, 30/11/2026); CPU read against one core (Node.js event loop) |
 
 ## 3. Baseline
 
 | Parameter | AI proposal | Final value | Justification |
 | --- | --- | --- | --- |
-| Baseline used | the Load baseline (30/11/2026 01:35:30 – 01:35:33, 1 thread, 100 iterations, 0 errors; `p95_base` per label in load.md §3) | | **Measurement:** same seven samplers and assertions (the Stress plan is a copy), same machine, same backend. A new baseline with the stair plan would need extra properties to switch off steps 2–5 (decision 5) |
+| Baseline used | the Load baseline (30/11/2026 01:35:30 – 01:35:33, 1 thread, 100 iterations, 0 errors; `p95_base` per label in load.md §3) | the Load baseline (decision 5) | **Measurement:** same seven samplers and assertions (the Stress plan is a copy), same machine, same backend. A new baseline with the stair plan would need extra properties to switch off steps 2–5 (decision 5) |
 
 ## 4. Review of the AI-generated plan
 
@@ -106,3 +114,20 @@ Method: workflow.md §6 (Stress row). Each step is read on its **hold window** (
 | HTML report | `reports/stress/` |
 | Screenshots | `evidence/stress/` |
 | Refused logins (403) | count; reset documented only if > 0 |
+
+## 6. Decisions
+
+Student, 30/11/2026: "tôi đồng ý với các đề xuất của bạn" (all recommended options below). Decisions 1–5 were asked when the parameters were proposed; R1–R5 in the parameter review.
+
+| # | Decision | Options | Chosen |
+| --- | --- | --- | --- |
+| 1 | How the steps are built | (a) 5 core Thread Groups, each a copy of the reviewed workflow, started one after another; (b) one Thread Group ramping to 100 threads; (c) a stepping plugin | (a) |
+| 2 | Maximum load | keep 100 threads (= 100 accounts) and report "no break up to ≈ 1 400 req/s offered", or add rows to `users.csv` | keep 100 |
+| 3 | Hold of each step | 60 s (total 6 min 40 s) or 100 s (k6: steady state ≥ 5 × ramp-up, total 10 min) | 60 s |
+| 4 | Saturation threshold, recorded-only metrics | < 90 % of the offered load; CPU and memory recorded, not judged | as proposed |
+| 5 | Baseline | reuse the Load baseline or measure a new one | reuse |
+| R1 | Maximum stable load criterion | (a) p95 ≤ 2 × `p95_base`; (b) p95 ≤ max(2 × `p95_base`, 100 ms); (c) the step-1 p95 as the reference | (b); errors counted over the whole step |
+| R2 | Small fixes of this file | add `statistic_window=-1` to the commands (also `jmeter -g` in CLAUDE.md); add this decision list | both |
+| R3 | p95 per label of one step | (a) add `--from` / `--to` to `jtl_stats.py`; (b) judge only the p95 of all labels per window | (a), commit `c090269` |
+| R4 | Capacity probe with CPU | rerun 16 threads for 20 s with the resource monitor | done, §1.0 |
+| R5 | `think_scale` 0.02 vs "realistic parameters" | (a) keep and explain in the report; (b) more accounts for longer pauses | (a) |
