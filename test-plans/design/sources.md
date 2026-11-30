@@ -77,6 +77,20 @@
 | Soak 10–15 min | – | k6 soak: typical soaks last hours; the brief §6 Task 1 asks for "around 10–15 minutes" | **Set by the brief**; report the short duration as a limitation |
 | 0 errors at the expected load | – | group README §7.4 (any error at the expected load is `severity: high`) | **Course rule**, not an external source |
 
+
+### Stress plan parameters checked against the sources
+
+| Parameter (Stress) | Value | External check | Verdict |
+| --- | --- | --- | --- |
+| Load profile | staircase of 5 core Thread Groups run in parallel (`serialize_threadgroups` = false) | ISTQB CT-PT §4.2.4 (steps); k6 stress (above the average load, only after average-load tests) | **Supported** (shape) |
+| Threads per step × steps | 20 × 5 = 100 | none; the maximum is set by the 100 test accounts (SUT code `server.js` l. 74; JMeter Functions, `__CSVRead`: "each thread will access a different row from all other threads … [Unless there are more threads than there are rows in the array.]") | **Assumption** (20, 5); maximum **supported** (code + data) |
+| `think_scale` | 0.02 | ISTQB CT-PT §4.2.5 formula, with the capacity measured by the probe (stress.md §1.0); k6 stress: "there's no fixed percentage" | **Computed from a measurement**; the value itself an assumption |
+| Ramp-up per step | 20 s | JMeter manual §3.1 (ramp-up = threads) | **Supported** |
+| Hold per step | 60 s | none (k6 load's ≥ 5 × ramp-up would give 100 s) | **Assumption** |
+| Saturation threshold | throughput < 90 % of the offered load | none | **Assumption** |
+| Maximum stable load floor | p95 ≤ max(2 × `p95_base`, 100 ms) | NN/g response times (0.1 s feels instantaneous); the factor 2 has no source | 100 ms **supported**; factor 2 **assumption** |
+| Dashboard percentile window | `statistic_window=-1` | JMeter properties reference (default 20 000); Commons Math `DescriptiveStatistics` (-1 = all values) | **Supported** |
+
 ## 4. How to use this file
 
 - In `load.md`, `stress.md`, `spike.md` the "Justification" column cites the short name of a source here (for example "JMeter manual §3.1; k6 load") or "assumption"; a design file is never cited as the source of a number.
