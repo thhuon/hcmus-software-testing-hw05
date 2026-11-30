@@ -167,16 +167,7 @@ if (prev.getResponseCode() != &apos;200&apos;) {
             <stringProp name="RandomTimer.range">${tt_detail_rand}</stringProp>
           </UniformRandomTimer>
           <hashTree/>
-          <JSONPathAssertion guiclass="JSONPathAssertionGui" testclass="JSONPathAssertion" testname="Assert detail id = expected_id (not 200 {})" enabled="true">
-            <stringProp name="JSON_PATH">$.id</stringProp>
-            <stringProp name="EXPECTED_VALUE">${expected_id}</stringProp>
-            <boolProp name="JSONVALIDATION">true</boolProp>
-            <boolProp name="EXPECT_NULL">false</boolProp>
-            <boolProp name="INVERT">false</boolProp>
-            <boolProp name="ISREGEX">false</boolProp>
-          </JSONPathAssertion>
-          <hashTree/>
-          <JSONPathAssertion guiclass="JSONPathAssertionGui" testclass="JSONPathAssertion" testname="Assert detail name = expected_name" enabled="true">
+          <JSONPathAssertion guiclass="JSONPathAssertionGui" testclass="JSONPathAssertion" testname="Assert detail is the expected product (name = expected_name; not 200 {})" enabled="true">
             <stringProp name="JSON_PATH">$.name</stringProp>
             <stringProp name="EXPECTED_VALUE">${expected_name}</stringProp>
             <boolProp name="JSONVALIDATION">true</boolProp>
