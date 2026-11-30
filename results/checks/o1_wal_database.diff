@@ -1,0 +1,12 @@
+--- eshop-sut/backend/database.js
++++ scratch/o1-wal-test/wal/database.js (O1)
+@@ -12,6 +12,9 @@
+ 
+ function initDatabase() {
+     db.serialize(() => {
++        db.run('PRAGMA journal_mode = WAL');
++        db.run('PRAGMA synchronous = NORMAL');
++        db.run('PRAGMA busy_timeout = 5000');
+         db.run('DROP TABLE IF EXISTS coupon_usage');
+         db.run('DROP TABLE IF EXISTS coupons');
+         db.run('DROP TABLE IF EXISTS users');
