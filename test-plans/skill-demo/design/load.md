@@ -85,27 +85,30 @@ jmeter -n -t test-plans/skill-demo/23120046_ReadHeavy_Load_20261201.jmx \
 
 ## 4. Review of the AI-generated plan
 
-Filled in the step "Review the plan".
+Review of the plan as generated (commit fa91d3e), 01/12/2026. Every check ran on a scratch copy in `scratch/skill-demo/review/` (git-ignored; data paths made absolute with `sed "s#\.\./\.\./data/#$PWD/data/#g"`), each on a freshly started backend (PID checked by its working folder, stopped after the check). None is an official run; nothing here is committed except this table.
 
 ### 4.1 Check runs
 
 | Check | Result |
 | --- | --- |
-| Smoke (+ response size of `Pro` against one-product keywords, data.md §3) | |
+| Smoke (+ response size of `Pro` against one-product keywords, data.md §3) | `jmeter -n -t plan.jmx -l smoke.jtl -Jthreads=3 -Jrampup=0 -Jthink_scale=0 -Jloops=5` (03:39:02): 30 samples, **0 errors**. 5 iterations instead of 2 so that the 3 threads read each of the 15 CSV rows once. Keywords reach the server encoded: `iphone+15`, `B%C3%A0n+ph%C3%ADm`; each detail URL is the id that search returned. **Response size:** `Pro` 827 bytes, one-product searches 450–480 bytes. **Response time** (extra run, 1 thread, `-Jloops=300`, 600 samples, 0 errors, first cold sample dropped): `Pro` n = 60, mean 1.42 ms, median 1 ms, p95 2 ms, max 3 ms; one-product keywords n = 239, mean 1.56 ms, median 1 ms, p95 3 ms, max 11 ms → `Pro` is not slower |
 | One account per thread | N/A – no accounts (workflow.md §3) |
-| Think-time | |
-| Assertions fail on wrong answers | |
+| Think-time | Gap = start of a sample − end of the previous sample of the same thread. `think_scale=0` (smoke): 1–3 ms before `01`; 1–2 ms before `02`, except 119–121 ms in the first iteration of each thread (the first JSON extractor / assertion run of the thread, a cold start; later iterations 1–2 ms). `think_scale=1` (`-Jthreads=3 -Jloops=3`, 03:39:36, 18 samples, 0 errors): before `01` 2 547–6 218 ms (range 2–8 s), before `02` 2 311–5 652 ms (range 1.5–6 s) → each timer runs before its sampler, within its range |
+| Assertions fail on wrong answers | Run A, plan unchanged, CSV `bad.csv` (03:40:36): `zzzz` → `01` failed `Value in json path '$[*].id' expected to be '1', but found '[]'`; `iPhone` expecting id 2 → `01` failed `… expected to be '2', but found '[1]'`; `iPhone'` → `01` failed `STATUS 500 (expected 200)`; `Pro` expecting id 3 with the name of id 1 → `02` failed **with an empty failure message** (row 1 of §4.2). Run C, that row alone with XML output (03:40:58): the name assertion failed with `Value in json path '$.name' expected to be 'iPhone 15 Pro Max', but found 'MacBook Pro M3'`, and the id assertion before it passed with an empty `failureMessage`. Run B, search assertion disabled, `zzzz` (03:40:41): the extractor gave `NOT_FOUND`, `GET /api/products/NOT_FOUND` answered `200 {}` (the same "no row" branch as id 9999, `server.js:161`) → `02` failed `No results for path: $['id']` |
 | Lockout | N/A – no login (workflow.md §4) |
 | Stale state | N/A – no setUp, the workflow writes nothing (workflow.md §4) |
-| Run command | |
-| Numbers | |
+| Run command | Exactly as written in §3, from `week05/`, fresh backend. First run (03:41:41): **failed at start**, `An error occurred: Cannot write to '…/reports/skill-demo/load' as folder does not exist and parent folder is not writable` – `-o` creates only the last folder and `reports/skill-demo/` did not exist (row 2 of §4.2). Then, with `results/skill-demo/load/` and `reports/skill-demo/` created: run 1 (03:42:26 – 03:48:09) **worked**: 3 656 samples, 0 errors, 10.65 req/s, p95 2 ms on both labels (`jtl_stats.py`), HTML report generated; the relative CSV path `../../data/skill-demo/search.csv` was found from the plan's own folder. Same command again without deleting (03:48:26): stopped at start, `Cannot write to '…/reports/skill-demo/load' as folder is not empty`, the old `.jtl` unchanged (3 657 lines). After deleting the `.jtl` and the report folder, run 2 (03:48:40 – 03:54:26) **worked**: 3 729 samples, 0 errors, 10.79 req/s, p95 2 ms on both labels. No `-f` needed. Both check outputs deleted afterwards; `results/skill-demo/load/` and `reports/skill-demo/` are left empty for the official run |
+| Numbers | Plan defaults (`git show fa91d3e`): `threads` 50, `rampup` 50, `duration` 350, `loops` -1, `think_scale` 1, `connect_timeout` 5000, `response_timeout` 30000, `host` localhost, `port` 3000 (`server.js:8`) = the final values of §1; timers 2000 + 6000 ms (2–8 s) and 1500 + 4500 ms (1.5–6 s) = §1.2. Each value in §1–§3 has a source short name, a measurement or **(assumption)**. Both commands of the plan comment are character-for-character the commands of §3 (checked with a script) |
 | Same workflow (new scenario only) | N/A – first plan of this workflow |
-| Report view | |
+| Report view | *(student, in the GUI, before the official run)*: open the plan, select "Summary Report (Load report view)", *Browse…* → `scratch/skill-demo/review/smoke.jtl`, without saving the plan; expected: only the labels `01 Search products`, `02 Product detail` |
+| Other | The working file got a space before `<?xml` after the plan was committed (not by the agent). JMeter 5.6.3 still loads it ("Created the tree successfully", 03:41:21); the student decides whether to drop it |
 
 ### 4.2 What the AI got wrong or missed
 
 | # | What the AI got wrong or missed | Why (prompt quality / model limitation / endpoint characteristic) | Fix | Decided by |
 | ---: | --- | --- | --- | --- |
+| 1 | `02 Product detail` has two JSON assertions (`$.id`, then `$.name`). A passed JSON assertion leaves an empty failure message, and the CSV `.jtl` keeps that one, so a wrong product fails with **no reason** in the results file (§4.1, runs A and C). The skill asks for one content assertion per sampler | (proposed) Model limitation: the AI added a check per field without applying the skill's "one per sampler" rule or knowing how the CSV `.jtl` keeps a single message | (proposed) One assertion on `02`: keep `$.name` = `expected_name` and drop `$.id`. The seeded names are unique (`database.js:98–102`) and the URL id is the one search returned, so a right name means the right product; `200 {}` should still fail on the missing `name` (re-checked after the fix) | *waiting* |
+| 2 | The official-run steps say "check that the folders are empty" but not that they must exist: on a fresh clone `reports/skill-demo/` is missing and the official command stops at start (§4.1, run command) | (proposed) Model limitation: the AI copied the Task 1 steps, where `reports/` already existed, without checking the new nested path | (proposed) Before the baseline and the official run: `mkdir -p results/skill-demo/load reports/skill-demo scratch/skill-demo`, then check `results/skill-demo/load/` is empty and `reports/skill-demo/load/` does not exist; written in §3 and §5; commands unchanged | *waiting* |
 
 ## 5. Official run
 
