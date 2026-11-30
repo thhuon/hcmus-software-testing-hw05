@@ -66,14 +66,16 @@ Method: workflow.md §5 (single-user baseline on this machine, just before the o
 | Threads | 1 | 1 | Definition of a single-user baseline (workflow.md §5) |
 | Think-time | none (`-Jthink_scale=0`) | none (`-Jthink_scale=0`) | Measures the server time only |
 | Iterations | 100 | **100 (assumption)** | **Assumption.** 100 samples per label: p95 rests on the 5 slowest values; with 20 iterations it would rest on 1–2. Duration: the Task 1 baseline did 700 requests in 3 s (`scratch/baseline_load.jtl`), so 200 requests take about a second |
-| Command | `jmeter -n -t test-plans/skill-demo/23120046_ReadHeavy_Load_20261201.jmx -l scratch/skill-demo/load-baseline.jtl -e -o scratch/skill-demo/load-baseline-report -Jthreads=1 -Jrampup=0 -Jthink_scale=0 -Jloops=100 -Jjmeter.reportgenerator.statistic_window=-1` | `jmeter -n -t test-plans/skill-demo/23120046_ReadHeavy_Load_20261201.jmx -l scratch/skill-demo/load-baseline.jtl -e -o scratch/skill-demo/load-baseline-report -Jthreads=1 -Jrampup=0 -Jthink_scale=0 -Jloops=100 -Jjmeter.reportgenerator.statistic_window=-1` | Same text in the plan comment. `scratch/` is git-ignored; the folder must not exist before the run (JMeter dashboard §14.3). `p95_base` from `python3 -I skills/analyzing-performance-results/scripts/jtl_stats.py scratch/skill-demo/load-baseline.jtl` (no label filter: no setUp samplers), checked against the report's *Statistics*, *95th pct* |
+| Command | `jmeter -n -t test-plans/skill-demo/23120046_ReadHeavy_Load_20261201.jmx -l scratch/skill-demo/load-baseline.jtl -e -o scratch/skill-demo/load-baseline-report -Jthreads=1 -Jrampup=0 -Jthink_scale=0 -Jloops=100 -Jjmeter.reportgenerator.statistic_window=-1` | `jmeter -n -t test-plans/skill-demo/23120046_ReadHeavy_Load_20261201.jmx -l scratch/skill-demo/load-baseline.jtl -e -o scratch/skill-demo/load-baseline-report -Jthreads=1 -Jrampup=0 -Jthink_scale=0 -Jloops=100 -Jjmeter.reportgenerator.statistic_window=-1` | Same text in the plan comment. Before it: `mkdir -p scratch/skill-demo` (`-o` creates only the last folder, §4.2 row 2), and `scratch/skill-demo/load-baseline.jtl` and `…/load-baseline-report/` must not exist (JMeter dashboard §14.3). `scratch/` is git-ignored. `p95_base` from `python3 -I skills/analyzing-performance-results/scripts/jtl_stats.py scratch/skill-demo/load-baseline.jtl` (no label filter: no setUp samplers), checked against the report's *Statistics*, *95th pct* |
 
 **Result** – filled in the step "Baseline".
 
 | Label | Samples | p95_base (ms) | Max (ms) |
 | --- | ---: | ---: | ---: |
 
-### Official run command (proposal; the same text goes into the plan comment)
+### Official run command (the same text is in the plan comment)
+
+Before it: `mkdir -p results/skill-demo/load reports/skill-demo`; then `results/skill-demo/load/` must be empty and `reports/skill-demo/load/` must not exist (§4.2 row 2; JMeter dashboard §14.3). No `-f`.
 
 ```bash
 jmeter -n -t test-plans/skill-demo/23120046_ReadHeavy_Load_20261201.jmx \
@@ -115,7 +117,7 @@ Review of the plan as generated (commit fa91d3e), 01/12/2026. Every check ran on
 | Item | Value |
 | --- | --- |
 | Start – end (ISO) | |
-| Before the run | backend restarted at …; results and reports folders empty |
+| Before the run | `mkdir -p results/skill-demo/load reports/skill-demo`; backend restarted at …; `results/skill-demo/load/` empty, `reports/skill-demo/load/` absent |
 | Command | |
 | `.jtl` | |
 | HTML report | |
