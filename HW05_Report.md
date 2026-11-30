@@ -207,6 +207,19 @@ The probe lasts 180 s because the slow state began 75–121 s after the start in
 | **Closed-model blind spot** | All plans are closed models (fixed threads): when the backend slows, they send less, so a regression shows as higher latency and lower throughput, not as errors (no break point up to 100 threads, `stress.md` §5) | The rule compares p95 and the sustained rate, not only errors; an open-model probe (arrival rate) would be a later addition |
 | **Security** | A self-hosted runner executes the PR's code | Only PRs from trusted branches run automatically; PRs from forks wait for a maintainer's label |
 
+### 8.6 Assumptions and limitations of the proposal
+
+Decided by the student on 30/11/2026 ("tôi đồng ý với các đề xuất của bạn"): the values below are kept as **assumptions** (no source gives them) and are listed here as limitations.
+
+| Assumption | Value | Why this value | How it would be replaced |
+| --- | --- | --- | --- |
+| p95 regression limit per label | max(1.5 × baseline p95, baseline p95 + 5 ms) | The absolute term: the Load p95 is 2–6 ms and the samples have 1 ms resolution, so a ratio alone would flag 2 → 3 ms | The factor by the run-to-run noise measured by the nightly A/A runs (after about a month) |
+| Probe: earlier drop / lower sustained level | > 30 s earlier, > 10 % lower | The drop time varied from 75 to 121 s between runs of the same load | The spread of the drop time in the A/A runs |
+| Soak memory | RSS trend > 2 × the baseline's | RSS on this machine also moves with swapping (`ai_analysis_review.md` §2 row 7) | A heap measure from the process (e.g. `process.memoryUsage()`) instead of RSS |
+| Confirmation | one paired rerun | Cost: each rerun adds ≈ 20 min | The false-alarm rate seen in practice |
+
+Other limitations: the model is a proposal, not an implemented pipeline (no CI workflow file is part of this submission, student 30/11/2026); its tiers were sized from runs on one laptop where JMeter and the backend share the machine; the flow chart was not rendered locally (no Mermaid renderer on the machine) and is checked on GitHub.
+
 ## 9. Bugs and performance issues
 
 <!-- Summary of bugs/BUG_REPORT.md. -->
