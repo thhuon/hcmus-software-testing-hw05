@@ -141,5 +141,5 @@ Run by the student, recorded for the demo video (brief §6 Task 1). It replaces 
 | 07 Checkout | 639 | 0 | 6 | 11.9 | 34 | 1.95 | yes |
 | Total | 4 655 | 0 | 5 | – | 34 | 13.30 | – |
 
-- **Errors 0, refused logins 0, every p95 within 2 × `p95_base`: the Load run passes** (proposed; the verdict is the student's).
+- **Errors 0, refused logins 0, every p95 within 2 × `p95_base`: the Load run passes** (student, 30/11/2026: "tôi đồng ý với các đề xuất của bạn").
 - Recorded, not judged (§2): throughput reached 13.30 req/s against the ≈ 14.3 req/s offered load of §1.1 (the ramp-up and the end of the run lower the average); backend `node` process in `htop` at 02:49:46 (30 threads): CPU 1.3 %, RES ≈ 69 MB.
