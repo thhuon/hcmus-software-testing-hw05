@@ -2,7 +2,7 @@
 
 <!-- What this file is: the CSV test data of the skill demo's read-heavy workflow (workflow.md in this folder) and why it looks this way. Shared by the Load, Stress and Spike plans of test-plans/skill-demo/. The Task 1 file data/products.csv is not used and not changed. -->
 
-**Status:** draft by the agent, 01/12/2026 – waiting for the student's decision.
+**Status:** the student approved the data on 01/12/2026: the equal share of the products (an assumption) and the three `Pro` rows are kept.
 
 ## 1. Files
 
