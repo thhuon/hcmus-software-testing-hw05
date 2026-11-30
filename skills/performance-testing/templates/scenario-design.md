@@ -63,8 +63,18 @@ Recorded, not judged: <as the tester decides>.
 
 ### 4.1 Check runs
 
+Every check of the skill's "Review the plan" table, run or marked N/A with the reason. Result = the command, what happened, and the run's time.
+
 | Check | Result |
 | --- | --- |
+| Smoke | |
+| One account per thread | |
+| Think-time | |
+| Assertions fail on wrong answers | |
+| Lockout | |
+| Stale state | |
+| Run command | |
+| Numbers | |
 
 ### 4.2 What the AI got wrong or missed
 
