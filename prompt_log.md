@@ -6904,8 +6904,8 @@ Repeat the Soak with OS disk statistics recorded once per second (e.g. `iostat -
 
 - **Prompt sent:** 21:34 30/11/2026
 - **Output received:** 21:34 30/11/2026
-- **Feature / step:** TODO
-- **Purpose:** TODO
+- **Feature / step:** Task 2 – AI analysis (phiên riêng ở `~/hw05-ai-analysis`)
+- **Purpose:** SV yêu cầu lưu kết quả phân tích vào một file md; AI trả lời file `output/ai_analysis.md` đã có, không tạo file mới
 - **Prompt (verbatim):**
 
 ```text
@@ -6925,7 +6925,7 @@ Các script đã dùng để tính số liệu cũng nằm trong `output/`:
 Nếu bạn muốn một bản thứ hai ở chỗ khác hoặc tên khác, ví dụ ở thư mục gốc, hãy cho tôi biết đường dẫn.
 ```
 
-- **Used in:** TODO
+- **Used in:** không tạo file mới; ghi ở `analysis/ai_analysis.md` §1
 
 ---
 
@@ -6933,8 +6933,8 @@ Nếu bạn muốn một bản thứ hai ở chỗ khác hoặc tên khác, ví 
 
 - **Prompt sent:** 21:35 30/11/2026
 - **Output received:** 21:35 30/11/2026
-- **Feature / step:** TODO
-- **Purpose:** TODO
+- **Feature / step:** Task 2 – AI analysis (phiên riêng ở `~/hw05-ai-analysis`)
+- **Purpose:** SV yêu cầu lưu nguyên văn 2 prompt đầu tiên và output vào một file md riêng
 - **Prompt (verbatim):**
 
 ```text
@@ -6957,6 +6957,6 @@ Tôi đã lưu vào [output/prompt_log.md](output/prompt_log.md) (442 dòng). Fi
 File không có các lệnh tool tôi đã chạy và các ghi chú tiến độ ngắn giữa chừng ở phiên đầu. Nếu bạn cần cả phần đó thì nói tôi biết.
 ```
 
-- **Used in:** TODO
+- **Used in:** `analysis/ai_session/session_prompt_log.md` (bản chép `output/prompt_log.md` của phiên đó); `analysis/ai_analysis.md` §1
 
 ---
