@@ -68,10 +68,15 @@ Method: workflow.md §5 (single-user baseline on this machine, just before the o
 | Iterations | 100 | **100 (assumption)** | **Assumption.** 100 samples per label: p95 rests on the 5 slowest values; with 20 iterations it would rest on 1–2. Duration: the Task 1 baseline did 700 requests in 3 s (`scratch/baseline_load.jtl`), so 200 requests take about a second |
 | Command | `jmeter -n -t test-plans/skill-demo/23120046_ReadHeavy_Load_20261201.jmx -l scratch/skill-demo/load-baseline.jtl -e -o scratch/skill-demo/load-baseline-report -Jthreads=1 -Jrampup=0 -Jthink_scale=0 -Jloops=100 -Jjmeter.reportgenerator.statistic_window=-1` | `jmeter -n -t test-plans/skill-demo/23120046_ReadHeavy_Load_20261201.jmx -l scratch/skill-demo/load-baseline.jtl -e -o scratch/skill-demo/load-baseline-report -Jthreads=1 -Jrampup=0 -Jthink_scale=0 -Jloops=100 -Jjmeter.reportgenerator.statistic_window=-1` | Same text in the plan comment. Before it: `mkdir -p scratch/skill-demo` (`-o` creates only the last folder, §4.2 row 2), and `scratch/skill-demo/load-baseline.jtl` and `…/load-baseline-report/` must not exist (JMeter dashboard §14.3). `scratch/` is git-ignored. `p95_base` from `python3 -I skills/analyzing-performance-results/scripts/jtl_stats.py scratch/skill-demo/load-baseline.jtl` (no label filter: no setUp samplers), checked against the report's *Statistics*, *95th pct* |
 
-**Result** – filled in the step "Baseline".
+**Result** – baseline run on **01/12/2026, 03:59:35.569 – 03:59:36.289 (+07)** (first sample start, last sample end in the `.jtl`), on a backend started at 03:59:33 (PID checked by its working folder, stopped afterwards), 1 thread, 100 iterations, 200 samples, **0 errors**. Plan = the reviewed plan (commit 15c35a1, 3e44399). Before the run `mkdir -p scratch/skill-demo` (the folder already existed from the review) and neither output existed. Values from `python3 -I skills/analyzing-performance-results/scripts/jtl_stats.py scratch/skill-demo/load-baseline.jtl` (no filter), identical to the HTML report `scratch/skill-demo/load-baseline-report/statistics.json` (*95th pct*: 3.00, 2.95, Total 3.00; samples, errors and max equal too). Dry run, local only (`scratch/` is git-ignored):
 
-| Label | Samples | p95_base (ms) | Max (ms) |
-| --- | ---: | ---: | ---: |
+| Label | Samples | p95_base (ms) | Max (ms) | p95 limit of the official run = max(2 × p95_base, p95_base + 5 ms) |
+| --- | ---: | ---: | ---: | ---: |
+| 01 Search products | 100 | 3.00 | 44 | 8.00 ms |
+| 02 Product detail | 100 | 2.95 | 4 | 7.95 ms |
+| Total | 200 | 3.00 | 44 | – (judged per label, §2) |
+
+The 44 ms maximum of `01` is the first sample of the run (cold start, as in the review's smoke run); it moves p99 of `01` to 43.59 ms but not p95, which rests on the 5 slowest of 100 values. The baseline changes nothing on the backend (no writes, workflow.md §2.1); the backend is still restarted before the official run so both runs start from the same conditions (workflow.md §3).
 
 ### Official run command (the same text is in the plan comment)
 
