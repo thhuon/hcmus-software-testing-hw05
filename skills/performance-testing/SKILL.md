@@ -3,7 +3,7 @@ name: performance-testing
 description: Use when the backend API of a system must be load, stress, spike or soak (endurance) tested with Apache JMeter (or k6) step by step with an AI and a human review — designing one end-to-end workflow that covers several endpoint groups, CSV test data and one test account per virtual user, choosing threads / ramp-up / think-time / duration / timeouts with a citable source or an explicit assumption for every number, generating a .jmx test plan or adapting a reviewed plan to a new scenario, reviewing an AI-generated plan (status-only assertions, account lockout, a backend that was not restarted, unsourced parameters, a wrong run command), measuring a single-user baseline, or running the plan in CLI mode beside a resource monitor with screenshots.
 ---
 
-# Performance Testing (JMetreview lại plan vừa được sinh ra cho mục Stress, nếu bạn có góp ý về các thông số thì bên cạnh mục comment cũng kèm theo giải thích (tương tự với cách giải thích trong file thuật ngữ)er, one scenario at a time)
+# Performance Testing (JMeter, one scenario at a time)
 
 **Topic:** Performance testing of a backend API. **Sources:** [SLIDE] 7-step process, [CT-PT], [JM], [K6], [MSPP], [SRE], [NNG], [NODE], [LITTLE], [CODE]; codes in `../SOURCES.md`.
 
