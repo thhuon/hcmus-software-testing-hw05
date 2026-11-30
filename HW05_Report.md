@@ -143,30 +143,105 @@ The code locks an account at the second wrong password for 180 s (the SRS says 3
 
 ## 4. Execution and evidence
 
-| Scenario | Run (start – end, ISO) | Command | `.jtl` | HTML report | Screenshot (JMeter + htop) |
+Every official run: backend freshly started (re-seeded database), results and report folders checked empty (no `-f`), JMeter in CLI mode beside `htop -p <backend PID>`, the setUp check "fresh database" passed. Load, Stress and Spike were recorded for the Task 1 video; the soak was not recorded (PLAN.md). Command of every run (Load without `statistic_window`, because no label of the Load run exceeds 20 000 samples):
+
+```bash
+jmeter -n -t test-plans/<plan>.jmx -l results/<scenario>/<plan>.jtl -e -o reports/<scenario> \
+  -Jsummariser.interval=5 -Jjmeter.reportgenerator.overall_granularity=5000 \
+  -Jjmeter.reportgenerator.statistic_window=-1 -Jjmeter.reportgenerator.sample_filter="^0[1-7] .*"
+```
+
+| Scenario | Run (first – last sample, 30/11/2026, +07) | Rows in the `.jtl` | `.jtl` | HTML report | Screenshots (JMeter + `htop`, report view) |
 | --- | --- | --- | --- | --- | --- |
-| Load | | | `results/load/` | `reports/load/` | `evidence/load/` |
-| Stress | | | `results/stress/` | `reports/stress/` | `evidence/stress/` |
-| Spike | | | `results/spike/` | `reports/spike/` | `evidence/spike/` |
-| Soak | | | `results/soak/` | `reports/soak/` | `evidence/soak/` |
+| Load | 02:49:10 – 02:55:00 | 4 756 (101 setUp + 4 655 measured) | [results/load/](results/load/) | [reports/load/](reports/load/index.html) | [evidence/load/](evidence/load/): run at 30 threads, Summary Report, baseline report |
+| Stress | 17:34:58 – 17:41:38 | 67 351 (101 + 67 250) | [results/stress/](results/stress/) | [reports/stress/](reports/stress/index.html) | [evidence/stress/](evidence/stress/): steps 1, 2, 5, Aggregate Report, dashboard |
+| Spike | 19:12:03 – 19:16:33 | 33 137 (101 + 33 036) | [results/spike/](results/spike/) | [reports/spike/](reports/spike/index.html) | [evidence/spike/](evidence/spike/): burst, after the burst, Response Time Graph, dashboard |
+| Soak | 19:57:14 – 20:12:14 | 128 655 (101 + 128 554) | [results/soak/](results/soak/) | [reports/soak/](reports/soak/index.html) | [evidence/soak/](evidence/soak/): at the drop, after it, Aggregate Graph, dashboard, `resources.csv` |
+
+Baseline (Load §3): 1 thread, no think-time, 100 iterations, 30/11/2026 01:35:30 – 01:35:33, a dry run (not committed); `p95_base` 2–5.95 ms per label ([load.md](test-plans/design/load.md) §3). Check runs of the plan reviews and of Task 2 are not official runs; the ones the Task 2 review relies on are committed unchanged in [results/checks/](results/checks/). Each HTML report equals `jtl_stats.py --exclude '^00 '` on its `.jtl` (8 rows, 0 differences; each design file §5).
 
 ## 5. Results
 
 <!-- Values computed from the raw .jtl logs, per endpoint (label) and in total. -->
 
+Whole run per label, setUp rows excluded, from `python3 skills/analyzing-performance-results/scripts/jtl_stats.py results/<scenario>/<plan>.jtl --exclude '^00 '` ([analysis/stats/](analysis/stats/), the same values as the HTML reports); *Avg latency* = mean of the `Latency` column (time to the first byte). Throughput spans the whole run, including the ramp-up.
+
 | Scenario | Label | Samples | Error % | Avg (ms) | p90 (ms) | p95 (ms) | p99 (ms) | Max (ms) | Avg latency (ms) | Throughput (req/s) | Received (KB/s) |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Load | 01 Forgot password | 689 | 0 | 3.4 | 4 | 5 | 7.1 | 16 | 3.39 | 1.97 | 0.67 |
+|  | 02 Reset password | 679 | 0 | 3.82 | 5 | 5 | 10 | 15 | 3.81 | 1.96 | 0.59 |
+|  | 03 Login | 672 | 0 | 1.47 | 2 | 2 | 3 | 7 | 1.46 | 1.95 | 1.23 |
+|  | 04 Search products | 665 | 0 | 1.1 | 2 | 2 | 3 | 11 | 1.09 | 1.95 | 0.88 |
+|  | 05 Product detail | 659 | 0 | 1.2 | 2 | 2 | 3 | 5 | 1.19 | 1.96 | 0.88 |
+|  | 06 Add to cart | 652 | 0 | 1.3 | 2 | 2 | 3 | 11 | 1.29 | 1.96 | 0.56 |
+|  | 07 Checkout | 639 | 0 | 4.49 | 5 | 6 | 9.6 | 34 | 4.47 | 1.95 | 0.6 |
+|  | **Total** | 4 655 | 0 | 2.4 | 4 | 5 | 6 | 34 | 2.39 | 13.3 | 5.27 |
+| Stress | 01 Forgot password | 9 665 | 0 | 651.7 | 1 426 | 1 497 | 1 764 | 2 420 | 651.70 | 24.23 | 8.28 |
+|  | 02 Reset password | 9 665 | 0 | 533.5 | 1 245 | 1 294.7 | 1 492 | 2 327 | 533.50 | 24.17 | 7.27 |
+|  | 03 Login | 9 651 | 0 | 190.96 | 589.8 | 741 | 1 129.92 | 1 685 | 190.96 | 24.13 | 15.26 |
+|  | 04 Search products | 9 571 | 0 | 45.66 | 67 | 264.8 | 945.28 | 2 155 | 45.65 | 23.94 | 10.82 |
+|  | 05 Product detail | 9 567 | 0 | 35.81 | 41 | 119 | 801.32 | 1 962 | 35.81 | 23.94 | 10.79 |
+|  | 06 Add to cart | 9 566 | 0 | 14.96 | 24 | 59 | 330.66 | 1 103 | 14.96 | 23.95 | 6.88 |
+|  | 07 Checkout | 9 565 | 0 | 433.85 | 1 086 | 1 269 | 1 397 | 1 483 | 433.85 | 24.11 | 7.42 |
+|  | **Total** | 67 250 | 0 | 273.17 | 1 004 | 1 243 | 1 487 | 2 420 | 273.16 | 168.07 | 66.57 |
+| Spike | 01 Forgot password | 4 792 | 0 | 137.03 | 214 | 249 | 1 611.07 | 2 129 | 137.02 | 17.75 | 6.07 |
+|  | 02 Reset password | 4 731 | 0 | 74.3 | 118 | 138 | 1 172.76 | 1 435 | 74.29 | 17.54 | 5.28 |
+|  | 03 Login | 4 708 | 0 | 46.13 | 104 | 132 | 370.91 | 1 333 | 46.12 | 17.45 | 11.02 |
+|  | 04 Search products | 4 705 | 0 | 30.74 | 91 | 116 | 160.94 | 1 456 | 30.74 | 17.47 | 7.89 |
+|  | 05 Product detail | 4 701 | 0 | 28.93 | 86 | 110 | 164.98 | 1 313 | 28.93 | 17.45 | 7.86 |
+|  | 06 Add to cart | 4 701 | 0 | 13.54 | 34 | 49 | 118.96 | 825 | 13.54 | 17.45 | 5.01 |
+|  | 07 Checkout | 4 698 | 0 | 81.9 | 139.1 | 167.05 | 1 141.06 | 1 422 | 81.89 | 17.45 | 5.36 |
+|  | **Total** | 33 036 | 0 | 59.16 | 126 | 180 | 1 128.26 | 2 129 | 59.15 | 122.37 | 48.42 |
+| Soak | 01 Forgot password | 18 378 | 0 | 164.35 | 284 | 303 | 340 | 415 | 164.35 | 20.42 | 6.98 |
+|  | 02 Reset password | 18 370 | 0 | 98.05 | 177 | 196.45 | 232 | 292 | 98.05 | 20.42 | 6.14 |
+|  | 03 Login | 18 366 | 0 | 63.57 | 161 | 187 | 226 | 317 | 63.56 | 20.41 | 12.9 |
+|  | 04 Search products | 18 363 | 0 | 30.84 | 123 | 155 | 196 | 278 | 30.83 | 20.41 | 9.22 |
+|  | 05 Product detail | 18 360 | 0 | 22.05 | 81 | 127 | 189 | 272 | 22.05 | 20.41 | 9.2 |
+|  | 06 Add to cart | 18 359 | 0 | 7.31 | 24 | 44 | 87 | 185 | 7.31 | 20.41 | 5.86 |
+|  | 07 Checkout | 18 358 | 0 | 94.88 | 203 | 223 | 255 | 314 | 94.88 | 20.42 | 6.29 |
+|  | **Total** | 128 554 | 0 | 68.74 | 202 | 243 | 295 | 415 | 68.73 | 142.83 | 56.56 |
+
+**No failed sample and no refused login in any run** (233 495 measured samples).
+
+**Load** ([load.md](test-plans/design/load.md) §5): every p95 is within 2 × `p95_base` (`01` 5 ≤ 10.0, `07` 6 ≤ 11.9, `03`–`06` 2 ≤ 4.0 ms); 14.27 req/s in the steady state (50–350 s) for an offered 14.28 req/s. **Load passes** (proposed in load.md §5; the verdict is the student's).
+
+**Stress** ([stress.md](test-plans/design/stress.md) §5), per step (errors over the whole step, throughput and p95 on its 60 s hold window; `--from (i − 1) × 80 + 20 --to i × 80`):
+
+| Step | Threads | Offered (req/s) | Measured (req/s) | Errors | p95 Total (ms) | Highest p95 per label (ms) |
+| ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| 1 | 20 | 279 | 266.1 | 0 | 9 | `01` 14 |
+| 2 | 40 | 559 | 143.5 | 0 | 581 | `01` 677 |
+| 3 | 60 | 838 | 146.5 | 0 | 901 | `01` 1 045 |
+| 4 | 80 | 1 118 | 147.0 | 0 | 1 195 | `01` 1 354 |
+| 5 | 100 | 1 397 | 145.1 | 0 | 1 499 | `01` 1 765 |
+
+- **Breaking point: not reached** up to 100 threads (0 errors; max 2 420 ms, far below the 30 s timeout). In this closed model the backend slows down instead of failing.
+- **Saturation point: step 2 (40 threads)**: the throughput stops at ≈ 146 req/s while p95 grows with the threads.
+- **Maximum stable load: step 1 (20 threads, 266 req/s, p95 9 ms)**, but the drop already starts at 75 s, inside its hold window.
+- The slow labels are the ones that write to SQLite (`01` UPDATE `server.js:74`, `02` UPDATE `:90`, `07` INSERT `:302`, `03` UPDATE `:48`); during the drop the backend uses less CPU and iowait rises, so the limit is the disk write path of SQLite on one `sqlite3` connection, not the CPU (check run without screen recording, stress.md §5).
+
+**Spike** ([spike.md](test-plans/design/spike.md) §5): pre-burst p95 5.0 ms at 68.8 req/s; during the burst ≈ 740 req/s for 20 s, then the same drop as in Stress (145 req/s, p95 1.5 s); 0 errors during and after the burst. After the burst the base load stays at p95 ≈ 30 ms (6 × the pre-burst level) for the 180 s that remain, so the recovery limit of 10 ms is never met: **Spike fails on recovery, not recovered within 180 s** (student, 30/11/2026). The base-only control run stayed at 4–5 ms for 270 s, so the slower level comes from the burst; a restart clears it. It is still below the 100 ms of NN/g, so a user would not notice it.
+
+**Soak**: see §6. **Soak fails** the stable-window criterion (student, 30/11/2026): 0 errors over 15 min, but no 60 s window after the ramp-up has p95 ≤ 100 ms.
 
 ## 6. Endurance threshold
 
 <!-- Endurance test ([SLIDE] p. 19: the expected load over a long period). Soak 10–15 min at sustained load (PLAN.md "Soak / endurance"): max stable RPS, memory ceiling, CPU, when errors / latency start to rise. -->
 
+Soak run, 20 threads, `think_scale` 0.02 (the maximum stable load of Stress), 15 min ([soak.md](test-plans/design/soak.md) §5). Because the run leaves the stable range, the threshold is given as three results (soak.md §2, Review 2). Commands: `jtl_stats.py results/soak/23120046_Soak_20261130.jtl --exclude '^00 '` plus the option in the last column.
+
 | Metric | Value | Source |
 | --- | --- | --- |
-| Max stable throughput (req/s) | | |
-| p95 at that load (ms) | | |
-| Memory ceiling of the backend process (MB) | | |
-| CPU of the backend process (%) | | |
+| Time to the drop | **75 s** after the first measured sample (19:58:29); every full 5 s window after it has p95 Total > 100 ms (182–294 ms) | `--window 5` |
+| Max stable throughput (req/s) | **275.2 req/s** with p95 7 ms (per label 2–11 ms), 0 errors – held only **75 s** (20–75 s) | `--from 20 --to 75` |
+| Sustained throughput after the drop | **134.0 req/s**, **0 errors** in 110 549 samples, flat to the end (60 s windows 131–138 req/s) | `--from 75 --to 900` |
+| p95 at that load (ms) | **249 ms** Total (60 s windows 234–260 ms); per label `01` 306 · `02` 201 · `03` 191 · `04` 161 · `05` 134 · `06` 48 · `07` 227; max 415 ms | `--from 75 --to 900` |
+| Memory ceiling of the backend process (MB) | **108.6 MB RSS**; trend **+0.55 MB/min** over windows 2–15 (the cart kept in memory, never cleared, `server.js:292–293`) | `--from 60 --to 900 --resources evidence/soak/resources.csv` |
+| CPU of the backend process (%) | **13 %** of one core after the drop (12.6 average, max 22 %); 28 % before it; max 38 % over the run | `--resources evidence/soak/resources.csv` with `--from 75 --to 900` / `--from 20 --to 75` |
+
+- **Endurance threshold on this hardware:** the maximum stable load found by Stress lasts 75 s; after that the backend sustains **≈ 134 req/s with 0 errors at p95 ≈ 0.25 s** for the remaining 13.75 min, close to the ≈ 146 req/s that Stress kept from 40 threads on. The drop comes at the same 75 s as in Stress step 1.
+- **Cause, checked in Task 2:** the synchronous SQLite commit path. In a paired 180 s check, the same plan on a copy of the backend with WAL (`journal_mode=WAL`, `synchronous=NORMAL`) kept 258–266 req/s at p95 13–18 ms with no drop, while the unchanged copy dropped at 121 s ([ai_analysis_review.md](analysis/ai_analysis_review.md) §3, O1).
+- **Limitations:** a stable level below 20 threads was not measured; the soak lasted 15 min (the brief's range), while soak tests typically last hours (k6 soak); RSS is a lower bound of the memory used, because the swap was almost full (3.94 / 4.00 GiB) and RSS fell to 64.6 MB for 16 s at 20:00:38; JMeter and the backend share the laptop.
 
 ## 7. AI analysis and misinterpretation hunt (Task 2)
 
