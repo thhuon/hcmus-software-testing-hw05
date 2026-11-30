@@ -51,6 +51,7 @@ Scoring, gate and output as in [../review-rubric-shared.md](../review-rubric-sha
 | 10 | M | Every request has a timeout | HTTP Request Defaults: connect and response timeouts set (as properties); no sampler overrides them with empty values |
 | 11 | M | Each timer precedes its sampler | Every think-time timer is a child of the sampler that comes after the pause, computed from the multiplier property |
 | 12 | M | setUp samples can be filtered out | Every setUp sampler label has the prefix that the report filter and the analysis drop (e.g. `00 `); no measured sampler has it |
+| 13 | M | Several main thread groups run at the same time | A staircase (several main thread groups): `TestPlan.serialize_threadgroups` = false; one main thread group: N/A |
 
 ## Review the plan
 
