@@ -6,10 +6,12 @@ setUp samples counted, error rate over the wrong rows, throughput over the wrong
 The correct values come from the raw file; this script is the reference for every number in the analysis.
 
 Usage:
-  python3 jtl_stats.py RESULTS.jtl [--include REGEX] [--exclude REGEX] [--window SECONDS]
-                       [--resources RESOURCES.csv] [--json]
+  python3 jtl_stats.py RESULTS.jtl [--include REGEX] [--exclude REGEX] [--from SECONDS] [--to SECONDS]
+                       [--window SECONDS] [--resources RESOURCES.csv] [--json]
 
   --include / --exclude  keep / drop sampler labels by regular expression (e.g. --exclude '^00 ' for setUp samples)
+  --from / --to          keep only samples that start in [from, to) seconds after the first kept sample start (the
+                         same time axis as the --window table), e.g. one step of a stress staircase
   --window               also print throughput, errors and p95 per time window of that many seconds (windows with
                          no sample are listed with 0 req/s; the last window is partial and divided by its real length)
   --resources            also summarise a resource CSV with columns timestamp, cpu_percent, rss_kb
@@ -119,7 +121,7 @@ def error_table(rows):
     return [{"label": k[0], "code": k[1], "message": k[2], "count": v} for k, v in sorted(c.items())]
 
 
-def windows(rows, seconds):
+def windows(rows, seconds, t0=None, t_stop=None):
     """Samples grouped by start time. Every window from the first to the last sample start is listed,
     also a window in which no sample started (the system stopped answering: req/s 0, p95 and threads
     unknown). The last window ends at the last sample end, so its req/s is divided by its real length,
@@ -127,10 +129,12 @@ def windows(rows, seconds):
     if not rows:
         return []
     w = seconds * 1000
-    t0 = min(r["ts"] for r in rows)
-    t_end = max(r["ts"] + r["elapsed"] for r in rows)
+    if t0 is None:
+        t0 = min(r["ts"] for r in rows)
+    first = (min(r["ts"] for r in rows) - t0) // w
+    t_end = t_stop if t_stop is not None else max(r["ts"] + r["elapsed"] for r in rows)
     n = (max(r["ts"] for r in rows) - t0) // w + 1
-    buckets = [{"samples": 0, "errors": 0, "elapsed": [], "threads": 0} for _ in range(n)]
+    buckets = {k: {"samples": 0, "errors": 0, "elapsed": [], "threads": 0} for k in range(first, n)}
     for r in rows:
         b = buckets[(r["ts"] - t0) // w]
         b["samples"] += 1
@@ -138,7 +142,7 @@ def windows(rows, seconds):
         b["elapsed"].append(r["elapsed"])
         b["threads"] = max(b["threads"], r["threads"])
     out = []
-    for k, b in enumerate(buckets):
+    for k, b in sorted(buckets.items()):
         span_ms = max(min(w, t_end - (t0 + k * w)), 1)
         el = sorted(b["elapsed"])
         note = "no sample started" if not b["samples"] else ("partial window" if span_ms < w else "")
@@ -180,6 +184,8 @@ def main():
     ap.add_argument("jtl")
     ap.add_argument("--include")
     ap.add_argument("--exclude")
+    ap.add_argument("--from", dest="from_s", type=float)
+    ap.add_argument("--to", dest="to_s", type=float)
     ap.add_argument("--window", type=int)
     ap.add_argument("--resources")
     ap.add_argument("--json", action="store_true")
@@ -188,10 +194,19 @@ def main():
     rows = load_rows(a.jtl, a.include, a.exclude)
     if not rows:
         sys.exit("no samples left after the label filter")
-    result = {"file": a.jtl, "filter": {"include": a.include, "exclude": a.exclude},
+    t0 = min(r["ts"] for r in rows)
+    if a.from_s is not None or a.to_s is not None:
+        lo = t0 + (a.from_s or 0) * 1000
+        hi = t0 + a.to_s * 1000 if a.to_s is not None else float("inf")
+        rows = [r for r in rows if lo <= r["ts"] < hi]
+        if not rows:
+            sys.exit("no samples start in the --from / --to range")
+    result = {"file": a.jtl, "filter": {"include": a.include, "exclude": a.exclude,
+                                        "from_s": a.from_s, "to_s": a.to_s},
               "labels": label_stats(rows), "errors": error_table(rows)}
     if a.window:
-        result["windows"] = windows(rows, a.window)
+        stop = t0 + a.to_s * 1000 if a.to_s is not None else None
+        result["windows"] = windows(rows, a.window, t0, stop)
     if a.resources:
         result["resources"] = resources(a.resources)
     over = sorted(k for k, v in result["labels"].items() if v["samples"] > DASHBOARD_DEFAULT_WINDOW)
@@ -207,6 +222,8 @@ def main():
         return
     print(f"# Statistics of `{a.jtl}`\n")
     print(f"Label filter: include `{a.include}`, exclude `{a.exclude}`. Percentiles and throughput as in the JMeter dashboard.\n")
+    if a.from_s is not None or a.to_s is not None:
+        print(f"Time range: samples starting {a.from_s or 0} s to {a.to_s if a.to_s is not None else 'end'} s after the first kept sample start.\n")
     if warning:
         print(f"**Warning:** {warning}\n")
     labels = [dict(label=k, **v) for k, v in sorted(result["labels"].items(), key=lambda kv: (kv[0] == "Total", kv[0]))]

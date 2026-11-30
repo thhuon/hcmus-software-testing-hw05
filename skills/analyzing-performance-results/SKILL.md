@@ -45,6 +45,7 @@ Run for each results file:
 ```bash
 python3 <skill>/scripts/jtl_stats.py <results>/<plan>.jtl --exclude '<setUp label regex>' > <analysis>/stats/<scenario>.md
 python3 <skill>/scripts/jtl_stats.py <results>/<plan>.jtl --exclude '<setUp label regex>' --window 5      # stress, spike: per window
+python3 <skill>/scripts/jtl_stats.py <results>/<plan>.jtl --exclude '<setUp label regex>' --from <s> --to <s>   # one stress step or one spike phase: per label
 python3 <skill>/scripts/jtl_stats.py <results>/<plan>.jtl --exclude '<setUp label regex>' --window 60 --resources <evidence>/resources.csv   # soak
 ```
 
@@ -57,7 +58,7 @@ Read from it, per scenario:
 | Scenario | Read |
 | --- | --- |
 | Load | errors; p95 per label against the pass criterion (e.g. ≤ k × `p95_base`) |
-| Stress | the first window or step where the errors start (breaking point), where the request rate stops rising with the threads (saturation), and the last step that still behaves like the Load run (maximum stable load) |
+| Stress | per step, the per-label table of its time range (`--from` / `--to`, seconds on the same axis as the `--window` table, which starts at the first measured sample); the first window or step where the errors start (breaking point), where the request rate stops rising with the threads (saturation), and the last step that still behaves like the Load run (maximum stable load) |
 | Spike | errors and p95 during the burst; the recovery time: from the end of the burst until the errors stop and the per-window p95 is back within the tolerance of its pre-burst level. The tolerance is set by the tester before the analysis (an **assumption** unless a source gives it) and written with the result |
 | Soak | errors; maximum stable request rate; memory ceiling (RSS maximum) and trend; CPU against one core for a Node.js backend [NODE] |
 
