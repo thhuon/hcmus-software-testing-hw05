@@ -21,6 +21,18 @@ python3 -I skills/analyzing-performance-results/scripts/jtl_stats.py results/ski
 | 4 | "80.1 MiB at 04:06:54 (end of ramp-up)" (§2.5) | 80.14 MiB is the value at 04:06:54, but the ramp-up ended at **04:06:45.194** (first sample with 50 threads), as the AI itself writes in §0 and §1.1 | Model limitation: inconsistent with its own definition of the steady state (minor; the RSS figures are right) |
 | 5 | "the same 5 rows (`database.js` seed) and the same 13 keywords are requested about 3,669 times" (§4 row 3) | 3 669 is all requests; the 13 keywords are searched **1 844** times, and the 5 products are read 1 825 times by `02` (plus 1 844 searches that read the table) | Model limitation: two counts merged into one sentence (minor) |
 
+### 1.1 Kinds of misreading looked for (skill check table)
+
+| Kind | Result |
+| --- | --- |
+| Average vs percentile | Not found: the AI's p95 (10 / 9 / 9 ms) differs from its mean (2.99 / 2.72 / 2.85 ms) and equals the script's p95 |
+| Label vs total | Not found: each label row and the Total row match the script's rows |
+| setUp rows counted | N/A: the plan has no setUp samplers; the AI checked this itself (§0) |
+| Time span | Not found: both spans are stated (whole run 347.874 s, steady state 301.006 s) and give the script's values |
+| Units and fields | **Found**: row 1 (`bytes` read as the body size). `elapsed` (not `Latency` / `Connect`), ms and KB/s are used correctly |
+| Users vs samples | Not found: 50 threads from the thread names and `allThreads`, not from sample counts |
+| Claimed trend | **Found**: rows 2 and 3 (evidence that does not show what it is used for). The slow episodes, the stall and the keep-alive cliff are shown by the per-window and per-second data (§2) |
+
 ## 2. Checked and correct
 
 Every other number of the AI output matches the raw files (`review_checks.py` and `jtl_stats.py`):
