@@ -128,6 +128,8 @@ Each check below runs on a scratch copy of the plan, on a freshly started backen
 | Run command | run the command exactly as written, twice | it works; on the second run, the old results must be deleted first (no `-f`) |
 | Numbers | each value against the sources file; every command that is written twice | sourced or **assumption**; identical texts |
 | Same workflow (new scenario only) | the two commands of "New scenario of an existing workflow" against the reviewed plan; a first plan of a workflow: N/A | element names differ only in the main thread groups and the listener; each HTTP sampler once per main thread group, setUp samplers once |
+| Report view | open the plan in the GUI and load a check-run `.jtl` into the scenario's listener (*Browse…*, the plan not saved), **before the official run** | the view shows the measured labels only (no setUp prefix) with the settings of the design file; a wrong setting is fixed now, because a plan is not changed after its run |
+| Base alone (a burst over a base load only) | the full-length plan with the burst thread group at 0 threads | errors and per-window p95 of the base stay at their pre-burst level until the end; otherwise a slower system after the burst cannot be put down to the burst, so change the base or the lengths before the official run |
 
 Write each finding into `What the AI got wrong or missed | Why (prompt quality / model limitation / endpoint characteristic) | Fix | Decided by`. The "Why" is `(proposed)` until the tester decides. Apply only the fixes the tester agreed to, then repeat the checks they affect.
 
