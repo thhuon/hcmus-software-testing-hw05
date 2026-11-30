@@ -12,7 +12,7 @@ description: Use when the raw results of load, stress, spike or soak runs (JMete
 An AI that reads a results file writes a fluent analysis, but its numbers are often wrong in a few typical ways:
 
 - **Wrong statistic:** the average reported as the p95; the p95 of all labels reported as the p95 of one label; a percentile method that differs from the report the tester shows.
-- **Wrong rows:** setUp samples (registration, fresh-state check) counted in the error rate and the throughput; failed and successful samples mixed in the latency.
+- **Wrong rows:** setUp samples (registration, fresh-state check) counted in the error rate and the throughput; failed samples kept in or dropped from the latency without saying which. The JMeter dashboard and the script keep them (a failed request that answers fast lowers the percentiles), so a value computed on successful samples only must say so.
 - **Wrong span:** throughput computed over the whole run including the ramp-up, or over the steady state only, without saying which.
 - **Wrong unit or field:** ms read as s, bytes read as KB; `Latency` or `Connect` taken for the response time (`elapsed`); samples counted as users.
 - **Invented causes and fixes:** a bottleneck that the data does not show; an optimisation that the system cannot use (a connection pool for a single-file database, an index on a column that does not exist).
