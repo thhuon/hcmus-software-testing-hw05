@@ -46,6 +46,9 @@ Scoring, gate and output as in [../review-rubric-shared.md](../review-rubric-sha
 | 7 | M | One listener of the scenario's report view | The view the project names for this scenario; if the project requires distinct views, a type no other scenario of the project uses |
 | 8 | M | The commands in the plan comment equal those in the design file | Same text; no `-f` with an empty-file-name listener |
 | 9 | M | The generated plan is committed before the review | Its own commit |
+| 10 | M | Every request has a timeout | HTTP Request Defaults: connect and response timeouts set (as properties); no sampler overrides them with empty values |
+| 11 | M | Each timer precedes its sampler | Every think-time timer is a child of the sampler that comes after the pause, computed from the multiplier property |
+| 12 | M | setUp samples can be filtered out | Every setUp sampler label has the prefix that the report filter and the analysis drop (e.g. `00 `); no measured sampler has it |
 
 ## Review the plan
 
