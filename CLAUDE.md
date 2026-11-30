@@ -13,7 +13,7 @@ Skills are generic (one per testing topic). Every value that belongs to this hom
 
 - Skills, `CLAUDE.md`, scripts, test plans, report and commit messages: English.
 - `PLAN.md`: Vietnamese (as HW02–HW04). The course AI forms (AI-02, AI-03, AI-05) stay in Vietnamese.
-- **Temporary Vietnamese reading copies** `<name>.vi.md` beside the English docs the agent wrote (still present: `bugs/BUG_REPORT.vi.md`, `analysis/{ai_analysis,ai_analysis_review}.vi.md`; the others were read and deleted by the student on 29/11): only for the student's review, **local only: git-ignored, never committed** (student, 29/11). The English file is the official one; when it changes, update its `.vi.md` at the same time. Delete a copy (and drop it from this list) once the student says they have read and approved that document.
+- **Temporary Vietnamese reading copies** `<name>.vi.md` beside the English docs the agent wrote (still present: `bugs/BUG_REPORT.vi.md`, `analysis/{ai_analysis,ai_analysis_review}.vi.md`, `skills/performance-testing/SKILL.vi.md`; the others were read and deleted by the student on 29/11): only for the student's review, **local only: git-ignored, never committed** (student, 29/11). The English file is the official one; when it changes, update its `.vi.md` at the same time. Delete a copy (and drop it from this list) once the student says they have read and approved that document.
 - Demo video narration: the student's own voice, Vietnamese (brief §6 Task 1, §11). Planning files for the video (`demo/shot_list.md`, Vietnamese, skill recording-test-demo-videos) are local working files: git-ignored, deleted before submission.
 - Verbatim records stay as they are: prompts, requirement quotes, API messages.
 
