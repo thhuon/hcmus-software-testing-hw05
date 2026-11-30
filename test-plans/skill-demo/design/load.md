@@ -121,10 +121,29 @@ Review of the plan as generated (commit fa91d3e), 01/12/2026. Every check ran on
 
 | Item | Value |
 | --- | --- |
-| Start – end (ISO) | |
-| Before the run | `mkdir -p results/skill-demo/load reports/skill-demo`; backend restarted at …; `results/skill-demo/load/` empty, `reports/skill-demo/load/` absent |
-| Command | |
-| `.jtl` | |
-| HTML report | |
-| Screenshots | |
-| Refused logins (403) | N/A – no login (workflow.md §4) |
+| Start – end (ISO) | 2026-12-01T04:05:58 – 2026-12-01T04:11:46 (+07), first sample start – last sample end (`jtl_stats.py`) |
+| Before the run | `mkdir -p results/skill-demo/load reports/skill-demo evidence/skill-demo`; `results/skill-demo/load/` empty, `reports/skill-demo/load/` absent (checked 04:05); backend started 04:05:41, PID 3394733 (`node server.js`, working folder `eshop-sut/backend`, port 3000 held by that PID), one `curl` search to check it answered (read-only); `scripts/monitor-backend.sh evidence/skill-demo/resources.csv 1` on PID 3394733 from 04:05:54 |
+| Command | The command of §3, unchanged (exit 0, "end of run" 04:11:46). Backend stopped by its PID at 04:12:05 after the monitor |
+| `.jtl` | `results/skill-demo/load/23120046_ReadHeavy_Load_20261201.jtl` – 3 669 samples + header, as JMeter wrote it |
+| HTML report | `reports/skill-demo/load/index.html` (`statistics.json` equal to `jtl_stats.py` for samples, errors, p90, p95, p99, max, throughput of both labels and Total) |
+| Screenshots | None (student, 01/12/2026). Resource evidence: `evidence/skill-demo/resources.csv` (CPU % and RSS of PID 3394733 every second, 347 rows inside the run) |
+| Refused logins (403) | N/A – no login (workflow.md §4); the `.jtl` holds only response code 200 |
+
+### 5.1 Results against the pass criteria (§2)
+
+`python3 -I skills/analyzing-performance-results/scripts/jtl_stats.py results/skill-demo/load/23120046_ReadHeavy_Load_20261201.jtl --resources evidence/skill-demo/resources.csv` (no label filter: no setUp samplers):
+
+| Label | Samples | Errors | Median (ms) | p90 (ms) | p95 (ms) | p99 (ms) | Max (ms) | Throughput (req/s) | p95 limit (§3) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 01 Search products | 1 844 | 0 | 2 | 7 | **10** | 15 | 67 | 5.30 | 8.00 |
+| 02 Product detail | 1 825 | 0 | 2 | 7 | **9** | 13 | 70 | 5.28 | 7.95 |
+| Total | 3 669 | 0 | 2 | 7 | 9 | 14 | 70 | 10.55 | – |
+
+| Criterion | Result | Verdict |
+| --- | --- | --- |
+| Errors on `01`, `02` = 0 | 0 of 3 669 | Met (proposed) |
+| p95 per label ≤ limit | `01` 10 ms > 8.00 ms; `02` 9 ms > 7.95 ms | **Not met (proposed)** – the student decides |
+
+Recorded, not judged: throughput 10.55 req/s against the offered load 11.4 req/s (§1.1; the 50 s ramp-up is inside the run); responses > 10 s: 0; backend CPU average 3.07 %, maximum 29 % of one core; RSS 69.3 → 84.5 MB, maximum 84.5 MB, trend +1.69 MB/min over 347 s.
+
+**p95 per 30 s window** (`--window 30`): 3, 3, 4, **13, 12**, 7.45, 3, 2, 2, 2, **10, 15.4** ms (last window partial), with 50 threads and 10.9–12.0 req/s from 30 s to the end. In the same windows the backend's CPU average rose to 3.8–4.2 % and 6.3–10.1 % (2.3–2.9 % and 1.8–2.0 % elsewhere). The two review runs of the same command on the same plan workflow (03:42 and 03:48, §4.1) gave p95 2 ms on both labels. Other processes on the laptop at 04:12: another Node.js application (53 % CPU), OBS (10.7 %), Docker, Firefox, VS Code. These are facts only; the cause is not established here (step "analyzing-performance-results").
