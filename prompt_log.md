@@ -6437,8 +6437,8 @@ Vài percentile trong bảng GUI lệch tối đa 1 ms so với report, ví dụ
 
 - **Prompt sent:** 21:03 30/11/2026
 - **Output received:** 21:18 30/11/2026
-- **Feature / step:** TODO
-- **Purpose:** TODO
+- **Feature / step:** Task 2 – AI analysis (phiên Claude Code riêng ở `~/hw05-ai-analysis`, ngoài repo)
+- **Purpose:** AI tự phân tích 4 file `.jtl` thô + log tài nguyên Soak: thống kê theo label, đọc từng kịch bản, nút thắt, ngưỡng, tối ưu hóa
 - **Prompt (verbatim):**
 
 ```text
@@ -6896,6 +6896,6 @@ Ordered by expected impact. "Confidence" covers both whether the change is corre
 Repeat the Soak with OS disk statistics recorded once per second (e.g. `iostat -x 1`, `pidstat -d 1`): once as is, and once with O1. If the state change at ~10k commits goes away with WAL, and fsync latency rises at that point without WAL, the cause is confirmed to be in the fsync path.
 ````
 
-- **Used in:** TODO
+- **Used in:** `analysis/ai_analysis.md` §2 (nguyên văn), `analysis/ai_session/` (prompt, context, script của AI)
 
 ---
