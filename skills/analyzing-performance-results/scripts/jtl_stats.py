@@ -61,6 +61,7 @@ def load_rows(path, include, exclude):
                 continue
             if exclude and re.search(exclude, label):
                 continue
+            msg = (r.get("failureMessage") or "").strip()
             rows.append({
                 "label": label,
                 "ts": int(r["timeStamp"]),
@@ -69,7 +70,7 @@ def load_rows(path, include, exclude):
                 "connect": int(r.get("Connect") or 0),
                 "code": r.get("responseCode", ""),
                 "ok": r.get("success", "").lower() == "true",
-                "msg": (r.get("failureMessage") or "").strip().splitlines()[0][:120] if r.get("failureMessage") else "",
+                "msg": msg.splitlines()[0][:120] if msg else "",
                 "bytes": int(r.get("bytes") or 0),
                 "sent": int(r.get("sentBytes") or 0),
                 "threads": int(r.get("allThreads") or 0),
