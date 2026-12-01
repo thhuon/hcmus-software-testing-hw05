@@ -2,7 +2,7 @@
 
 | Student name | Student ID | Class | Exercise | Submission file |
 | --- | --- | --- | --- | --- |
-| HỒ THÙY HƯƠNG | 23120046 | CQ2023/3 | HW05-AI | `23120046_HW05_AI_Performance_100_part1.zip` + `_part2.zip` (`results/`) |
+| HỒ THÙY HƯƠNG | 23120046 | CQ2023/3 | HW05-AI | `23120046_HW05_AI_Performance_100_part1.zip` + `_part2.zip` (`results/`, `evidence/`) |
 
 **AI declaration:** I use AI tools for the following tasks, as recorded in [AI-02_AI_Audit_Report.md](AI-02_AI_Audit_Report.md) and [prompt_log.md](prompt_log.md).
 
