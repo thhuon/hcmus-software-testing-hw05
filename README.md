@@ -84,3 +84,5 @@ The skills are generic (one per testing topic): the HW05 values they use are in 
 | `prompt_log.md` | Full AI interaction log |
 | `skills/` + `CLAUDE.md` | Agent Skills + the HW05 project profile they read |
 | `git_log.txt` | Git commit log |
+| `pdf/` | PDF copies (with page numbers) of the report, README, AI Critique, AI-02, AI-03, AI-05, bug report, AI analysis and its review, prompt log |
+| `…/skill-demo/` (`test-plans/`, `data/`, `results/`, `reports/`, `evidence/`, `analysis/`) | Agent Skill demo on the read-heavy group (not Task 1 results) |
