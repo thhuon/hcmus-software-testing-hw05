@@ -1,0 +1,366 @@
+f9f1514 2026-12-01 13:23 thhuon [report] Add the PDF copies of the report, forms, bug report, analysis and prompt log
+647362f 2026-12-01 13:23 thhuon [forms] State who checks the submission-preparation row
+4ca6eae 2026-12-01 13:23 thhuon [report] List the PDF and skill-demo folders in the README contents
+d05e4b1 2026-12-01 13:23 thhuon [forms] Add AI-02 row for the submission preparation
+128251c 2026-12-01 13:22 thhuon [T1][bugs] Add the GitHub Issues page screenshots
+42c7449 2026-12-01 13:20 thhuon [setup] Remove the brief from the repo and move local-only files out before submission
+adbd6cf 2026-12-01 13:19 thhuon [forms] Complete the AI-03 date range
+faf6c5d 2026-12-01 13:18 thhuon [docs] Fill the self-assessment table
+28c9843 2026-12-01 13:18 thhuon [forms] Record student approval of the remaining AI-02 rows
+2006c0b 2026-12-01 13:18 thhuon [docs] Log Prompt148–Prompt170 and replace logged-later references in AI-02
+f5101f3 2026-12-01 13:13 thhuon [docs] Log Prompt144–Prompt147 and link them in AI-02
+55e205f 2026-12-01 13:11 thhuon [forms] Record Agent Skill video link in AI-02
+354f91c 2026-12-01 13:11 thhuon [docs] Add Agent Skill video link, edit notes and timeline
+5c4131e 2026-12-01 13:08 thhuon [docs] Replace Task 1 video link, log Prompt142–Prompt143, note Agent Skill video re-edit in AI-02
+33af40f 2026-12-01 05:39 thhuon [forms] Add AI-02 row for the Agent Skill video edit
+b843c35 2026-12-01 04:48 thhuon [forms] Log Prompt126–Prompt141 and set their times in the AI-02 rows
+c5478f3 2026-12-01 04:45 thhuon [report] Record the finished skill demo session in the plan
+30ec73e 2026-12-01 04:45 thhuon [forms] Add the student's decisions to the AI-02 row of the read-heavy misreading hunt
+f329ed2 2026-12-01 04:45 thhuon [skill][analysis] Record the student's decisions on the read-heavy Load misreadings and thresholds
+96a5c22 2026-12-01 04:43 thhuon [skill][analysis] List the kinds of misreading looked for in the read-heavy Load review
+8079526 2026-12-01 04:43 thhuon [forms] Add AI-02 row for the misreading hunt of the read-heavy Load
+3b38af7 2026-12-01 04:43 thhuon [skill][analysis] Add the misreading hunt of the read-heavy Load AI analysis
+d404282 2026-12-01 04:38 thhuon [forms] Add AI-02 row for the AI analysis of the read-heavy Load run
+ebd81d9 2026-12-01 04:38 thhuon [skill][analysis] Add the AI analysis of the read-heavy Load run verbatim
+8716e36 2026-12-01 04:32 thhuon [forms] Add AI-02 row for the read-heavy Load statistics
+146d812 2026-12-01 04:32 thhuon [skill][analysis] Add the statistics of the read-heavy Load run
+4da4208 2026-12-01 04:29 thhuon [forms] Add AI-02 row for the read-heavy Spike review
+d123036 2026-12-01 04:29 thhuon [skill][review] Add the Same workflow check and the smoke run of the read-heavy Spike plan
+30da976 2026-12-01 04:29 thhuon [skill][design] Record the student's decisions on the read-heavy Spike parameters
+065a349 2026-12-01 04:24 thhuon [forms] Add AI-02 row for the read-heavy Spike parameters and plan
+5be5c7f 2026-12-01 04:24 thhuon [skill][plan] Add the read-heavy Spike plan as generated
+dc9548e 2026-12-01 04:24 thhuon [skill][design] Add the read-heavy Spike parameters
+780c7bd 2026-12-01 04:23 thhuon [forms] Add AI-02 row for the read-heavy Stress review
+3153836 2026-12-01 04:23 thhuon [skill][review] Add the Same workflow check and the smoke run of the read-heavy Stress plan
+6377e53 2026-12-01 04:21 thhuon [skill][design] Mark the detail think-time and the saturation threshold of Stress as assumptions
+495c0a1 2026-12-01 04:21 thhuon [skill][design] Record the student's decisions on the read-heavy Stress parameters
+ff1a2cd 2026-12-01 04:19 thhuon [forms] Add AI-02 row for the read-heavy Stress parameters and plan
+ebbdb43 2026-12-01 04:19 thhuon [skill][plan] Add the read-heavy Stress plan as generated
+95fa974 2026-12-01 04:19 thhuon [skill][design] Add the read-heavy Stress parameters with the capacity probe
+4119fa6 2026-12-01 04:16 thhuon [report] State the missing screenshot of the demo Load run as a limitation
+edc809b 2026-12-01 04:15 thhuon [skill][result] Record the verdict of the official read-heavy Load run
+31ce2f4 2026-12-01 04:13 thhuon [forms] Add AI-02 row for the official read-heavy Load run
+345d61c 2026-12-01 04:13 thhuon [skill][run] State which plan the review runs used in the read-heavy Load comparison
+725cf03 2026-12-01 04:12 thhuon [skill][run] Add the official read-heavy Load run with its report and resource log
+1f98126 2026-12-01 04:05 thhuon [skill][review] Record the report view check of the read-heavy Load plan
+163fb9f 2026-12-01 04:00 thhuon [forms] Add AI-02 row for the read-heavy Load baseline and the review decisions
+6518cf7 2026-12-01 03:59 thhuon [skill][run] Record the read-heavy Load baseline
+93a7f60 2026-12-01 03:59 thhuon [skill][data] Keep one search label after the response-size check
+3e44399 2026-12-01 03:59 thhuon [skill][review] Create the read-heavy result folders before the baseline and the official run
+15c35a1 2026-12-01 03:59 thhuon [skill][review] Keep one content assertion on the read-heavy product detail
+3bcaae1 2026-12-01 03:54 thhuon [forms] Add AI-02 row for the read-heavy Load review
+1de75c9 2026-12-01 03:54 thhuon [skill][review] Add the check runs and findings of the read-heavy Load review
+cd8ee22 2026-12-01 03:35 thhuon [forms] Add AI-02 row for the read-heavy Load plan as generated
+fa91d3e 2026-12-01 03:35 thhuon [skill][plan] Add the read-heavy Load plan as generated
+eb12883 2026-12-01 03:34 thhuon [skill][design] Record the student's decisions on the read-heavy Load parameters
+95b2ee5 2026-12-01 03:29 thhuon [forms] Add AI-02 row for the read-heavy Load parameters and the data notes
+afcd854 2026-12-01 03:29 thhuon [skill][design] Add the read-heavy Load parameters with their sources
+f051daa 2026-12-01 03:27 thhuon [skill][data] Note the mixed answer sizes of the search label and the size check in the review
+78c4edc 2026-12-01 03:27 thhuon [report] State the product mix of the skill demo as a limitation
+7ebbb66 2026-12-01 03:27 thhuon [skill][data] Record the student's approval of the read-heavy test data
+326541e 2026-12-01 03:17 thhuon [forms] Add AI-02 row for the read-heavy test data and the workflow approval
+3b39ce1 2026-12-01 03:17 thhuon [skill][data] Add the keyword data of the read-heavy workflow with its check script
+76fba17 2026-12-01 03:15 thhuon [skill][design] Record the student's approval of the read-heavy workflow
+37838db 2026-12-01 03:11 thhuon [forms] Add AI-02 row for the read-heavy workflow of the skill demo
+64bb78d 2026-12-01 03:11 thhuon [skill][design] Add the read-heavy workflow of the skill demo
+733b75a 2026-12-01 03:05 thhuon [forms] Add the full-frame re-edit to the AI-02 row of the Task 1 video edit
+5a9e024 2026-12-01 02:33 thhuon [forms] Sign the AI forms and remove the word count and evidence sheet from the AI critique
+e04495f 2026-12-01 01:07 thhuon [report] Record the skill completion and the skill video decisions in the plan
+1498644 2026-12-01 01:07 thhuon [forms] Add the dry-run fixes to the AI-02 row of the read-only skill change
+9c09554 2026-12-01 01:07 thhuon [skill] Name the read-only N/A criteria and the data files without accounts after the dry run
+eea7a80 2026-12-01 01:02 thhuon [setup] Add the skill demo scope, files and commit rules to the project profile
+1697da1 2026-12-01 01:02 thhuon [forms] Add AI-02 row for the read-only endpoint group in the performance skills
+5b9f968 2026-12-01 01:02 thhuon [skill] Handle an endpoint group with no login and no writes in the performance skills
+6ebb5c3 2026-12-01 00:57 thhuon [forms] Add the video 2 recording plan to the AI-02 row of the video planning
+05ea76e 2026-12-01 00:51 thhuon [forms] Log Prompt119–Prompt125 and link them in the AI-02 row of the Task 1 video
+a8e8ec5 2026-12-01 00:43 thhuon [report] Mark the finished steps in the plan
+6c4ac7a 2026-12-01 00:43 thhuon [forms] Draft the AI-02 conclusion and mandatory disclosure
+5c3c5be 2026-12-01 00:43 thhuon [forms] Fill the AI-03 stages, key prompts, contributions and verification
+da239f2 2026-12-01 00:43 thhuon [report] Draft the AI critique paragraph from the evidence sheet
+89a5e54 2026-12-01 00:39 thhuon [forms] Add the student's cause decisions to the AI-02 rows of the Load, Spike and Soak reviews
+9277fad 2026-12-01 00:39 thhuon [report] Align the Load review row 5 cause with the student's decision
+6971531 2026-12-01 00:39 thhuon [Soak][review] Record the student's causes for review rows 1–2
+97013ba 2026-12-01 00:39 thhuon [Spike][review] Record the student's causes for review rows 1–4
+60e9378 2026-12-01 00:39 thhuon [Load][review] Record the student's causes for review rows 5–8
+3d8785d 2026-12-01 00:23 thhuon [forms] Link the AI-02 rows of this session to Prompt103–Prompt118
+f509a2e 2026-12-01 00:23 thhuon [forms] Fill the step, purpose and use of Prompt100–Prompt118
+8264e38 2026-12-01 00:22 thhuon [forms] Log Prompt100–Prompt118
+84c8e35 2026-12-01 00:21 thhuon [forms] Add the video link to the AI-02 row of the Task 1 video edit
+f741689 2026-12-01 00:21 thhuon [T1][video] Add the Task 1 demo video link, how it was edited and its timeline
+9877b1f 2026-11-30 23:40 thhuon [forms] Add the voice-over to the AI-02 row of the Task 1 video edit
+ca63227 2026-11-30 23:31 thhuon [forms] Add the filing of issue #119 and the #14 comment to the AI-02 row
+a567a66 2026-11-30 23:31 thhuon [T1][bugs] Remove the issue body drafts after filing
+fe24a96 2026-11-30 23:31 thhuon [T1][bugs] Record issue #119 and the HW05 comment on #14
+fc4dd66 2026-11-30 23:19 thhuon [forms] Add AI-02 row for the bug drafts of HW05
+cfaf514 2026-11-30 23:19 thhuon [T1][bugs] Title the performance issue with the 20-thread Soak values
+a1b8174 2026-11-30 23:19 thhuon [T1][bugs] Draft the SQLite write-path performance issue and the HW05 comment on the cart issue
+b0157e0 2026-11-30 23:15 thhuon [forms] Add the student's decisions and the README update to the AI-02 row of the report
+202808b 2026-11-30 23:14 thhuon [report] Fill the README test summary, endurance threshold and skill links
+b2fb4d0 2026-11-30 23:14 thhuon [report] Record the student's Load verdict and bug decision in the report
+b8ddfd3 2026-11-30 23:14 thhuon [Load][result] Record the student's verdict on the Load run
+e3da6f4 2026-11-30 22:48 thhuon [forms] Add AI-02 row for the report assembly and the critique evidence
+575c377 2026-11-30 22:47 thhuon [report] Add the evidence sheet for the AI critique
+c98448e 2026-11-30 22:47 thhuon [report] Fill the Task 2 summary, bug candidates, videos, skills and submission contents (§7, §9–§12)
+50e1a60 2026-11-30 22:46 thhuon [report] Fill the execution, results and endurance threshold (§4–§6)
+b08f11f 2026-11-30 22:45 thhuon [forms] Add the narration script to the AI-02 row of the Task 1 video edit
+5c99f91 2026-11-30 22:45 thhuon [report] Fill the workflow, criteria, test plans and plan reviews (§2–§3)
+d838091 2026-11-30 22:42 thhuon [forms] Log Prompt093–Prompt099 and link them in the AI-02 rows
+cd6103f 2026-11-30 22:41 thhuon [forms] Add the student's decisions to the AI-02 row of the continuous-testing proposal
+af1e03d 2026-11-30 22:41 thhuon [T3][proposal] List the assumptions and limitations of the continuous-testing proposal as the student decided
+c288fa5 2026-11-30 22:27 thhuon [forms] Add AI-02 row for the continuous performance-testing proposal
+49de5fa 2026-11-30 22:27 thhuon [T3][flowchart] Add the flow chart of the continuous performance-testing model
+5999fc0 2026-11-30 22:26 thhuon [T3][proposal] Add the continuous performance-testing model with its tiers, regression rule and trade-offs
+7b425d2 2026-11-30 22:19 thhuon [forms] Recount the AI-02 totals from the rows (46 artifacts)
+f79a5ad 2026-11-30 22:19 thhuon [forms] Renumber the AI-02 row of the Task 1 video edit after the Task 2 rows
+a666ed6 2026-11-30 22:19 thhuon [forms] Record the verdict of the AI analysis and the optimisation decisions in AI-02
+8d1b4ab 2026-11-30 22:19 thhuon [T2][optimize] Record the student's classification of the optimisation proposals
+7fef3fb 2026-11-30 22:19 thhuon [forms] Add AI-02 row for the Task 1 demo video edit
+3661f8c 2026-11-30 22:19 thhuon [T2][optimize] Add the logs and the change of the WAL check run
+6e91db7 2026-11-30 22:19 thhuon [T1][video] Record the student's decision on the Task 1 video: one merged video, no speed-up
+d0792c4 2026-11-30 22:17 thhuon [forms] Add AI-02 row for the optimisation check of the AI analysis
+8582dbe 2026-11-30 22:17 thhuon [T2][optimize] Classify the AI's optimisation proposals, with a check run of WAL
+f32f09a 2026-11-30 22:02 thhuon [forms] Add the student's verdicts and the check-run logs to the AI-02 row of the misreading hunt
+d698b37 2026-11-30 22:02 thhuon [T2][review] Record the student's verdicts on the misreadings and the AI thresholds
+48a4afa 2026-11-30 22:02 thhuon [T2][review] Add the two check-run logs that the review of the AI's state-change claim relies on
+a214f33 2026-11-30 21:58 thhuon [T2][review] List the kinds of misreading looked for in the AI analysis
+d073911 2026-11-30 21:57 thhuon [forms] Add AI-02 row for the misreading hunt of the AI analysis
+d7be9bb 2026-11-30 21:57 thhuon [T2][review] Add the misreading hunt and the threshold verdicts of the AI analysis
+e794cc0 2026-11-30 21:37 thhuon [forms] Add the follow-up prompts of the AI analysis session to its AI-02 row
+8bb52cc 2026-11-30 21:37 thhuon [T2][analysis] Record the two follow-up prompts of the AI analysis session and its own prompt log
+3bbac66 2026-11-30 21:37 thhuon [forms] Fill the step, purpose and use of Prompt091–Prompt092
+125db3a 2026-11-30 21:37 thhuon [forms] Log Prompt091–Prompt092 (AI analysis session)
+498edce 2026-11-30 21:21 thhuon [forms] Add AI-02 row for the AI analysis of the four runs
+2d2156f 2026-11-30 21:21 thhuon [forms] Fill the step, purpose and use of Prompt090
+38be0f3 2026-11-30 21:20 thhuon [forms] Log Prompt090 (AI analysis session)
+89e6b02 2026-11-30 21:20 thhuon [T2][analysis] Add the AI analysis of the four runs verbatim, with its prompt, context and scripts
+9d24e92 2026-11-30 21:01 thhuon [forms] Note the Vietnamese analysis prompt in the AI-02 row
+3b2c28b 2026-11-30 20:58 thhuon [forms] Recount the AI-02 totals from the rows (42 artifacts)
+14824ae 2026-11-30 20:58 thhuon [forms] Add AI-02 row for the separate AI-analysis folder and its prompt
+3ffbb58 2026-11-30 20:52 thhuon [forms] Fill the Prompt053–Prompt089 fields and link their AI-02 rows
+62157cc 2026-11-30 20:51 thhuon [forms] Log Prompt053–Prompt089
+c67971e 2026-11-30 20:49 thhuon [forms] Add AI-02 row for the Task 2 statistics
+a2afe81 2026-11-30 20:49 thhuon [T2][analysis] Add the statistics of the Load, Stress, Spike and Soak runs computed from the .jtl logs
+9ce78ee 2026-11-30 20:48 thhuon [forms] Link the AI-02 rows of this session to Prompt037–Prompt052
+47ff0b5 2026-11-30 20:48 thhuon [forms] Fill the step, purpose and use of Prompt037–Prompt052
+15cfdba 2026-11-30 20:47 thhuon [forms] Log Prompt037–Prompt052
+596b41f 2026-11-30 20:46 thhuon [forms] Update AI-02 row for the official Soak run with the report screenshots
+67ee707 2026-11-30 20:46 thhuon [Soak][run] Add the Aggregate Graph and HTML report screenshots of the Soak run
+a403e2c 2026-11-30 20:39 thhuon [forms] Add AI-02 row for the jtl_stats.py resource fix
+068e614 2026-11-30 20:39 thhuon [forms] Update AI-02 row for the official Soak run with the student's verdict and the script fix
+eb7ad0b 2026-11-30 20:39 thhuon [Soak][result] Record the student's verdict and the resource figures from the fixed script
+da47663 2026-11-30 20:39 thhuon [skill] Limit the resource summary of jtl_stats.py to the run's time span
+55d912e 2026-11-30 20:35 thhuon [forms] Add AI-02 row for the official Soak run results
+c4fcc8b 2026-11-30 20:35 thhuon [Soak][run] Add the official Soak run: .jtl, HTML report, resource log, screenshots and results
+5c3f2ab 2026-11-30 19:53 thhuon [forms] Update AI-02 row for the Soak plan review with the report-view check
+c37176f 2026-11-30 19:53 thhuon [Soak][review] Record the student's report-view check and correct the probe sample count
+68855ea 2026-11-30 19:48 thhuon [forms] Update AI-02 rows for the Soak decisions and add the skill row
+01c76a5 2026-11-30 19:47 thhuon [skill] Add a soak load-level check and the reading of a soak that leaves the stable range
+436fb0e 2026-11-30 19:47 thhuon [Soak][review] Apply the student's decisions on the Soak load level and the reading of the stable rate
+09554aa 2026-11-30 19:46 thhuon [forms] Add AI-02 row for the Soak plan review
+a83c788 2026-11-30 19:45 thhuon [Soak][review] Record the Soak plan check runs, the load-level probe and the review table
+52ce01d 2026-11-30 19:35 thhuon [forms] Add AI-02 row for the AI-generated Soak plan
+16a2719 2026-11-30 19:35 thhuon [Soak][plan] Add the AI-generated Soak plan, one thread group copied from the reviewed Load plan
+c33fe00 2026-11-30 19:34 thhuon [forms] Update AI-02 row for the Soak parameters with the student's decisions
+ac1daa5 2026-11-30 19:34 thhuon [Soak][plan] Apply the student's decisions to the Soak parameters
+7bac1b8 2026-11-30 19:33 thhuon [forms] Add AI-02 row for the proposed Soak parameters
+23fa786 2026-11-30 19:33 thhuon [Soak][plan] Propose the Soak parameters from the Stress and Spike measurements, with sources
+c2de1da 2026-11-30 19:31 thhuon [forms] Update AI-02 row for the official Spike run with the new graph screenshot
+d3302fe 2026-11-30 19:31 thhuon [Spike][run] Replace the Response Time Graph screenshot with the 1 s, measured-labels view
+3ea2f35 2026-11-30 19:26 thhuon [forms] Update AI-02 row for the official Spike run with the student's verdicts
+5378ebd 2026-11-30 19:26 thhuon [Spike][result] Keep the proposed cause of review row 4 open for the student
+199ea9f 2026-11-30 19:26 thhuon [Spike][result] Record the student's verdicts on the Spike run
+ff2f7e5 2026-11-30 19:24 thhuon [forms] Update AI-02 row for the official Spike run with the student's screenshots
+0e63b1c 2026-11-30 19:24 thhuon [Spike][run] Replace the report frames with the student's screenshots of the Spike run
+f5a6c03 2026-11-30 19:23 thhuon [forms] Add AI-02 row for the official Spike run results
+4f2be72 2026-11-30 19:23 thhuon [Spike][run] Add the official Spike run: .jtl, HTML report, screenshots and results
+ef849f8 2026-11-30 18:44 thhuon [forms] Add the listener check to the AI-02 row of the Spike plan review
+1a54e9a 2026-11-30 18:44 thhuon [Spike][review] Record the student's listener check in the GUI
+efb4b2d 2026-11-30 18:42 thhuon [Spike][review] Point to the control run results in the local scratch folder
+cf15bf0 2026-11-30 18:38 thhuon [forms] Update AI-02 rows for the second Spike plan review and the skill checks
+ece4abf 2026-11-30 18:38 thhuon [skill] Add the report-view and base-alone checks and a recovery limit no tighter than the pre-burst windows
+ac6cdec 2026-11-30 18:37 thhuon [Spike][review] Add the base-only control run and the student's review decisions to the Spike review
+c3ff2fc 2026-11-30 18:26 thhuon [forms] Add AI-02 row for the Spike plan review
+087f254 2026-11-30 18:26 thhuon [Spike][review] Record the Spike plan check runs and the review table
+2b09496 2026-11-30 18:18 thhuon [forms] Add AI-02 row for the AI-generated Spike plan
+16f72ec 2026-11-30 18:18 thhuon [Spike][plan] Add the AI-generated Spike plan, a base and a burst thread group copied from the reviewed Load plan
+ab1023e 2026-11-30 18:14 thhuon [forms] Update AI-02 row for the Spike parameters with the student's decisions
+88aefba 2026-11-30 18:14 thhuon [Spike][plan] Apply the student's decisions to the Spike parameters
+139fb19 2026-11-30 18:03 thhuon [forms] Add AI-02 row for the proposed Spike parameters
+146b8be 2026-11-30 18:03 thhuon [Spike][plan] Propose the Spike parameters from the Stress measurements, with sources
+8927211 2026-11-30 17:57 thhuon [forms] Update AI-02 row for the official Stress run with the student's verdicts
+9a2b645 2026-11-30 17:57 thhuon [Stress][result] Record the student's verdicts on the Stress run and the soak load
+c4c37c3 2026-11-30 17:56 thhuon [forms] Update AI-02 row for the official Stress run with the report screenshots
+09ff2c2 2026-11-30 17:56 thhuon [Stress][run] Add the Aggregate Report and HTML report screenshots of the Stress run
+62d03ab 2026-11-30 17:52 thhuon [forms] Update AI-02 row for the official Stress run with the student's screenshot
+b86f164 2026-11-30 17:52 thhuon [Stress][run] Add the student's screenshot of the official Stress run
+9b46ff0 2026-11-30 17:49 thhuon [forms] Fix the time in the AI-02 row for the official Stress run
+a2f9e29 2026-11-30 17:49 thhuon [forms] Add AI-02 row for the official Stress run results
+e7abef3 2026-11-30 17:49 thhuon [Stress][run] Add the official Stress run: .jtl, HTML report, screenshots and results
+ee52e83 2026-11-30 17:23 thhuon [forms] Fix the prompt time in the AI-02 row for the Stress plan review
+a45c904 2026-11-30 17:23 thhuon [forms] Update AI-02 row for the Stress plan review with the student's decisions
+ddf6347 2026-11-30 17:23 thhuon [Stress][review] Record the student's decisions on the Stress plan review
+41223f2 2026-11-30 10:06 thhuon [forms] Add AI-02 rows for the skill fixes and the Stress plan review
+4b094bd 2026-11-30 10:06 thhuon [Stress][review] Record the Stress plan check runs and the review table
+ff66869 2026-11-30 10:01 thhuon [skill] Limit the ramp-up plus steady-state duration rule to one thread group
+0f1ea16 2026-11-30 10:01 thhuon [skill] Add the same-workflow diff to the plan review checks
+8742f0d 2026-11-30 10:01 thhuon [skill] Require parallel thread groups for a staircase load profile
+b3993ce 2026-11-30 09:57 thhuon [forms] Add AI-02 row for the AI-generated Stress plan
+140b452 2026-11-30 09:57 thhuon [Stress][plan] Add the AI-generated Stress plan, a five-step staircase copied from the reviewed Load plan
+098014b 2026-11-30 09:51 thhuon [forms] Record the Stress parameter review and the script time range in AI-02
+8d17005 2026-11-30 09:51 thhuon [setup] Generate the HTML reports with every sample in the percentiles
+343cfe0 2026-11-30 09:51 thhuon [Stress][plan] Apply the student's decisions to the Stress parameters
+c090269 2026-11-30 09:48 thhuon [skill] Add a time range to the statistics script for one stress step
+2e0d1a7 2026-11-30 09:36 thhuon [forms] Add AI-02 row for the remaining performance skill review fixes
+283ab8f 2026-11-30 09:36 thhuon [skill] Make the shared scoring evidence generic
+ee02545 2026-11-30 09:36 thhuon [skill] Score that every kind of misreading was looked for
+930c2bb 2026-11-30 09:36 thhuon [skill] Make the scenario-specific reading a must criterion
+0817592 2026-11-30 09:36 thhuon [skill] Fix the broken table row of the review-table criterion
+4c9465e 2026-11-30 09:35 thhuon [skill] Score that every row of the scenario design template is filled
+889ba32 2026-11-30 09:35 thhuon [skill] Make invented test data a must criterion
+988fc69 2026-11-30 09:35 thhuon [skill] Score the shared design principles of the workflow
+8ab0d86 2026-11-30 09:35 thhuon [skill] Keep only trigger conditions in the performance-testing description
+b977a3b 2026-11-30 09:35 thhuon [skill] Fix the statistics script on a blank failure message
+9f458f0 2026-11-30 09:34 thhuon [skill] Say who sends the analysis prompt and how to give a large results file
+7acdc93 2026-11-30 09:34 thhuon [skill] Define the spike recovery time with a tester-set tolerance
+25b789d 2026-11-30 09:34 thhuon [skill] Classify why the AI misread the results like the plan review
+5a2406a 2026-11-30 09:34 thhuon [skill] Keep the same labels in the report filter and the analysis filter
+d4e701c 2026-11-30 09:34 thhuon [skill] Take p95_base from the analysis script and cross-check it with the report
+273d401 2026-11-30 09:33 thhuon [skill] Pre-fill the check runs of the scenario design template
+71221ac 2026-11-30 09:33 thhuon [skill] State that the dashboard and the script keep failed samples in the latency
+c8cd459 2026-11-30 09:30 thhuon [forms] Add AI-02 row for the performance rubric review fixes
+d192bed 2026-11-30 09:29 thhuon [skill] Require a session without the script output for the AI analysis
+5e6c8fc 2026-11-30 09:29 thhuon [skill] Check every claim of the AI analysis, not only its numbers
+09fd640 2026-11-30 09:29 thhuon [skill] Score the percentile window and the empty or partial windows of the statistics
+4ddf088 2026-11-30 09:29 thhuon [skill] Score timeouts, timer placement and setUp labels of a generated plan
+2178725 2026-11-30 09:29 thhuon [skill] Require distinct report views only when the project does
+49a35fa 2026-11-30 09:29 thhuon [skill] Score the durations of staircase and open-model load profiles
+d84a8c7 2026-11-30 09:29 thhuon [skill] Move the account checks of the test data rubric to the steps that can score them
+76e555c 2026-11-30 09:23 thhuon [setup] List the Vietnamese reading copy of the performance-testing skill
+ee5f675 2026-11-30 09:22 thhuon [skill] Restore the performance-testing title
+8423a2f 2026-11-30 09:20 thhuon [forms] Add AI-02 row for the performance skill review fixes
+86c5766 2026-11-30 09:20 thhuon [skill] Make the wrong-answer assertion check generic
+b260d3c 2026-11-30 09:20 thhuon [skill] Cover staircase and open-model load profiles in a new scenario
+9b05c49 2026-11-30 09:19 thhuon [skill] List empty and partial windows in the per-window statistics
+5529aef 2026-11-30 09:18 thhuon [skill] Handle the dashboard percentile window of 20000 samples per label
+0308b17 2026-11-30 08:58 thhuon [forms] Add AI-02 row for the Stress parameters
+a64b607 2026-11-30 08:58 thhuon [Stress][plan] Propose the Stress parameters from a capacity probe, with sources
+7f57a4a 2026-11-30 08:55 thhuon [forms] Log Prompt029–Prompt036 of the Load baseline and official run
+ce9425a 2026-11-30 08:50 thhuon [forms] Record the committed Load run in the AI-02 row
+a74e168 2026-11-30 08:50 thhuon [Load][run] Add the official Load run: .jtl, HTML report, screenshots and results
+ff17e72 2026-11-30 03:18 thhuon [forms] Add AI-02 rows for the two performance skills
+e30911d 2026-11-30 03:18 thhuon [setup] Mark the two performance skills as written
+9dbd866 2026-11-30 03:18 thhuon [skill] Add the analyzing-performance-results skill with the .jtl statistics script
+2880943 2026-11-30 03:18 thhuon [skill] Add the performance-testing skill and the shared knowledge sources
+4cdbd19 2026-11-30 03:15 thhuon [forms] Record the re-run and the rebuilt Load demo in the AI-02 row
+a90223a 2026-11-30 02:31 thhuon [forms] Record the real-speed run in the AI-02 row for the Load demo draft
+a2e93d1 2026-11-30 02:28 thhuon [forms] Add AI-02 row for the Load demo draft
+7d97381 2026-11-30 02:02 thhuon [setup] Delete an aborted run before re-running and let JMeter finish
+845041b 2026-11-30 01:49 thhuon [setup] Find the backend PID by its port when $! is empty
+d88c464 2026-11-30 01:37 thhuon [forms] Record the student's baseline in the AI-02 row for the Load plan
+9dca9e4 2026-11-30 01:37 thhuon [Load][review] Record the p95 baseline of each step from the student's baseline run
+66ff1ab 2026-11-30 01:29 thhuon [forms] Log Prompt028
+d491ee9 2026-11-30 01:17 thhuon [forms] Record the split run guide in the AI-02 plan row
+8b0a1e9 2026-11-30 01:17 thhuon [setup] Split the run guide into the baseline and the official run
+57b1629 2026-11-30 01:07 thhuon [forms] Record the earlier skills in the AI-02 plan row
+521448d 2026-11-30 01:07 thhuon [report] Move the two performance skills earlier in the README lists
+8d43a6c 2026-11-30 01:07 thhuon [setup] Write the performance skill after Load and use it for Stress, Spike and the soak
+80bf8be 2026-11-30 00:58 thhuon [forms] Record the skill-video scope in the AI-02 video row
+a2e71bd 2026-11-30 00:58 thhuon [setup] Generate all three plans in the skill video and run only Load
+d2728d9 2026-11-30 00:56 thhuon [forms] Record the dropped -f in the AI-02 row for the Load plan
+c55d0c9 2026-11-30 00:56 thhuon [Load][review] Drop -f from the run commands and check the result folders instead
+63324e9 2026-11-30 00:45 thhuon [forms] Log Prompt026–Prompt027
+d7be1aa 2026-11-30 00:45 thhuon [forms] Record the skill plan and the run-guide fix in the AI-02 plan row
+d582a85 2026-11-30 00:45 thhuon [docs] List the two performance skills to write
+48da397 2026-11-30 00:45 thhuon [setup] Drop -f from the run guide, add the screenshot list and the two skills
+9d41cff 2026-11-30 00:36 thhuon [forms] Record the run guide in the AI-02 row for the plan
+8a29991 2026-11-30 00:36 thhuon [setup] Add a step-by-step guide for the baseline and the official runs
+4358e46 2026-11-30 00:33 thhuon [forms] Record the missed errors and the baseline in the AI-02 row for the Load plan
+0ca3059 2026-11-30 00:32 thhuon [Load][review] Record the single-user baseline and the -f conflict with the listener
+b93fefd 2026-11-30 00:31 thhuon [Load][review] Add four missed errors of the AI plan and unify the run commands
+a812841 2026-11-30 00:24 thhuon [forms] Record the reduced recording plan in the AI-02 video row
+69725eb 2026-11-30 00:24 thhuon [setup] Record only the three official runs and the skill video
+8c2f51c 2026-11-30 00:16 thhuon [forms] Record the Load review decisions in the AI-02 row for the Load plan
+858e851 2026-11-30 00:16 thhuon [Load][review] Apply the reviewed Load parameters and fix the plan from the review table
+54589f4 2026-11-29 23:47 thhuon [forms] Add AI-02 row for the sourced Load parameters
+4cf56f4 2026-11-29 23:47 thhuon [Load][review] Cite external sources for every Load parameter and add the baseline table
+5e183cb 2026-11-29 23:43 thhuon [forms] Log Prompt024–Prompt025 and link them in AI-02
+702dc69 2026-11-29 23:42 thhuon [forms] Add AI-02 row for the high-level workflow
+5648902 2026-11-29 23:42 thhuon [setup] Keep numbers out of the workflow and point to its new sections
+8cf663d 2026-11-29 23:42 thhuon [T1][design] Rewrite the workflow at a high level without parameter values
+2ec475c 2026-11-29 23:38 thhuon [forms] Add AI-02 row for the parameter sources
+23dfbe7 2026-11-29 23:38 thhuon [setup] Cite external sources for numbers, never the design files
+1b575f2 2026-11-29 23:38 thhuon [T1][design] Add external sources for the performance-test parameters
+7ae3093 2026-11-29 23:26 thhuon [forms] Log Prompt023
+12e44d7 2026-11-29 23:20 thhuon [forms] Log Prompt022 and link it in AI-02
+f91ab93 2026-11-29 23:17 thhuon [forms] Add AI-02 row for the simplified process
+6de5979 2026-11-29 23:17 thhuon [setup] Monitor resources by CSV only in the soak and aim the video at 6–8 min
+187bedb 2026-11-29 23:17 thhuon [T1][design] Cut the performance criteria to one row per scenario and reset lockouts only after 403
+f64bfe8 2026-11-29 22:57 thhuon [forms] Record the broken workflow tables in the AI-02 row for step names
+b5d5673 2026-11-29 22:57 thhuon [T1][design] Fix the column count of three tables in the workflow design
+3876586 2026-11-29 22:43 thhuon [forms] Add AI-02 row for the Load plan
+230e9b9 2026-11-29 22:42 thhuon [Load][plan] Add the AI-generated Load plan with the proposed parameters
+405e80c 2026-11-29 22:00 thhuon [setup] Add the voice-over after recording instead of live narration
+c9850cf 2026-11-29 22:00 thhuon [forms] Log Prompt001–Prompt021 and link them in AI-02
+ab3e05a 2026-11-29 21:57 thhuon [forms] Add AI-02 rows for naming steps instead of codes
+4ccc92c 2026-11-29 21:57 thhuon [skill] Name steps and criteria instead of short codes
+a74661b 2026-11-29 21:57 thhuon [report] Refer to plan steps by name in the report skeletons
+3867e4d 2026-11-29 21:57 thhuon [T1][design] Name the performance criteria and steps instead of codes
+d832350 2026-11-29 21:57 thhuon [setup] Name the plan steps instead of short codes
+138a67c 2026-11-29 20:01 thhuon [forms] Add the AI-02 row for the recording rule in the video skill
+922cfa8 2026-11-29 20:00 thhuon [setup] Drop the recording reminders from the plan
+49ea36c 2026-11-29 20:00 thhuon [skill] Never ask about the recorder while the tester records the work
+95ac5f7 2026-11-29 19:37 thhuon [forms] Add the OBS settings to the video plan row
+4da5366 2026-11-29 19:37 thhuon [T1][video] Add the recording settings that keep the CPU free for the test
+e0a3c59 2026-11-29 19:32 thhuon [forms] Record the approved criteria and the recording-while-working plan
+c011381 2026-11-29 19:32 thhuon [T1][design] Confirm the performance criteria
+571a578 2026-11-29 19:32 thhuon [T1][video] Record each scenario from its first step and remind before each recorded step
+6a63e93 2026-11-29 19:29 thhuon [forms] Record the reworked criteria and the single recording session
+9f6ba44 2026-11-29 19:29 thhuon [T1][video] Record the three official runs in one session
+396647e 2026-11-29 19:29 thhuon [T1][design] Derive the performance criteria from a measured baseline
+06722b5 2026-11-29 19:25 thhuon [forms] Update the AI-02 rows for the video schedule and the criteria sources
+c6f6350 2026-11-29 19:25 thhuon [T1][design] State why the criteria are set and how the lecture figures are applied
+04d3198 2026-11-29 19:25 thhuon [setup] Update the list of reading copies and the narration rule
+06d247c 2026-11-29 19:25 thhuon [T1][video] Add the recording schedule with live narration
+14d263c 2026-11-29 17:30 thhuon [forms] Add AI-02 rows for the video plan and the performance criteria
+57054e1 2026-11-29 17:30 thhuon [T1][design] Add the performance criteria per scenario
+0c95021 2026-11-29 17:30 thhuon [T1][data] Confirm the CSV test data
+dd7b6cf 2026-11-29 17:29 thhuon [T1][video] Plan the demo videos around the official runs
+dda0760 2026-11-29 17:02 thhuon [forms] Record the reduced account count in the CSV data row
+33750be 2026-11-29 17:02 thhuon [setup] Record the safe way to start and stop the backend
+cc9747d 2026-11-29 17:02 thhuon [T1][data] Reduce the test accounts to 100, one fixed account per thread
+07fccce 2026-11-29 16:51 thhuon [forms] Correct the source of the account count in the CSV data row
+f2fb8c2 2026-11-29 16:51 thhuon [T1][data] State the sources of the CSV row counts and mark the account count provisional
+6233e23 2026-11-29 16:48 thhuon [forms] Add AI-02 rows for the decisions and the CSV test data
+8241832 2026-11-29 16:48 thhuon [T1][data] Add CSV test data for accounts, products and orders
+2acd30d 2026-11-29 16:46 thhuon [T1][design] Confirm the W6 workflow design
+19b2d6d 2026-11-29 16:46 thhuon [setup] Record the issue tracker, commit convention and repository visibility decisions
+87e2453 2026-11-29 16:37 thhuon docs (ai): record the untracked Vietnamese copies in the AI-02 row
+67956a1 2026-11-29 16:36 thhuon chore: keep the Vietnamese reading copies out of the repository
+9759df6 2026-11-29 16:16 thhuon docs (ai): add the AI-02 row for the Vietnamese translations
+318293c 2026-11-29 16:16 thhuon docs: add temporary Vietnamese reading copies of the project documents
+cd2f34b 2026-11-29 16:16 thhuon docs: add the Vietnamese translation of the HW05 brief
+a977a3c 2026-11-29 14:35 thhuon docs (ai): add the AI-02 row for the W6 workflow design
+a1f6e87 2026-11-29 14:35 thhuon test (workflow): design the W6 samplers, assertions, think-time and lockout handling
+fadf6e0 2026-11-29 14:33 thhuon docs (ai): record the masked IP in the environment setup row
+7d06d0e 2026-11-29 14:33 thhuon docs (report): mask the local IP in the hardware screenshot
+b7f063b 2026-11-29 14:17 thhuon docs (ai): add the hardware screenshot to the environment setup row
+826609e 2026-11-29 14:17 thhuon docs (report): add the fastfetch hardware screenshot
+ce054a2 2026-11-29 04:35 thhuon docs (ai): add the AI-02 row for the test environment setup
+dec80e4 2026-11-29 04:34 thhuon docs (report): add the hardware report and spec table
+753fd82 2026-11-29 04:34 thhuon feat (scripts): add the backend CPU and memory monitor
+65220e7 2026-11-29 04:34 thhuon docs: record the SUT copy and the JMeter 5.6.3 install
+dd97ff2 2026-11-29 04:22 thhuon docs (ai): add the AI-02 row for the W6 check and the lecture alignment
+f3aec3a 2026-11-29 04:22 thhuon docs: align the plan, report and design files with the performance-testing lecture
+b416e15 2026-11-29 04:22 thhuon test (workflow): check the W6 workflow against the brief and the backend code
+295c7db 2026-11-29 04:22 thhuon docs: add the group workflow allocation sheet (W6 chosen)
+1b697ea 2026-11-29 04:22 thhuon chore: ignore the course lecture slides
+9889fa9 2026-11-29 04:17 thhuon docs (ai): add the W6 workflow update to the AI-02 row
+a1f0047 2026-11-29 04:17 thhuon docs: record the W6 workflow chosen in the group allocation sheet
+1fac33f 2026-11-29 04:16 thhuon docs (ai): add the AI-02 row for the brief, repo setup and submission skeleton
+1a6e009 2026-11-29 04:16 thhuon chore (skills): copy the demo-video and commit-convention skills from HW04
+2a966a6 2026-11-29 04:16 thhuon docs (ai): add the AI forms and the prompt log for HW05
+16a78bf 2026-11-29 04:15 thhuon docs: add the submission skeleton and working files
+24d3b06 2026-11-29 04:14 thhuon docs: add the work plan in execution order
+44339e0 2026-11-29 04:13 thhuon docs: add the HW05 project profile for the testing skills
+581d81d 2026-11-29 04:12 thhuon docs: add the HW05 brief as PDF and Markdown
+232c343 2026-11-29 04:12 thhuon chore: add ignore rules for archives, videos, SUT clone and JMeter scratch output
