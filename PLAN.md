@@ -7,7 +7,7 @@
 
 | Sinh viên | MSSV | Bài tập | Tên file nộp |
 | --- | --- | --- | --- |
-| HỒ THÙY HƯƠNG | 23120046 | HW05-AI (cá nhân) | `23120046_HW05_AI_Performance_100.zip` |
+| HỒ THÙY HƯƠNG | 23120046 | HW05-AI (cá nhân) | `23120046_HW05_AI_Performance_100_part1.zip` + `_part2.zip` (`results/`) |
 
 ## 0. Nguyên tắc sắp việc
 
@@ -105,7 +105,7 @@ Lần chạy thử (baseline, chạy thử plan) không phải lần chạy chí
 - [x] **Biểu mẫu AI** (01/12: AI-02 §4–§6, AI-03 §2–§5 bản nháp; còn SV ký và ghi ngày, review các ô `[SV điền]` của AI-02) – `prompt_log.md` (skill logging-ai-prompts), tổng AI-02 §4–§6, AI-03, AI-05.
 - [x] **`README.md`** (01/12: tự đánh giá 100/100 theo SV; link 2 video; bảng kiểm yêu cầu video của shot list §4 đã điền) – bảng tự đánh giá + test summary: kịch bản đã chạy, nhóm endpoint, ngưỡng chịu tải (số), số bug / vấn đề hiệu năng, link 2 video.
 - [x] **Dọn trước khi nộp** (01/12) – đề bài (En / Vi, `.md` / `.pdf`), slide S11.2, các bản `*.vi.md`, shot list: gỡ khỏi repo, chuyển sang `../hw05-local/` (không xóa hẳn, không nộp); sửa các chỗ còn nhắc tới chúng (`CLAUDE.md`, `PLAN.md`).
-- [ ] **Nộp** – chuyển repo sang PUBLIC (xem mục Repo ở Giai đoạn 0); `git_log.txt`, PDF (report, AI Critique, AI-02, …) trong `pdf/`, zip `23120046_HW05_AI_Performance_100.zip` → Moodle.
+- [ ] **Nộp** (01/12: PDF, `git_log.txt`, zip 2 phần đã tạo; còn repo PUBLIC, ảnh trong issue, nộp Moodle) – chuyển repo sang PUBLIC (xem mục Repo ở Giai đoạn 0); `git_log.txt`, PDF (report, AI Critique, AI-02, …) trong `pdf/`, zip `23120046_HW05_AI_Performance_100_part1.zip` + `_part2.zip` (`results/`) → Moodle.
 
 ## 1. Hướng dẫn chạy
 
