@@ -10789,3 +10789,181 @@ AI-02 có thêm dòng #52 (commit `33af40f`, đã push). Ô duyệt để `[SV �
 - **Used in:** `~/Videos/hw05/skill/skill_demo.mp4` (không commit); AI-02 Artifact #52
 
 ---
+
+## Prompt144 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 12:59 01/12/2026
+- **Output received:** 13:08 01/12/2026
+- **Feature / step:** Agent Skill demo video (re-edit)
+- **Purpose:** Bỏ phóng to, giữ nguyên màn hình (cùng lượt với Prompt146: bỏ (×N) khỏi phụ đề), dựng lại video
+- **Prompt (verbatim):**
+
+```text
+và cũng ko cần zoom cứ để nguyên màn hình -> edit lại
+```
+
+- **AI output (verbatim):**
+
+```text
+Bash Inspect segment options and build command
+Bash Strip crop options from skill segments
+Bash Show segment writer in mk_segments.py
+Bash Make segment generator drop zooms and regenerate
+Bash Rebuild skill video full screen without speed tags
+Đang dựng lại video Agent Skill: giữ nguyên màn hình (bỏ hết phần phóng to) và bỏ chữ (×N) trong phụ đề. Trong lúc chờ, tôi đổi link video Task 1.
+Bash Replace Task 1 video link in README and report
+Bash Find leftover references to old video
+Giờ tôi cập nhật AI-02 #34 (link mới) và sửa skill editing-demo-videos theo góp ý của bạn (không ghi ×N, không phóng to).
+Bash Update AI-02 #34 link and show #52 row
+Bash Find speed-tag and zoom guidance in skill
+Bash Update skill: full screen and no speed tags by default
+Đã sửa skill; thư mục skill không nằm trong git nên không có commit. Giờ tôi ghi prompt log.
+Bash Preview prompts to add to the log
+Bash Append new prompt log entries and list TODO fields
+Bash Inspect new entries and existing step naming
+Bash Fill TODO fields of Prompt142 and Prompt143
+Bash Link new prompt numbers in AI-02
+Video đang được dựng lại, tôi sẽ kiểm hình khi dựng xong. Phần đã làm:
+- Thay link Task 1 trong README và report.
+- Ghi Prompt142–143 vào prompt log.
+- Cập nhật AI-02.
+Bash Check rebuilt video and grab sample frames
+Bash Check whether subtitle file still has speed tags
+Bash Strip speed tags from subtitle sidecar
+Read /tmp/claude-1000/-home-hg-source-software-testing/c1c8d611-8b73-4f78-9477-879e880e61ad/scratchpad/vid2/check4/sheet.png
+Bản dựng lại đúng yêu cầu: giữ nguyên màn hình, phụ đề không còn (×N). Giờ tôi cập nhật AI-02 #52 rồi commit và push.
+Bash Update AI-02, commit and push
+Tôi đã dựng lại video Agent Skill: giữ nguyên toàn màn hình, không phóng to, phụ đề không còn ×2, ×3. Link Task 1 cũng đã đổi sang link mới.
+
+**Video:** `~/Videos/hw05/skill/skill_demo.mp4`, dài 20:34, 1920×1080, 98 MB.
+- Vẫn 123 đoạn, các chỗ tua giữ nguyên, chỉ không ghi lên phụ đề nữa. Thời lượng và timeline không đổi.
+- Tôi kiểm 6 khung hình rải đều trong video: cả 6 đều toàn màn hình, phụ đề trắng ở dưới, không có (×N).
+- File phụ đề `skill_demo.vi.srt` cũng đã bỏ (×N). Hai dấu × còn lại là nội dung thật ("5 bậc × 20 thread", "≈ 17 × p95_base").
+- Vì không phóng to nên chữ trong khung Claude Code khá nhỏ (bản quay gốc 1280×720). Phụ đề đã nêu số liệu chính của mỗi bước.
+
+**Link Task 1:** https://youtu.be/XS2KQJ63i1o đã thay link cũ ở README §2 và `HW05_Report.md` §10.
+
+**Prompt log:**
+- Đã thêm Prompt142 (sửa video Task 1 cho đầy màn hình) và Prompt143 (dựng video Agent Skill) vào `prompt_log.md`, không còn ô TODO.
+- Hai prompt của lượt này (12:59 01/12) chưa có trong log vì lượt này chưa xong. AI-02 tạm ghi là "logged later"; lần ghi log sau sẽ có số Prompt.
+
+**AI-02:** dòng #34 có link mới. Dòng #52 có số Prompt143 và ghi việc dựng lại theo góp ý của bạn; cột duyệt vẫn để `[SV điền]` cho bạn.
+
+**Skill editing-demo-videos:** đã đổi mặc định thành toàn màn hình, không phóng to, không ghi (×N). Việc tua sẽ ghi một lần ở mô tả video và report. Thư mục skill không nằm trong git nên phần này không có commit.
+
+**Commit:** `5c4131e`, đã push. Commit này gộp cả 3 thay đổi (link, log, AI-02), trái quy ước mỗi bước một commit. Commit đã push nên tôi không tách lại.
+
+Còn lại: bạn đăng `skill_demo.mp4` lên YouTube ở chế độ Unlisted và gửi link. Tôi sẽ điền vào README §3 và report §10 kèm timeline.
+```
+
+- **Used in:** `~/Videos/hw05/skill/skill_demo.mp4` (không commit); skill editing-demo-videos (mặc định full màn hình, `--no-speed-tag`); AI-02 Artifact #52
+
+---
+
+## Prompt145 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 13:11 01/12/2026
+- **Output received:** 13:12 01/12/2026
+- **Feature / step:** Agent Skill demo video (link + timeline)
+- **Purpose:** Điền link YouTube video Agent Skill và timeline
+- **Prompt (verbatim):**
+
+```text
+thêm timeline 
+video link https://youtu.be/q6rgMV8Yvl0
+```
+
+- **AI output (verbatim):**
+
+```text
+Bash Show report §10 and README demo sections
+Bash List start time of every segment in the video
+Bash Add skill video link and timeline to report and README
+Bash Update AI-02, commit in two steps and push
+Tôi đã điền link video Agent Skill và timeline vào README §3 và `HW05_Report.md` §10, rồi commit và push.
+
+**README §3:** https://youtu.be/q6rgMV8Yvl0 (20:34, unlisted, phụ đề tiếng Việt), kèm đường dẫn tới timeline trong report.
+
+**Report §10:**
+- Dòng của video trong bảng có link và thời lượng 20:34, ghi rõ có phụ đề, không có thuyết minh.
+- Đoạn "how it was edited" mới nêu việc tua nhanh 2–20× ở những lúc agent đang chạy lệnh, vì phụ đề không ghi (×N) nữa. Đoạn này cũng nêu những gì đã cắt và việc giữ nguyên màn hình, không phóng to.
+- Timeline bằng tiếng Anh theo 12 bước:
+
+| Time | Scene |
+| --- | --- |
+| 0:00 | Introduction: identity, `skills/`, SKILL.md, CLAUDE.md |
+| 1:13 | 1. Workflow |
+| 3:06 | 2. Test data |
+| 4:46 | 3. Parameters (Load) |
+| 6:52 | 4. Generate the plan |
+| 8:01 | 5. Review the plan (10:45 the AI's 2 mistakes) |
+| 11:07 | 6. Plan fixes + baseline (11:52 JMeter GUI report view) |
+| 12:22 | 7. Official Load run (13:29 p95 over the threshold) |
+| 14:01 | 8. Stress and Spike |
+| 17:00 | 9. Statistics |
+| 17:45 | 10. AI analysis |
+| 18:31 | 11. Misreading hunt (5 misreadings) |
+| 19:47 | 12. Wrap-up: `git log`, HTML report |
+
+Nếu dán timeline này vào mô tả YouTube, YouTube sẽ tự chia video thành các chương.
+
+**AI-02 #52:** đã thêm link và bỏ ghi chú "link YouTube chưa có". Prompt này sẽ có số Prompt ở lần ghi log sau.
+
+**Commit:** `354f91c` (link, cách dựng, timeline) và `55e205f` (AI-02).
+```
+
+- **Used in:** README §3, `HW05_Report.md` §10 (cách dựng, timeline 12 bước); AI-02 Artifact #52
+
+---
+
+## Prompt146 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 12:59 01/12/2026
+- **Output received:** 12:59 01/12/2026 (UNFINISHED – run the skill again after this turn to complete)
+- **Feature / step:** Task 1 demo video (link) + Agent Skill demo video (subtitles)
+- **Purpose:** Đổi link video Task 1, ghi log prompt, bỏ (×N) khỏi phụ đề video Agent Skill; SV ngắt lượt để thêm yêu cầu bỏ phóng to (Prompt144)
+- **Prompt (verbatim):**
+
+```text
+đổi link video https://www.youtube.com/watch?v=XS2KQJ63i1o
+/logging-ai-prompts 
+video demo có các phần bạn tua nhanh nhưng ko cần ghi vào sub như là x2, x3 sẽ gây khó hiểu cho người xem, chỉnh lại sub
+```
+
+- **AI output (verbatim):**
+
+```text
+Skill
+Bash Find video links and speed-tag logic
+Bash Check segments for manual speed text and placeholders
+```
+
+- **Used in:** README §2, `HW05_Report.md` §10 (link Task 1); `prompt_log.md` Prompt142–Prompt143; AI-02 Artifact #34, #52
+
+---
+
+## Prompt147 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 13:12 01/12/2026
+- **Output received:** 13:13 01/12/2026 (UNFINISHED – run the skill again after this turn to complete)
+- **Feature / step:** Prompt log + submission check
+- **Purpose:** Ghi log prompt của phiên, kiểm còn việc gì cần làm trước khi nộp bài
+- **Prompt (verbatim):**
+
+```text
+ghi log prompt cho phiên này
+còn việc nào cần thực hiện để nộp bài ko
+```
+
+- **AI output (verbatim):**
+
+```text
+Bash Append this session's new prompts to the log
+Bash Show the two new entries and script options
+Bash Preview interrupted and current prompts
+Bash Write interrupted and current prompts to the log
+```
+
+- **Used in:** `prompt_log.md` Prompt144–Prompt147; AI-02 Artifact #34, #52
+
+---
