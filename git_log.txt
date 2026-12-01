@@ -1,3 +1,7 @@
+baadd08 2026-12-01 13:41 thhuon [report] Refresh the AI-02 and README PDFs
+6f6c56f 2026-12-01 13:41 thhuon [report] Move evidence into the second zip part
+7e7bb56 2026-12-01 13:41 thhuon [forms] Record the new zip split in AI-02
+f3db164 2026-12-01 13:41 thhuon [report] Update the git commit log
 c43045a 2026-12-01 13:41 thhuon [report] Refresh the bug report and AI-02 PDFs
 1bc8f77 2026-12-01 13:41 thhuon [forms] Record the issue screenshots in AI-02
 c9484e4 2026-12-01 13:41 thhuon [T1][bugs] Refresh the issue screenshots with the embedded evidence
