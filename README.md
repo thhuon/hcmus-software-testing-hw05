@@ -2,7 +2,7 @@
 
 | Student name | Student ID | Class | Exercise | Submission file |
 | --- | --- | --- | --- | --- |
-| HỒ THÙY HƯƠNG | 23120046 | CQ2023/3 | HW05-AI | `23120046_HW05_AI_Performance_<grade>.zip` |
+| HỒ THÙY HƯƠNG | 23120046 | CQ2023/3 | HW05-AI | `23120046_HW05_AI_Performance_100.zip` |
 
 **AI declaration:** I use AI tools for the following tasks, as recorded in [AI-02_AI_Audit_Report.md](AI-02_AI_Audit_Report.md) and [prompt_log.md](prompt_log.md).
 
@@ -58,13 +58,13 @@ The skills are generic (one per testing topic): the HW05 values they use are in 
 
 | No. | Criteria | Grade | Self-Assessed Grade |
 | ---: | --- | ---: | ---: |
-| 1 | Task 1 — Load testing | 30 | |
-| 2 | Task 1 — Stress testing | 20 | |
-| 3 | Task 1 — Spike testing | 20 | |
-| 4 | Task 2 — AI analysis + misinterpretation hunt (with correct values from raw logs) | 10 | |
-| 5 | Task 3 — Continuous Performance Testing proposal (G9.6) | 10 | |
-| 6 | Agent Skills | 10 | |
-| | **Total** | **100** | |
+| 1 | Task 1 — Load testing | 30 | 30 |
+| 2 | Task 1 — Stress testing | 20 | 20 |
+| 3 | Task 1 — Spike testing | 20 | 20 |
+| 4 | Task 2 — AI analysis + misinterpretation hunt (with correct values from raw logs) | 10 | 10 |
+| 5 | Task 3 — Continuous Performance Testing proposal (G9.6) | 10 | 10 |
+| 6 | Agent Skills | 10 | 10 |
+| | **Total** | **100** | **100** |
 
 ## 5. Contents of this submission
 
