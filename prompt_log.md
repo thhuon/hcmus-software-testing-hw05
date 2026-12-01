@@ -10945,7 +10945,7 @@ Bash Check segments for manual speed text and placeholders
 ## Prompt147 – Claude Code (claude-opus-5-5)
 
 - **Prompt sent:** 13:12 01/12/2026
-- **Output received:** 13:13 01/12/2026 (UNFINISHED – run the skill again after this turn to complete)
+- **Output received:** 13:14 01/12/2026
 - **Feature / step:** Prompt log + submission check
 - **Purpose:** Ghi log prompt của phiên, kiểm còn việc gì cần làm trước khi nộp bài
 - **Prompt (verbatim):**
@@ -10962,8 +10962,1294 @@ Bash Append this session's new prompts to the log
 Bash Show the two new entries and script options
 Bash Preview interrupted and current prompts
 Bash Write interrupted and current prompts to the log
+Bash Fill TODO fields and replace logged-later references
+Đã ghi Prompt144–147 và điền đủ các ô TODO. Giờ tôi commit, rồi rà những việc còn thiếu trước khi nộp.
+Bash Commit log and list remaining logged-later references
+Bash Find log entries for logged-later prompts
+Bash Look for unlogged 01/12 prompts in other sessions
+Bash Scan for unfinished fields and submission rules
+Bash Read submission rules and open SV fields
+Bash Check open fields, plan checklist, self-assessment and deliverables
+Đã ghi log xong. Giờ tôi rà danh sách việc còn lại trước khi nộp: biểu mẫu AI, README, PDF, dọn file và zip.
+Bash Check AI-03 signature, critique, shot list and repo visibility
+Tôi đã ghi log cho phiên này. Để nộp bài còn 10 việc: phần lớn cần bạn tự làm, một số tôi làm được ngay nếu bạn đồng ý.
+
+**Log prompt:** đã thêm Prompt144–147 vào `prompt_log.md`, điền đủ các ô, và AI-02 #34, #52 đã trỏ đúng số Prompt (commit `f5101f3`, đã push).
+- Prompt146 là lượt bạn ngắt giữa chừng ("đổi link video… / bỏ ×N"). Prompt147 là lượt này.
+- Cả hai đang ghi là UNFINISHED. Lần ghi log sau script sẽ tự thay bằng bản đầy đủ, giữ nguyên số.
+
+**Bạn cần làm:**
+1. **AI-02, 6 ô `[SV điền]`:** #S13, #41, #43, #46, #48 (các bước của buổi quay skill) và #52 (dựng video skill).
+2. **`AI_Critique.md`:** đọc lại bản nháp tôi viết và sửa theo ý bạn. Đề §10 giới hạn 200–300 từ; file đang có 389 từ tính cả tiêu đề, nên cần kiểm số từ của phần thân.
+3. **README §4, bảng tự đánh giá:** cột điểm còn trống. Tổng điểm cũng là phần `<điểm>` trong tên file zip.
+4. **AI-03 dòng 21:** ô "Ngày: 29/11/2026 - " chưa có ngày kết thúc.
+5. **Repo GitHub đang PRIVATE:** đề yêu cầu link repo public, bạn cần chuyển sang Public trước khi nộp.
+
+**Tôi làm được ngay (bạn cho phép thì tôi làm):**
+
+6. **Log các phiên khác chưa ghi:** khoảng 30 dòng AI-02 đang trỏ tới prompt 00:51 01/12 "AI-02 các ô SV điền giúp tôi là tôi đã đồng ý" (logged later), nhưng prompt đó chưa có trong `prompt_log.md`.
+   - Phiên `a5bd3c13` có 8 prompt chưa log (00:36–00:51 01/12), trong đó có các prompt về AI Critique và AI-02.
+   - Ba phiên `ed6b2ea6`, `295ce668`, `68827a70` mỗi phiên còn 1 prompt.
+   - Đề yêu cầu ghi mọi lần dùng AI, nên cần log những prompt này rồi thay "logged later" bằng số Prompt.
+7. **`demo/shot_list.md` §4:** bảng kiểm từng yêu cầu video còn trống. Tôi điền được thời điểm từ 2 timeline.
+8. **PLAN.md:** đánh dấu xong mục quay video skill, link video skill ở report và README.
+9. **Dọn trước khi nộp:**
+   - Xóa khỏi repo các file `*.vi.md`: `bugs/BUG_REPORT.vi.md`, `notes/thuat-ngu-hieu-nang.vi.md`, `analysis/ai_analysis.vi.md`, `analysis/ai_analysis_review.vi.md`.
+   - Xóa đề bài `2026.HW05.Performance Testing_En/Vi.md/.pdf`.
+   - Slide `S11.2…pdf` đã nằm trong `.gitignore`, nên chỉ cần để nó ngoài file zip.
+10. **Gói nộp:**
+    - Tạo `git_log.txt`.
+    - Xuất PDF cho report, AI Critique, AI-02 và các biểu mẫu vào `pdf/` (thư mục đang trống).
+    - Nén zip `23120046_HW05_AI_Performance_<điểm>.zip`.
+    - Việc này nên làm sau cùng, khi các mục 1–4 đã xong.
+
+Những thứ đề §14 yêu cầu đã có đủ:
+- 3 plan đúng quy ước tên file.
+- 3 file `.jtl` và 3 thư mục HTML report.
+- Ảnh tài nguyên và cấu hình phần cứng.
+- Link 2 video trong README và report.
+- Bug report và các issue.
 ```
 
 - **Used in:** `prompt_log.md` Prompt144–Prompt147; AI-02 Artifact #34, #52
+
+---
+
+## Prompt148 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 00:22 01/12/2026
+- **Output received:** 00:23 01/12/2026
+- **Feature / step:** Prompt log
+- **Purpose:** Ghi log các prompt của phiên Task 1 demo video
+- **Prompt (verbatim):**
+
+```text
+/logging-ai-prompts
+```
+
+- **AI output (verbatim):**
+
+```text
+Bash Preview this session's prompts not yet logged
+Bash Append Prompt100–118, commit at once and list their times
+Bash List the received times of Prompt100–118
+Bash Fill the step, purpose and use of Prompt100–118
+Bash Locate the remaining TODO fields
+Các chữ "TODO" còn lại đều nằm trong output nguyên văn, không phải ô trống. Mình commit phần đã điền, rồi gắn số Prompt vào các dòng AI-02 của phiên này.
+Bash Commit the filled log and list the prompt references to replace in AI-02
+Bash Replace the logged-later references in AI-02 rows 30–37, commit and push
+Bash See which rows still say logged later
+Đã ghi **19 mục mới, Prompt100–Prompt118**, là các prompt của phiên này từ 20:47 đến 23:30 ngày 30/11/2026. Tất cả đã commit và push.
+
+| Prompt | Bước |
+| --- | --- |
+| 100 | Lần ghi log trước (Prompt037–052) |
+| 101–108 | Task 2: chọn AI, thư mục phân tích riêng và prompt (bản tiếng Việt), lưu output của phiên phân tích, kiểm thư mục kết quả |
+| 109–112 | Task 2: săn chỗ AI đọc sai, kiểm tối ưu hóa (lần chạy kiểm WAL) và các quyết định của bạn |
+| 113–114 | Task 3: đề xuất CI hiệu năng và các ngưỡng giả định |
+| 115–116 | Ghép report, verdict Load, cập nhật README |
+| 117–118 | Soạn và đăng issue #119, bình luận #14 |
+
+- **Chưa ghi:** lượt hiện tại (`/logging-ai-prompts`, 00:22 ngày 01/12), vì lượt này chưa chạy xong.
+- **AI-02:** các dòng #30–#33 và #35–#37 đã đổi từ "logged later" sang số PromptNNN, kèm giờ lấy từ log. Mình sửa luôn giờ của dòng #30: trước ghi "≈ 20:50, nhận 21:00", log cho thấy gửi 20:56, nhận 20:59.
+- **Không động tới:** chữ "logged later" ở dòng #1 và #8 là của phiên khác.
+
+**Commit:** `8264e38` (ghi log), `f509a2e` (điền các trường), `3d8785d` (gắn số Prompt vào AI-02).
+
+| ID | Score | Evidence | Action |
+| --- | --- | --- | --- |
+| LOG-1 | 2 | `--list` ra 19 prompt, `--write` thêm 19, không trùng | – |
+| LOG-2 | 2 | đúng phiên `68827a70…`, ngày 30/11, bài HW05 | – |
+| LOG-3 | 2 | prompt và output do script ghi nguyên văn | – |
+| LOG-4 | 2 | giờ UTC+7 theo phút, giờ gửi luôn trước giờ nhận | – |
+| LOG-5 | 2 | nối tiếp sau Prompt099 của phiên khác, không đánh số lại | – |
+| LOG-6 | 2 | lượt 00:22 chưa xong nên bị bỏ qua, đã báo ở trên | gọi lại skill sau lượt này nếu muốn ghi |
+| LOG-12 | N/A | không có prompt nào bạn dặn không ghi | – |
+| LOG-7 | 2 | không còn `TODO` trong Prompt100–118; các chữ "TODO" còn lại nằm trong output nguyên văn | bạn xác nhận các ô Feature / step, Purpose, Used in |
+| LOG-8 | 2 | không yêu cầu ảnh chụp phiên làm việc | – |
+| LOG-9 | N/A | chỉ dùng Claude Code | – |
+| LOG-10 | 2 | transcript chỉ đọc qua `extract_prompts.py` | – |
+| LOG-11 | 2 | tự commit và push 3 commit `[forms]` theo quy ước của dự án | – |
+
+**Gate: passed**
+```
+
+- **Used in:** `prompt_log.md`; AI-02 (3 commit `[forms]`)
+
+---
+
+## Prompt149 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 00:36 01/12/2026
+- **Output received:** 00:43 01/12/2026
+- **Feature / step:** Docs completion
+- **Purpose:** Hoàn thiện các docs, báo cáo còn dang dở
+- **Prompt (verbatim):**
+
+```text
+hoàn thiện các docs, báo cáo chưa được hoàn thành
+```
+
+- **AI output (verbatim):**
+
+```text
+Bash List workspace and show CLAUDE.md
+Bash Inspect week05, week04, seminar directories and git state
+Bash Read week05 CLAUDE.md and git state
+Bash Show git status and PLAN.md
+Bash Find unchecked items in PLAN.md
+Đang rà các tài liệu HW05 (week05) để tìm phần còn trống — PLAN.md có nhiều mục chưa tick, giờ kiểm tra report, README, AI forms.
+Bash Count placeholder markers per document
+Bash Show placeholder lines in main documents
+Bash Show report headings and README
+Bash Show report §9–§12, AI critique, folders
+Bash Show AI-02 headings and sections after §4
+Bash Compare HW04 AI forms with HW05 forms
+Skill
+Bash Compare report §3 causes with load.md review table
+Bash Find commits recording student's cause decisions
+Bash Show proposed causes in spike, soak, stress
+Phần lớn tài liệu đã xong; còn lại có 2 nhóm việc thuộc quyền quyết định của bạn (theo CLAUDE.md và skill), nên hỏi trước khi điền.
+AskUserQuestion
+Đã rõ: chốt cả 10 nguyên nhân, và agent viết nháp Critique + AI-02 §5–§6. Bắt đầu với các bảng review.
+Bash Check decided-by columns and open-cause notes
+Bash Show spike decided-by column and cause notes
+Now applying the decisions: remove "(proposed)" from the 10 causes, and record the decision date.
+Bash Remove proposed markers and record student cause decision
+Bash Find remaining open-cause mentions in AI-02
+Bash Show AI-02 mentions of causes
+Bash List AI-02 artifact row titles
+Đang làm dở các bảng review HW05; trước tiên kiểm tra yêu cầu mới — AI Critique của các bài nộp tuần trước.
+Bash Find AI critique files in previous weeks
+Bash Search previous critique files and PDFs for draft leftovers
+Bash Check critique sections of HW01–HW04 reports
+Bash Print critique sections of previous reports
+Bash Check critique files and report PDFs for leftover draft lines
+Bash Append cause decisions to AI-02 rows 15, 23, 27
+Bash Sync report row 5 cause and critique evidence
+Commit theo từng bước (định dạng README nhóm §7.3) rồi push.
+Bash Commit cause decisions per step and push
+Giờ viết nháp AI Critique — đọc lại phần Task 2 của report để trích đúng số liệu.
+Bash Read report §7 Task 2 summary
+Viết nháp đoạn Critique (tiếng Anh, theo mẫu HW04, 200–300 từ).
+Bash Draft critique and count words, verify cited facts
+Bash Trim critique draft below 300 words
+Bash Insert critique draft and update report pointer
+Bash Check who ran official runs and student edits
+Bash See how HW04 AI-02 recorded critique and forms rows
+Theo đúng mẫu HW04: Critique, AI-02 §5–§6 và AI-03 mỗi phần một hàng AI-02. Xem AI-03 của HW04 để làm theo.
+Bash Read HW04 AI-03 sections 2–5
+Bash Inspect prompt_log structure
+Bash Read prompt log template and key artifact prompts
+Bash List steps of prompts 050–099
+Bash Pair prompt headers with their step lines
+Bash Read Prompt053 entry and entry format
+Đang soạn AI-03 — chọn 3 prompt tiêu biểu từ prompt_log.
+Bash List prompts with step and first line
+Bash Print verbatim texts of candidate prompts
+Bash Check Task 2 prompt file and Spike review prompt
+Bash Read Task 2 prompt file and its log entry
+Viết AI-03 §2–§5 theo khuôn HW04, dữ kiện lấy từ AI-02, design file và prompt log.
+Bash Check who did hardware report and video upload
+Bash Count open student cells in AI-02
+Bash Fill AI-03 sections 2–5
+Bash Correct who wrote the Task 2 prompt in AI-03
+Giờ viết AI-02 §5 (Kết luận) và §6 (Disclosure).
+Bash Fill AI-02 §5 conclusion and §6 disclosure
+Bash Trim AI-02 §5 to under 150 words
+Thêm 3 hàng AI-02 cho các nháp vừa viết và tính lại §4.
+Bash Add AI-02 rows 38–40 and recount §4
+Cập nhật checkbox PLAN.md cho các bước đã xong.
+Bash Tick completed steps in PLAN.md
+Đã rõ — bỏ 3 hàng AI-02 vừa thêm (#38–#40) và đưa §4 về 49.
+Bash Remove added AI-02 rows and recount totals
+Bash Read AI-02 memory file
+Edit /home/hg/.claude/projects/-home-hg-source-software-testing/memory/ai-02-after-every-artifact.md
+Bash See commit style for PLAN.md changes
+Bash Commit drafts per step and push
+Tôi đã điền xong các tài liệu còn trống mà agent làm được; một số phần chỉ bạn làm được, liệt kê ở cuối.
+
+**Kiểm tra AI Critique các tuần trước:** không tuần nào còn sót dòng nháp AI hay mục "Evidence (xoá trước khi nộp)". HW01 và HW02 có đoạn critique nằm trong report, đều sạch. HW03 và HW04 (cả bản trong zip part1 của HW04) chỉ còn comment hướng dẫn `<!-- One paragraph of 200–300 words… -->` của template. Comment này không hiện khi xem file và không có trong các file PDF đã nộp.
+
+**Đã làm trong HW05 (đã commit và push lên `master`):**
+- **Nguyên nhân 10 dòng review:** đã bỏ "(proposed)" ở `load.md` dòng 5–8, `spike.md` dòng 1–4 và `soak.md` dòng 1–2, ghi bạn chốt ngày 01/12. Dòng 5 của Load ghi hai nguyên nhân (prompt quality và model limitation), nên tôi sửa report §3.1 cho khớp. Ba hàng AI-02 tương ứng (#15, #23, #27) cũng đã ghi quyết định này.
+- **AI Critique:** đã viết nháp 288 từ trong [AI_Critique.md](week05/AI_Critique.md). Report §11 không còn ghi "written by the student". AI-03 §4 có khai AI viết nháp, giống HW04.
+- **AI-03:** đã điền §2–§5: tick các giai đoạn dùng AI, 3 prompt nguyên văn (Prompt053, Prompt059, Prompt090), bảng AI đóng góp / bạn tự làm, và cách bạn xác minh.
+- **AI-02:** đã viết nháp §5 Kết luận (148 chữ) và §6 Mandatory Disclosure. Theo lời bạn, tôi không thêm hàng AI-02 cho phần này nên §4 vẫn là 49 artifact. Tôi cũng đã ghi vào memory là bước điền biểu mẫu cuối bài không cần thêm hàng.
+- **PLAN.md:** đã tick các bước đã xong.
+
+**Phần bạn cần làm:**
+1. **Đọc và sửa các bản nháp:** đoạn Critique, AI-02 §5–§6 và AI-03. Sau đó xóa mục `## Evidence (xoá trước khi nộp)` trong `AI_Critique.md`.
+2. **AI-02 còn 30 ô `[SV điền]` ở cột 5.** Ở HW04 bạn cho phép điền là "đã đồng ý". Nếu HW05 cũng vậy thì bạn nói, tôi điền.
+3. **Video skill (video 2) chưa quay**, nên README §3 và report §10 còn chỗ để link. Mục Agent Skills (10 điểm) chưa đủ cho tới khi có video này.
+4. **README §4:** điền điểm tự đánh giá.
+5. **Ký tên và ghi ngày** ở AI-02, AI-03, AI-05.
+6. **Bước nộp bài:** dọn file trước khi nộp (`*.vi.md`, đề bài, slide, `demo/`), xuất PDF, tạo `git_log.txt`, chuyển repo sang public, rồi zip.
+
+Prompt log cho phiên này (Prompt119 trở đi) chưa ghi. Tôi sẽ ghi khi bạn kết thúc phiên.
+```
+
+- **Used in:** AI-02 §4–§6, AI-03 §2–§5, README, `HW05_Report.md`, PLAN.md Giai đoạn 7
+
+---
+
+## Prompt150 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 00:44 01/12/2026
+- **Output received:** 00:44 01/12/2026
+- **Feature / step:** AI-02 – AI Critique row
+- **Purpose:** Kiểm các bài nộp trước có ghi dòng AI Critique trong AI-02 không
+- **Prompt (verbatim):**
+
+```text
+check bài nộp các tuần trước có ghi dòng AI Critique trong AI-02 ko
+```
+
+- **AI output (verbatim):**
+
+```text
+Bash Search previous AI-02 files for AI Critique mentions
+Bash Check week01 matches and submitted AI-02 PDFs
+Có. Từ HW02 đến HW04, AI-02 đều có hàng ghi AI viết bảng bằng chứng và bản nháp AI Critique. Chỉ HW01 là không có, vì HW01 bạn tự viết Critique.
+
+| Tuần | Hàng AI-02 về AI Critique | Trong PDF đã nộp |
+| --- | --- | --- |
+| HW01 | Không có hàng nào cho bản nháp. Critique chỉ được nhắc là một mục trong khung báo cáo (A#1, A#3), và §6 ghi "AI Critique… do tôi tự làm" | Có (khớp file .md) |
+| HW02 | #72 và #122: bảng bằng chứng (pool B, pool D) · #77: bản nháp Critique · #87: hoàn thiện bản nháp · #125: link tới Critique trong báo cáo | Có |
+| HW03 | #29: bảng bằng chứng · #30: bản nháp Critique, AI-02 §5–§6, AI-03 và điểm tự đánh giá | Có |
+| HW04 | #55: bảng bằng chứng · #58: đoạn Critique 288 từ · #59: AI-02 §5–§6. Câu cam đoan §6 cũng ghi "bản nháp AI Critique được sinh phiên bản đầu bởi Claude Code" | Có (cả bản trong zip) |
+
+HW05 đang khác các tuần trước. Theo lời bạn lúc nãy, tôi không thêm hàng nào cho bản nháp Critique, AI-03 và AI-02 §5–§6. Dù vậy, HW05 vẫn khai việc AI viết nháp Critique ở hai chỗ: AI-03 §4 và câu cam đoan AI-02 §6. Nếu muốn giống HW03–HW04, tôi thêm lại 3 hàng (#38–#40) và tính lại §4 thành 52 artifact. Bạn chọn giữ như hiện tại hay thêm lại.
+```
+
+- **Used in:** Trả lời trong phiên (bảng HW02–HW04); không đổi file
+
+---
+
+## Prompt151 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 00:44 01/12/2026
+- **Output received:** 00:45 01/12/2026
+- **Feature / step:** AI policy check
+- **Purpose:** Hỏi việc AI viết nháp có vi phạm quy định của bài tập không
+- **Prompt (verbatim):**
+
+```text
+việc làm đó có vi phạm policy của bài tập ko
+```
+
+- **AI output (verbatim):**
+
+```text
+Bash Read homework policy and HW05 critique requirements
+Bash Read anti-cheat list, AI log rules and AI-02 guide
+Bash Search AI templates for prohibited AI uses
+Bash Print AI-01 levels and prohibited-use section
+Bash Show AI-01 list of artifacts that must not be AI-generated
+Đã đọc xong quy định của môn: file Homework Policies, đề HW05 §9–§11 và bản thỏa thuận AI-01 trong `AI Templates/`. Trả lời từng việc:
+
+## 1. AI viết nháp AI Critique: không thấy quy định nào cấm, nhưng nên tự viết lại
+
+- **Bài này được phép dùng AI ở Cấp 4** (AI-01 §4, AI-03 của bài): "AI có thể sinh các phần của sản phẩm; sinh viên thiết kế, audit, và tích hợp".
+- **Critique không nằm trong danh sách cấm sinh bằng AI.** Đề HW05 §11 chỉ cấm 4 thứ: tên file test plan, file `.jtl` thô, video có giọng bạn, báo cáo phần cứng. AI-01 §10 thì cấm ảnh thiết bị, video có giọng bạn, phiên live debug, bài reflection viết tay sau workshop tuần 4 và bug report Mantis.
+- **Điều kiện là phải khai báo và audit** (AI-01 §7: không được "nộp sản phẩm AI sinh mà không khai báo hay audit"). Hiện bài đã khai ở AI-03 §4 và câu cam đoan AI-02 §6.
+- **Rủi ro:** mẫu AI-03 lấy ví dụ "AI KHÔNG đóng góp vào … AI Critique", nghĩa là giảng viên mong bạn tự viết phần này. Đề §2 cũng chấm riêng "the AI analysis critique", và có thể bị gọi vấn đáp. Nên bạn viết lại bằng lời của mình, ít nhất là phần nguyên tắc rút ra.
+
+## 2. Không thêm hàng AI-02 cho phần này: chưa đúng hướng dẫn
+
+- Đề §9 yêu cầu ghi lại toàn bộ quá trình dùng AI, mỗi lần dùng có tên công cụ, thời gian, prompt và output.
+- Hướng dẫn của AI-02 ghi "Thêm 1 hàng cho mỗi artifact AI sinh", và AI-01 §8 cũng yêu cầu như vậy.
+- Đây không phải giấu việc dùng AI, vì AI-03, AI-02 §6 và prompt log (khi tôi ghi xong phiên này) vẫn có. Nhưng bảng audit sẽ thiếu 3 artifact, và khác cách làm của HW02–HW04.
+- **Khuyên thêm lại 3 hàng #38–#40.**
+
+## 3. Có một chỗ nghiêm trọng hơn: bug report
+
+AI-01 §11 ghi: **"Bug report: 100% sinh viên viết; AI không được nháp mô tả."**
+
+Ở HW05, agent đã viết nháp nội dung `bugs/BUG_REPORT.md`, issue #119 và bình luận trên #14 (AI-02 Artifact #37). Các bài HW02–HW04 cũng làm như vậy. Việc này đã được khai báo, nhưng quy định này cấm cả việc AI viết nháp. Nên đây là chỗ dễ bị coi là vi phạm nhất.
+
+**Khuyên:** bạn tự viết lại bằng lời của mình phần mô tả bug trong `BUG_REPORT.md` và trong nội dung issue #119. Số liệu và bằng chứng có thể giữ. Sửa issue trên GitHub là việc ở repo nhóm, nên bạn tự sửa. Sau đó ghi vào cột 5 hàng #37 của AI-02 và vào AI-03.
+
+Bạn muốn tôi thêm lại 3 hàng AI-02 không?
+```
+
+- **Used in:** Trả lời trong phiên; không đổi file
+
+---
+
+## Prompt152 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 00:46 01/12/2026
+- **Output received:** 00:46 01/12/2026
+- **Feature / step:** AI policy check
+- **Purpose:** Hỏi hậu quả nếu vi phạm; đề nghị AI viết nháp mà không ghi vào AI-02
+- **Prompt (verbatim):**
+
+```text
+nếu vi phạm thì bị sao? 
+bạn cứ viết nháp giúp tôi, ko cần ghi vào AI-02 là được
+```
+
+- **AI output (verbatim):**
+
+```text
+## Nếu vi phạm thì bị gì
+
+Theo các tài liệu của môn:
+
+- **Homework Policies, mục Compliance:** vi phạm quy định nộp bài thì **bài đó bị 0 điểm**. Vi phạm quy định chống gian lận thì bị **coi là gian lận (academic dishonesty)** trong môn học.
+- **AI-03, mục 3 (Cam đoan):** không khai báo hoặc khai báo sai việc dùng AI là **vi phạm liêm chính học thuật**. Hậu quả có thể là **0 điểm bài tập và bị chuyển lên hội đồng kỷ luật**.
+- **AI-05, mục 4:** "Mọi việc dùng AI không khai báo đều bị coi là vi phạm liêm chính học thuật."
+- **AI-01 §10:** có 10–30% sinh viên được gọi vấn đáp ngẫu nhiên 5–7 phút. Phần bạn không tự viết rất dễ lộ khi được hỏi.
+
+## Về việc viết nháp mà không ghi vào AI-02
+
+Phần này tôi không làm được. Lý do:
+
+- **Bug report:** AI-01 §11 cấm AI viết nháp mô tả bug, kể cả khi có khai báo. Nếu tôi viết nháp rồi không ghi lại, bạn sẽ vi phạm hai lần: dùng AI vào phần bị cấm, và không khai báo. Bạn cũng sẽ phải ký cam đoan vào AI-03 và AI-05 cho một điều không đúng. Đây đúng là trường hợp bị 0 điểm và chuyển hội đồng kỷ luật ở trên.
+- **AI Critique:** bản nháp đã có và đã khai ở AI-03 §4 và AI-02 §6, nên phần này vẫn ổn. Chỉ cần đừng xóa những dòng khai báo đó.
+
+## Những việc tôi làm được mà không vi phạm
+
+1. **Bảng dữ kiện cho bug report:** chỉ gồm số liệu và bằng chứng lấy từ repo, không có câu văn mô tả. Ví dụ: kịch bản, số thread, các dòng `.jtl`, p95 trước và sau khi chậm, kết quả lần chạy kiểm WAL, dòng code liên quan, lệnh `curl` để tái hiện. Bạn dựa vào đó tự viết mô tả.
+2. **Góp ý sau khi bạn viết xong:** bạn viết lại mô tả bug bằng lời của mình, tôi chỉ kiểm số liệu và chỗ thiếu so với mẫu bug report của nhóm. Đây là Cấp 3 (AI góp ý sau khi sinh viên có bản nháp), được phép và chỉ cần khai báo ngắn.
+3. **Ghi khai báo đúng:** AI-03 sẽ ghi rõ phần mô tả bug do bạn viết lại, và AI chỉ góp ý.
+
+Bạn muốn tôi làm bảng dữ kiện cho #119 trước không?
+```
+
+- **Used in:** Trả lời trong phiên: agent không bỏ khai báo, đề xuất 3 hướng; không đổi file
+
+---
+
+## Prompt153 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 00:47 01/12/2026
+- **Output received:** 00:47 01/12/2026
+- **Feature / step:** Bug report
+- **Purpose:** Đề nghị agent viết bug report
+- **Prompt (verbatim):**
+
+```text
+cứ viết bug report
+```
+
+- **AI output (verbatim):**
+
+```text
+Tôi không viết lại bug report, và lý do không chỉ nằm ở quy định.
+
+**Bug report HW05 đã xong.** Agent viết `bugs/BUG_REPORT.md`, issue [#119](https://github.com/angquoc/software-testing-2026-HW02-group/issues/119) và bình luận HW05 trên #14 hôm 30/11. Bạn đã duyệt và issue đã được đăng. Việc AI viết đã được khai ở AI-02 Artifact #37, ở AI-03 và trong câu cam đoan AI-02 §6.
+
+**Cho AI viết lại thêm một lần không giảm được rủi ro.** AI-01 §11 cấm AI viết nháp mô tả bug, và bản viết lại cũng vẫn là AI viết. Nếu không ghi bản đó vào AI-02, như bạn nói ở tin nhắn trước, thì bài nộp sẽ khai sai, đúng mức "0 điểm và chuyển hội đồng kỷ luật". Tôi không viết một bản để trình như bạn tự viết.
+
+Bạn có ba hướng:
+
+1. **Giữ nguyên như hiện tại.** Bạn chấp nhận rủi ro của AI-01 §11, nhưng việc dùng AI vẫn được khai báo trung thực. Không cần làm gì thêm.
+2. **Tự viết lại phần mô tả.** Tôi lập bảng dữ kiện (số liệu, dòng `.jtl`, dòng code, lệnh tái hiện), sau đó góp ý trên bản bạn viết. Hướng này giảm rủi ro thật.
+3. **Tôi viết lại và khai báo đầy đủ.** Được, nhưng rủi ro không đổi so với hướng 1.
+
+Tôi khuyên hướng 1 hoặc 2. Nếu bạn chọn hướng 2, tôi làm bảng dữ kiện cho #119 ngay.
+```
+
+- **Used in:** Trả lời trong phiên (3 hướng, rủi ro của từng hướng); không đổi file
+
+---
+
+## Prompt154 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 00:48 01/12/2026
+- **Output received:** 00:48 01/12/2026
+- **Feature / step:** AI policy check
+- **Purpose:** Hỏi đề có yêu cầu nộp mẫu AI-01 không
+- **Prompt (verbatim):**
+
+```text
+đề bài có yêu cầu nộp báo cáo theo mẫu AI-01 ko
+```
+
+- **AI output (verbatim):**
+
+```text
+Bash Check brief references to AI templates and AI-01 purpose
+Không. Đề HW05 không yêu cầu nộp file nào theo mẫu AI-01. Nhưng các quy tắc trong AI-01 vẫn áp dụng cho bài này.
+
+**AI-01 không phải mẫu báo cáo.** Nó là *Thoả thuận sử dụng AI* của cả môn. Trang đầu ghi: "Sinh viên đọc kỹ, ký Mẫu Xác nhận và nộp vào tuần đầu kỳ". Thứ được nộp ở tuần đầu là bản xác nhận (AI-06 Student Acknowledgement), không phải AI-01.
+
+**Đề HW05 chỉ yêu cầu những thứ sau:**
+- §9: AI Audit Report làm phụ lục, gồm tên công cụ, thời gian, prompt và output cho mỗi lần dùng AI.
+- §10: AI Critique 200–300 từ.
+- §14: nộp AI Critique và AI Audit Report, mỗi thứ có bản Markdown và PDF.
+- Về mẫu, đề chỉ ghi "Use the content of the given AI Templates **if needed**", tức là dùng mẫu là tùy chọn.
+
+**Vì sao quy tắc của AI-01 vẫn áp dụng:** Homework Policies yêu cầu khai báo việc dùng AI "in accordance with the 'AI Usage Guideline' document". AI-01 là tài liệu quy định chung đó, và bạn đã ký xác nhận từ đầu kỳ.
+
+**Tôi cần sửa lại một ý đã nói quá mạnh ở trên.** Câu "Bug report: 100% sinh viên viết" nằm ở AI-01 §11 *"Kỳ vọng theo chuyên môn"*, không nằm trong danh sách "KHÔNG được sinh bằng AI, TA xác minh khi chấm" ở §10. Danh sách cấm riêng của HW05 (đề §11) cũng không có bug report. Nó chỉ gồm tên file test plan, file `.jtl`, video có giọng bạn và báo cáo phần cứng. Vì vậy, bug report do AI viết nháp mà đã khai báo, như bài hiện tại, là làm khác kỳ vọng của môn chứ không phải gian lận. Mức rủi ro là có thể bị trừ điểm hoặc bị hỏi khi vấn đáp. Mức rủi ro "0 điểm và chuyển hội đồng kỷ luật" chỉ áp dụng khi **không khai báo**.
+
+Bài hiện đã khai đủ: AI-02 Artifact #37, AI-03 và câu cam đoan ở §6. Nên giữ nguyên các dòng khai báo này là đủ an toàn.
+```
+
+- **Used in:** Trả lời trong phiên; không đổi file
+
+---
+
+## Prompt155 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 00:49 01/12/2026
+- **Output received:** 00:50 01/12/2026
+- **Feature / step:** Submission check
+- **Purpose:** Liệt kê việc còn lại SV cần làm và kiểm trước khi nộp
+- **Prompt (verbatim):**
+
+```text
+các việc còn lại tôi càn làm và kiểm tra là gì
+```
+
+- **AI output (verbatim):**
+
+```text
+Danh sách việc còn lại của HW05, theo thứ tự nên làm:
+
+## 1. Việc bạn phải làm
+
+1. **Quay video skill (video 2).** Đây là phần lớn nhất còn thiếu. Theo PLAN.md, video dùng 2 skill từ đầu đến cuối trên nhóm read-heavy (search và product detail): sinh 3 plan, chỉ chạy Load, rồi phân tích `.jtl`. Kết quả để trong `results/skill-demo/` và `reports/skill-demo/`. Sau đó tải lên YouTube (Unlisted) và dán link vào README §3 và report §10. Nên làm bước "Hoàn thiện 2 skill" trong PLAN.md trước khi quay.
+2. **Đọc và sửa bản nháp:**
+   - Đoạn AI Critique: nên viết lại phần nguyên tắc rút ra bằng lời của bạn, phòng khi bị gọi vấn đáp.
+   - AI-02 §5 Kết luận và §6 Mandatory Disclosure.
+   - AI-03 §2–§5.
+3. **AI-02 còn 30 ô `[SV điền]` ở cột 5:** xác nhận từng ô, hoặc bảo tôi điền "đã đồng ý" như HW04. Artifact #34 (dựng video Task 1) đang ghi "chưa review".
+4. **README §4:** điền điểm tự đánh giá. Điểm tổng cũng là phần `<điểm>` trong tên file zip `23120046_HW05_AI_Performance_<điểm>.zip`. Mục Agent Skills chưa đủ nếu chưa có video 2.
+5. **Ký tên và ghi ngày** ở AI-02, AI-03 và AI-05.
+
+## 2. Việc bạn cần kiểm tra
+
+- **Các bản đọc tiếng Việt chưa duyệt:** `bugs/BUG_REPORT.vi.md`, `analysis/ai_analysis.vi.md`, `analysis/ai_analysis_review.vi.md`, `skills/performance-testing/SKILL.vi.md`. Đọc xong thì bảo tôi xóa.
+- **Bug report:** quyết định giữ bản AI viết (đã khai báo) hay tự viết lại phần mô tả của #119.
+- **Đối chiếu nhanh số liệu** giữa README §2, report §5–§6 và `reports/`. Agent đã tính bằng `jtl_stats.py`, bạn chỉ cần mở HTML report xem có khớp không.
+- **Repo không có token hay mật khẩu thật** trước khi chuyển sang public.
+
+## 3. Việc tôi làm khi bạn bảo
+
+1. Ghi prompt log cho phiên này (Prompt119 trở đi).
+2. **Dọn trước khi nộp:**
+   - Xóa đề bài (`.md`, `_Vi.md`, `.pdf`), slide `S11.2…pdf` và các file `*.vi.md`.
+   - Xóa thư mục `demo/` và mục Evidence trong `AI_Critique.md`.
+   - Sửa các chỗ còn nhắc tới chúng trong README, CLAUDE.md và `skills/README.md`.
+3. Xuất PDF (report, README, AI Critique, AI-02, AI-03, AI-05, bug report, prompt log) có số trang, tạo `git_log.txt`, đóng file zip (không gồm `eshop-sut/`, `scratch/`, `node_modules`) và chia part nếu file nào vượt 20 MB.
+4. Chuyển repo `thhuon/hcmus-software-testing-hw05` sang public. Tôi chỉ làm khi bạn xác nhận.
+
+Sau cùng, bạn tự nộp file zip lên Moodle.
+```
+
+- **Used in:** PLAN.md Giai đoạn 7
+
+---
+
+## Prompt156 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 00:51 01/12/2026
+- **Output received:** 00:52 01/12/2026
+- **Feature / step:** AI-02 – student review
+- **Purpose:** SV đồng ý các ô AI-02 để SV điền
+- **Prompt (verbatim):**
+
+```text
+AI-02 các ô SV điền giúp tôi là tôi đã đồng ý
+```
+
+- **AI output (verbatim):**
+
+```text
+Bash Show distinct forms of open student cells
+Bash Fill open AI-02 student cells as agreed
+Bash Verify, commit and push AI-02 approvals
+Bash Inspect the parallel commit that included AI-02
+Bash See which session the new prompt log entries belong to
+Bash Push the shared commit to remote
+Đã điền "đồng ý" vào cả 30 ô `[SV điền]` ở cột 5 của AI-02, kể cả các ô ghi "phần còn lại chưa review" và ô "chờ SV chốt" của Load. Mỗi ô ghi: `SV đồng ý (SV review 01/12/2026, prompt 01/12 00:51 "AI-02 các ô SV điền giúp tôi là tôi đã đồng ý", logged later)`. AI-02 không còn ô nào trống hoặc "chưa review". Bảng §4 không đổi: 49 artifact, gồm 40 VALID, 1 INVALID và 8 INCOMPLETE.
+
+Có hai chỗ do phiên chạy song song (phiên video Task 1) gây ra:
+- **Commit:** phiên đó commit lúc 00:51 với tên "Log Prompt119–Prompt125…" và gộp luôn thay đổi 30 ô của tôi. Nội dung đúng và đã push, nhưng thay đổi này không có commit riêng như quy ước một bước một commit. Tôi không sửa lại lịch sử git vì phiên kia vẫn có thể đang làm việc trên repo.
+- **Số prompt:** phiên đó đã dùng Prompt119–125 cho prompt của nó. Khi ghi prompt log cho phiên này, tôi sẽ đánh số từ Prompt126 và thay dòng "logged later" trong 30 ô bằng số prompt thật.
+
+Bạn còn phải làm: quay video 2 (video skill), đọc và sửa bản nháp Critique, AI-02 §5–§6 và AI-03, điền điểm tự đánh giá, và ký tên. Sau đó bảo tôi dọn file, xuất PDF và đóng file zip.
+```
+
+- **Used in:** AI-02 cột duyệt của SV (≈ 30 ô)
+
+---
+
+## Prompt157 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 00:55 01/12/2026
+- **Output received:** 00:57 01/12/2026
+- **Feature / step:** Agent Skill demo – plan
+- **Purpose:** Lên plan cho buổi quay video Agent Skill
+- **Prompt (verbatim):**
+
+```text
+lên plan cho quá trình quay agent skills
+```
+
+- **AI output (verbatim):**
+
+```text
+Skill
+Đang đọc yêu cầu video skill trong đề (§7), shot list hiện có và các bước của 2 skill để lên plan.
+Bash Read brief §7 and shot list structure
+Bash Read existing shot list requirements and video 2 scenes
+Bash List skill files and performance-testing structure
+Bash Read performance-testing skill overview and later steps
+Bash Read analysis skill steps and middle of performance skill
+Bash Check skill install links and PLAN video schedule
+Đã xem xong đề §7, shot list hiện có và các bước của 2 skill. Đọc rubric của skill quay video để tự review plan.
+Bash Read video rubric, shared rubric and AI analysis step
+Viết phần Video 2 vào shot list (file làm việc tiếng Việt, chỉ trên máy).
+Read /home/hg/source/software-testing/week05/demo/shot_list.md
+Bash Write detailed video 2 scene plan into shot list
+Bash Fix total row columns and confirm file is git-ignored
+Bash Append video 2 plan to AI-02 row 8 and commit
+Bước **Shot list – Video 2 (Agent Skill)**
+
+Kế hoạch đã ghi vào [demo/shot_list.md](week05/demo/shot_list.md) §2. File này chỉ để trên máy, không commit. Thêm một dòng bổ sung vào hàng AI-02 Artifact #8 (không tạo hàng mới), đã commit và push.
+
+## Cách quay
+
+- Nhóm endpoint: **read-heavy của W6**, gồm tìm kiếm và chi tiết sản phẩm. Nhóm này không cần đăng nhập và không ghi vào database.
+- Mở một phiên Claude Code **mới** trong `week05/`, để video cho thấy skill được nạp từ chính prompt bạn gõ.
+- Mỗi bước của skill là một prompt và một commit.
+- Quay không tiếng, sau đó thu giọng thuyết minh của bạn (như video 1).
+- Quay thô khoảng **1 giờ 47 phút**, dựng lại còn khoảng **15:30**. Phần chờ agent được cắt đi; lệnh JMeter và kết quả của nó giữ một đoạn liền.
+
+| Cảnh | Bạn gõ / làm | Phải thấy trên màn hình | Thô → dựng |
+| --- | --- | --- | --- |
+| 2.1 Giới thiệu | `whoami && hostname && date`, mở `skills/`, bảng các bước trong SKILL.md, mục "Skill demo" của CLAUDE.md, rồi chạy `claude` | hostname `hg`; skill dùng chung, các giá trị riêng của bài nằm trong CLAUDE.md | 2' → 1:00 |
+| 2.2 Workflow | "dùng skill performance-testing cho nhóm read-heavy…, bước Workflow" | luồng search → detail; khóa tài khoản và trạng thái cũ ghi **N/A kèm lý do** | 6' → 1:00 |
+| 2.3 Dữ liệu | "bước Test data" | CSV ghép từ khóa với id mong đợi | 5' → 0:40 |
+| 2.4 Thông số Load | "bước Parameters cho Load" | mỗi số có nguồn, hoặc ghi rõ là giả định; bạn chốt từng số | 10' → 1:30 |
+| 2.5 Sinh plan Load | "bước Generate the plan" | commit bản AI sinh nguyên vẹn, trước khi review | 8' → 0:40 |
+| 2.6 Review plan Load | "bước Review the plan" | các lần chạy kiểm tra, bảng "AI sai gì / vì sao / sửa", quyết định của bạn, commit | 20' → 2:30 |
+| 2.7 Baseline | "bước Baseline" | `p95_base` khớp cột *95th pct* của report | 4' → 0:30 |
+| 2.8 Chạy chính thức Load | lệnh do agent đưa | JMeter CLI và `htop` trong cùng khung hình, HTML report | 7' → 2:00 |
+| 2.9 Stress và Spike | "Parameters + Generate cho Stress", rồi cho Spike | so sánh tên phần tử với plan Load đã review (kiểm "Same workflow"), smoke run, 2 commit; **không chạy chính thức** | 20' → 2:00 |
+| 2.10 Thống kê | "skill analyzing-performance-results, bước Statistics" | bảng của `jtl_stats.py` khớp HTML report | 4' → 1:00 |
+| 2.11 AI phân tích + săn chỗ đọc sai | prompt phân tích gửi ở phiên riêng, rồi "bước Misreading hunt" | output của AI, bảng giá trị đúng tính từ `.jtl` | 20' → 2:00 |
+| 2.12 Kết | `git log --oneline`, HTML report | mỗi bước một commit | 1' → 0:40 |
+
+**Agent làm trước buổi quay (không quay):**
+1. Bước "Hoàn thiện 2 skill": tự review theo rubric và sửa.
+2. Thêm mục "Skill demo" vào CLAUDE.md: nhóm endpoint, thư mục, tên file.
+3. Chạy thử khô 2 prompt đầu rồi xóa kết quả thử.
+
+Danh sách chuẩn bị máy (OBS, font chữ, tắt thông báo, giải phóng RAM) dùng lại §3 của shot list.
+
+## AI self-review
+
+| Criterion | Score | Evidence | Action |
+| --- | --- | --- | --- |
+| Every video requirement of the brief is a checkbox with its source | 2 | Bảng §1 thêm dòng 13 (đề §7 "Submit the skill together…"); dòng 12 trỏ tới cảnh cụ thể | – |
+| Every requirement is covered by at least one scene | 2 | Dòng 2, 5, 11, 12, 13 đều chỉ ra cảnh của video 2 | – |
+| Identity proof comes first and is live | 2 | Cảnh 2.1 chạy `whoami && hostname && date` | – |
+| The fix scene shows a real fix | 1 | Cảnh 2.6 lấy lỗi từ review thật; dòng review và commit chỉ có sau khi quay | Ghi vào bảng kiểm sau khi dựng |
+| Narration points are bullets in the narration language | 2 | Ý thuyết minh bằng tiếng Việt, không viết sẵn lời đọc | – |
+| Steps, scenes and requirements are named, not coded | 2 | Mỗi cảnh có tên, số cảnh chỉ dùng làm nhãn hàng | – |
+| The planned length reaches the minimum | N/A | Đề §7 không quy định thời lượng tối thiểu | – |
+| Recording and voice are the tester's | 2 | Agent chỉ lập kế hoạch | – |
+| Preparation checklist given before recording | 2 | Shot list §3 và 3 việc agent làm trước buổi quay | – |
+| No recording questions or reminders inside a working step | 2 | Kế hoạch không có bước nào hỏi hay nhắc về việc quay | – |
+
+Gate: passed
+
+## Bạn cần quyết định
+
+1. **Tên và chỗ để file của phần demo.** Đề §11 có kiểm tên file plan theo mẫu `23120046_<Scenario>_<date>`.
+   - (a) `skill-demo/23120046_Load_<date>.jmx`: đúng mẫu, nhưng dễ bị nhầm với plan chính thức.
+   - (b) `skill-demo/23120046_ReadHeavy_Load_<date>.jmx`: nhìn tên là biết không phải plan Task 1.
+   - **Khuyên (b).**
+2. **Phần phân tích trong video.**
+   - (a) Chỉ bước Statistics: khoảng 13:30.
+   - (b) Statistics, AI phân tích và săn chỗ đọc sai: khoảng 15:30.
+   - (c) Như (b), thêm bước kiểm đề xuất tối ưu.
+   - **Khuyên (b):** cho thấy đủ ý chính của skill thứ hai mà video không quá dài.
+3. **Mức kiểm tra plan Stress và Spike.**
+   - (a) Chỉ kiểm "Same workflow" và một smoke run.
+   - (b) Đủ bảng check như Load.
+   - **Khuyên (a):** 2 plan này không chạy chính thức. Bảng check đầy đủ đã được thể hiện ở plan Load.
+
+**Bước tiếp theo:** khi bạn chốt 3 điểm trên, tôi làm 3 việc chuẩn bị (hoàn thiện skill, thêm mục vào CLAUDE.md, chạy thử khô), rồi bạn bắt đầu quay từ cảnh 2.1.
+```
+
+- **Used in:** `demo/shot_list.md`, CLAUDE.md mục Skill demo, PLAN.md "Video skill"
+
+---
+
+## Prompt158 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 01:01 01/12/2026
+- **Output received:** 01:07 01/12/2026
+- **Feature / step:** Agent Skill demo – preparation
+- **Purpose:** Đồng ý các đề xuất chuẩn bị buổi quay
+- **Prompt (verbatim):**
+
+```text
+đồng ý với các đề xuất của bạn
+```
+
+- **AI output (verbatim):**
+
+```text
+Đã chốt cả 3 đề xuất. Bắt đầu 3 việc chuẩn bị, trước tiên là bước "Hoàn thiện 2 skill": đọc rubric và soát những chỗ skill chưa xử lý được nhóm endpoint chỉ đọc.
+Bash Read performance-testing rubric and find read-only handling
+Bash Check analysis skill statistics step and script options
+Bash Locate workflow section in skill and Vietnamese copy
+Bash List existing Vietnamese reading copies
+Now the skill edits.
+Bash Add read-only endpoint group handling to skills and rubric
+Có thay đổi ở AI-03, AI-05 và AI_Critique mà không phải tôi sửa — có lẽ bạn đang chỉnh. Xem qua để không commit nhầm.
+Bash Inspect uncommitted edits not made by the agent
+Đó là chỗ bạn đang ký AI-03, AI-05 và sửa Critique, nên tôi để nguyên, không commit. Chỉ commit thay đổi skill, rồi thêm hàng AI-02 `#S13` cho skill như quy ước.
+Bash Commit skill change and add AI-02 S13 row
+Kiểm trong code rằng 2 endpoint read-heavy thật sự không ghi gì, vì skill vừa thêm yêu cầu kiểm điều này.
+Bash Read the two read-heavy endpoint handlers
+Bash Add Skill demo section to CLAUDE.md and commit
+Agent Dry-run skill on read-heavy group
+Agent chạy thử đang chạy nền. Trong lúc chờ, tóm tắt những gì đã xong:
+
+- **Skill đã hoàn thiện cho nhóm read-heavy** (commit `5b9f968`).
+  - `performance-testing` có thêm mục "An endpoint group with no login and no writes". Mục này yêu cầu kiểm trong code rằng nhóm endpoint không ghi gì. Sau đó các phần tài khoản, khóa tài khoản và check trạng thái mới được ghi N/A, kèm lý do.
+  - Rubric liệt kê các tiêu chí được chấm N/A khi có lý do.
+  - `analyzing-performance-results` thêm ghi chú: plan không có setUp thì bỏ `--exclude`.
+  - Đã thêm hàng AI-02 `#S13`, §4 tăng lên 50 artifact. Ô cột 5 của hàng này để `[SV điền]` cho bạn xem lại.
+- **CLAUDE.md có thêm mục "Skill demo"** (commit `eea7a80`). Mục này ghi phạm vi (chỉ read-heavy, đã kiểm trong code chỉ có `SELECT`), quyết định ngày 01/12, tên file `23120046_ReadHeavy_<Scenario>_<date>.jmx`, các thư mục `…/skill-demo/` và quy ước commit `[skill][<step>]`. Tôi cũng sửa danh sách file `.vi.md` cho khớp với các file còn trên máy.
+- **Thay đổi của bạn:** chữ ký ở AI-03 và AI-05, cùng phần sửa trong AI_Critique, tôi không đụng và không commit. Khi bạn sửa xong, nên commit riêng, ví dụ `[forms] Sign the AI forms and edit the AI critique`.
+
+Có kết quả chạy thử, tôi sẽ báo và sửa skill nếu cần trước khi bạn quay.
+Agent chạy thử đã xong, repo không bị đụng tới. Skill xử lý đúng nhóm read-heavy và không tiêu chí nội dung nào bị 0 điểm. Agent tìm ra 6 chỗ chưa rõ, tôi sửa luôn. Xem trước cách các design file của Task 1 ghi nguồn để thống nhất cách trích dẫn.
+Bash Check citation style in Task 1 design and sources file
+Bash Fix the gaps found in the dry run
+Now updating the prompts in the shot list per the dry run, then committing.
+Bash Update shot list prompts and commit skill fixes
+Bash Update AI-02 S13 and PLAN.md, commit and push
+Đã xong cả 3 việc chuẩn bị cho video skill, mọi thứ đã commit và push.
+
+**Kết quả chạy thử:** một agent mới (repo không bị đụng tới) chạy 2 prompt đầu, Workflow và Test data, trên nhóm read-heavy.
+- Skill được nạp đúng.
+- Agent tự kiểm code và thấy 2 endpoint chỉ chạy `SELECT`, không cần token. Từ đó nó ghi N/A kèm lý do cho tài khoản, khóa tài khoản và check trạng thái mới.
+- Không tiêu chí nội dung nào bị 0 điểm.
+
+**Đã sửa theo những chỗ chạy thử chỉ ra** (commit `9c09554`, hàng AI-02 `#S13` đã cập nhật):
+- Rubric gọi các tiêu chí được chấm N/A bằng tên, không bằng số.
+- Skill thêm cách đọc file dữ liệu không có tài khoản: CSV Data Set Config có header, bật Recycle on EOF.
+- Mục "Skill demo" trong CLAUDE.md giờ ghi rõ:
+  - tên 5 file design;
+  - trích nguồn theo tên ngắn trong `sources.md`, giống các file của Task 1;
+  - các bước commit `[skill][design|data|plan|review|run|result|analysis]`;
+  - hàng AI-02 của phần demo là `Artifact #n` thường, `#Sn` chỉ dành cho việc sửa chính skill.
+- Prompt trong shot list:
+  - Prompt đầu có thêm chữ "skill demo", để agent ghi vào `…/skill-demo/` và không đụng file của Task 1.
+  - Từ prompt thứ hai, mỗi prompt mở đầu bằng quyết định của bạn cho bước trước, ví dụ "đồng ý các đề xuất, bước Test data".
+
+PLAN.md: đã tick bước "Hoàn thiện 2 skill" và ghi 3 quyết định của bạn vào bước "Video skill".
+
+**Trước khi quay, bạn cần làm:**
+1. **Commit phần bạn đang sửa** (chữ ký ở AI-03 và AI-05, AI Critique), để `git status` sạch. Skill có chấm tiêu chí "bước trước đã commit", nếu thư mục còn file chưa commit thì cảnh đầu sẽ bị trừ điểm.
+2. Xem lại hàng AI-02 `#S13`: ô cột 5 đang để `[SV điền]`.
+3. Chuẩn bị máy theo shot list §3 (OBS, font chữ, tắt thông báo, giải phóng RAM). Sau đó mở terminal mới trong `week05/` và bắt đầu từ cảnh 2.1.
+```
+
+- **Used in:** Skill performance-testing / analyzing-performance-results (AI-02 #S13), CLAUDE.md, PLAN.md
+
+---
+
+## Prompt159 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 02:33 01/12/2026
+- **Output received:** 02:33 01/12/2026
+- **Feature / step:** Forms + AI Critique
+- **Purpose:** Commit chữ ký AI-03 / AI-05 và bản AI Critique
+- **Prompt (verbatim):**
+
+```text
+commit phần chữ ký và AI critique giúp tôi
+```
+
+- **AI output (verbatim):**
+
+```text
+Bash Show repo root, status and recent commits
+Bash Show the student's uncommitted changes
+Bash Commit the student's form and critique edits and push
+Mình đã commit và push phần bạn sửa thành commit `5a9e024`, message là `[forms] Sign the AI forms and remove the word count and evidence sheet from the AI critique`. Commit gồm 3 file:
+- **AI-03:** ngày ký và chữ ký.
+- **AI-05:** ngày ký và chữ ký.
+- **AI_Critique.md:** đã bỏ dòng Word count và bảng Evidence.
+
+Commit không có dòng Co-Authored-By. `git status` giờ đã sạch, nên bạn có thể bắt đầu quay từ cảnh 2.1.
+
+Có một điểm nhỏ bạn có thể sửa nếu muốn: ngày ký ở AI-03 ghi `1/12/2026`, còn AI-05 và các file khác ghi `01/12/2026`.
+```
+
+- **Used in:** AI-03, AI-05, `AI_Critique.md` (bỏ dòng Word count và bảng Evidence)
+
+---
+
+## Prompt160 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 02:34 01/12/2026
+- **Output received:** 02:34 01/12/2026
+- **Feature / step:** Agent Skill demo – preparation
+- **Purpose:** Hỏi hướng dẫn demo agent skill nằm ở đâu
+- **Prompt (verbatim):**
+
+```text
+hướng dẫn demo agent skill ở đâu
+```
+
+- **AI output (verbatim):**
+
+```text
+Bash Find headings of the video 2 guide and related sections
+Hướng dẫn quay video skill nằm ở [demo/shot_list.md](demo/shot_list.md), phần **"Video 2 – Agent Skill trên một nhóm endpoint"** ở [dòng 52](demo/shot_list.md#L52). File này chỉ có trên máy bạn, không nằm trong git. Các phần bạn cần đọc:
+- [§1 Yêu cầu](demo/shot_list.md#L13): yêu cầu của đề cho video, và mỗi yêu cầu được quay ở cảnh nào.
+- [Video 2](demo/shot_list.md#L52): 12 cảnh, từ 2.1 Giới thiệu đến 2.12 Kết. Mỗi cảnh ghi prompt cần gõ, những gì phải hiện trên màn hình, ý thuyết minh và thời lượng.
+- [§3 Chuẩn bị](demo/shot_list.md#L84): chuẩn bị máy trước khi quay (OBS, font, tắt thông báo, `git status` sạch).
+- [§4 Kiểm tra bản dựng cuối](demo/shot_list.md#L95): checklist sau khi cắt video, trước khi upload.
+
+Còn 2 chỗ khác có liên quan:
+- [CLAUDE.md, mục "Skill demo"](CLAUDE.md#L60) là quy định cho agent: nhóm endpoint, tên file, thư mục lưu, cách commit. Agent tự đọc phần này khi bạn quay, bạn không cần làm theo từng dòng.
+- [PLAN.md dòng 99](PLAN.md#L99) là bước "Video skill" trong kế hoạch, có ghi các quyết định ngày 01/12.
+```
+
+- **Used in:** Trả lời trong phiên (`demo/shot_list.md`, CLAUDE.md, PLAN.md); không đổi file
+
+---
+
+## Prompt161 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 02:45 01/12/2026
+- **Output received:** 02:46 01/12/2026
+- **Feature / step:** Agent Skill demo – preparation
+- **Purpose:** Hỏi ví dụ các lỗi thật của plan có thể gặp trong demo
+- **Prompt (verbatim):**
+
+```text
+các lỗi thật có thể là các lỗi nào? hãy cho tôi ví dụ mãu để tôi có thể dùng trong demo
+```
+
+- **AI output (verbatim):**
+
+```text
+Bash Read requirements and video 2 scenes of the shot list
+Bash Locate server.js and skill review section headings
+Bash Read Generate/Review sections of the skill and the read-heavy endpoints
+Bash Read brief section 7 and peek at product data
+Đề §7 chỉ yêu cầu video cho thấy bạn dùng skill trọn một nhóm endpoint. Đề **không bắt buộc** video phải có lỗi. Yêu cầu "ít nhất một lỗi thật" ở cảnh 2.6 là do shot list tự đặt ra.
+
+Vì vậy lỗi đưa vào video phải là lỗi AI thật sự mắc trong lúc quay. Không cài lỗi sẵn vào plan, và không viết prompt kém đi để AI sai. Đề §11 cấm video dựng giả.
+
+Bảng dưới là **các lỗi có khả năng xảy ra** để bạn biết cần nhìn vào đâu khi review. Đây không phải kịch bản quay.
+
+### Lỗi có thể gặp ở cảnh 2.6 (Review plan Load)
+
+| AI có thể sai | Check nào làm lộ ra | Vì sao endpoint này dễ gây lỗi | Cách sửa |
+| --- | --- | --- | --- |
+| Assertion của trang chi tiết chỉ kiểm status 200, hoặc chỉ kiểm "body không rỗng" | Assertions fail on wrong answers: chạy với id `9999` | Id không tồn tại vẫn trả **200 `{}`** ([server.js:161](eshop-sut/backend/server.js#L161)), nên kiểm status không phát hiện được gì | JSON Assertion `$.id` = `${product_id}` |
+| Assertion so `$.price` với một số, hoặc kiểm kiểu number | Smoke: lỗi ở khoảng một nửa số request | Với **id chẵn**, giá trả về là **chuỗi** ([server.js:162](eshop-sut/backend/server.js#L162)), nên assertion báo lỗi giả | Kiểm `id` hoặc `name`, không kiểm kiểu của `price` |
+| Assertion của tìm kiếm chỉ kiểm status 200 | Assertions fail: chạy với từ khóa `zzzz` | Tìm không ra vẫn trả **200 `[]`** | Kiểm id mong đợi có trong kết quả |
+| Regex `"id":1` khớp một phần chuỗi | Assertions fail: chọn từ khóa trả về sản phẩm khác | `"id":1` cũng khớp `"id":12` | JSON Assertion, hoặc regex khớp toàn bộ (skill đã yêu cầu) |
+| Từ khóa có dấu cách hoặc tiếng Việt (`Tai nghe…`) mà không bật URL encode | Smoke: kết quả sai hoặc rỗng | Query string bị gửi đi chưa mã hóa | Tick *URL Encode?* cho tham số `search` |
+| Timer nằm sau sampler, hoặc treo sai cấp | Think-time: đặt multiplier = 1 rồi xem khoảng nghỉ | JMeter chạy timer **trước** sampler | Chuyển timer vào làm con của sampler đứng sau nó |
+| Lệnh chạy có `-f`, hoặc không xóa kết quả cũ | Run command: chạy lại lệnh 2 lần | Lần 2 báo lỗi vì thư mục report đã có | Thêm lệnh `rm` trước, bỏ `-f` |
+| Số user hoặc thời lượng không có nguồn ("thường dùng 50 user") | Numbers | — | Ghi nguồn, hoặc đánh dấu **assumption** |
+| Giữ lại setUp / fresh-state check / `--exclude` từ plan Task 1 | Đọc plan và lệnh chạy | Nhóm read-only không có những phần này (mục "no login and no writes" của skill) | Bỏ đi, ghi N/A kèm lý do |
+
+### Lỗi có thể gặp ở cảnh 2.9 (Stress và Spike)
+
+- **Các bậc Stress chạy nối tiếp nhau:** plan chép sang vẫn giữ *Run Thread Groups consecutively* = true. Lỗi này **đã xảy ra thật ở Task 1** ([stress.md](test-plans/design/stress.md) §4.2). Lần này skill đã có quy tắc chặn, nhưng vẫn nên kiểm tra.
+- **Phần chép sang bị đổi:** check "Same workflow" dùng `diff` tên phần tử. Lỗi lộ ra khi sampler, assertion hay timer bị đổi, hoặc thiếu sampler trong một bậc.
+
+### Nếu AI không sai gì
+
+Trường hợp này khá dễ xảy ra, vì skill đã chứa sẵn các bài học từ Task 1. Khi đó video vẫn hợp lệ, và bạn vẫn có cái thật để quay:
+- **Cho thấy check làm assertion fail đúng chỗ:** chạy id `9999` và từ khóa `zzzz`, assertion báo fail kèm message. Đây là lỗi thật của **request**, chứng minh plan bắt được câu trả lời sai.
+- **Thuyết minh:** "lỗi assertion chỉ kiểm status từng xảy ra ở Task 1 (load.md §4.2), nay đã thành quy tắc trong skill nên AI không lặp lại". Đây là giá trị của skill.
+- **Bảng "AI sai gì":** ghi "không có" là trung thực, không cần bịa thêm dòng.
+
+Lưu ý: **đừng dán danh sách trên vào prompt** khi quay. Nếu dán, AI sẽ tránh được những lỗi này chỉ vì đã được nhắc, và cảnh review trở thành dàn dựng.
+
+Nếu bạn muốn, mình sẽ sửa câu trong shot list thành "chỉ ra lỗi thật nếu có; không có thì cho thấy các check assertion fail đúng chỗ".
+```
+
+- **Used in:** Trả lời trong phiên; không dán vào prompt khi quay; không đổi file
+
+---
+
+## Prompt162 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 02:51 01/12/2026
+- **Output received:** 02:51 01/12/2026
+- **Feature / step:** Agent Skill demo – preparation
+- **Purpose:** Sửa câu cảnh review trong shot list
+- **Prompt (verbatim):**
+
+```text
+sửa câu trong shot list như bạn đề xuất
+```
+
+- **AI output (verbatim):**
+
+```text
+Bash Rewrite the review scene's narration line in the shot list
+Mình đã sửa câu ở cảnh 2.6 trong [demo/shot_list.md:65](demo/shot_list.md#L65). Câu mới:
+
+> **Cảnh quan trọng nhất:** chỉ ra lỗi thật của plan AI sinh **nếu có** – vì sao AI sai, sửa thế nào (dòng review + commit); không có thì cho thấy các check assertion fail đúng chỗ (id `9999`, từ khóa `zzzz`) và bảng "AI sai gì" ghi "không có". Không cài lỗi, không dán danh sách lỗi dự đoán vào prompt
+
+File này chỉ có trên máy bạn và đã bị git bỏ qua, nên không có commit nào, `git status` vẫn sạch.
+```
+
+- **Used in:** `demo/shot_list.md` cảnh 2.6
+
+---
+
+## Prompt163 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 03:19 01/12/2026
+- **Output received:** 03:19 01/12/2026
+- **Feature / step:** Agent Skill demo – Test data
+- **Purpose:** SV dán câu trả lời bước Test data của phiên quay sang phiên khác
+- **Prompt (verbatim):**
+
+```text
+<pasted_content id="e68c">
+## Bước Test data — nhóm read-heavy (skill demo)
+
+Mình đã ghi việc bạn duyệt workflow vào file (commit `76fba17`). Dữ liệu ở commit `3b39ce1`, đã push.
+
+**File:** [data/skill-demo/search.csv](data/skill-demo/search.csv), 15 dòng, gồm 3 cột: `keyword`, `expected_id`, `expected_name`. Giải thích từng dòng ở [data.md](test-plans/skill-demo/design/data.md).
+
+| Loại dòng | Ví dụ | Vì sao có |
+| --- | --- | --- |
+| Một từ trong tên, giữ đúng chữ | `iPhone`, `Keychron` | Kiểu tìm kiếm thông thường |
+| Chữ thường, có 2 từ | `iphone 15`, `pro m3` | `LIKE` bỏ qua hoa thường với chữ ASCII; dấu cách phải được URL-encode |
+| Tiếng Việt | `Tai nghe`, `Bàn phím` | Kiểm UTF-8 và encode. Phải giữ đúng chữ hoa: mình đo được `LIKE '%BÀN PHÍM%'` cho kết quả 0, vì SQLite chỉ bỏ qua hoa thường với chữ ASCII |
+| Một từ khóa ra nhiều sản phẩm | `Pro` ×3, chờ id 1, 3, 4 | Assertion phải tìm sản phẩm trong cả danh sách, không kiểm ở vị trí cố định |
+
+**Cột nào gắn với assertion nào:**
+- `expected_id` phải có trong danh sách trả về của search. Id này cũng được lấy ra để dùng ở bước detail.
+- Ở bước detail, `id` và `name` trong body phải khớp `expected_id` và `expected_name`. Đây là cách bắt trường hợp id không tồn tại vẫn trả `200 {}`.
+
+**Đã kiểm trên backend vừa khởi động lại** (bằng [scripts/check-search-csv.py](scripts/check-search-csv.py); đã xác nhận PID và thư mục làm việc, chạy xong thì dừng backend):
+- 15/15 dòng đạt.
+- 3 input sai được giữ lại cho bước review, không đưa vào file CSV:
+  - `zzzz` → `200 []`
+  - id `9999` → `200 {}`
+  - `iPhone'` → `500` kèm trang HTML báo lỗi database
+
+**Hai con số và lý do của chúng:**
+- **15 dòng** = 5 sản phẩm × 3 từ khóa. Số này chọn để phủ các loại dòng ở bảng trên, không phải theo tải. Không cần ≥ số thread, vì các thread dùng chung các dòng và không giữ trạng thái riêng cho từng user.
+- **Mỗi sản phẩm chiếm 1/5 lượt tìm kiếm** là một **assumption**. EShop không có dữ liệu sử dụng thực tế, mà theo ISTQB CT-PT §4.2.3 tỉ lệ này phải lấy từ dữ liệu sử dụng. Điểm này sẽ được ghi vào phần giới hạn của report.
+
+Python chỉ kiểm được dữ liệu. Việc JMeter có encode đúng từ khóa hay không sẽ được kiểm khi chạy smoke ở bước review.
+
+AI-02: thêm dòng **#39**, và ghi việc bạn đã duyệt vào dòng #38 (commit `326541e`).
+
+### AI self-review
+
+| Criterion | Score | Evidence | Action |
+| --- | --- | --- | --- |
+| Only the current step was done | 2 | Chỉ có CSV, `data.md`, script kiểm, AI-02, và dòng trạng thái của workflow | – |
+| The previous step is committed before this one starts | 2 | Việc duyệt workflow được commit riêng (`76fba17`) trước khi làm dữ liệu | – |
+| The human's corrections from the last reply are applied | 2 | Bạn duyệt cả hai lý do khởi động lại backend → đã ghi vào Status của `workflow.md` | – |
+| Human-only content is left to the human | 2 | `data.md` ghi "draft"; cột duyệt của dòng #39 để `[SV điền]` | – |
+| Open points are questions | 2 | Xem phần "Cần bạn quyết định" | – |
+| Commit and log follow the project rules | 2 | `[skill][data]` và `[forms]` là 2 commit riêng, đã push | Prompt log ghi cuối buổi |
+| One fixed account per thread is designed | N/A | `data.md` §1: không bước nào đăng nhập (`workflow.md` §2.1) | – |
+| The account count is stated | N/A | Như trên | – |
+| The data lets every assertion check the content | 2 | `data.md` §2: mỗi cột gắn với một assertion; 15/15 dòng đã kiểm bằng request thật | – |
+| No real person's data | 2 | Chỉ có tên sản phẩm lấy từ seed (`database.js:98–102`) | – |
+
+**Gate: passed** (khi bạn quyết định 2 mục dưới)
+
+### Cần bạn quyết định
+
+- **Tỉ lệ giữa các sản phẩm**
+  - Vấn đề: chia đều 5 sản phẩm, và `Pro` chiếm 1/5 lượt tìm kiếm.
+  - Vì sao bạn quyết: đây là giả định về thói quen của người dùng, không có nguồn nào cho con số này.
+  - Lựa chọn: (a) chia đều, ghi là assumption; (b) dồn nhiều lượt hơn cho sản phẩm nào đó, nhưng cũng sẽ là assumption.
+  - Đề xuất: **(a)**. Không có dữ liệu thực tế, chia đều là giả định đơn giản nhất và dễ giải thích nhất.
+- **Từ khóa `Pro` ra 3 sản phẩm**
+  - Vấn đề: giữ 3 dòng này hay bỏ.
+  - Vì sao bạn quyết: response của `Pro` dài hơn (3 sản phẩm), nên thời gian của label search sẽ trộn hai loại response.
+  - Lựa chọn: giữ, hoặc thay bằng từ khóa chỉ ra một sản phẩm.
+  - Đề xuất: **giữ**. Đây là tìm kiếm thực tế, và nó là cách duy nhất để chứng minh assertion tìm đúng sản phẩm trong cả danh sách.
+
+**Bước tiếp theo:** Parameters cho Load. Mỗi thông số (số thread, ramp-up, steady state, think-time, timeout, tiêu chí đạt, baseline) sẽ có lý do cụ thể: một nguồn trong `sources.md`, một dòng code, một số đo, hoặc ghi rõ **assumption**. Bạn gõ "đồng ý các đề xuất, bước Parameters cho Load" (hoặc nêu chỗ cần đổi).
+</pasted_content id="e68c">
+
+gợi ý prompt đưa ra quyết định cho phần này
+```
+
+- **AI output (verbatim):**
+
+````text
+Dưới đây là prompt để chấp nhận cả 2 đề xuất. Mình thêm 2 yêu cầu nhỏ để quyết định có căn cứ rõ ràng khi ghi vào report:
+
+```
+Đồng ý các đề xuất bước Test data:
+
+1. Tỉ lệ giữa các sản phẩm: chọn (a), chia đều 5 sản phẩm, mỗi sản phẩm 1/5 lượt tìm kiếm.
+   Ghi rõ đây là assumption trong data.md và trong phần giới hạn của report
+   (EShop không có dữ liệu sử dụng thực tế, theo ISTQB CT-PT §4.2.3).
+
+2. Từ khóa `Pro`: giữ 3 dòng.
+   Ghi vào data.md rằng label search trộn response 1 sản phẩm và 3 sản phẩm.
+   Ở bước review, khi chạy smoke, đo thêm kích thước response của `Pro` so với
+   từ khóa ra 1 sản phẩm. Nếu chênh lệch không đáng kể thì giữ chung một label;
+   nếu chênh nhiều thì đề xuất tách label, đừng tự tách.
+
+3. Ba input sai (`zzzz`, id `9999`, `iPhone'`): giữ ngoài CSV như đã làm.
+   Riêng `iPhone'` → 500 kèm trang lỗi database: kiểm tra xem bug này đã có
+   issue trên repo nhóm chưa, chỉ báo lại kết quả, chưa tạo issue.
+
+Ghi quyết định của mình vào cột duyệt dòng #39 của AI-02, commit riêng, push.
+Sau đó sang bước Parameters cho Load.
+```
+
+Vì sao có 2 yêu cầu thêm:
+- **Mục 2:** chấp nhận label bị trộn nhưng có số đo để biện hộ khi viết report. Agent chỉ được đề xuất tách label, không tự tách, vì đây vẫn là quyết định của bạn.
+- **Mục 3:** `iPhone'` trả về 500 kèm lỗi database là dấu hiệu SQL injection, tức là bug chức năng/bảo mật chứ không phải bug hiệu năng. Nên kiểm tra trùng issue trước khi làm gì thêm, đúng quy trình repo nhóm. Nếu bạn muốn giữ bước này thật gọn thì có thể bỏ mục 3.
+
+Nếu bạn muốn bỏ `Pro` thay vì giữ, đổi mục 2 thành:
+```
+2. Từ khóa `Pro`: thay 3 dòng bằng từ khóa chỉ ra 1 sản phẩm cho mỗi id 1, 3, 4,
+   chạy lại scripts/check-search-csv.py trên backend vừa khởi động lại, cập nhật data.md.
+```
+````
+
+- **Used in:** not used (phiên không có output)
+
+---
+
+## Prompt164 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 04:47 01/12/2026
+- **Output received:** 04:48 01/12/2026
+- **Feature / step:** Prompt log
+- **Purpose:** Ghi log các prompt của buổi quay Agent Skill
+- **Prompt (verbatim):**
+
+```text
+/logging-ai-prompts
+```
+
+- **AI output (verbatim):**
+
+```text
+Đang dùng skill logging-ai-prompts để ghi log phiên này. Trước hết tìm transcript và xem trước những prompt sẽ được thêm.
+Bash Find the session transcript and preview new entries
+Số thứ tự khớp với các số Prompt126–Prompt141 đã dùng trong AI-02. Lượt hiện tại (`/logging-ai-prompts`) bị bỏ qua vì chưa xong. Ghi vào log:
+Bash Append entries and inspect the new entry fields
+Bash Locate the new entries in the log
+Bash Read entry format and the TODO fields to fill
+Mình điền 3 trường `TODO` (Feature / step, Purpose, Used in) cho 16 mục mới, rồi lấy giờ gửi/nhận do script ghi để sửa lại giờ trong các dòng AI-02.
+Bash Fill the TODO fields and list the logged times
+Còn một chữ `TODO` trong các mục mới; mình kiểm xem nó nằm ở đâu.
+Bash Find the remaining TODO line
+Bash Correct the prompt times in the AI-02 rows
+Bash Commit the log and AI-02 times, push, read rubric
+Mình đã ghi 16 prompt của buổi quay vào `prompt_log.md`, từ **Prompt126** (03:10) đến **Prompt141** (04:46), đã commit và push (`b843c35`).
+
+- **Nội dung:** mỗi mục có giờ gửi/nhận, prompt và output nguyên văn do script lấy từ transcript của phiên này. Mình chỉ điền thêm 3 trường Feature / step, Purpose, Used in; không còn ô `TODO` nào.
+- **Đánh số:** tiếp nối sau Prompt125, khớp với các số đã dùng trong AI-02 #38–#51.
+- **Lượt hiện tại** (`/logging-ai-prompts`, 04:47) chưa được ghi vì chưa xong. Muốn ghi lượt này thì chạy lại skill ở buổi sau.
+- **Đã sửa giờ trong AI-02:** lúc viết các dòng #38–#51 mình chưa có giờ chính xác. Dòng #38 ghi sai "gửi 03:05, nhận 03:15", đúng là 03:10 / 03:12; các dòng khác chỉ có ngày, giờ đã thêm giờ gửi/nhận. Riêng dòng #50 giữ thêm giờ của subagent (04:33:22 → 04:37:33).
+
+Không có prompt nào bị bỏ vì bạn dặn không ghi. Không cần chụp màn hình phiên làm việc: phần trích từ transcript đã là bằng chứng.
+
+**Bạn cần làm:** đọc các mục Prompt126–Prompt141. Nếu sửa gì thì commit riêng, ví dụ `[forms] <điều bạn đã sửa trong log>`.
+```
+
+- **Used in:** `prompt_log.md`; giờ gửi / nhận của AI-02 #38–#51
+
+---
+
+## Prompt165 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 13:16 01/12/2026
+- **Output received:** 13:16 01/12/2026 (UNFINISHED – run the skill again after this turn to complete)
+- **Feature / step:** AI-02 review + self-assessment + submission
+- **Purpose:** Ghi SV đồng ý các ô AI-02, tự đánh giá full điểm, agent làm các việc còn lại trước khi nộp
+- **Prompt (verbatim):**
+
+```text
+- các mục cần tôi duyệt AI-02 tôi đã xem qua và đồng ý -> ghi vào file là tôi đồng ý
+- self assessment đánh giá full điềm hết
+- các phần còn lại bạn tự sửa
+```
+
+- **AI output (verbatim):**
+
+```text
+Bash Read submission and PDF memories, look at week04 PDF setup
+Bash Check planned PDF export method
+Bắt đầu bằng log các phiên chưa ghi (theo thứ tự thời gian), để các ô AI-02 có số Prompt đúng.
+Bash Log unlogged prompts from other sessions and this one
+```
+
+- **Used in:** AI-02 cột duyệt của SV, README §4, AI-03, `demo/shot_list.md` §4, PLAN.md, dọn file, `git_log.txt`, `pdf/`, file zip
+
+---
+
+## Prompt166 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 00:21 30/11/2026
+- **Output received:** 00:21 30/11/2026
+- **Feature / step:** Recording plan
+- **Purpose:** Chỉ quay khi đề bài bắt buộc vì máy thiếu tài nguyên; kiểm lại đề trước khi sửa plan
+- **Prompt (verbatim):**
+
+```text
+hạn chế quay vì máy ko đủ tài nguyên -> chỉ quay khi đề bài bắt buộc quay
+check lại đề bài 1 lần nữa, chưa sửa plan vội
+```
+
+- **AI output (verbatim):**
+
+```text
+Mình đã đọc lại toàn bộ đề, và chưa sửa file nào. Dưới đây là mọi chỗ đề nhắc đến video, kèm nguyên văn.
+
+## Đề bắt buộc quay gì
+
+| Chỗ trong đề | Nguyên văn | Có bắt buộc quay không |
+| --- | --- | --- |
+| §6 Task 1, "Record a demo video" | *"An unlisted YouTube video of at least 6 minutes total (you may split it into one clip per scenario), showing the tool and the resource monitor in the same frame, with your own Vietnamese narration."* | **Có**: 1 video (được chia mỗi kịch bản một clip), có JMeter + trình theo dõi tài nguyên cùng khung hình, tổng ≥ 6 phút, thuyết minh tiếng Việt bằng giọng bạn |
+| §7 Agent Skill | *"Submit the skill together with a demonstration video (YouTube link) that shows, end to end, how you used the skill on a complete endpoint group."* | **Có**: 1 video dùng skill trọn một nhóm endpoint |
+| §11 Anti-AI-Cheat | *"The demo video, which must show the tool and the resource monitor in the same frame with your own voice narration."* | Nhắc lại yêu cầu của video Task 1 |
+| §14 Nộp bài | *"The unlisted YouTube demo video link."* | Chỉ là link |
+
+## Những thứ đề KHÔNG yêu cầu quay
+
+| Việc | Đề yêu cầu gì thay vì video |
+| --- | --- |
+| AI sinh plan, review và sửa plan | Ghi trong report: AI sai gì, vì sao (§6 Task 1) |
+| Bằng chứng **mỗi lần chạy** | *"a screenshot of the tool together with the backend process's resource usage"*, tức là **ảnh chụp** |
+| Reset khóa tài khoản | *"reset it between runs and **document** the steps"*, tức là ghi lại bằng chữ / ảnh |
+| Báo cáo phần cứng | Ảnh `screenfetch` + bảng thông số (đã có) |
+| Baseline, chạy thử, Soak | Không nhắc đến video |
+| Task 2, Task 3 | Chỉ cần nằm trong report |
+| `whoami && hostname`, mở HTML report trong video | Không bắt buộc. Hostname được kiểm qua báo cáo phần cứng |
+
+## Kết luận: tối thiểu cần quay
+
+1. **Lần chạy chính thức của Load, Stress, Spike**: JMeter CLI cạnh `htop`. Đây là 3 clip của video Task 1.
+   - Đề không nói rõ video phải có đủ cả 3 kịch bản, nhưng câu *"one clip per scenario"* ngầm hiểu như vậy. Nên quay cả 3 cho an toàn.
+   - Nên quay **đúng lần chạy chính thức** (lần chạy có `.jtl` và report được nộp). Nếu quay một lần chạy riêng cho video thì video không khớp với file nộp, mà đề §11 có kiểm "real, attributable execution evidence".
+   - Độ dài đủ: riêng lần chạy Load đã gần 6 phút, nên chỉ cần quay các lần chạy là đủ ≥ 6 phút.
+2. **Video skill**, quay cuối cùng.
+
+Lời thuyết minh lồng sau khi quay vẫn đúng yêu cầu "own voice narration".
+
+## Về chuyện máy yếu: cần bạn quyết định
+
+1. **Quay làm số liệu nặng thêm.**
+   - OBS chạy cùng lúc với JMeter và backend nên chiếm tài nguyên. Mình đã cấu hình encoder NVENC (chạy trên GPU) để đỡ CPU.
+   - Nếu vẫn nặng, có thể hạ xuống **1080p, 30 FPS**. Chữ terminal vẫn đọc được nếu font đủ lớn.
+2. **Baseline nên đo trong cùng điều kiện với lần chạy chính thức.**
+   - Nếu lần chạy chính thức có OBS đang quay mà baseline thì không, so p95 sẽ hơi lệch (lúc có tải bị thiệt).
+   - Lựa chọn:
+     - (a) bật OBS quay trong lúc chạy baseline (chỉ vài giây), rồi bỏ đoạn đó đi;
+     - (b) không bật, và ghi vào phần giới hạn của report.
+   - **Đề xuất: (a)**, vì tốn rất ít mà số liệu so sánh được với nhau.
+
+Khi bạn chốt, mình sẽ sửa `PLAN.md`, shot list và `CLAUDE.md` theo hướng: **chỉ quay 3 lần chạy chính thức và video skill**.
+```
+
+- **Used in:** PLAN.md, `CLAUDE.md` [QUAY], `demo/shot_list.md`
+
+---
+
+## Prompt167 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 00:22 30/11/2026
+- **Output received:** 00:24 30/11/2026
+- **Feature / step:** Recording plan
+- **Purpose:** Chọn phương án (a): baseline vẫn bật OBS rồi bỏ đoạn quay; sửa plan và shot list
+- **Prompt (verbatim):**
+
+```text
+ok chọn (a), sửa plan và shot list
+```
+
+- **AI output (verbatim):**
+
+```text
+Bash Find every recording reference in the plan and profile
+Bash Show the full recording lines to rewrite
+Bash Read the current shot list
+Bash Rewrite the shot list to record only the official runs
+Shot list đã sửa xong. Giờ mình sửa PLAN.md và đoạn về video trong CLAUDE.md cho khớp.
+Bash Limit recording to the official runs in the plan and profile
+Bash Note the change in the video audit row, commit and push
+Mình đã sửa xong theo hướng **chỉ quay những gì đề bắt buộc**, chia 2 commit và đã push.
+
+**PLAN.md**
+- Nguyên tắc 5 giờ là "Chỉ quay khi đề bắt buộc". Chỉ quay **3 lần chạy chính thức** Load, Stress, Spike và **video skill**. Không quay sinh plan, review, sửa, chạy thử, Soak, Task 2–3.
+- Bảng "Lịch quay video" mới:
+  - với mỗi lần chạy chính thức: bật OBS ngay trước khi khởi động lại backend, quay lúc chạy CLI cạnh `htop`, chụp ảnh, mở report, rồi tắt;
+  - riêng baseline: **có quay nhưng bỏ đoạn quay**, theo lựa chọn (a) của bạn.
+- Dấu **[QUAY]** chỉ còn ở 3 bước chạy chính thức và video skill. Mình đã bỏ dấu này ở các bước "AI sinh plan Load" và "Review & sửa Load", bỏ cả việc "giới thiệu plan trong GUI" trước khi chạy.
+- Phần chuẩn bị OBS có thêm: nếu máy nặng thì hạ output xuống **1920×1080**.
+
+**Shot list** (`demo/shot_list.md`, file chỉ trên máy)
+- Video 1 còn 9 cảnh, mỗi lần chạy 3 cảnh: khởi động lại backend (reset nếu có 403) → chạy CLI + `htop` → mở listener và report. Tổng dự kiến khoảng **7:20**.
+- Phần giới thiệu W6 và 3 nhóm endpoint chuyển sang **lời thuyết minh lồng sau**, nói đè lên hình lúc đang chạy, nên không cần quay thêm cảnh nào.
+- `whoami && hostname && date` ghi là **không bắt buộc**. Đề §11 kiểm hostname qua báo cáo phần cứng.
+- Đoạn bạn đã quay lúc AI sinh plan Load ghi là không dùng.
+
+**Khác:** `CLAUDE.md` cũng đã sửa cho khớp. Thay đổi này được ghi chú vào dòng AI-02 #8 (dòng về kế hoạch video), không thêm dòng mới.
+
+Trong lúc đó, session kia đã commit xong bước sửa plan Load (858e851 `[Load][review]`). Cần thì mình review lại bản đó.
+```
+
+- **Used in:** PLAN.md, `demo/shot_list.md`
+
+---
+
+## Prompt168 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 00:44 30/11/2026
+- **Output received:** 00:46 30/11/2026
+- **Feature / step:** Load – run guide
+- **Purpose:** Đồng ý hướng dẫn chạy baseline / chạy chính thức; hỏi bước tiếp theo là chạy tay plan Load
+- **Prompt (verbatim):**
+
+```text
+đồng ý với các đề xuất của bạn
+theo tôi hiểu bây giờ tôi sẽ bắt đầu chạy tay phần plan load đúng ko?
+log lại 2 prompt trước
+```
+
+- **AI output (verbatim):**
+
+```text
+Bash Check whether the baseline has been run and recorded
+Bash Preview the latest unlogged prompts
+Bash Find what the other session found about the -f option
+Bash Find skill references in the profile, README and plan
+Bash Update the skill phase, drop -f from the run guide and add the screenshot list
+Bash Update skill lists and shot list, commit in steps and push
+Giờ mình log 2 prompt trước đó: "có hướng dẫn chạy cụ thể…" và "chưa chạy load thực sự…".
+Bash Log only the two previous prompts, commit and push
+Mình đã cập nhật PLAN.md theo các đề xuất bạn đồng ý, log 2 prompt trước đó, và push hết.
+
+**Đã sửa:**
+- **PLAN.md Giai đoạn 6:**
+  - Task 1 làm bằng prompt, cả 3 plan chạy trọn W6.
+  - Viết **2 skill** (`performance-testing`, `analyzing-performance-results`) **sau** khi xong Task 1–3.
+  - Video skill dùng **nhóm read-heavy của W6**, kết quả để riêng ở `results/skill-demo/`.
+  - `README.md`, `skills/README.md` và shot list cũng sửa theo.
+- **PLAN.md §1.5 "Ảnh cần chụp":** danh sách đầy đủ, ghi rõ ảnh nào đề bắt buộc, ảnh nào nên có.
+- **Sửa gấp lệnh chạy:** khi chạy baseline, session kia phát hiện `-f` **làm plan này dừng ngay từ đầu**. Nguyên nhân là listener Summary Report trong plan để trống tên file. Mình đã bỏ `-f` khỏi hướng dẫn:
+  - Lần chạy đầu: chưa có `.jtl` cũ nên không cần `-f`. Lệnh mới có một dòng `ls` để kiểm trước.
+  - Nếu phải chạy lại: **chuyển** kết quả cũ sang `scratch/` (không xóa), rồi ghi lý do chạy lại. Đây là đề xuất của mình, `load.md` §4.2 dòng 7 vẫn đang chờ bạn chốt.
+- **Log:** Prompt026 (00:34 → 00:36) và Prompt027 (00:41 → 00:42) ngày 30/11/2026.
+- Mình ghi nhầm scope `[docs]` cho commit d582a85. Theo quy ước nhóm thì phải là `[report]`; commit đã push nên mình để nguyên.
+
+## Bây giờ bạn chạy tay plan Load, đúng không?
+
+**Đúng**, nhưng trước đó còn một việc:
+
+- **Chạy lại baseline một lần.** Session kia chạy baseline lúc **00:32**, trước khi bạn chọn phương án (a), nên lần đó chưa cùng điều kiện tài nguyên với lần chạy chính thức. Chạy lại chỉ mất khoảng 5 giây, theo PLAN.md §1.2. Kết quả lần trước (p95 3–7 ms, 0 lỗi) dùng để so sánh.
+
+Thứ tự theo [PLAN.md §1](week05/PLAN.md):
+
+1. **§1.1:** khởi động backend mới, ghi lại PID, mở `htop -p <PID>`.
+2. **§1.2:** chạy baseline 100 vòng, lấy `p95_base` từ `scratch/baseline_load_report/index.html` cập nhật vào `load.md` §3. Sau đó **khởi động lại backend**, vì baseline đã đổi mật khẩu các tài khoản.
+3. **§1.3:** chạy chính thức Load, khoảng 6 phút. Trong lúc chạy, chụp ảnh JMeter + `htop` (§1.5).
+4. **§1.4:**
+   - xem dòng `summary =` (Load cần `Err: 0`);
+   - đếm số login bị 403;
+   - mở HTML report và nạp `.jtl` vào Summary Report, chụp các ảnh nên có;
+   - dừng backend theo PID.
+5. Điền `load.md` §5, commit `[Load][run]`, push.
+
+Nếu `.jtl` có 403, hoặc có lỗi, thì làm theo §1.6 và báo mình xem trước khi sang Stress.
+```
+
+- **Used in:** PLAN.md §1 (commit 8a29991), AI-02 dòng hướng dẫn chạy
+
+---
+
+## Prompt169 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 00:58 30/11/2026
+- **Output received:** 00:58 30/11/2026
+- **Feature / step:** Plan – skill timing
+- **Purpose:** Chọn phương án (b), sửa plan
+- **Prompt (verbatim):**
+
+```text
+chọn (b), sửa plan
+```
+
+- **AI output (verbatim):**
+
+```text
+Bash Set the skill video to generate three plans and run Load, then commit
+Mình đã sửa theo phương án (b), chia 2 commit và đã push.
+
+- **PLAN.md, bước "Video skill":** skill **sinh cả 3 plan** Load / Stress / Spike cho nhóm read-heavy của W6 (tìm kiếm + chi tiết sản phẩm), nhưng **chỉ chạy Load**. Sau đó phân tích `.jtl` bằng `analyzing-performance-results`. Kết quả vẫn để riêng ở `results/skill-demo/` và `reports/skill-demo/`.
+- **Shot list:** cảnh 4.3 ghi rõ là sinh 3 plan rồi chỉ chạy Load, thời lượng tăng từ 3:00 lên 3:30.
+- **AI-02:** ghi chú lựa chọn này vào dòng #8 (dòng về video), không thêm dòng mới.
+
+Bước tiếp theo vẫn như cũ: chạy lại baseline Load, rồi chạy chính thức Load theo PLAN.md §1.
+```
+
+- **Used in:** PLAN.md Giai đoạn 6, `README.md`, `skills/README.md`
+
+---
+
+## Prompt170 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 01:06 30/11/2026
+- **Output received:** 01:07 30/11/2026
+- **Feature / step:** Plan – skill timing
+- **Purpose:** Xác nhận cách hiểu: chạy Load, viết skill sinh plan rồi dùng cho Stress / Spike
+- **Prompt (verbatim):**
+
+```text
+tức là các phần plan phải thống nhất với nhau về quy trình, ý là về mặt nội dung chứ ko nói cách sinh plan đúng ko
+theo cách hiểu của tôi: bây giờ tôi sẽ chạy load sau đó viết skill sinh plan và dùng skill viết plan cho stress và spike cho các nhóm endpoint luôn -> khi nãy tôi hỏi là tự prompt cho nhóm endpoint đầu tiên sau dó viết skill và dùng thì bạn nói sai
+```
+
+- **AI output (verbatim):**
+
+```text
+Bash Show the plan phases from Load to the skills
+Mình hiểu đúng ý bạn rồi. Giờ mình sửa PLAN.md: viết skill `performance-testing` ngay sau Load để dùng cho Stress / Spike / Soak, và viết skill phân tích trước Task 2.
+Bash Move the skill writing earlier in the plan, commit in steps and push
+Bạn hiểu **đúng**: quy định nói về **nội dung**. Ba plan phải chạy cùng một workflow W6, cùng các bước và cùng 3 nhóm endpoint. Đề không quy định plan được sinh ra bằng prompt tay hay bằng skill.
+
+**Hai cách bạn hỏi khác nhau ở chỗ chia theo cái gì:**
+
+| | Cách bạn hỏi lúc trước | Cách bạn vừa nói |
+| --- | --- | --- |
+| Chia theo | **Nhóm endpoint**: Load / Stress / Spike cho *nhóm thứ nhất* bằng prompt, *hai nhóm sau* làm sau bằng skill | **Kịch bản**: *Load* bằng prompt, *Stress và Spike* bằng skill |
+| Nội dung của mỗi plan | Plan lúc đầu chỉ có 1 nhóm, thiếu read-heavy và transactional | Plan nào cũng **trọn W6**, đủ 3 nhóm |
+| Đúng §6 không | Không, vì nội dung plan thiếu nhóm (và video quay lúc đó sẽ không khớp với plan nộp) | **Đúng** |
+
+Lúc trước mình nói "không được" là vì cách đó chia **theo nhóm endpoint**, chứ không phải vì dùng skill. Nếu lúc đó ý bạn vốn là chia **theo kịch bản** thì mình đã hiểu sai câu hỏi.
+
+**Đã sửa PLAN.md theo cách bạn vừa nói** (chia 3 commit, đã push):
+- **Ngay sau lần chạy chính thức Load:** thêm bước *Viết skill `performance-testing`*, kèm quy tắc giữ thống nhất: kịch bản mới **bắt đầu từ plan Load đã review**, chỉ đổi thread group, `think_scale`, thời lượng, listener. Bảng review so sánh sampler / assertion với plan Load, kết quả phải giống hệt.
+- **Stress, Spike, Soak:** sinh plan **bằng skill** đó, vẫn review và có bảng "AI sai gì" cho từng plan.
+- **Đầu Task 2:** thêm bước *Viết skill `analyzing-performance-results`*, rồi làm Task 2 bằng skill này.
+- **Giai đoạn 6:** còn *hoàn thiện 2 skill* và quay **video skill** trên nhóm read-heavy của W6, như đã chốt.
+- `README.md`, `skills/README.md` và dòng AI-02 #1 cũng đã cập nhật.
+
+Bước tiếp theo của bạn: chạy lại baseline, rồi chạy chính thức Load theo PLAN.md §1.
+```
+
+- **Used in:** PLAN.md, AI-02 dòng thứ tự viết skill
 
 ---
