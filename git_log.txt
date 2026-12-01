@@ -1,3 +1,7 @@
+c43045a 2026-12-01 13:41 thhuon [report] Refresh the bug report and AI-02 PDFs
+1bc8f77 2026-12-01 13:41 thhuon [forms] Record the issue screenshots in AI-02
+c9484e4 2026-12-01 13:41 thhuon [T1][bugs] Refresh the issue screenshots with the embedded evidence
+52d5fd8 2026-12-01 13:34 thhuon [report] Update the git commit log
 2f3c4ee 2026-12-01 13:34 thhuon [report] Refresh the AI-02 PDF
 4458b51 2026-12-01 13:34 thhuon [setup] Mark the repository as public in the plan
 eadad7f 2026-12-01 13:34 thhuon [forms] Record the public repository in AI-02
