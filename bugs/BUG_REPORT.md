@@ -6,7 +6,11 @@
 | Issue tracker | [angquoc/software-testing-2026-HW02-group](https://github.com/angquoc/software-testing-2026-HW02-group/issues) – rules: group README §7.4 (HW05: template Bug report, platform API, title `[23120046][FR-xx][API][<scenario>] …`, labels incl. `hw: HW05`; defects already filed get a "HW05" comment) |
 | Earlier bug reports matched | HW02 `../week02/bugs/BUG_REPORT.md` (group issues #1 … #41), HW04 `../week04/bugs/BUG_REPORT.md` |
 | Reporter | HỒ THÙY HƯƠNG – 23120046 |
-| Proof (Issues page) | `screenshots/` (Issues page filtered by `label:"hw: HW05"` and issue #14 – taken by the student) |
+| Proof (Issues page) | `screenshots/issues_hw05_label.png` (Issues page filtered by `label:"hw: HW05"`), `screenshots/issue_119.png`, `screenshots/issue_14_hw05_comment.png` (public pages captured with headless Chromium, 01/12/2026) |
+
+![Issues page filtered by label hw: HW05](screenshots/issues_hw05_label.png)
+
+![HW05 comment on issue #14](screenshots/issue_14_hw05_comment.png)
 | Count | Bugs: 1 (already filed in HW02: group #14, HW05 comment) · Performance issues: 1 (PERF-01 = group #119, new) |
 
 ## 1. Severity / priority scale
