@@ -1,3 +1,7 @@
+2f3c4ee 2026-12-01 13:34 thhuon [report] Refresh the AI-02 PDF
+4458b51 2026-12-01 13:34 thhuon [setup] Mark the repository as public in the plan
+eadad7f 2026-12-01 13:34 thhuon [forms] Record the public repository in AI-02
+367e7dd 2026-12-01 13:24 thhuon [report] Update the git commit log
 6c4a5c1 2026-12-01 13:24 thhuon [report] Refresh the AI-02 and README PDFs
 779105e 2026-12-01 13:24 thhuon [report] Name the two submission zip parts
 38793c9 2026-12-01 13:24 thhuon [forms] Record the split submission zip in AI-02
