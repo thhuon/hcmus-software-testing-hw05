@@ -18,7 +18,7 @@ Biểu mẫu Khai báo Sử dụng AI
 | Mã bài tập: | HW05-AI |
 | Tên bài tập: | HW05 – Performance Testing on EShop |
 | Cấp độ AI (1–5): | Cấp 4 – AI hỗ trợ sản xuất |
-| Ngày: | 29/11/2026 - |
+| Ngày: | 29/11/2026 – 01/12/2026 |
 | Họ tên sinh viên: | HỒ THÙY HƯƠNG |
 | MSSV: | 23120046 |
 
@@ -148,7 +148,7 @@ Chữ ký
 | Lớp / Khoá: | CQ2023/3 |
 | Môn học: | CS423 / CSC13003 – Kiểm chứng Phần mềm |
 | Giảng viên: | ThS. Lâm Quang Vũ |
-| Ngày: | 1/12/2026 |
+| Ngày: | 01/12/2026 |
 | Chữ ký: | HỒ THÙY HƯƠNG |
 
 Tham khảo
