@@ -407,7 +407,7 @@ Details: [bugs/BUG_REPORT.md](bugs/BUG_REPORT.md); tracker: the group repository
 | Video | Link | Length | Content |
 | --- | --- | --- | --- |
 | Task 1 demo (JMeter + resource monitor, own Vietnamese narration) | https://youtu.be/XS2KQJ63i1o | 27:36 | The three official runs (Load, Stress, Spike) in one video, a title card before each: JMeter CLI with the 5 s console summary beside `htop -p <backend PID>`, the workflow explained in the voice-over, Vietnamese subtitles for each step |
-| Agent Skill demo | `<YouTube link – SV dán>` | `<SV điền>` | The skills used end to end on the read-heavy group of W6 (search + product detail): Load, Stress and Spike plans generated, the Load plan run and its `.jtl` analysed (PLAN.md "Video skill") |
+| Agent Skill demo (Vietnamese subtitles, no voice) | https://youtu.be/q6rgMV8Yvl0 | 20:34 | The skills used end to end on the read-heavy group of W6 (search + product detail): Load, Stress and Spike plans generated, the Load plan run and its `.jtl` analysed (PLAN.md "Video skill") |
 
 **Agent Skill demo – limitations.** The demo's runs are not part of Task 1 and their numbers are not Task 1 results.
 
@@ -439,6 +439,26 @@ Details: [bugs/BUG_REPORT.md](bugs/BUG_REPORT.md); tracker: the group repository
 | 22:10 | Burst: 95 more users for 30 s · 22:46 after the burst: 5 users, slower than before |
 | 25:39 | End: 33 137 samples, 0 errors · 25:45 refused logins (403) = 0 |
 | 26:03 | Response Time Graph (Spike report view) · 26:42 HTML report and conclusion (to 27:36) |
+
+**Agent Skill demo – how it was edited.** Cut from the student's two screen recordings of the skill session (01/12/2026 03:04 and 03:22, 1 h 38 min in all) to 20:34: waiting for the agent and the 350 s background run were removed (≈ 40 min of unchanged screen; the official run is replaced by the card "… 350 s sau …"); the stretches where the agent runs commands play 2–20× faster, while its answers, the result tables, every Gate and the student's decisions play at normal speed. Full screen, no zoom; one Vietnamese subtitle per step, numbers read from the screen; 12 cards name the skill steps. The Wi-Fi / Bluetooth menu and the recorder's menu were cut.
+
+**Agent Skill demo – timeline.**
+
+| Time | Scene |
+| --- | --- |
+| 0:00 | Introduction: identity check (`whoami`, `hostname` = hg, `date`), the `skills/` folder, the performance-testing `SKILL.md` (steps, the section for groups with no login and no writes), the answer format (result, self-review, Gate, student's decision), `CLAUDE.md` with the HW05 values |
+| 1:13 | **1. Workflow** – prompt to use performance-testing on the read-heavy group; the agent reads the code (no token, SELECT only → the account sections are N/A) · 2:13 answer, self-review, Gate · 2:54 decisions for the student |
+| 3:06 | **2. Test data** – `search.csv` built and each row checked on a fresh backend: 15 keywords → expected product id, 3 invalid inputs kept for the review · 4:35 equal product mix recorded as an assumption |
+| 4:46 | **3. Parameters (Load)** – processing time and response size measured; every parameter with its source (JMeter, k6, ISTQB, MS p&p) or marked as an assumption · 6:41 Gate blocked until the p95 criterion is fixed |
+| 6:52 | **4. Generate the plan** – `.jmx` filled with the approved values, XML checked, the plan committed as generated |
+| 8:01 | **5. Review the plan** – smoke (30 samples, 0 errors), think-time, invalid data (assertions fail where expected), the exact official command · 10:18 check table · 10:45 the AI's 2 mistakes: the Product detail assertion, no step creating the report folder |
+| 11:07 | **6. Plan fixes + baseline** – both fixes re-checked; baseline 1 thread × 100 loops: p95_base 3.00 / 2.95 ms → Load thresholds 8.00 / 7.95 ms · 11:52 the plan opened in the JMeter GUI, Summary Report with the baseline `.jtl` (2 labels, 0 % errors) |
+| 12:22 | **7. Official Load run** – fresh backend, CPU / RAM logged every second, 350 s run (card "… 350 s sau …") · 12:57 3 669 samples, 10.5 req/s, 0 errors · 13:29 errors pass, p95 10 / 9 ms > 8.00 / 7.95 ms fails · 13:37 HTML report |
+| 14:01 | **8. Stress and Spike** – backend capacity measured at 1–64 threads (≈ 2 600 req/s); Stress plan: 5 steps × 20 threads (34 %–168 % of capacity), same-workflow check and smoke (6 265 samples, 0 errors) · 16:03 Spike plan: 5 base + 95 burst threads for 30 s, smoke 2 659 samples, 0 errors |
+| 17:00 | **9. Statistics** – analyzing-performance-results loaded; `jtl_stats.py` p90 / p95 / p99, errors, throughput per label; p95 above the thresholds |
+| 17:45 | **10. AI analysis** – the AI works in a separate session on an input folder with only the `.jtl`, `resources.csv` and `CONTEXT.md`; output saved verbatim with its sha256 |
+| 18:31 | **11. Misreading hunt** – every AI number recomputed from the raw files: 5 misreadings or over-reaches (e.g. the `bytes` column includes the headers; the proposed p95 ≤ 50 ms is ≈ 17 × p95_base, too loose) |
+| 19:47 | **12. Wrap-up** – the student's decisions recorded; 49 commits, one per step (`git log`); the HTML report of the Load run (to 20:34) |
 
 Agent Skills ([skills/README.md](skills/README.md)); they hold no HW05 values (those are in [CLAUDE.md](CLAUDE.md)), so they can be reused on other endpoints:
 

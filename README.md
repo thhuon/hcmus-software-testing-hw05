@@ -43,7 +43,7 @@ Whole run, setUp samples excluded, computed from the raw `.jtl` with `jtl_stats.
 
 ## 3. Agent Skills
 
-**Skill demo video:** `<YouTube link – SV dán>`
+**Skill demo video:** https://youtu.be/q6rgMV8Yvl0 (20:34, unlisted, Vietnamese subtitles; the read-heavy group of W6 from Workflow to Misreading hunt, timeline in [HW05_Report.md §10](HW05_Report.md#10-demo-videos-and-agent-skills))
 
 The skills are generic (one per testing topic): the HW05 values they use are in [CLAUDE.md](CLAUDE.md). Overview: [skills/README.md](skills/README.md).
 
