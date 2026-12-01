@@ -9090,7 +9090,7 @@ Timeline này khớp với bản tiếng Anh đã có trong `HW05_Report.md` §1
 ## Prompt125 – Claude Code (claude-opus-5-5)
 
 - **Prompt sent:** 00:51 01/12/2026
-- **Output received:** 00:51 01/12/2026 (UNFINISHED – run the skill again after this turn to complete)
+- **Output received:** 00:52 01/12/2026
 - **Feature / step:** Prompt log
 - **Purpose:** Ghi log các prompt của phiên này bằng skill logging-ai-prompts
 - **Prompt (verbatim):**
@@ -9105,6 +9105,24 @@ ghi log prompt cho phiên này
 Bash Preview new prompts of this session
 Ghi 7 prompt mới (Prompt119–Prompt125) và cập nhật lại Prompt099, mục đang ghi dở từ lần log trước:
 Bash Write log entries and list TODO fields
+Bash Fill TODO fields and link prompts in AI-02
+Bash Verify, commit and push the log
+Tôi đã ghi log 7 prompt mới của phiên này (Prompt119–Prompt125), rồi commit và push (`05ea76e`).
+
+| Entry | Gửi | Bước | Ghi vào |
+| --- | --- | --- | --- |
+| Prompt119 | 22:43 30/11 | Viết lời thuyết minh | File tạm `demo/narration_task1.vi.md` (đã xóa) |
+| Prompt120 | 23:17 30/11 | Kiểm 3 file thu âm và lồng tiếng | `task1_demo_voice.mp4` |
+| Prompt121 | 23:38 30/11 | Hỏi tiến độ dựng video | Trả lời trong chat |
+| Prompt122 | 23:47 30/11 | Giữ nguyên lời thu, hỏi video nằm ở thư mục nào | Trả lời trong chat |
+| Prompt123 | 00:20 01/12 | Kiểm video đủ 3 phần, timeline, điền link YouTube | README, `HW05_Report.md` §10 |
+| Prompt124 | 00:22 01/12 | Xóa thư mục Load cũ, timeline tiếng Anh | Trả lời trong chat |
+| Prompt125 | 00:51 01/12 | Lệnh ghi log này | `prompt_log.md` |
+
+- **Cập nhật mục cũ:** Prompt099 (lần ghi log trước) đã được cập nhật tại chỗ, giờ đầy đủ. Prompt093 vẫn ghi `UNFINISHED` vì lượt đó thật sự dừng giữa chừng và được tiếp tục ở Prompt094.
+- **Prompt125 đang ghi dở:** đây là lượt hiện tại nên chưa xong. Lần sau chạy log, mục này sẽ tự được cập nhật, giữ nguyên số.
+- **AI-02:** dòng #34 giờ dẫn tới Prompt097 và Prompt119–Prompt124.
+- **Chỉ log phiên này:** tôi không đụng vào log của các phiên Claude khác đang chạy song song.
 ```
 
 - **Used in:** `prompt_log.md` Prompt119–Prompt125, cập nhật Prompt099
@@ -10585,5 +10603,189 @@ Gồm 34 commit kỹ thuật, 15 commit `[forms]` cho AI-02, và commit PLAN.md 
 ````
 
 - **Used in:** `ai_analysis_review.md` (quyết định), AI-02 Artifact #51 (cột SV), `PLAN.md` "Video skill"
+
+---
+
+## Prompt142 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 02:54 01/12/2026
+- **Output received:** 03:05 01/12/2026
+- **Feature / step:** Task 1 – demo video (full-frame re-edit)
+- **Purpose:** Dựng lại video Task 1 full khung hình, phụ đề trắng ở dưới, không có dải trắng
+- **Prompt (verbatim):**
+
+```text
+edit lại video demo cho task 1, màn hình của tôi full khung hình và chèn sub màu trắng bên dưới, ko được có khoảng cách như video hiện tại
+```
+
+- **AI output (verbatim):**
+
+```text
+Thay đổi gồm hai việc: bỏ dải trắng để hình full khung, và đặt phụ đề chữ trắng viền đen đè lên phía dưới hình. Script dựng video của skill hiện chỉ có kiểu chữ đen khi không có dải trắng, nên tôi thêm tùy chọn màu chữ vào script:
+Bash Find subtitle style options in build_video.py
+Bash Add a white-subtitle option to build_video.py
+Bash Make full-frame segment list and a 3-scene test
+Read /tmp/claude-1000/-home-hg-source-software-testing/c1c8d611-8b73-4f78-9477-879e880e61ad/scratchpad/vid/test_sheet.png
+Bash Build the full-frame voiced video
+While it builds: the skill script I edited (`editing-demo-videos`) lives in `.claude/skills` of the shared course folder, not in the HW05 repo, so it doesn't need a commit there. The new `--white-subs` option is generic and applies to any video, not just HW05.
+Bash Check output and grab frames across the video
+Read /tmp/claude-1000/-home-hg-source-software-testing/c1c8d611-8b73-4f78-9477-879e880e61ad/scratchpad/vid/fcheck.png
+Bash Update AI-02 row #34 and commit
+Bản dựng lại đã xong:
+
+`/home/hg/Videos/hw05/task1/task1_demo_full.mp4` — dài 27:36, 1920×1080, 113 MB, vẫn có giọng của bạn.
+
+**Thay đổi:**
+- **Hình full khung:** bỏ dải trắng phía dưới, màn hình quay chiếm trọn khung hình.
+- **Phụ đề:** chữ trắng in đậm viền đen, nằm ở mép dưới đè lên hình, không còn khoảng trống. Tôi đã xem khung hình ở 19 điểm rải khắp video, đọc rõ trên cả màn hình terminal tối lẫn trang report trắng.
+- **Bỏ 2 chỗ phóng to** (bảng Statistics và Summary Report của Load) vì khi phóng to sẽ bị viền trắng hai bên. Giờ hai cảnh đó hiện cả màn hình, chữ nhỏ hơn nhưng vẫn đọc được ở 1080p.
+- **Giữ nguyên** lời thuyết minh, thời lượng và khung che tên Wi-Fi. Timeline tiếng Anh trước đó vẫn đúng từng giây.
+
+**Cần lưu ý:** phụ đề giờ che 1–2 dòng cuối của màn hình, tức dòng console JMeter mới nhất và thanh phím tắt của htop. Phụ đề có ghi lại các con số quan trọng nên người xem vẫn không mất thông tin.
+
+**Bạn cần làm:**
+- Đăng lại `task1_demo_full.mp4` lên YouTube ở chế độ Unlisted. Video cũ `INXnOJJBzrs` nên xóa hoặc để Private để tránh nhầm.
+- Gửi tôi link mới, tôi sẽ thay vào README §2 và `HW05_Report.md` §10.
+
+**Đã ghi lại:** bản dựng lại đã được thêm vào dòng AI-02 #34 (commit `733b75a`). Tôi cũng thêm tùy chọn `--white-subs` vào script dựng video của skill `editing-demo-videos` (nằm ngoài repo HW05).
+
+Trong `~/Videos/hw05/task1/` vẫn còn 2 bản cũ (`task1_demo.mp4` không tiếng và `task1_demo_voice.mp4` có dải trắng). Bạn muốn tôi xóa luôn không?
+```
+
+- **Used in:** `~/Videos/hw05/task1/task1_demo_full.mp4` (không commit); option `--white-subs` của `build_video.py` (skill editing-demo-videos); AI-02 Artifact #34
+
+---
+
+## Prompt143 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 04:49 01/12/2026
+- **Output received:** 05:39 01/12/2026
+- **Feature / step:** Agent Skill demo video (edit)
+- **Purpose:** Xóa 2 bản Task 1 cũ; dựng 2 bản quay mới nhất thành video demo Agent Skill
+- **Prompt (verbatim):**
+
+```text
+xóa 2 bản cũ đi
+2 video mới nhất là video demo cho agent skills hãy edit
+```
+
+- **AI output (verbatim):**
+
+```text
+Skill
+Bash Delete old Task 1 versions and list newest recordings
+Đã xóa 2 bản cũ. Giờ xem 2 clip mới cho video Agent Skills.
+Bash Inventory the two new clips and find the brief
+Bash Read brief's skill video requirements and the shot list
+Cả 2 clip đều 1280×720 và không có tiếng: clip 1 dài 14:17, clip 2 dài 1:23:55. Tôi dùng git log của buổi quay để biết từng bước nằm ở phút nào trong clip.
+Bash List commits made during the skill demo recording
+Bash Read the logged prompts of the skill demo session
+Bash List prompt times and texts for the demo session
+Từ prompt log có giờ của từng bước; clip 1 bắt đầu lúc 03:04:30, clip 2 lúc 03:22:58. Giờ xem hình bằng contact sheet.
+Bash Make contact sheets of clip 1
+Read /tmp/claude-1000/-home-hg-source-software-testing/c1c8d611-8b73-4f78-9477-879e880e61ad/scratchpad/vid2/c1a.png
+Bash Extract full frames from clip 1
+Read /tmp/claude-1000/-home-hg-source-software-testing/c1c8d611-8b73-4f78-9477-879e880e61ad/scratchpad/vid2/f1_400.png
+Read /tmp/claude-1000/-home-hg-source-software-testing/c1c8d611-8b73-4f78-9477-879e880e61ad/scratchpad/vid2/f1_30.png
+Bash Read build_video.py header and crop handling
+Bash Read the build loop of build_video.py
+Agent Review skill clip 1 (whole)
+Agent Review skill clip 2 part A
+Agent Review skill clip 2 part B
+Agent Review skill clip 2 part C
+Trong lúc các agent soát hình, tôi đọc kết quả của từng bước trong repo để viết phụ đề đúng số liệu.
+Bash List skill-demo files and key commits
+Bash Read the read-heavy Load design file
+Bash Read the misreading hunt and Stress/Spike design
+Đã có đủ số liệu của từng bước. Giờ chờ 4 agent soát hình xong.
+Clip 1 đã soát xong: không có lỗi, 2 bước đều Gate passed. Chờ 3 phần còn lại của clip 2.
+Phần giữa của clip 2 đã soát xong. Lần chạy Load chính thức là agent chạy nền, nên trên màn hình không có cảnh JMeter cạnh htop. Video skill theo đề §7 không bắt buộc cảnh đó, và bạn đã quyết định không chụp màn hình. Tôi sẽ giữ lệnh chạy và kết quả, còn khoảng chờ 6 phút sẽ được thay bằng một khung "350 s sau". Đang chờ 2 phần còn lại.
+Phần đầu của clip 2 cũng đã soát xong. Ở giây 478–482 có lúc mở menu Wi-Fi/Bluetooth, tôi sẽ cắt đoạn đó. Còn chờ phần cuối.
+Đã soát xong cả 4 phần. Tóm tắt những điểm ảnh hưởng tới việc dựng:
+
+**Cần cắt:**
+- **Màn hình chờ:** tổng cộng khoảng 40 phút không có gì thay đổi, khi agent hoặc lần chạy đang chạy nền.
+- **Menu Wi-Fi/Bluetooth** ở giây 478–482 của clip 2.
+- **Khung Claude co lại một lúc** ở giây 4080 của clip 2.
+- **Menu OBS** ở cuối clip 2.
+
+**Lưu ý:** không có cảnh JMeter cạnh htop, vì agent chạy lần chạy chính thức ở chế độ nền.
+
+Tôi viết danh sách đoạn như sau:
+- Mỗi bước có một thẻ tiêu đề.
+- Lúc agent đang làm thì tua nhanh, phụ đề tự ghi (×N).
+- Câu trả lời và kết quả giữ ở tốc độ 1×, phóng to theo tỉ lệ 16:9.
+Bash Write the segment list for the skill video
+Bản dựng sẽ dài khoảng 20 phút, gồm 120 đoạn. Đang dựng.
+Bash Build the skill demo video
+Bash Prepare a frame-check script for the build
+Đang chờ dựng xong, sau đó sẽ kiểm một khung hình ở giữa mỗi đoạn.
+Bash Check build output and make mid-segment frame sheets
+Read /tmp/claude-1000/-home-hg-source-software-testing/c1c8d611-8b73-4f78-9477-879e880e61ad/scratchpad/vid2/check/sheet0.png
+Read /tmp/claude-1000/-home-hg-source-software-testing/c1c8d611-8b73-4f78-9477-879e880e61ad/scratchpad/vid2/check/sheet1.png
+Read /tmp/claude-1000/-home-hg-source-software-testing/c1c8d611-8b73-4f78-9477-879e880e61ad/scratchpad/vid2/check/sheet2.png
+Bash Sheet of the load.md preview scroll
+Read /tmp/claude-1000/-home-hg-source-software-testing/c1c8d611-8b73-4f78-9477-879e880e61ad/scratchpad/vid2/check/lm.png
+Read /tmp/claude-1000/-home-hg-source-software-testing/c1c8d611-8b73-4f78-9477-879e880e61ad/scratchpad/vid2/check/sheet3.png
+Read /tmp/claude-1000/-home-hg-source-software-testing/c1c8d611-8b73-4f78-9477-879e880e61ad/scratchpad/vid2/check/sheet4.png
+Read /tmp/claude-1000/-home-hg-source-software-testing/c1c8d611-8b73-4f78-9477-879e880e61ad/scratchpad/vid2/check/sheet5.png
+Bash Make sheets of the run answer, stats answer and report
+Read /tmp/claude-1000/-home-hg-source-software-testing/c1c8d611-8b73-4f78-9477-879e880e61ad/scratchpad/vid2/check/run.png
+Read /tmp/claude-1000/-home-hg-source-software-testing/c1c8d611-8b73-4f78-9477-879e880e61ad/scratchpad/vid2/check/st.png
+Tôi đang xem lại các khung hình kiểm tra và sửa mấy vùng phóng to bị lệch. Còn kiểm cảnh HTML report cuối nữa là dựng lại.
+Read /tmp/claude-1000/-home-hg-source-software-testing/c1c8d611-8b73-4f78-9477-879e880e61ad/scratchpad/vid2/check/rep.png
+Bash Fix crops and rebuild the skill video
+Bash Make a sheet of the fixed segments
+Bash Tile the fixed segment frames
+Read /tmp/claude-1000/-home-hg-source-software-testing/c1c8d611-8b73-4f78-9477-879e880e61ad/scratchpad/vid2/check2/fix.png
+Bash Fix the run-result segment and rebuild
+Bản dựng lại xong, dài 20:34. Tôi kiểm khung hình cảnh kết quả lần chạy Load vừa sửa rồi lập timeline.
+Read /tmp/claude-1000/-home-hg-source-software-testing/c1c8d611-8b73-4f78-9477-879e880e61ad/scratchpad/vid2/check3/m079.png
+Bash Compute the timeline of title cards
+Video đã xong. Theo quy tắc của dự án, tôi thêm dòng AI-02 cho bước dựng video này.
+Bash Check git state and AI-02 rows
+Bash Find AI-02 row numbering
+Bash Read the rest of AI-02 row 34
+Bash Show the cells of AI-02 row 51
+Bash Add AI-02 row for the skill video edit, commit and push
+Tôi đã xóa 2 bản cũ của Task 1 và dựng xong video Agent Skill.
+
+**File:** `/home/hg/Videos/hw05/skill/skill_demo.mp4`, dài 20:34, 1920×1080, 103 MB, chưa có tiếng.
+
+**Cách dựng:** giống bản Task 1 bạn vừa duyệt (full khung hình, phụ đề trắng viền đen ở dưới, không có viền trắng).
+- **Hai bản quay** dài 14:17 và 1:23:55. Tôi cắt khoảng 40 phút màn hình đứng yên, lúc agent hoặc JMeter đang chạy nền.
+- **Tua nhanh:** chỉ những lúc agent đang chạy lệnh, từ ×2 đến ×20, và phụ đề tự ghi (×N). Câu trả lời, bảng kết quả, Gate và phần bạn quyết định giữ tốc độ thật.
+- **Phóng to:** khung Claude Code phóng to 2× để chữ đọc được. Vùng phóng to đúng tỉ lệ 16:9 nên không bị viền.
+- **Đã cắt bỏ** menu Wi-Fi/Bluetooth (lộ tên Wi-Fi và thiết bị), một lần khung Claude bị co lại, và menu OBS ở cuối.
+- **Đã kiểm:** một khung hình ở giữa mỗi đoạn. Có 6 chỗ phóng to sai vùng, tôi đã sửa và dựng lại.
+
+**Timeline**
+
+| Time | Step |
+| --- | --- |
+| 0:00 | Intro: `whoami` / `hostname` / `date`, `skills/` folder, SKILL.md, CLAUDE.md |
+| 1:13 | 1. Workflow |
+| 3:06 | 2. Test data |
+| 4:46 | 3. Parameters (Load) |
+| 6:52 | 4. Generate the plan |
+| 8:01 | 5. Review the plan: AI got 2 things wrong |
+| 11:07 | 6. Plan fixes + baseline |
+| 12:22 | 7. Official Load run: 0 errors, p95 over the threshold |
+| 14:01 | 8. Stress and Spike |
+| 17:00 | 9. Statistics |
+| 17:45 | 10. AI analysis |
+| 18:31 | 11. Misreading hunt: 5 misreadings |
+| 19:47 | 12. Wrap-up: git log, HTML report |
+
+**Lưu ý:**
+- Lần chạy Load chính thức do agent chạy nền, nên trong video không có cảnh JMeter cạnh htop. Video chỉ có lệnh chạy, một thẻ "… 350 s sau …", rồi đến kết quả. Đề §7 không bắt buộc cảnh này, và bạn đã chọn không chụp ảnh.
+- Prompt đầu có lỗi gõ "itm kiếm". Tôi giữ nguyên vì đó là bản quay thật.
+
+AI-02 có thêm dòng #52 (commit `33af40f`, đã push). Ô duyệt để `[SV điền]` cho bạn.
+
+**Bạn quyết định:** shot list dự tính lồng giọng bạn cho video này, nhưng đề §7 không bắt buộc thuyết minh. Muốn có giọng thì tôi viết lời thuyết minh theo timeline trên như Task 1, rồi lồng vào khi bạn thu xong. Nếu không thì bạn đăng luôn bản này lên YouTube ở chế độ Unlisted và gửi link, tôi sẽ điền vào README §3 và `HW05_Report.md` §10.
+```
+
+- **Used in:** `~/Videos/hw05/skill/skill_demo.mp4` (không commit); AI-02 Artifact #52
 
 ---

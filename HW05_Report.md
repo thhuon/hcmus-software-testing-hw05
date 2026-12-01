@@ -406,7 +406,7 @@ Details: [bugs/BUG_REPORT.md](bugs/BUG_REPORT.md); tracker: the group repository
 
 | Video | Link | Length | Content |
 | --- | --- | --- | --- |
-| Task 1 demo (JMeter + resource monitor, own Vietnamese narration) | https://youtu.be/INXnOJJBzrs | 27:36 | The three official runs (Load, Stress, Spike) in one video, a title card before each: JMeter CLI with the 5 s console summary beside `htop -p <backend PID>`, the workflow explained in the voice-over, Vietnamese subtitles for each step |
+| Task 1 demo (JMeter + resource monitor, own Vietnamese narration) | https://youtu.be/XS2KQJ63i1o | 27:36 | The three official runs (Load, Stress, Spike) in one video, a title card before each: JMeter CLI with the 5 s console summary beside `htop -p <backend PID>`, the workflow explained in the voice-over, Vietnamese subtitles for each step |
 | Agent Skill demo | `<YouTube link – SV dán>` | `<SV điền>` | The skills used end to end on the read-heavy group of W6 (search + product detail): Load, Stress and Spike plans generated, the Load plan run and its `.jtl` analysed (PLAN.md "Video skill") |
 
 **Agent Skill demo – limitations.** The demo's runs are not part of Task 1 and their numbers are not Task 1 results.
