@@ -1,3 +1,7 @@
+6c4a5c1 2026-12-01 13:24 thhuon [report] Refresh the AI-02 and README PDFs
+779105e 2026-12-01 13:24 thhuon [report] Name the two submission zip parts
+38793c9 2026-12-01 13:24 thhuon [forms] Record the split submission zip in AI-02
+248105e 2026-12-01 13:23 thhuon [report] Add the git commit log
 f9f1514 2026-12-01 13:23 thhuon [report] Add the PDF copies of the report, forms, bug report, analysis and prompt log
 647362f 2026-12-01 13:23 thhuon [forms] State who checks the submission-preparation row
 4ca6eae 2026-12-01 13:23 thhuon [report] List the PDF and skill-demo folders in the README contents
